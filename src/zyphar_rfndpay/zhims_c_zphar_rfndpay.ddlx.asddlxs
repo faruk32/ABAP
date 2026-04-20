@@ -1,0 +1,173 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Pharmacy Refund Pay',
+    typeNamePlural: 'Pharmacy Refund Pay',
+    description:{
+        label: 'Manage Pharmacy Refund Pay',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_zphar_rfndpay with
+{
+  @UI.facet: [
+                {
+                id: 'Gen_INFO',          // Tab for General Information
+                purpose: #STANDARD,
+                type:#COLLECTION,
+                label: 'General Information'
+                },
+                {
+                id: 'GenInfo',
+                purpose: #STANDARD,
+  //                parentId: 'Gen_INFO',
+                position: 10,
+                targetQualifier: 'Gen_INFO',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'General Information'
+                },
+                {
+                id: 'RFND_INFO',          // Tab for Refund Information
+                purpose: #STANDARD,
+                position: 20,
+                type:#COLLECTION,
+                label: 'Refund Information'
+                },
+                {
+                id: 'RfndInfo',
+                purpose: #STANDARD,
+                parentId: 'RFND_INFO',
+                targetQualifier: 'RFND_INFO',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'Refund Information'
+                },
+                    {
+                 id: 'ItemInfo',    // for Item Details
+                 purpose: #STANDARD,
+                 type: #LINEITEM_REFERENCE,
+                 position: 20,
+                 targetElement: '_phar_rfndpay_item',
+                 label: 'Refund Pay Details'
+                 }
+
+                ]
+
+  @UI.lineItem: [{position: 10, label: 'Patient Id', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Patient Id'
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Id' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  ZpatientId;
+
+  @UI.lineItem: [{position: 20, label: 'Refund Bill No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Refund Bill No.'
+  @UI.fieldGroup: [{ position: 20, label: 'Refund Bill No' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 20 }]
+  ZrfndBillNo;
+
+  @UI.lineItem: [{position: 30, label: 'First Name', importance: #HIGH  }]
+  @EndUserText.label: 'First Name'
+  @UI.fieldGroup: [{ position: 30, label: 'First Name' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  Zfname;
+
+  @UI.lineItem: [{position: 40, label: 'Middle Name', importance: #HIGH  }]
+  @EndUserText.label: 'Patient Name'
+  @UI.fieldGroup: [{ position: 40, label: 'Middle Name' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  Zmname;
+
+  @UI.lineItem: [{position: 50, label: 'Last Name', importance: #HIGH  }]
+  @EndUserText.label: 'Patient Name'
+  @UI.fieldGroup: [{ position: 50, label: 'Last Name' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 50 }]
+  Zlname;
+
+  @UI.lineItem: [{position: 60, label: 'Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Date'
+  @UI.fieldGroup: [{ position: 60, label: 'Date' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 60 }]
+  Zdate;
+
+  @UI.lineItem: [{position: 70, label: 'Time', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Time'
+  @UI.fieldGroup: [{ position: 70, label: 'Time' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 70 }]
+  Ztime;
+
+//  @UI.lineItem: [{position: 60, label: 'Refund', importance: #HIGH  }]
+//  //  @UI.selectionField: [{ position: 60 }]
+//  @EndUserText.label: 'Refund'
+//  @UI.fieldGroup: [{ position: 10, label: 'Refund' , qualifier: 'RFND_INFO'}]
+//  @UI.identification: [{ position: 60 }]
+//  Zrefund;
+
+  @UI.lineItem: [{position: 80, label: 'Total Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Total Amount'
+  @UI.fieldGroup: [{ position: 80, label: 'Total Amount' , qualifier: 'RFND_INFO'}]
+  @UI.identification: [{ position: 80 }]
+  Amount;
+
+  @UI.lineItem: [{position: 90, label: 'Payment Mode', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Payment Mode'
+  @UI.fieldGroup: [{ position: 30, label: 'Payment Mode' , qualifier: 'RFND_INFO'}]
+  @UI.identification: [{ position: 80 }]
+  ZpaymntMode;
+
+  @UI.lineItem: [{position: 100, label: 'Cheque/DD No.', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 90 }]
+  @EndUserText.label: 'Cheque/DD No.'
+  @UI.fieldGroup: [{ position: 40, label: 'Cheque/DD No.' , qualifier: 'RFND_INFO'}]
+  @UI.identification: [{ position: 90 }]
+  ChequeDdNo;
+
+  @UI.lineItem: [{position: 110, label: 'Transaction Date', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Transaction Date'
+  @UI.fieldGroup: [{ position: 50, label: 'Transaction Date' , qualifier: 'RFND_INFO'}]
+  @UI.identification: [{ position: 100 }]
+  ZtranDate;
+
+  @UI.lineItem: [{position: 120, label: 'Bank', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 110 }]
+  @EndUserText.label: 'Bank'
+  @UI.fieldGroup: [{ position: 60, label: 'Bank' , qualifier: 'RFND_INFO'}]
+  @UI.identification: [{ position: 110 }]
+  Zbank;
+
+  @UI.lineItem: [{position: 130, label: 'Reversal Reason', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 120 }]
+  @EndUserText.label: 'Reversal Reason'
+  @UI.fieldGroup: [{ position: 70, label: 'Reversal Reason' , qualifier: 'RFND_INFO'}]
+  @UI.identification: [{ position: 120 }]
+  @UI.multiLineText: true
+  ZrevslResn;
+
+  //  @UI.lineItem: [{position: 130, label: 'Patient ID', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 130 }]
+  //  @EndUserText.label: 'Patient ID'
+  //  @UI.fieldGroup: [{ position: 130, label: 'Patient ID' , qualifier: 'BasicGroup'}]
+  //  @UI.identification: [{ position: 130 }]
+  //  Cuky;
+
+  @UI.lineItem: [{position: 140, label: 'Last Changed (Local)', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 130 }]
+  @EndUserText.label: 'Last Changed (Local)'
+  @UI.fieldGroup: [{ position: 130, label: 'Last Changed (Local)' , qualifier: 'BasicGroup'}]
+  @UI.identification: [{ position: 130 }]
+  Zlcllastchanged;
+
+  @UI.lineItem: [{position: 150, label: 'Last Changed', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 140 }]
+  @EndUserText.label: 'Last Changed'
+  @UI.fieldGroup: [{ position: 140, label: 'Last Changed' , qualifier: 'BasicGroup'}]
+  @UI.identification: [{ position: 140 }]
+  Zlastchanged;
+  /* Associations */
+  //  _phar_rfndpay_item;
+
+}

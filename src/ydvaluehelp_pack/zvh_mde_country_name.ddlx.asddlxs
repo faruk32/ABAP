@@ -1,0 +1,47 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Country',
+    typeNamePlural: 'Country'
+      }
+ }
+annotate entity ZVH_C_COUNTRY_NAME
+    with 
+{
+   @UI.facet: [
+  {
+                          id: 'Gen_INFO',          // Tab for General Information
+                          purpose: #STANDARD,
+                          type:#COLLECTION,
+                          position: 10,
+                          label: 'Country Name'
+                          },
+                          {
+                          id: 'GenInfo',
+                          purpose: #STANDARD,
+                          parentId: 'Gen_INFO',
+                          position: 10,
+                          targetQualifier: 'Gen_INFO',
+                          type: #FIELDGROUP_REFERENCE,
+                          label: 'Country Name'
+                          }
+                           ]
+  @UI.lineItem: [{position: 10, label: 'Serial No' }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Serial No'
+  @UI.fieldGroup: [{ position: 10, label: 'Serial No' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 10 }]
+    Slno;
+   @UI.lineItem: [{position: 20, label: 'Country Name' }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Country Name'
+  @UI.fieldGroup: [{ position: 20, label: 'Country Name' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 20 }] 
+    Country;
+//    Zcreatedby;
+//    Zcreatedat;
+//    Zchngdby;
+//    Zlcllastchanged;
+//    Zlastchanged;
+    
+}

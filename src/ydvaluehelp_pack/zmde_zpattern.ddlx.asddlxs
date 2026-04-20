@@ -1,0 +1,26 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Pattern', 
+    typeNamePlural: 'Pattern' 
+      }
+}
+annotate entity ZC_ZPATTERN_TY
+    with 
+{
+ @UI.facet: [ {
+    id: 'ZC_ZPATTERN_TY', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Pattern', 
+    position: 1 
+  } ]
+   @UI.identification: [ { position: 1 } ]
+ @UI.lineItem: [ { position: 1, label: 'Pattern id' } ]
+    Pid;
+    
+     @UI.identification: [ { position: 2 } ]
+ @UI.lineItem: [ { position: 2, label: 'Pattern' } ]
+    Pattern;
+    
+}

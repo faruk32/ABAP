@@ -1,0 +1,34 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Surgical Procedure',
+    typeNamePlural: 'Surgical Procedure(s)'
+ }
+annotate entity ZHIMS_C_IPD_POSTBILL_SURG_PRO
+
+with
+{
+  @UI.facet: [{
+  id:'ProInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Surgical Procedure' ,
+  targetQualifier: 'itemGroup'
+   }]
+
+  @UI.lineItem: [{ position: 10, label: 'Patient Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Id', qualifier: 'itemGroup' }]  //Object Page
+  patientid;
+
+  //    @UI.lineItem: [{ position: 20, label: 'Item No', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 20 }]
+  //    @UI.fieldGroup: [{ position: 20, label: 'Item No', qualifier: 'itemGroup' }]  //Object Page
+  //    Itemno;
+
+  @UI.lineItem: [{ position: 30, label: 'Surgery', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Surgery', qualifier: 'itemGroup' }]  //Object Page
+  surgery;
+
+}

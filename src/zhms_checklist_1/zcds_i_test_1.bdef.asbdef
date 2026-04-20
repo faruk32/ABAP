@@ -1,0 +1,23 @@
+managed implementation in class zbp_cds_i_test_1 unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZCDS_I_TEST_1 alias ztest1
+persistent table ztest_1
+draft table ztest_1d
+lock master total etag Zlastchanged
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+
+  draft action Activate;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  field ( readonly ) Zuid;
+}

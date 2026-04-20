@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_PAYER_MASTER'
+define service ZMIS_PAYER_MASTER_SD {
+  expose ZMIS_PAYER_MASTER;
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Package Maintain",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Package Maintain"
+  },
+  "ui5AppDetails": {
+    "appId": "ybheadhierarchy.ybheadhierarchy"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_7C2ED746A01AAD2C60FEEDDB5DC72519D8DD38F9_TM",
+    "semanticObject": "ybhead_hierarch",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_7C2ED746A01AAD2C60FEEDDB5DC72519D8DD38F9_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Package Maintain"
+      }
+    }
+  ]
+}

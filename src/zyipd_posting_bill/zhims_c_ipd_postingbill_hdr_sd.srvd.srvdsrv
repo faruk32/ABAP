@@ -1,0 +1,12 @@
+@EndUserText.label: 'SD for IPD posting bill head'
+define service ZHIMS_C_IPD_POSTINGBILL_HDR_SD {
+  expose ZHIMS_C_IPD_POSTINGBILL_HDR;
+  expose ZHIMS_C_IPD_POSTINGBILL_HEAD;
+  expose ZHIMS_C_PO_BH_SPR;
+  expose ZHIMS_C_PO_BH_BED;
+  expose ZHIMS_C_PO_BH_DOC;
+  expose ZHIMS_C_PO_BH_PHARMA;
+  expose ZHIMS_C_PO_BH_PHARRFND;
+  expose ZHIMS_C_PO_BH_ot;
+  expose ZHIMS_C_PO_EXCLUDE;
+}

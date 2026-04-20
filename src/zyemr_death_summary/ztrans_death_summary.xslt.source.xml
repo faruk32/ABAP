@@ -1,0 +1,52 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+<tt:root name="ROOT"/>
+
+<tt:template>
+
+<form1>
+<Patientinfo>
+<PName> <tt:value ref="ROOT.PNAME"/> </PName>
+<Age> <tt:value ref="ROOT.AGE"/> </Age>
+<Sex> <tt:value ref="ROOT.SEX"/> </Sex>
+<Bedno> <tt:value ref="ROOT.BEDNO"/> </Bedno>
+<patientcode> <tt:value ref="ROOT.PCODE"/> </patientcode>
+<adress> <tt:value ref="ROOT.ADRESS"/> </adress>
+<admit_date> <tt:value ref="ROOT.ADMIT_DATE"/> </admit_date>
+<admit_time> <tt:value ref="ROOT.ADMIT_TIME"/> </admit_time>
+<expire_date> <tt:value ref="ROOT.EXPIRE_DATE"/> </expire_date>
+<expire_time> <tt:value ref="ROOT.EXPIRE_TIME"/> </expire_time>
+<consultant> <tt:value ref="ROOT.CONSULTANT"/> </consultant>
+<ref_doc> <tt:value ref="ROOT.REFDOC"/> </ref_doc>
+</Patientinfo>
+<blank/>
+<death_cause> <tt:value ref="ROOT.DEATH_CAUSE"/> </death_cause>
+<blank/>
+<terminal_events> <tt:value ref="ROOT.TERMINAL_EVENT"/> </terminal_events>
+<foot/>
+<adm_cause> <tt:value ref="ROOT.ADM_CAUSE"/> </adm_cause>
+<ref_hosp> <tt:value ref="ROOT.REF_HOSP"/> </ref_hosp>
+<blank/>
+<brief_hocase> <tt:value ref="ROOT.HOCASE"/> </brief_hocase>
+<course_hosp> <tt:value ref="ROOT.COURSE_HOSP"/> </course_hosp>
+<remarks> <tt:value ref="ROOT.REMARKS"/> </remarks>
+<blank/>
+<signn>
+<medical_off>
+<doc_sign> <tt:value ref="ROOT.MEDOFF_SIGN"/> </doc_sign>
+<SDATE> <tt:value ref="ROOT.MEDOFF_DATE"/> </SDATE>
+<STIME> <tt:value ref="ROOT.MEDOFF_TIME"/> </STIME>
+</medical_off>
+<consultant>
+<doc_sign> <tt:value ref="ROOT.CONS_SIGN"/> </doc_sign>
+<SDATE> <tt:value ref="ROOT.CONS_DATE"/> </SDATE>
+<STIME> <tt:value ref="ROOT.CONS_TIME"/> </STIME>
+</consultant>
+</signn>
+
+</form1>
+
+</tt:template>
+
+</tt:transform>

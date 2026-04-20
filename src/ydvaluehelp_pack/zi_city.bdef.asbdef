@@ -1,0 +1,40 @@
+managed implementation in class zbp_i_city unique;
+strict ( 2 );
+with draft;
+define behavior for ZI_CITY //alias <alias_name>
+persistent table zcity_ty
+draft table zcitydt
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+//etag master <field_name>
+//early numbering
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) SlNo;
+  mapping for zcity_ty
+    {
+      SlNo            = sl_no;
+      City            = city;
+      Contry          = contry;
+      PoStation       = po_station;
+      Pooffice        = pooffice;
+      State           = state;
+      Pincode         = pincode;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  static action UploadExcel parameter ZMU_PATIENT_REG_ABSTRACT;
+
+}

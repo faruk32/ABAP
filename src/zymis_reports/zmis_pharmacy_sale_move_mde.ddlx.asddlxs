@@ -1,0 +1,91 @@
+@Metadata.layer:#CORE
+@UI.headerInfo:{
+    typeName: 'Pharmacy Sales Move',
+    typeNamePlural: 'Pharmacy Sales Move',
+    description:{
+        label: 'Pharmacy Sales Move',
+        type: #STANDARD
+    }
+ }
+annotate entity ZMIS_PHARMACY_SALE_MOVE with
+{
+  @UI.facet: [{
+            id: 'patient_Id',          // Tab for General Information
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 10,
+            label: 'General Information'
+            },
+            {
+            id: 'GenData',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 10,
+            targetQualifier: 'GenGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'General Information'
+            }
+
+     ]
+  @UI: { lineItem: [{ position: 1 }],
+selectionField: [{ position: 1 }],
+fieldGroup: [{ position: 1, label: 'Location' }] }
+  @EndUserText.label: 'Location'
+  Location;
+  @UI: { lineItem: [{ position: 10 }],
+     selectionField: [{ position: 10 }],
+     fieldGroup: [{ position: 10, label: 'Date' }] }
+  @EndUserText.label: 'Date'
+  PostingDate;
+  @UI: { lineItem: [{ position: 20 }],
+  //        selectionField: [{ position: 20 }],
+       fieldGroup: [{ position: 20, label: 'Material Description' }] }
+  @EndUserText.label: 'Material Description'
+  maktx;
+  @UI: { lineItem: [{ position: 25 }],
+  //        selectionField: [{ position: 20 }],
+     fieldGroup: [{ position: 25, label: 'Storage Loaction' }] }
+  @EndUserText.label: 'Storage Location'
+  StorageLocation;
+  @UI: { lineItem: [{ position: 30 }],
+  //        selectionField: [{ position: 30 }],
+       fieldGroup: [{ position: 30, label: 'MRP' }] }
+  @EndUserText.label: 'MRP'
+  MaterialDocumentItemText;
+  @UI: { lineItem: [{ position: 40 }],
+  //        selectionField: [{ position: 40 }],
+       fieldGroup: [{ position: 40, label: 'Total Quantity' }] }
+  @EndUserText.label: 'Total Quantity'
+  Total_quantitybaseunit;
+
+  @UI: { lineItem: [{ position: 40 }],
+  //        selectionField: [{ position: 40 }],
+     fieldGroup: [{ position: 40, label: 'Purchase Order Quantity' }] }
+  @EndUserText.label: 'Purchase Order Quantity'
+  QtyInPurchaseOrderPriceUnit;
+  @UI: { lineItem: [{ position: 50 }],
+  //        selectionField: [{ position: 50 }],
+       fieldGroup: [{ position: 50, label: 'PP/UNIT' }] }
+  @EndUserText.label: 'PP/UNIT'
+  ppunit;
+  @UI: { lineItem: [{ position: 60 }],
+  //        selectionField: [{ position: 60 }],
+       fieldGroup: [{ position: 60, label: 'Vendor Name' }] }
+  @EndUserText.label: 'Vendor Name'
+  vendorname;
+  @UI: { lineItem: [{ position: 70 }],
+  //        selectionField: [{ position: 70 }],
+       fieldGroup: [{ position: 70, label: 'Cls Stock' }] }
+  @EndUserText.label: 'Cls Stock'
+  clsqty;
+  @UI: { lineItem: [{ position: 80 }],
+  //        selectionField: [{ position: 10 }],
+       fieldGroup: [{ position: 80, label: 'Refund Qty' }] }
+  @EndUserText.label: 'Refund Qty'
+  refundqty;
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Movment Type'
+  @Consumption.valueHelpDefinition: [{entity: { name: 'yvh_movment_type', element: 'value_low' } }]
+  @Consumption.filter: {  multipleSelections: true }
+  GoodsMovementType;
+}

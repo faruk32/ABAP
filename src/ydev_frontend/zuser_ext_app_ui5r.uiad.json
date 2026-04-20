@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "External App User",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "External App User"
+  },
+  "ui5AppDetails": {
+    "appId": "userextarnalapp"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_687E3A96C3CF1E17CAE14CC0A293BFD8729CEDE5_TM",
+    "semanticObject": "zuser_ext_app",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_687E3A96C3CF1E17CAE14CC0A293BFD8729CEDE5_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "External App User"
+      }
+    }
+  ]
+}

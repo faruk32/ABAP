@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for Insurance Company'
+define service ZUI_INS_COM {
+  expose ZC_INS_COM;
+}

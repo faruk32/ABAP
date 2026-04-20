@@ -1,0 +1,36 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+define behavior for ZHIMS_C_ZPHAR_RFND_PRJ //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Resume;
+  use action Discard;
+  use action Activate;
+  use action Prepare;
+  use action refundprocess;
+  use action print;
+  use association _phar_rfnd_item { create; with draft; }
+  use association _PHAR_RFND_PARTIAL { create; with draft; }
+}
+
+define behavior for ZHIMS_C_ZPHAR_RFND_ITEM_PRJ //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use action returnprocess_item;
+  use association _phar_rfnd_hdr { with draft; }
+}
+define behavior for ZHIMS_C_PHAR_REFUND_PARTIAL //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _phar_rfnd_hdr { with draft; }
+}

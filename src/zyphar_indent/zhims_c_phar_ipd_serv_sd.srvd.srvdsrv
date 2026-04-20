@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination of phar ipd service'
+define service ZHIMS_C_PHAR_IPD_SERV_SD {
+  expose ZHIMS_C_PHAR_IPD_SERV;
+}

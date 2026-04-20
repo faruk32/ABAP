@@ -1,0 +1,117 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+      <Static_ID>
+        <tt:value ref=".ROOT.STATIC_ID"/>
+      </Static_ID>
+      <Req_no>
+        <tt:value ref=".ROOT.REQ_NO"/>
+      </Req_no>
+      <Req_date>
+        <tt:value ref=".ROOT.REQ_DATE"/>
+      </Req_date>
+      <Patient_name>
+        <tt:value ref=".ROOT.PATIENT_NAME"/>
+      </Patient_name>
+      <Patient_id>
+        <tt:value ref=".ROOT.PATIENT_ID"/>
+      </Patient_id>
+      <INP_no>
+        <tt:value ref=".ROOT.INP_NO"/>
+      </INP_no>
+      <Bed_no>
+        <tt:value ref=".ROOT.BED_NO"/>
+      </Bed_no>
+      <Gender>
+        <tt:value ref=".ROOT.GENDER"/>
+      </Gender>
+      <Age>
+        <tt:value ref=".ROOT.AGE"/>
+      </Age>
+      <!--<Coll_call>
+        <tt:value ref=".ROOT.COLL_CALL"/>
+      </Coll_call>
+      <Coll_time>
+        <tt:value ref=".ROOT.COLL_TIME"/>
+      </Coll_time>
+      <Coll_by>
+        <tt:value ref=".ROOT.COLL_BY"/>
+      </Coll_by>-->
+      <Rec_Time>
+        <tt:value ref=".ROOT.REC_TIME"/>
+      </Rec_Time>
+      <!--<Rec_by>
+        <tt:value ref=".ROOT.REC_BY"/>
+      </Rec_by>
+      <Test_time>
+        <tt:value ref=".ROOT.TEST_TIME"/>
+      </Test_time>
+      <Tested_by>
+        <tt:value ref=".ROOT.TESTED_BY"/>
+      </Tested_by>-->
+      <Payer>
+        <tt:value ref=".ROOT.PAYER"/>
+      </Payer>
+      <PayerDes>
+        <tt:value ref=".ROOT.PAYERDES"/>
+      </PayerDes>
+      <Date_of_adm>
+        <tt:value ref=".ROOT.DATE_OF_ADM"/>
+      </Date_of_adm>
+      <Ref_by>
+        <tt:value ref=".ROOT.REF_BY"/>
+      </Ref_by>
+      <!--Added on 15.01.2026-->
+      <payer_cat>
+        <tt:value ref=".ROOT.PAYER_CAT"/>
+      </payer_cat>
+      <!--Added on 28.05.2025-->
+      <Clinicalhist>
+        <tt:value ref=".ROOT.CLINICALHIST"/>
+      </Clinicalhist>
+
+      <Createdby>
+        <tt:value ref=".ROOT.CREATEDBY"/>
+      </Createdby>
+
+      <Date>
+        <tt:value ref=".ROOT.DATE"/>
+      </Date>
+
+      <Time>
+        <tt:value ref=".ROOT.TIME"/>
+      </Time>
+
+      <!--<Hist_diag_prov>
+        <tt:value ref=".ROOT.HIST_DIAG_PROV"/>
+      </Hist_diag_prov>-->
+      <Srv_Pkg_TAB>
+        <!--<HeaderRow/>-->
+        <tt:loop ref=".ROOT.SPR_ITEM">
+          <SPR_ITEM>
+            <Srv_pkg>
+              <tt:value ref="SRV_PKG"/>
+            </Srv_pkg>
+            <Srv_typ>
+              <tt:value ref="SRV_TYP"/>
+            </Srv_typ>
+            <Qty>
+              <tt:value ref="QTY"/>
+            </Qty>
+            <Sample_typ>
+              <tt:value ref="SAMPLE_TYP"/>
+            </Sample_typ>
+            <Remarks>
+              <tt:value ref="REMARKS"/>
+            </Remarks>
+          </SPR_ITEM>
+        </tt:loop>
+      </Srv_Pkg_TAB>
+    </form1>
+  </tt:template>
+
+</tt:transform>

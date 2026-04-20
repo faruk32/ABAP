@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination for Rate'
+define service ZC_RATE_SD {
+  expose ZC_RATE;
+}

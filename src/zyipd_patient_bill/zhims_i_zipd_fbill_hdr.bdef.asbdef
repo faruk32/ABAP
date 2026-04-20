@@ -1,0 +1,307 @@
+managed implementation in class zbp_hims_i_zipd_fbill_hdr unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZIPD_FBILL_HDR //alias <alias_name>
+persistent table zipd_fbill_hdr with additional save
+draft table zipd_fbill_hdrdt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+//etag master <field_name>
+early numbering
+{
+
+  create;
+  update;
+  delete;
+  field ( readonly ) IpdBill, Amount, Salesorder, GstinNo ,  Zcreatedby, Zchngdby, Zlcllastchanged, Zlastchanged;
+  field ( readonly : update ) PatientId, AdmId;
+  field ( mandatory : create ) PatientId;
+  field ( mandatory ) Zdate;
+  field (features : instance) disward_flag, finalattachment;
+
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare { validation status_change; determination det_ipdPackage_total; }
+  association _ZBILL_HEAD { create; with draft; }
+  association _SPR { create; with draft; }
+  association _BED { create; with draft; }
+  association _OT { create; with draft; }
+  association _DOC { create; with draft; }
+  association _PHARMA { create; with draft; }
+  association _PHARrfnd { create; with draft; }
+  association _EXCLUDE { create; with draft; }
+
+  mapping for zipd_fbill_hdr
+    {
+      PatientId          = patient_id;
+      IpdBill            = ipd_bill;
+      Either             = either;
+      AdmId              = adm_id;
+      Patname            = patname;
+      Zdate              = zdate;
+      Zmdate             = zmdate;
+      Ztime              = ztime;
+      Status             = status;
+      Statuscount        = statcount;
+      Tparefno           = tparefno;
+      Salesorder         = salesorder;
+      Secamt             = secamt;
+      Inslimit           = inslimit;
+      GrossAmount        = gross_amount;
+      BefrGrossAmount    = befr_gross_amount;
+      PackageAmount      = package_amount;
+      ExcessAmount       = excess_amount;
+      ServiceCharge      = service_charge;
+      DiscPer            = disc_per;
+      ZdiscAmt           = zdisc_amt;
+      ZnetAmt            = znet_amt;
+      Amount             = amount;
+      AfterdNetAmount    = afterd_net_amount;
+      AnnexGrossAmount   = annex_gross_amount;
+      AnnexServiceCharge = annex_service_charge;
+      AnnexZnetAmt       = annex_znet_amt;
+      InaddItems         = inadd_items;
+      NonSecAmt          = non_sec_amt;
+      CoPaymentAmt       = co_payment_amt;
+      Approved           = approved;
+      GstinNo            = gstin_no;
+      Cuky               = cuky;
+      proattachment      = proattachment;
+      promimetype        = promimetype;
+      profilename        = profilename;
+      finalattachment    = finalattachment;
+      finalmimetype      = finalmimetype;
+      finalfilename      = finalfilename;
+      part2attachment    = part2attachment;
+      part2mimetype      = part2mimetype;
+      part2filename      = part2filename;
+      misbedch           = misbedch;
+      misinvch           = misinvch;
+      mispharch          = mispharch;
+      misdocch           = misdocch;
+      misequipch         = misequipch;
+      misothch           = misothch;
+      misotch            = misotch;
+      misphconch         = misphconch;
+      misphdpcch         = misphdpcch;
+      misimpch           = misimpch;
+      misbedsidepch      = misbedsidepch;
+      mispharrfnd        = mispharrfnd;
+      misbeddis          = misbeddis;
+      misinvdis          = misinvdis;
+      misphardis         = misphardis;
+      misdocdis          = misdocdis;
+      misequipdis        = misequipdis;
+      misothdis          = misothdis;
+      misotdis           = misotdis;
+      misphcondis        = misphcondis;
+      misimpdis          = misimpdis;
+      misbedsidepdis     = misbedsidepdis;
+      misgstamt          = misgstamt;
+      mischeck           = mischeck;
+      misconnetamt       = misconnetamt;
+      misconrfndamt      = misconrfndamt;
+      misconpayamt       = misconpayamt;
+      misconcheck        = misconcheck;
+      disward_flag       = disward_flag;
+      misprodue          = misprodue;
+      Zcreatedby         = zcreatedby;
+      Zchngdby           = zchngdby;
+      Zlcllastchanged    = zlcllastchanged;
+      Zlastchanged       = zlastchanged;
+    }
+  determination sys_fields on modify { create; }
+  internal action recalcNetAmt;
+  determination fetchGSTno on modify { create; field proattachment, Status; }
+  determination det_discount on modify { create; field DiscPer, GrossAmount; }
+  determination det_discount_amt on modify { create; field ZdiscAmt, GrossAmount; }
+  determination det_annex on modify { create; field AnnexZnetAmt; } //, GrossAmount;  }
+  determination det_annex_amtround on modify { create; field AnnexGrossAmount; } //, GrossAmount;  }
+  determination det_ipdPackage_total on save { create; field ZnetAmt; }
+  determination det_status on save { create; field status; }
+  action ( features : instance ) print_pro_bill;
+  action ( features : instance ) gen_salesorder;
+  validation status_change on save { create; update; field Status; }
+
+  //  validation mandatory_field on save { create; update; }
+  action act_BillPosting;
+  side effects
+  {
+    field proattachment affects field GstinNo;
+    field Status affects field GstinNo;
+    //    field AnnexGrossAmount affects field AnnexZnetAmt, field GrossAmount, field BefrGrossAmount;
+    //    field AnnexZnetAmt affects field GrossAmount;
+    field DiscPer affects field ZdiscAmt;
+    //    field ZdiscAmt affects field ZnetAmt, field Amount, field AfterdNetAmount;
+    //    field GrossAmount affects field ZdiscAmt, field ZnetAmt, field Amount, field AfterdNetAmount;
+    //    field ZnetAmt affects field PackageAmount;
+    field Either affects entity _BED, entity _ZBILL_HEAD, $self;
+    action print_pro_bill affects field proattachment, field promimetype, field profilename, $self;
+    action part2 affects field part2attachment, field part2mimetype, field part2filename, $self;
+    action gen_salesorder affects field Salesorder, $self;
+
+  }
+
+  action ( features : instance ) part1 result [1] $self;
+  action ( features : instance ) part2 result [1] $self;
+}
+
+define behavior for ZHIMS_I_ZBILL_HEAD_ITEM //alias <alias_name>
+persistent table zbill_head_item
+draft table zbill_head_itmdt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//etag master <field_name>
+early numbering
+{
+
+  update;
+  delete;
+  field ( readonly ) PatientId, IpdBill, ItmNo, Zcreatedby, Zchngdby, NetAmount, Zlcllastchanged, Zlastchanged;
+  //  field ( features : instance ) IpdPack, BillHead, BillSubhead, Amount, PackageLimit, Cuky, Limit;
+  //  field ( readonly : update ) ItmNo;
+  mapping for zbill_head_item
+    {
+      PatientId       = patient_id;
+      IpdBill         = ipd_bill;
+      ItmNo           = itm_no;
+      IpdPack         = ipd_pack;
+      BillHead        = bill_head;
+      BillSubhead     = bill_subhead;
+      Amount          = amount;
+      PackageLimit    = package_limit;
+      Limit           = limit;
+      DiscountPer     = discount_per;
+      DiscountRs      = discount_rs;
+      NetAmount       = net_amount;
+      Cuky            = cuky;
+      ServiceCharge   = service_charge;
+      Zcreatedby      = zcreatedby;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _FBILL_HDR { with draft; }
+  determination calcDiscountAmt on modify { create; field DiscountPer; }
+  //  determination calcIPDPackAmt on modify { create; field IpdPack; }
+  determination print_probill on save { create; update; field BillSubhead; }
+  determination calculateNetAmt on modify { create; field NetAmount; }
+  side effects
+  {
+    //    field IpdPack affects field BillHead, field BillSubhead, $self;
+    field DiscountPer affects field NetAmount, field DiscountRs, $self;
+
+  }
+
+  //  determination calculateNetAmt on modify { create; field ZnetAmt, ZdiscAmt, CukyField; }
+}
+
+
+define behavior for ZHIMS_I_PAT_BH_SPR alias billhead_spr
+persistent table zpatbh_spr
+draft table zpatbh_spr_dt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update ) Matnr, Matdesc, Matgrp, Currentdate;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+
+
+}
+
+
+define behavior for ZHIMS_I_Pat_BH_BED alias billhead_bed
+persistent table zpatbh_bed
+draft table zpatbh_bed_dt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update ) Matnr, Matdesc, Currentdate;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+
+}
+define behavior for ZHIMS_I_PAT_BH_DOC alias billhead_doc
+persistent table zpatbh_doc
+draft table zpatbh_doc_dt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update ) Matnr, Matdesc, Currentdate;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+
+
+}
+define behavior for zhims_i_pat_bh_pharma alias billhead_pharma
+persistent table zpatbh_pharma
+draft table zpatbh_pharmadt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update ) Matnr, Matdesc, Currentdate, Zqty, Rate, Amount;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+
+
+}
+define behavior for ZHIMS_I_PAT_BH_PHARRFND alias billhead_pharrfnd
+persistent table zpatbh_pharrfnd
+draft table zpatbh_pharrfndt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update ) Matnr, Matdesc, Currentdate;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+}
+define behavior for ZHIMS_I_PAT_BH_OT alias billhead_ot
+persistent table zpatbh_ot
+draft table zpatbh_ot_dt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update ) Matnr, Matdesc, Currentdate;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+
+
+}
+define behavior for ZHIMS_I_PAT_BH_EXCLUDE alias billhead_exclude
+persistent table zpatbh_exclude
+draft table zpatbh_excl_dt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update ) Matnr, Matdesc, Currentdate;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+
+
+}

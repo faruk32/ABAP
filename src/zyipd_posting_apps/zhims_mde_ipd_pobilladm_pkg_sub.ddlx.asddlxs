@@ -1,0 +1,43 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Bill Sub Head Details',
+    typeNamePlural: 'Bill Sub Head Details',
+    description:{
+    label: 'Bill Sub Head Details',
+    type: #STANDARD
+    }
+}
+annotate entity ZHIMS_C_IPD_POBILLADM_PKG_SUB
+    with 
+{
+  @UI.facet: [{
+  id:'BillInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Bill Sub Head Details',
+  targetQualifier: 'Billgroup'
+   }]
+//    patient_id;
+//    item_no;
+  @UI: { lineItem: [{ position: 10, label: 'Bill Subhead', importance: #HIGH }], 
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'Bill Head', qualifier: 'Billgroup' }] }
+    bill_subhead;
+  @UI: { lineItem: [{ position: 20, label: 'Limit(Rs)', importance: #HIGH }], 
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Limit(Rs)', qualifier: 'Billgroup' }] }
+    limit;
+  @UI: { lineItem: [{ position: 30, label: 'Local changes on', importance: #HIGH, hidden: true }], 
+         identification: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Local changes on', qualifier: 'Billgroup' }] }
+    zlcllastchanged;
+  @UI: { lineItem: [{ position: 40, label: 'Last Changes on', importance: #HIGH, hidden: true }], 
+         identification: [{ position: 40 }],
+         fieldGroup: [{ position: 40, label: 'Last Changes on', qualifier: 'Billgroup' }] }
+    zlastchanged;
+
+    
+}

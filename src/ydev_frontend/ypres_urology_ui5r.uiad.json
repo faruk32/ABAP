@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Urology",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Urology"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresurology.docpresurology"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_84424248D0FD7467551C6BE36872D5AEA38045D4_TM",
+    "semanticObject": "ypres_urology",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_84424248D0FD7467551C6BE36872D5AEA38045D4_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Urology"
+      }
+    }
+  ]
+}

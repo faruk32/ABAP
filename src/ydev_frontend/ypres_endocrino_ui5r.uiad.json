@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Endocrinology",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Endocrinology"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresendocrinology.docpresendocrinology"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1D77C734FAC2EDFC855D7F3277F3C6707FF1C42D_TM",
+    "semanticObject": "ypres_endocrino",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1D77C734FAC2EDFC855D7F3277F3C6707FF1C42D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Endocrinology"
+      }
+    }
+  ]
+}

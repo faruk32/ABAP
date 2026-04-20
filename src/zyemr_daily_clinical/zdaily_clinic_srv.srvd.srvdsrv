@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defintion for Daily Clinical'
+define service ZDAILY_CLINIC_SRV {
+  expose ZPATIENT_C_INFO   as PatientInfo;
+  expose ZDAILY_C_CLINICAL as DailyClinical;
+}

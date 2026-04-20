@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "BP Master",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "BP Master"
+  },
+  "ui5AppDetails": {
+    "appId": "zbpmaster.zbpmaster"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_EA06BE9C014FC136D1D30AF8D3BB78A47318BFB7_TM",
+    "semanticObject": "ybp_master",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_EA06BE9C014FC136D1D30AF8D3BB78A47318BFB7_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "BP Master"
+      }
+    }
+  ]
+}

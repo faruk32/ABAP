@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Nutrition Assessment",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Nutrition Assessment"
+  },
+  "ui5AppDetails": {
+    "appId": "nutritionassessment.nutritionassessment"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_61639CAB95CC7FC9A74EDAB3625293F379CF0C44_TM",
+    "semanticObject": "znutri_assess",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_61639CAB95CC7FC9A74EDAB3625293F379CF0C44_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Nutrition Assessment"
+      }
+    }
+  ]
+}

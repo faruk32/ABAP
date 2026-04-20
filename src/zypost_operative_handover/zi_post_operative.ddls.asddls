@@ -1,0 +1,52 @@
+@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Interface View for Post Operative'
+@Metadata.ignorePropagatedAnnotations: true
+define root view entity ZI_POST_OPERATIVE
+  as select from zpost_operative
+{
+  key zuuid                 as Zuuid,
+  key adm_id                as AdmId,
+      patient_name          as PatientName,
+      age                   as Age,
+      sex                   as Sex,
+      consultant            as Consultant,
+      shift_to              as ShiftTo,
+      entry_date            as EntryDate,
+      entry_time            as EntryTime,
+      surgery_name          as SurgeryName,
+      drugs_used            as DrugsUsed,
+      iv_fluid              as IvFluid,
+      fluid_input           as FluidInput,
+      fluid_output          as FluidOutput,
+      blood_loss            as BloodLoss,
+      blood_transfusion     as BloodTransfusion,
+      intra_operative       as IntraOperative,
+      temperature           as Temperature,
+      hr                    as Hr,
+      rr                    as Rr,
+      bp                    as Bp,
+      crt                   as Crt,
+      peripheries           as Peripheries,
+      spo2                  as Spo2,
+      inotropic             as Inotropic,
+      drains                as drains,
+      et_tube               as EtTube,
+      ett_size              as EttSize,
+      ett_length            as EttLength,
+      surgeon_note          as SurgeonNote,
+      arrival_time          as ArrivalTime,
+      anesthesiologist_name as AnesthesiologistName,
+      anesthesiologist_sign as AnesthesiologistSign,
+      doctor_name           as DoctorName,
+      doctor_sign           as DoctorSign,
+      postop_advice         as PostOpAdvice,
+      attachment            as Attachment,
+      mimetype              as Mimetype,
+      filename              as Filename,
+      zcreatedby            as Zcreatedby,
+      zcreatedat            as Zcreatedat,
+      zchangedby            as Zchangedby,
+      zlcllastchanged       as Zlcllastchanged,
+      zlastchanged          as Zlastchanged
+}

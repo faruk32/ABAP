@@ -1,0 +1,43 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Refund Item',
+    typeNamePlural: 'Refund Items'
+    }
+annotate view ZHIMS_C_OPD_REFUND_ITEM with
+{
+  @UI.facet: [{
+  id:'RefundInfo',
+  purpose: #STANDARD,
+  position: 30,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Refund Item',
+  targetQualifier: 'itemGroup'
+   }]
+
+
+//    Zbillno;
+//    Zrefundno;
+ @UI: { lineItem: [{ position: 15, label: 'Sales Order Item no' }],
+        identification: [{ position: 15 }],
+        selectionField: [{ position: 15 }],
+        fieldGroup: [{ position: 15, label: 'Sales Order Item no', qualifier: 'itemGroup' }] }
+    Itemno;
+  @UI: { lineItem: [{ position: 15, label: 'Item Description' }],
+        identification: [{ position: 15 }],
+        selectionField: [{ position: 15 }],
+        fieldGroup: [{ position: 15, label: 'Item Description', qualifier: 'itemGroup' }] }
+    Itmdesc;
+   @UI: { lineItem: [{ position: 15, label: 'Qty' }],
+        identification: [{ position: 15 }],
+        selectionField: [{ position: 15 }],
+        fieldGroup: [{ position: 15, label: 'Qty', qualifier: 'itemGroup' }] }
+    Quntity;
+    @UI: { lineItem: [{ position: 15, label: 'Amount' }],
+        identification: [{ position: 15 }],
+        selectionField: [{ position: 15 }],
+        fieldGroup: [{ position: 15, label: 'Amount', qualifier: 'itemGroup' }] }
+    Itmamount;
+    /* Associations */
+    
+    
+}

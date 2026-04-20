@@ -1,0 +1,116 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Doctor Orders',
+    description :{
+        label: 'Doctor Orders',
+        type: #STANDARD
+    }
+ }
+annotate entity ZYCAUTI_C_ORDER with
+{
+  @UI.facet: [
+     {
+      id: 'ItemInfo',
+      purpose: #STANDARD,
+      position: 10,
+      type: #COLLECTION,
+      label: 'Maintenance Bundle'
+     },
+     {
+  id: 'Morinfo',
+  purpose: #STANDARD,
+  parentId: 'ItemInfo',
+  position: 10,
+  targetQualifier: 'Morinfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Morning Shift'
+  },
+  {
+  id: 'Eveninfo',
+  purpose: #STANDARD,
+  parentId: 'ItemInfo',
+  position: 20,
+  targetQualifier: 'Eveninfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Evening Shift'
+  },
+  {
+  id: 'Nightinfo',
+  purpose: #STANDARD,
+  parentId: 'ItemInfo',
+  position: 30,
+  targetQualifier: 'Nightinfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Night Shift'
+  }]
+
+  @UI: {lineItem: [{ position : 10, label: 'Date', importance: #HIGH  }],
+  fieldGroup: [{ position: 10, qualifier: 'Morinfo', label: 'Date' }]}
+  Zdate;
+  @UI: {lineItem: [{ position : 20, label: 'No of Days', importance: #HIGH  }],
+  fieldGroup: [{ position: 15, qualifier: 'Morinfo', label: 'No of Days' }]}
+  MDay;
+  @UI: {lineItem: [{ position : 30, label: 'Close Drain System', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Morinfo', label: 'Close Drain System' }]}
+  MClose;
+  @UI: {lineItem: [{ position : 40, label: 'Keep Bag Below Level', importance: #HIGH  }],
+  fieldGroup: [{ position: 25, qualifier: 'Morinfo', label: 'Keep Bag Below Level' }]}
+  MKeep;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Morinfo', label: 'Unobstucted flow' }]
+  MUnob;
+  @UI.fieldGroup: [{ position: 35, qualifier: 'Morinfo', label: 'Meatal Care' }]
+  MMeatal;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Morinfo', label: 'Securement of Catheter' }]
+  MSecure;
+  @UI.fieldGroup: [{ position: 45, qualifier: 'Morinfo', label: 'Review Catheter' }]
+  MReview;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Morinfo', label: 'Appropiate Catheter' }]
+  MAppro;
+  @UI.fieldGroup: [{ position: 55, qualifier: 'Morinfo', label: 'Properly Secure Catheter' }]
+  MProperly;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Morinfo', label: 'Signature' }]
+  MSig;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Eveninfo', label: 'No of Days' }]
+  EDay;
+  @UI.fieldGroup: [{ position: 15, qualifier: 'Eveninfo', label: 'Close Drain System' }]
+  EClose;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Eveninfo', label: 'Keep Bag Below Level' }]
+  EKeep;
+  @UI.fieldGroup: [{ position: 25, qualifier: 'Eveninfo', label: 'Unobstucted flow' }]
+  EUnob;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Eveninfo', label: 'Meatal Care' }]
+  EMeatal;
+  @UI.fieldGroup: [{ position: 35, qualifier: 'Eveninfo', label: 'Securement of Catheter' }]
+  ESecure;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Eveninfo', label: 'Review Catheter' }]
+  EReview;
+  @UI.fieldGroup: [{ position: 45, qualifier: 'Eveninfo', label: 'Appropiate Catheter' }]
+  EAppro;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Eveninfo', label: 'Properly Secure Catheter' }]
+  EProperly;
+  @UI.fieldGroup: [{ position: 55, qualifier: 'Eveninfo', label: 'Signature' }]
+  ESig;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Nightinfo', label: 'No of Days' }]
+  NDay;
+  @UI.fieldGroup: [{ position: 15, qualifier: 'Nightinfo', label: 'Close Drain System' }]
+  NClose;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Nightinfo', label: 'Keep Bag Below Level' }]
+  NKeep;
+  @UI.fieldGroup: [{ position: 25, qualifier: 'Nightinfo', label: 'Unobstucted flow' }]
+  NUnob;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Nightinfo', label: 'Meatal Care' }]
+  NMeatal;
+  @UI.fieldGroup: [{ position: 35, qualifier: 'Nightinfo', label: 'Securement of Catheter' }]
+  NSecure;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Nightinfo', label: 'Review Catheter' }]
+  NReview;
+  @UI.fieldGroup: [{ position: 45, qualifier: 'Nightinfo', label: 'Appropiate Catheter' }]
+  NAppro;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Nightinfo', label: 'Properly Secure Catheter' }]
+  NProperly;
+  @UI.fieldGroup: [{ position: 55, qualifier: 'Nightinfo', label: 'Signature' }]
+  NSig;
+
+}

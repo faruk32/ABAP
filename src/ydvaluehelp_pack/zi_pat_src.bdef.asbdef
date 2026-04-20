@@ -1,0 +1,13 @@
+managed implementation in class zbp_i_pat_src unique;
+strict ( 2 );
+
+define behavior for ZI_PAT_SRC //alias <alias_name>
+persistent table zpatsrc
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+}

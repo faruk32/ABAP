@@ -1,0 +1,42 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName: 'Pattern',
+typeNamePlural: 'Patterns',
+description:{
+type: #STANDARD
+}}
+annotate entity ZHIMS_C_ZBM_PAYCATSUP_PT
+    with 
+{
+    
+     @UI.facet: [
+     {
+                    id: 'PtInfo',
+                    purpose: #STANDARD,
+//                    position: 10,
+                    targetQualifier: 'PT_INFO',
+                    type: #FIELDGROUP_REFERENCE,
+                    label: 'Patterns'
+                    }
+                    ]
+  @UI.lineItem: [{position: 10, label: 'Sl No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Sl No'
+  @UI.fieldGroup: [{ position: 10, label: 'Sl No' , qualifier: 'PT_INFO'}]
+  @UI.identification: [{ position: 10 }]
+                    Itemno;
+  @UI.lineItem: [{position: 20, label: 'Patterns', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Patterns'
+  @UI.fieldGroup: [{ position: 20, label: 'Patterns' , qualifier: 'PT_INFO'}]
+  @UI.identification: [{ position: 20 }]
+                    Pattern;
+  @UI.lineItem: [{position: 30, label: 'Day', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Day'
+  @UI.fieldGroup: [{ position: 30, label: 'Day' , qualifier: 'PT_INFO'}]
+  @UI.identification: [{ position: 30 }]
+                    Zday;
+    
+}

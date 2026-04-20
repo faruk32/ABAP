@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Receipt",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Receipt"
+  },
+  "ui5AppDetails": {
+    "appId": "yipdrcpt.yipdrcpt"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_EAD05D76221FF96CADA3297E6D21025764A145BF_TM",
+    "semanticObject": "yipd_rcpt",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_EAD05D76221FF96CADA3297E6D21025764A145BF_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Receipt"
+      }
+    }
+  ]
+}

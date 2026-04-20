@@ -1,0 +1,193 @@
+managed implementation in class zbp_opd_i_endocrinology unique;
+strict ( 2 );
+with draft;
+define behavior for ZOPD_I_ENDOCRINOLOGY //alias <alias_name>
+persistent table zopd_endocrino
+draft table zopd_endocri_dt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+//etag master <field_name>
+etag master zlcllastchanged
+{
+
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  field ( readonly ) Zuuid;
+  field ( readonly : update ) OpdBill;  //Added by AJITH on 24-07-2025
+  field ( mandatory : create ) OpdBill, prev_data;
+  field ( numbering : managed ) Zuuid;
+  //  field ( mandatory ) ZchiefComp, ZhistPrstIll, ZproDia, Followdate;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare;
+
+  field ( features : instance ) ZtreatHosp, ZtreatExtmLen,
+  zdate, Patientname, Patientid, Gender, Zage, ZageUnit, Payername, doctorname;
+  field ( readonly ) ZpainScrn, ZpainScore, ZpainMngt;
+  side effects
+  {
+
+    field ZpainScrn affects field ZpainScore, $self;
+    field ZtreatHosp affects field ZtreatExtmLen, $self;
+
+  }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) ENDOCRI result [1] $self;
+
+  mapping for zopd_endocrino
+    {
+      Zuuid           = zuuid;
+      OpdBill         = opd_bill;
+      prev_data       = prev_data;
+      Patientname     = patientname;
+      Patientid       = patientid;
+      Gender          = gender;
+      Zage            = zage;
+      ZageUnit        = zage_unit;
+      Payername       = payername;
+      doctorname      = doctorname;
+      zdate           = zdate;
+      ZchiefComp      = zchief_comp;
+      ZhistPrstIll    = zhist_prst_ill;
+      ZpainScrn       = zpain_scrn;
+      ZpainScore      = zpain_score;
+      ZpainMngt       = zpain_mngt;
+      ZpastMedHist    = zpast_med_hist;
+      ZfamilyHist     = zfamily_hist;
+      ZsocialHist     = zsocial_hist;
+      ZcurrMedi       = zcurr_medi;
+      ZphySbp         = zphy_sbp;
+      ZphySubp        = zphy_subp;
+      ZphyPrr         = zphy_prr;
+      ZphyRes         = zphy_res;
+      ZphyTemp        = zphy_temp;
+      ZphyHt          = zphy_ht;
+      ZphyWt          = zphy_wt;
+      ZphyBmi         = zphy_bmi;
+      ZphyWc          = zphy_wc;
+      ZphyRhy         = zphy_rhy;
+      Zphynote        = zphy_note;
+      ZgapDeve        = zgap_deve;
+      ZgapNutri       = zgap_nutri;
+      ZgapOthers      = zgap_others;
+      Ztenmas         = ztenmas;
+      Znthon          = znthon;
+      ZneckAbnrm      = zneck_abnrm;
+      Znean           = znean;
+      Zoeeactm        = zoeeactm;
+      Zaoh            = zaoh;
+      Zionmsat        = zionmsat;
+      Zioltag         = zioltag;
+      Zeoo            = zeoo;
+      ZearAbnrm       = zear_abnrm;
+      Ziob            = ziob;
+      Zpobaa          = zpobaa;
+      ZchestAbnrm     = zchest_abnrm;
+      Ziocal          = ziocal;
+      Zeopai          = zeopai;
+      Zoeoodaps       = zoeoodaps;
+      ZeyeAbnrm       = zeye_abnrm;
+      Znre            = znre;
+      Zcta            = zcta;
+      Zctp            = zctp;
+      Zpoc            = zpoc;
+      ZrespAbnrm      = zresp_abnrm;
+      Zngas           = zngas;
+      Zdcoc           = zdcoc;
+      Zrom            = zrom;
+      ZmuscAbnrm      = zmusc_abnrm;
+      Zpoh            = zpoh;
+      Zaohwnoasam     = zaohwnoasam;
+      zca             = zca;
+      Zaba            = zaba;
+      zfa             = zfa;
+      zpp             = zpp;
+      Zeoeav          = zeoeav;
+      ZcardioAbnrm    = zcardio_abnrm;
+      Zappa           = zappa;
+      Zaoo            = zaoo;
+      Zijai           = zijai;
+      Zmi             = zmi;
+      ZpsyAbnrm       = zpsy_abnrm;
+      Zaswnm          = zaswnm;
+      Znoh            = znoh;
+      Zeolas          = zeolas;
+      Zeoaparistpohrm = zeoaparistpohrm;
+      Zossfobtwi      = zossfobtwi;
+      ZgasAbnrm       = zgas_abnrm;
+      Zcni            = zcni;
+      Znosd           = znosd;
+      Zdtris          = zdtris;
+      ZneuroAbnrm     = zneuro_abnrm;
+      Zruol           = zruol;
+      Zntat           = zntat;
+      ZskinAbnrm      = zskin_abnrm;
+      ZproDia         = zpro_dia;
+      ZtreatInvPln    = ztreat_inv_pln;
+      ZtreatMlt       = ztreat_mlt;
+      ZtreatHosp      = ztreat_hosp;
+      ZtreatExtmLen   = ztreat_extm_len;
+      Remarks         = remarks;
+      Ifother         = ifother;
+      Followdate      = followdate;
+      End_Attachment  = end__attachment;
+      EndMimetype     = end_mimetype;
+      EndFilename     = end_filename;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+      zallregypro     = zallregy_pro;
+      ZpainLoc        = zpain_loc;
+      ZpainDura       = zpain_dura;
+      ZPAINCHAR       = zpain_char;
+      ZPAINFREQ       = zpain_freq;
+    }
+  association _med { create; with draft; }
+  determination SetData on modify { field prev_data; create; }
+}
+
+
+define behavior for ZOPD_I_ENDOCRN_MED //alias <alias_name>
+persistent table zendocrino_med
+draft table zendocrino_meddt
+lock dependent by _presc
+authorization dependent by _presc
+early numbering
+//etag master <field_name>
+{
+
+  update;
+  delete;
+  field ( readonly ) Opdbill, Slno, ZUUID;
+  field ( mandatory ) Medcinname;
+  mapping for zendocrino_med
+    {
+      Zuuid           = zuuid;
+      OpdBill         = opd_bill;
+      prev_data       = prev_data;
+      Slno            = slno;
+      Medcinname      = medcinname;
+      Route           = route;
+      Dosage          = dosage;
+      Value           = value;
+      Duration        = duration;
+      Zwhen           = zwhen;
+      Note            = note;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _presc { with draft; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+
+}

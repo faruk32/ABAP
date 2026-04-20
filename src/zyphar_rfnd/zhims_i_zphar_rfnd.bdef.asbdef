@@ -1,0 +1,177 @@
+managed implementation in class zbp_hims_i_zphar_rfnd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_zphar_rfnd //alias <alias_name>
+persistent table zphar_rfnd with additional save
+draft table zphar_rfnd_dt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+early numbering
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Zrefund, FinalAdjBillAmt, Zlcllastchanged, Zlastchanged,
+  Amount, ZcustStatus, ZpatientId, ZpatientName, ZtranDate, Zdate, Ztime;
+  field ( readonly : update ) uhid, zrfndBillNo;
+  association _phar_rfnd_item { create; with draft; }
+  association _PHAR_RFND_PARTIAL { create; with draft; }
+  mapping for zphar_rfnd
+    {
+      ZpatientId      = zpatient_id;
+      uhid            = uhid;
+      zrfndBillNo     = zrfnd_bill_no;
+      Zrefund         = zrefund;
+      ZpatientName    = zpatient_name;
+      payername       = payername;
+      ZcustStatus     = zcust_status;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      Amount          = amount;
+      TotalRefAmt     = total_ref_amt;
+      FinalAdjBillAmt = final_adj_bill_amt;
+      ZpaymntMode     = zpaymnt_mode;
+      ChequeDdNo      = cheque_dd_no;
+      ZtranDate       = ztran_date;
+      Zbank           = zbank;
+      ZrevslResn      = zrevsl_resn;
+      Cuky            = cuky;
+      Stdrefundno     = stdrefundno;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  //    determination calculateNetAmount on modify  { create; }
+  determination calculateNetAmount on modify { field zrfndBillNo; }
+  determination sys_fields on modify { create; }
+
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  determination returnprocess on save { create; }
+  internal action total_refund;
+  action ( features : instance ) print parameter ZPRINT_DATE_POPUP;
+  action ( features : instance ) refundprocess;
+  side effects
+  { field zrfndBillNo affects field Amount;
+    action refundprocess affects field Stdrefundno, $self;
+    action print affects field attachment, $self;
+  }
+}
+
+define behavior for ZHIMS_I_zphar_rfnd_item //alias <alias_name>
+persistent table zphar_rfnd_item with additional save
+draft table zpharfnd_itm_dt
+lock dependent by _phar_rfnd_hdr
+
+authorization dependent by _phar_rfnd_hdr
+
+etag master Zlastchanged
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) ZpatientId, ZrfndBillNo, Amount, Zrefund, ItemNo, Zlastchanged, Drug, drugdes, ExpDate, Batch, Zrate, MaxRfndQty, alrdy_rfnd_qty
+  , Disc, refundststus, stdrefundno;
+  //  field ( readonly: update ) ZpatientId, ZrfndBillNo;
+
+  mapping for zphar_rfnd_item
+    {
+      ZpatientId      = zpatient_id;
+      ZrfndBillNo     = ZRFND_BILL_NO;
+      Zrefund         = ZREFUND;
+      ItemNo          = item_no;
+      //      RefundBill      = refund_bill;
+      Amount          = amount;
+      Drug            = drug;
+      drugdes         = drugdes;
+      ExpDate         = exp_date;
+      Batch           = batch;
+      Zrate           = zrate;
+      MaxRfndQty      = max_rfnd_qty;
+      RfndQty         = rfnd_qty;
+      alrdy_rfnd_qty  = alrdy_rfnd_qty;
+      Disc            = disc;
+      Cuky            = cuky;
+      stdrefundno     = stdrefundno;
+      refundststus    = refundstatus;
+      UnitField       = unit_field;
+      hiderefund      = hiderefund;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _phar_rfnd_hdr { with draft; }
+  determination netAmountChild on modify { field Zrate, RfndQty, Disc; }
+  determination createbillhead on save { create; }
+  determination calculateTotalAmount on modify { create; delete; field Zrate, RfndQty, Disc; }
+  determination refund_print on save { create; update; field Amount; }
+
+  validation QTY on save { field alrdy_rfnd_qty; }
+  validation post_msg on save { field RfndQty; }
+  action ( features : instance ) returnprocess_item parameter ZPHAR_RFND_CONFIRM;
+  field ( features : instance ) RfndQty;
+
+  side effects
+  { field Zrate affects field Amount, field _phar_rfnd_hdr.TotalRefAmt, field _phar_rfnd_hdr.FinalAdjBillAmt, field _phar_rfnd_hdr.ZtranDate;
+    field RfndQty affects field Amount, field _phar_rfnd_hdr.TotalRefAmt, field _phar_rfnd_hdr.FinalAdjBillAmt, field _phar_rfnd_hdr.ZtranDate;
+    field Disc affects field Amount, field _phar_rfnd_hdr.TotalRefAmt, field _phar_rfnd_hdr.FinalAdjBillAmt, field _phar_rfnd_hdr.ZtranDate;
+    action returnprocess_item affects field refundststus, field stdrefundno, field _phar_rfnd_hdr.Ztime, entity _phar_rfnd_hdr._PHAR_RFND_PARTIAL, $self;
+    field stdrefundno affects entity _phar_rfnd_hdr._PHAR_RFND_PARTIAL, $self; }
+
+
+}
+define behavior for ZHIMS_I_PHAR_REFUND_PARTIAL //alias <alias_name>
+persistent table zphrfnd_partial with additional save
+draft table zphrfnd_part_dt
+lock dependent by _phar_rfnd_hdr
+authorization dependent by _phar_rfnd_hdr
+etag master Zlastchanged
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) ZpatientId, ZrfndBillNo, Amount, Zrefund, ItemNo, Zlastchanged, Drug, drugdes, ExpDate, Batch, Zrate, rfndqty
+  , Disc, refundststus, stdrefundno, Refunddate;
+
+
+  mapping for zphrfnd_partial
+    {
+      ZpatientId      = zpatientid;
+      ZrfndBillNo     = zrfndbillno;
+      Zrefund         = zrefund;
+      ItemNo          = itemno;
+      Refunddate      = refunddate;
+      Amount          = amount;
+      Drug            = drug;
+      drugdes         = drugdes;
+      ExpDate         = expdate;
+      Batch           = batch;
+      Zrate           = zrate;
+      RfndQty         = rfndqty;
+      Disc            = disc;
+      Cuky            = cuky;
+      stdrefundno     = stdrefundno;
+      Refundststus    = refundststus;
+      UnitField       = unitfield;
+      hiderefund      = hiderefund;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _phar_rfnd_hdr { with draft; }
+  side effects { $self affects entity _phar_rfnd_hdr._PHAR_RFND_PARTIAL; }
+
+}

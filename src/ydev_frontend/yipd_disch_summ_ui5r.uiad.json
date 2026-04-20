@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Discharge Summary",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Discharge Summary"
+  },
+  "ui5AppDetails": {
+    "appId": "yipddischsumm.yipddissumm"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_18A3704C7A602304653547087BBF19879E0FE1F9_TM",
+    "semanticObject": "yipd_disch_summ",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_18A3704C7A602304653547087BBF19879E0FE1F9_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Discharge Summary"
+      }
+    }
+  ]
+}

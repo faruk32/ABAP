@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Emergency Trauma Sheet",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Emergency Trauma Sheet"
+  },
+  "ui5AppDetails": {
+    "appId": "zemrtraumasht.zemrtraumasht"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_73BF49627B53D16D9BA06689EA54DD980519422C_TM",
+    "semanticObject": "yemr_trauma_sht",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_73BF49627B53D16D9BA06689EA54DD980519422C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Emergency Trauma Sheet"
+      }
+    }
+  ]
+}

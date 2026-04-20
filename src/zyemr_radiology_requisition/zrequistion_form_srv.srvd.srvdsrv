@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defintion for Requisition Form'
+define service ZREQUISTION_FORM_SRV {
+  expose ZREQUISTION_C_FORM as RequisitionForm;
+}

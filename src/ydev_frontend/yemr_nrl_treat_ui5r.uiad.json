@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Normal Emergency Treatment",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Normal Emergency Treatment"
+  },
+  "ui5AppDetails": {
+    "appId": "zemrnrltreat.zemrnrltreat"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_6928E120FD8AEE9D13BF46E39E6A91985ADF9589_TM",
+    "semanticObject": "yemr_nrl_treat",
+    "action": "creat",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_6928E120FD8AEE9D13BF46E39E6A91985ADF9589_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Normal Emergency Treatment"
+      }
+    }
+  ]
+}

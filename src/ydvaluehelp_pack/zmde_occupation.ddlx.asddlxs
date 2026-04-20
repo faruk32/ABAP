@@ -1,0 +1,26 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Occupation Table', 
+    typeNamePlural: 'Occupation Tables' 
+      }
+}
+annotate entity ZC_OCCUPATION
+    with 
+{
+@UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'ZC_OCCUPATION', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Occupation Table', 
+    position: 1 
+  } ]
+    Occup;
+    
+}

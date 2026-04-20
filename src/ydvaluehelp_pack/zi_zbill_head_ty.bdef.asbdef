@@ -1,0 +1,21 @@
+managed implementation in class zbp_i_zbill_head_ty unique;
+strict ( 2 );
+
+define behavior for ZI_ZBILL_HEAD_TY //alias <alias_name>
+persistent table zbill_head_ty
+lock master
+authorization master ( instance )
+early numbering
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Billheadid;
+  field ( readonly: update )  Billhead;
+  mapping for zbill_head_ty{
+  Billheadid = billheadid;
+  Billhead = billhead;
+  Billsubhead = billsubhead;
+  }
+}

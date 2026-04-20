@@ -1,0 +1,44 @@
+managed implementation in class zbp_hims_i_bm_serpals unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_BM_SERPALS //alias <alias_name>
+persistent table zbm_serp_alias with additional save
+draft table zbm_serp_aliasdt
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Zlastchanged;
+  field ( readonly : update ) Payer;
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  //  determination setValidDate on save { create; }
+  static action fileUpload parameter ZMU_PATIENT_REG_ABSTRACT;
+  association _child { create; with draft; }
+}
+
+define behavior for ZHIMS_I_BM_SERPALS_ITEM //alias <alias_name>
+persistent table zbm_serp_alias_i with additional save
+draft table zbmserpalias_idt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+//early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Payer;
+  field ( readonly: update) item;
+  field (mandatory) Validfo, Validto;
+  association _parent { with draft; }
+  validation check_matnr_dtrange on save { create; update; field Matnr; }
+  validation mandatory_field_doctor on save { create; update; }
+}

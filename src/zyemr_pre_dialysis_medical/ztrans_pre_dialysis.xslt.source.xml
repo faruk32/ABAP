@@ -1,0 +1,89 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+
+      <NAME>
+        <tt:value ref="ROOT.NAME"/>
+      </NAME>
+      <AGE>
+        <tt:value ref="ROOT.AGE"/>
+      </AGE>
+      <SEX>
+        <tt:value ref="ROOT.SEX"/>
+      </SEX>
+      <UHIDNO>
+        <tt:value ref="ROOT.UHIDNO"/>
+      </UHIDNO>
+      <INPNO>
+        <tt:value ref="ROOT.INPNO"/>
+      </INPNO>
+      <NAMECON>
+        <tt:value ref="ROOT.NAMECON"/>
+      </NAMECON>
+      <CHIEFCO>
+        <tt:value ref="ROOT.CHIEFCO"/>
+      </CHIEFCO>
+      <REVIEW>
+        <tt:value ref="ROOT.REVIEW"/>
+      </REVIEW>
+      <PAINSCORE>
+        <tt:value ref="ROOT.PAINSCORE"/>
+      </PAINSCORE>
+      <REASONADM>
+        <tt:value ref="ROOT.REASONADM"/>
+      </REASONADM>
+      <HDATE>
+        <tt:value ref="ROOT.HDATE"/>
+      </HDATE>
+
+      <Table1>
+        <tt:loop ref="ROOT.ROW1">
+          <Row1>
+            <NAMEDRUG>
+              <tt:value ref="NAMEDRUG"/>
+            </NAMEDRUG>
+            <INDICATIONS>
+              <tt:value ref="INDICATIONS"/>
+            </INDICATIONS>
+            <DOSE>
+              <tt:value ref="DOSE"/>
+            </DOSE>
+            <ROUTE>
+              <tt:value ref="ROUTE"/>
+            </ROUTE>
+            <SITE>
+              <tt:value ref="SITE"/>
+            </SITE>
+            <FREQ>
+              <tt:value ref="FREQ"/>
+            </FREQ>
+            <SIGN>
+              <tt:value ref="SIGN"/>
+            </SIGN>
+            <TDATE>
+              <tt:value ref="TDATE"/>
+            </TDATE>
+            <TTIME>
+              <tt:value ref="TTIME"/>
+            </TTIME>
+          </Row1>
+        </tt:loop>
+      </Table1>
+
+      <TIME>
+        <tt:value ref="ROOT.TIME"/>
+      </TIME>
+      <DATE>
+        <tt:value ref="ROOT.DATE"/>
+      </DATE>
+      <DOCNAME>
+        <tt:value ref="ROOT.DOCNAME"/>
+      </DOCNAME>
+
+    </form1>
+  </tt:template>
+</tt:transform>

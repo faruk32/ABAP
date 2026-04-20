@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Bank Details",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Bank Details"
+  },
+  "ui5AppDetails": {
+    "appId": "bankdtl"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_D650F0351DDC03E23306024C405FBFC7F2ED2893_TM",
+    "semanticObject": "ybank_dtl",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_D650F0351DDC03E23306024C405FBFC7F2ED2893_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Bank Details"
+      }
+    }
+  ]
+}

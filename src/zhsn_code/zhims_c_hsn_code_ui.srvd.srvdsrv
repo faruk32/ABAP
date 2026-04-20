@@ -1,0 +1,5 @@
+@EndUserText.label: 'HSN Code'
+define service ZHIMS_C_HSN_CODE_UI {
+  expose zhims_c_hsn_code;
+  expose ztest_preview;
+}

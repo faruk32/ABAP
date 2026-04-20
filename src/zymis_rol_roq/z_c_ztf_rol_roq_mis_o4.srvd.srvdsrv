@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Def for Z_C_ZTF_ROL_ROQ_MIS'
+define service Z_C_ZTF_ROL_ROQ_MIS_O4 {
+  expose Z_C_ZTF_ROL_ROQ_MIS;
+}

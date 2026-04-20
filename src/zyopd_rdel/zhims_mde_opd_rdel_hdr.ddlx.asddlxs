@@ -1,0 +1,67 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Bill',
+    typeNamePlural: 'Bills'
+//    title:{ value: 'Zdoctorname'  },
+//    description:{
+//    label: 'OPD Clinical  Schedule',
+//    type: #STANDARD
+//    }
+}
+annotate entity ZHIMS_C_OPD_RDEL_HDR with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'OPD Report Delivery'
+   },
+         {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 10,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'OPD Report Delivery',
+  targetQualifier: 'hdrGroup'
+
+   },
+//           {
+//  id:'ItemInfo',
+//  purpose: #STANDARD,
+//  position: 20,
+//  type: #LINEITEM_REFERENCE,
+//  label: 'Delivery Details',
+//   targetElement: '_child'
+//   },
+      {
+         id: 'SerInfo',    // for Item Details
+         purpose: #STANDARD,
+         type: #LINEITEM_REFERENCE,
+         position: 30,
+      //   parentId: 'Item',
+         targetElement: '_service',
+         label: 'Investigation Suggested'
+
+         }
+   ]
+
+  @UI.lineItem: [{ position: 10, label: 'Bill No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Bill No', qualifier: 'hdrGroup' }] // Object Page
+  ZbillNo;
+  @UI.lineItem: [{ position: 20, label: 'Amount Due', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Amount Due', qualifier: 'hdrGroup' }] // Object Page
+  AmountDue;
+  @UI.lineItem: [{ position: 30, label: 'Changed on', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Changed on', qualifier: 'hdrGroup' }] // Object Page
+  Zlastchanged;
+  @UI.lineItem: [{ position: 30, label: 'Created on', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Created on', qualifier: 'hdrGroup' }] // Object Page
+  Zlcllastchanged;
+
+}

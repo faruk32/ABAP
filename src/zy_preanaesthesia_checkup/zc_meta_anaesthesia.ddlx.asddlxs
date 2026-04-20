@@ -1,0 +1,288 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Patient',
+    typeNamePlural: 'Patients',
+    description :{
+        label: 'Patient',
+        type: #STANDARD
+    }
+ }
+ 
+ 
+annotate entity ZC_PRE_ANAESTHESIA
+    with 
+{
+  @UI.facet: [
+       {
+      id: 'PatientDetails',
+      purpose: #STANDARD,
+      position: 10,
+      targetQualifier: 'PatientDetails',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Patient Details'
+      },
+       
+      {
+      id: 'Labdata',
+      purpose: #STANDARD,
+      position: 20,
+      targetQualifier: 'Labdata',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Laboratory data'
+      },
+            {
+      id: 'Medhistory',
+      purpose: #STANDARD,
+      position: 30,
+      targetQualifier: 'Medhistory',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Medical History'
+      },
+                  {
+      id: 'Phyexam',
+      purpose: #STANDARD,
+      position: 40,
+      targetQualifier: 'Phyexam',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Physical Exam'
+      },
+                        {
+      id: 'Anaeexam',
+      purpose: #STANDARD,
+      position: 50,
+      targetQualifier: 'Anaeexam',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Anaesthetic Plan'
+      },
+                              {
+      id: 'PeriOp',
+      purpose: #STANDARD,
+      position: 55,
+      targetQualifier: 'PeriOp',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Peri-Operative Plan'
+      },
+
+     { id: 'DRUGS',
+     purpose: #STANDARD,
+     type: #LINEITEM_REFERENCE,
+     position: 60,
+     label: 'Current Medications',
+     targetElement: '_drugs'
+     } ,
+    {
+      id: 'PreOp',
+      purpose: #STANDARD,
+      position: 70,
+      targetQualifier: 'PreOp',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Pre-Operative Instructions'
+      },
+      {
+      id: 'SignS',
+      purpose: #STANDARD,
+      position: 80,
+      targetQualifier: 'SignS',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Declaration'
+      }
+    ]
+   
+
+  @UI.identification: [{ type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.lineItem: [{ position: 10, label: 'Admission Id' },
+   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  AdmId;
+  @UI.lineItem: [{ position: 20, label: 'Patient Name' }]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PatientDetails', label: 'Patient Name' }]
+   PatientName;
+  @UI.lineItem: [{ position: 30, label: 'Age' }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'PatientDetails', label: 'Age' }]
+   Age;  
+  @UI.lineItem: [{ position: 40, label: 'Sex' }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientDetails', label: 'Sex' }]
+   Sex; 
+  @UI.lineItem: [{ position: 50, label: 'UHID' }]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'PatientDetails', label: 'UHID' }]
+   Uhid; 
+   @UI.lineItem: [{ position: 60, label: 'Date' }]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'PatientDetails', label: 'Date' }]
+   Entrydate;   
+  @UI.lineItem: [{ position: 70, label: 'Time' }]
+  @UI.fieldGroup: [{ position: 70, qualifier: 'PatientDetails', label: 'Time' }]
+   Entrytime;
+   @UI.lineItem: [{ position: 65, label: 'Attachment' }]
+  @UI.fieldGroup: [{ position: 65, qualifier: 'PatientDetails', label: 'Attachment' }]
+  Attachment;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'PatientDetails', label: 'Diagnosis' }]
+  @UI.multiLineText: true  
+  Diagnosis;
+    @UI.fieldGroup: [{ position: 90, qualifier: 'PatientDetails', label: 'Proposed Operation' }]
+  @UI.multiLineText: true  
+  PropOperation;
+    @UI.fieldGroup: [{ position: 100, qualifier: 'PatientDetails', label: 'B.P / CRT' }]
+  BpCrt;
+      @UI.fieldGroup: [{ position: 110, qualifier: 'PatientDetails', label: 'H.R' }]
+  Hr;
+      @UI.fieldGroup: [{ position: 120, qualifier: 'PatientDetails', label: 'Weight' }]
+  Weight;
+   @UI.fieldGroup: [{ position: 130, qualifier: 'PatientDetails', label: 'ASA Physical Status' }]
+  PhyStat;
+  
+ @UI.fieldGroup: [{ position: 10, qualifier: 'Labdata', label: 'Hgb' }]
+ Hgb;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Labdata', label: 'Glucose' }]
+ Glucose;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Labdata', label: 'Protein' }]
+ Protein;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Labdata', label: 'HIV' }]
+ Hiv;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Labdata', label: 'X-Ray' }]
+ Xray;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Labdata', label: 'PCV' }]
+ Pcv;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Labdata', label: 'Urea' }]
+ Urea;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Labdata', label: 'Alb' }]
+ Alb;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Labdata', label: 'HBS Ag' }]
+ HbsAg;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'Labdata', label: 'ECG' }]
+ Ecg;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'Labdata', label: 'WBC' }]
+ Wbc;
+  @UI.fieldGroup: [{ position: 130, qualifier: 'Labdata', label: 'Creat' }]
+ Creat;
+  @UI.fieldGroup: [{ position: 140, qualifier: 'Labdata', label: 'Total Bill' }]
+ TotalBill;
+  @UI.fieldGroup: [{ position: 150, qualifier: 'Labdata', label: 'HCV' }]
+ Hcv;
+  @UI.fieldGroup: [{ position: 160, qualifier: 'Labdata', label: '2D Echo' }]
+ Echo;
+  @UI.fieldGroup: [{ position: 170, qualifier: 'Labdata', label: 'Plate' }]
+ Plate;
+  @UI.fieldGroup: [{ position: 180, qualifier: 'Labdata', label: 'Na' }]
+ Na;
+  @UI.fieldGroup: [{ position: 190, qualifier: 'Labdata', label: 'Dir. Bill' }]
+ DirBill;
+  @UI.fieldGroup: [{ position: 200, qualifier: 'Labdata', label: 'Blood Group' }]
+ BloodGroup;
+  @UI.fieldGroup: [{ position: 210, qualifier: 'Labdata', label: 'Stress' }]
+ Stress;
+   @UI.fieldGroup: [{ position: 220, qualifier: 'Labdata', label: 'PT' }]
+ Pt;
+  @UI.fieldGroup: [{ position: 230, qualifier: 'Labdata', label: 'K' }]
+ K;
+  @UI.fieldGroup: [{ position: 240, qualifier: 'Labdata', label: 'LDH' }]
+ Ldh;
+  @UI.fieldGroup: [{ position: 250, qualifier: 'Labdata', label: 'T3' }]
+ T3;
+  @UI.fieldGroup: [{ position: 260, qualifier: 'Labdata', label: 'Other' }]
+ Other;
+  @UI.fieldGroup: [{ position: 270, qualifier: 'Labdata', label: 'PTT' }]
+ Ptt;
+  @UI.fieldGroup: [{ position: 280, qualifier: 'Labdata', label: 'Ca++' }]
+ Ca;
+  @UI.fieldGroup: [{ position: 290, qualifier: 'Labdata', label: 'Alk phos' }]
+ AlkPhos;
+  @UI.fieldGroup: [{ position: 300, qualifier: 'Labdata', label: 'T4' }]
+ T4;
+  @UI.fieldGroup: [{ position: 310, qualifier: 'Labdata', label: 'INR' }]
+ Inr;
+  @UI.fieldGroup: [{ position: 320, qualifier: 'Labdata', label: 'Mg++' }]
+ Mg;
+  @UI.fieldGroup: [{ position: 330, qualifier: 'Labdata', label: 'Amylase' }]
+ Amylase;
+  @UI.fieldGroup: [{ position: 340, qualifier: 'Labdata', label: 'TSH' }]
+ Tsh;
+  @UI.fieldGroup: [{ position: 350, qualifier: 'Labdata', label: 'Cl-' }]
+ Cl;
+ @UI.fieldGroup: [{ position: 360, qualifier: 'Labdata', label: 'SGOT/SGPT' }]
+ Sgot;
+ @UI.fieldGroup: [{ position: 370, qualifier: 'Labdata', label: 'Allergies' }]
+ @UI.multiLineText: true
+ Allergies;
+ 
+ 
+ @UI.fieldGroup: [{ position: 10, qualifier: 'Medhistory', label: 'CVS' }]
+ Cvs;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Medhistory', label: 'RESP' }]
+ Resp;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Medhistory', label: 'Diabetes' }]
+ Diabetes;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Medhistory', label: 'CNS' }]
+ MedCns;
+ @UI.fieldGroup: [{ position: 50, qualifier: 'Medhistory', label: 'Renal' }]
+ Renal;
+ @UI.fieldGroup: [{ position: 40, qualifier: 'Medhistory', label: 'Hepatic ? GE' }]
+ Hepatic;
+ @UI.fieldGroup: [{ position: 50, qualifier: 'Medhistory', label: 'Physical Activity' }]
+ PhyActivity;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Medhistory', label: 'Others' }]
+ MedOthers;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Medhistory', label: 'Past Anaesthetic History' }]
+ @UI.multiLineText: true
+ PastAnaesthetic;
+ 
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Phyexam', label: 'Airway' }]
+ Airway;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Phyexam', label: 'MP' }]
+ Mp;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Phyexam', label: 'Mouth Opening' }]
+ MouthOpening;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Phyexam', label: 'Mentohyoid Distance' }]
+ Mentohyoid;
+ @UI.fieldGroup: [{ position: 50, qualifier: 'Phyexam', label: 'Neck' }]
+ Neck;
+ @UI.fieldGroup: [{ position: 60, qualifier: 'Phyexam', label: 'Teeth' }]
+ Teeth;
+ @UI.fieldGroup: [{ position: 70, qualifier: 'Phyexam', label: 'Lungs' }]
+ Lungs;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Phyexam', label: 'Heart' }]
+ Heart;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Phyexam', label: 'CNS' }]
+ PhyexamCns;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'Phyexam', label: 'Pregnant' }]
+ Pregnant;
+ @UI.fieldGroup: [{ position: 110, qualifier: 'Phyexam', label: 'Venous Access Site' }]
+ Venous;
+ @UI.fieldGroup: [{ position: 120, qualifier: 'Phyexam', label: 'Spine Exam for regional' }]
+ SpineExam;
+ 
+ 
+ @UI.fieldGroup: [{ position: 10, qualifier: 'Anaeexam', label: 'Anaesthetic Plan' }]
+ AnaestheticPlan;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PeriOp', label: 'Explained to the Patient' }]
+ PeriOp;
+ 
+ 
+  
+ @UI.fieldGroup: [{ position: 10, qualifier: 'PreOp', label: 'DVT Prophylaxis' }]
+ Dvt;
+ @UI.fieldGroup: [{ position: 20, qualifier: 'PreOp', label: 'Informed Consent' }]
+ InformedConsent;
+ @UI.fieldGroup: [{ position: 30, qualifier: 'PreOp', label: 'Post Operative Pain Management' }]
+ PostOp;
+ @UI.fieldGroup: [{ position: 40, qualifier: 'PreOp', label: 'Other Instructions' }]
+ @UI.multiLineText: true
+ OtherInstr;
+ 
+ 
+ @UI.fieldGroup: [{ position: 10, qualifier: 'SignS', label: 'Signature' }]
+ Signature;
+ @UI.fieldGroup: [{ position: 20, qualifier: 'SignS', label: 'Name' }]
+ Name;
+ 
+ 
+
+ 
+ 
+
+  
+  
+   
+  
+   
+   
+    
+}

@@ -1,0 +1,115 @@
+managed implementation in class zbp_yepidural_i_rcd unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZYEPIDURAL_I_RCD alias rcd
+persistent table zyepidural_rcd
+draft table zyepi_rcd_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( numbering : managed ) zuuid;
+  field ( mandatory : create ) AdmId;
+  field ( readonly : update ) AdmId;
+  field ( readonly ) zuuid, PatientId, PatientName, Age, sex, consultant;
+  association _table { create; with draft; }
+
+  mapping for zyepidural_rcd
+    {
+      zuuid           = zuuid;
+      admid           = adm_id;
+      patientid       = patient_id;
+      patientname     = patient_name;
+      age             = age;
+      sex             = sex;
+      consultant      = consultant;
+      zdate           = zdate;
+      ztime           = ztime;
+      dia             = dia;
+      prcnm           = prcnm;
+      date1           = date1;
+      time1           = time1;
+      prcdby          = prcdby;
+      cse             = cse;
+      pos             = pos;
+      spa             = spa;
+      tech            = tech;
+      depth           = depth;
+      skin            = skin;
+      attempt         = attempt;
+      pares           = pares;
+      detail1         = detail1;
+      solution        = solution;
+      anyoth1         = anyoth1;
+      anyoth2         = anyoth2;
+      delivery        = delivery;
+      time2           = time2;
+      apgr            = apgr;
+      svd             = svd;
+      detail2         = detail2;
+      cathremby       = cath_rem_by;
+      patsat          = pat_sat;
+      docsig          = doc_sig;
+      docnm           = doc_nm;
+      docdt           = doc_dt;
+      doctm           = doc_tm;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}
+
+define behavior for ZYEPIDURAL_I_TABLE alias table
+persistent table zyepidural_table
+draft table zyepi_table_dt
+lock dependent by _main
+authorization dependent by _main
+etag master zlcllastchanged
+{
+  update;
+  delete;
+  field ( numbering : managed ) sid;
+  field ( readonly ) Zuuid, AdmId, Sid;
+  association _main { with draft; }
+
+  mapping for zyepidural_table
+    {
+      zuuid           = zuuid;
+      admid           = adm_id;
+      sid             = sid;
+      patientid       = patient_id;
+      ztime           = ztime;
+      infusion        = infusion;
+      bolus           = bolus;
+      levellr         = level_lr;
+      bp              = bp;
+      puls            = puls;
+      fhr             = fhr;
+      comm            = comm;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+}

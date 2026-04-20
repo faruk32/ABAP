@@ -1,0 +1,120 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Post Surical',
+        typeNamePlural: 'Post Surical',
+        title: {
+            type: #STANDARD, value: 'PatientCode'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZYPOST_C_SURGICAL with
+{
+  @UI.facet: [
+  {
+  id: 'Patientid',
+    purpose: #STANDARD,
+    position: 10,
+    type: #COLLECTION,
+    label: 'Patient Information'
+     },
+     {
+      id: 'Patientinfo',
+      purpose: #STANDARD,
+      parentId: 'Patientid',
+      position: 10,
+      targetQualifier: 'Patientinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Patient Information'
+    },
+    {
+    id: 'Patientdetail',
+    purpose: #STANDARD,
+    position: 20,
+    type: #COLLECTION,
+    label: 'Post Surgical Care Plan'
+     },
+     {
+      id: 'PatientOther',
+      purpose: #STANDARD,
+      parentId: 'Patientdetail',
+      position: 10,
+      targetQualifier: 'PatientOther',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Post Surgical Care Plan'
+    },
+    {
+    id: 'Surgeon',
+    purpose: #STANDARD,
+    position: 30,
+    type: #COLLECTION,
+    label: 'Name of Surgeon'
+     },
+         {
+      id: 'Patientdate',
+      purpose: #STANDARD,
+      parentId: 'Surgeon',
+      position: 10,
+      targetQualifier: 'Patientdate',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Name of Surgeon'
+    }
+
+    ]
+  @UI: {lineItem: [{ position : 10, label: 'Patientcode', importance: #HIGH  },
+  { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+  selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 10, qualifier: 'Patientinfo', label: 'Admission ID' }],
+    identification: [{ position: 10 },
+                   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH } ] }
+  PatientCode;
+  @UI: {lineItem: [{ position : 20, label: 'PatientID', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Patientinfo', label: 'Patient Code' }]}
+  PatientId;
+  @UI: {lineItem: [{ position : 30, label: 'Patientname', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'Patientinfo', label: 'Patient Name' }]}
+  PatientName;
+  @UI: {lineItem: [{ position : 40, label: 'Age', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'Patientinfo', label: 'Age' }]}
+  Age;
+  @UI: {lineItem: [{ position : 50, label: 'Gender', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, qualifier: 'Patientinfo', label: 'Sex' }]}
+  Sex;
+  @UI: {lineItem: [{ position : 60, label: 'Consultant', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, qualifier: 'Patientinfo', label: 'Consultant' }]}
+  Consultant;
+  @UI: {lineItem: [{ position : 70, label: 'Attachment', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Patientinfo', label: 'Attachment' }]}
+  Attachment;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PatientOther', label: 'Post-Operative' }]
+  @UI.multiLineText: true
+  PostOperative;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PatientOther', label: 'Wound Care' }]
+  @UI.multiLineText: true
+  Wound;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'PatientOther', label: 'Special Patient Positioning' }]
+  @UI.multiLineText: true
+  SpecialPatient;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientOther', label: 'Nutritional Instructions' }]
+  @UI.multiLineText: true
+  Nutrition;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'PatientOther', label: 'Mobilization' }]
+  @UI.multiLineText: true
+  WhenStart;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'PatientOther', label: 'Special Referrals' }]
+  @UI.multiLineText: true
+  SpecialRefer;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'PatientOther', label: 'All Required Medication' }]
+  YesNo;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'PatientOther', label: 'Any Other Post-Operative' }]
+  @UI.multiLineText: true
+  AnyOther;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Patientdate', label: 'Name of Surgeon' }]
+  Surgeon;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Patientdate', label: 'Date' }]
+  Zdate;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Patientdate', label: 'Time' }]
+  Ztime;
+
+}

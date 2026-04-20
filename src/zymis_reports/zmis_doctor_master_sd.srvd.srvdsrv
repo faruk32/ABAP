@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination for doctor master'
+define service ZMIS_DOCTOR_MASTER_SD {
+  expose ZMIS_DOCTOR_MASTER;
+}

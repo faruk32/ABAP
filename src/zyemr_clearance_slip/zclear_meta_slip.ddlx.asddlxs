@@ -1,0 +1,246 @@
+@Metadata.layer: #CORE
+annotate entity ZCLEAR_C_SLIP with
+{
+  @UI.facet: [{
+    id: 'Patientid',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Patient Information',
+    position : 10
+    },
+    {
+    id: 'UserInfo',
+    purpose: #STANDARD,
+    parentId: 'Patientid',
+    position: 10,
+    targetQualifier: 'UserInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Patient Information'
+    },
+    {
+    id: 'Dischargeid',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Type of Discharge',
+    position : 20
+    },
+    {
+    id: 'DischargeInfo',
+    purpose: #STANDARD,
+    parentId: 'Dischargeid',
+    position: 10,
+    targetQualifier: 'DischargeInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Type of Discharge'
+    },
+    {
+    id: 'Pathid',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Pathology',
+    position : 30
+    },
+    {
+    id: 'PathInfo',
+    purpose: #STANDARD,
+    parentId: 'Pathid',
+    position: 10,
+    targetQualifier: 'PathInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Pathology'
+    },
+    {
+    id: 'Radioid',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Radiology',
+    position : 40
+    },
+    {
+    id: 'RadioInfo',
+    purpose: #STANDARD,
+    parentId: 'Radioid',
+    position: 10,
+    targetQualifier: 'RadioInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Radiology'
+    },
+    {
+    id: 'Cadioid',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Cadiology',
+    position : 50
+    },
+    {
+    id: 'CadioInfo',
+    purpose: #STANDARD,
+    parentId: 'Cadioid',
+    position: 10,
+    targetQualifier: 'CadioInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Cadiology'
+    },
+    {
+    id: 'Pharid',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Pharmacy',
+    position : 60
+    },
+    {
+    id: 'PharInfo',
+    purpose: #STANDARD,
+    parentId: 'Pharid',
+    position: 10,
+    targetQualifier: 'PharInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Pharmacy'
+    },
+    {
+    id: 'Otherid',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Others',
+    position : 70
+    },
+    {
+    id: 'OtherInfo',
+    purpose: #STANDARD,
+    parentId: 'Otherid',
+    position: 10,
+    targetQualifier: 'OtherInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Others'
+    },
+    {
+    id: 'Billingid',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Billing',
+    position : 80
+    },
+    {
+    id: 'BillingInfo',
+    purpose: #STANDARD,
+    parentId: 'Billingid',
+    position: 10,
+    targetQualifier: 'BillingInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Billing'
+    },
+    {
+    id: 'Deptid',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Department',
+    position : 90
+    },
+    {
+    id: 'DeptInfo',
+    purpose: #STANDARD,
+    parentId: 'Deptid',
+    position: 10,
+    targetQualifier: 'DeptInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Department'
+    } ]
+  @UI: { lineItem: [{ position : 10, label: 'Patientid', importance: #HIGH  },
+   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+  selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 10, label: 'Patient ID', qualifier: 'UserInfo' }],
+  identification: [{ position: 10 },
+                   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH } ] }
+  Patientid;
+  @UI: { lineItem: [{ position : 20, label: 'Patientname', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, label: 'Patient Name', qualifier: 'UserInfo' }] }
+  Patientname;
+  @UI: { lineItem: [{ position : 30, label: 'Consultant', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, label: 'Doctor name', qualifier: 'UserInfo' }] }
+  Consultant;
+  @UI: { lineItem: [{ position : 40, label: 'AllocBed', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, label: 'Bed No.', qualifier: 'UserInfo' }] }
+  AllocBed;
+  @UI: { lineItem: [{ position : 50, label: 'Payer', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, label: 'Payer', qualifier: 'UserInfo' }] }
+  payer;
+  @UI: { lineItem: [{ position : 60, label: 'Attachment', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, label: 'Atttachment', qualifier: 'UserInfo' }] }
+  Attachment;
+//  @UI: { lineItem: [{ position : 70, label: 'zdate', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 70, label: 'Date : ', qualifier: 'UserInfo' }]
+  zdate;
+  //@UI: { lineItem: [{ position : 80, label: 'ztime', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 80, label: 'Time : ', qualifier: 'UserInfo' }]
+  ztime;
+  //@UI: { lineItem: [{ position : 10, label: 'discharge', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 10, label: 'Discharge', qualifier: 'DischargeInfo' }] 
+  discharge;
+  //@UI: { lineItem: [{ position : 10, label: 'PathSig', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 10, label: 'Pathology', qualifier: 'PathInfo' }]
+  @UI.multiLineText: true
+  PathSig;
+  //@UI: { lineItem: [{ position : 20, label: 'PathDate', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 20, label: 'Pathology Date', qualifier: 'PathInfo' }] 
+  PathDate;
+  //@UI: { lineItem: [{ position : 30, label: 'PathTime', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 30, label: 'Pathology Time', qualifier: 'PathInfo' }]
+  PathTime;
+  //@UI: { lineItem: [{ position : 10, label: 'RadioSig', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 10, label: 'Radiology', qualifier: 'RadioInfo' }] 
+  @UI.multiLineText: true
+  RadioSig;
+  //@UI: { lineItem: [{ position : 20, label: 'RadioDate', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 20, label: 'Radiology Date', qualifier: 'RadioInfo' }] 
+  RadioDate;
+  //@UI: { lineItem: [{ position : 30, label: 'RadioTime', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 30, label: 'Radiology Time', qualifier: 'RadioInfo' }] 
+  RadioTime;
+  //@UI: { lineItem: [{ position : 10, label: 'CadioSig', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 10, label: 'Cadiology', qualifier: 'CadioInfo' }] 
+  @UI.multiLineText: true
+  CadioSig;
+  //@UI: { lineItem: [{ position : 20, label: 'CadioDate', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 20, label: 'Cadiology Date', qualifier: 'CadioInfo' }] 
+  CadioDate;
+  //@UI: { lineItem: [{ position : 30, label: 'CadioTime', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 30, label: 'Cadiology Time', qualifier: 'CadioInfo' }] 
+  CadioTime;
+  //@UI: { lineItem: [{ position : 10, label: 'PhamSig', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 10, label: 'Pharmacy', qualifier: 'PharInfo' }] 
+  @UI.multiLineText: true
+  PhamSig;
+  //@UI: { lineItem: [{ position : 20, label: 'PhamDate', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 20, label: 'Pharmacy Date', qualifier: 'PharInfo' }] 
+  PhamDate;
+  //@UI: { lineItem: [{ position : 30, label: 'PhamTime', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 30, label: 'Pharmacy Time', qualifier: 'PharInfo' }] 
+  PhamTime;
+  //@UI: { lineItem: [{ position : 10, label: 'OtherSig', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 10, label: 'Others', qualifier: 'OtherInfo' }] 
+  @UI.multiLineText: true
+  OtherSig;
+  //@UI: { lineItem: [{ position : 20, label: 'OtherDate', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 20, label: 'Others Date', qualifier: 'OtherInfo' }] 
+  OtherDate;
+  //@UI: { lineItem: [{ position : 30, label: 'OtherTime', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 30, label: 'Others Time', qualifier: 'OtherInfo' }] 
+  OtherTime;
+  //@UI: { lineItem: [{ position : 10, label: 'billingsig', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 10, label: 'Billing', qualifier: 'BillingInfo' }] 
+  @UI.multiLineText: true
+  billingsig;
+  //@UI: { lineItem: [{ position : 20, label: 'billingdate', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 20, label: 'Billing Date', qualifier: 'BillingInfo' }] 
+  billingdate;
+  //@UI: { lineItem: [{ position : 30, label: 'billingtime', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 30, label: 'Billing Time', qualifier: 'BillingInfo' }] 
+  billingtime;
+  //@UI: { lineItem: [{ position : 10, label: 'ward', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 20, label: 'Ward Signatory', qualifier: 'DeptInfo' }] 
+  ward;
+  //@UI: { lineItem: [{ position : 20, label: 'billdept', importance: #HIGH  }],
+  @UI.fieldGroup: [{ position: 20, label: 'Billing Dept', qualifier: 'DeptInfo' }] 
+  billdept;
+
+}

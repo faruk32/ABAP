@@ -1,0 +1,74 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Obstetric History',
+    typeNamePlural: 'Obstetrics History',
+    description:{
+        label: 'Obstetric History',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_PRESC_ANTENAL_I
+    with 
+{
+     @UI.facet: [{
+   id:'ItemInfo',
+   purpose: #STANDARD,
+   position: 30,
+   type: #FIELDGROUP_REFERENCE,
+   label: 'Obstetric History',
+   targetQualifier: 'itemGroup'
+    }]
+
+  @UI: { lineItem: [{ position: 10, label: 'Date', importance: #HIGH }],
+      identification: [{ position: 10 }],
+      selectionField: [{ position: 10 }],
+      fieldGroup: [{ position: 10, label: 'Date', qualifier: 'itemGroup' }] }
+  Zdate;
+
+  @UI: { lineItem: [{ position: 20, label: 'Weeks', importance: #HIGH }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Weeks', qualifier: 'itemGroup' }] }
+  Week;
+  
+  @UI: { lineItem: [{ position: 30, label: 'Place', importance: #HIGH }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Place', qualifier: 'itemGroup' }] }
+  Place;
+  
+  @UI: { lineItem: [{ position: 40, label: 'Method', importance: #HIGH }],
+     identification: [{ position: 40 }],
+     selectionField: [{ position: 40 }],
+     fieldGroup: [{ position: 40, label: 'Method', qualifier: 'itemGroup' }] }
+  Method;
+  
+   @UI: { lineItem: [{ position: 45, label: 'Weight', importance: #HIGH }],
+     identification: [{ position: 45 }],
+     selectionField: [{ position: 45 }],
+     fieldGroup: [{ position: 45, label: 'Weight', qualifier: 'itemGroup' }] }
+  Weight;
+  
+  @UI: { lineItem: [{ position: 50, label: 'Sex', importance: #HIGH }],
+           identification: [{ position: 50 }],
+           selectionField: [{ position: 50 }],
+           fieldGroup: [{ position: 50, label: 'Sex', qualifier: 'itemGroup' }] }
+  Gernder;
+
+  @UI: { lineItem: [{ position: 70, label: 'Complication', importance: #HIGH }],
+       identification: [{ position: 70 }],
+       selectionField: [{ position: 70 }],
+       fieldGroup: [{ position: 70, label: 'Complication', qualifier: 'itemGroup' }] }
+  Complication;
+  @UI: { lineItem: [{ position: 80, label: 'Feeding', importance: #HIGH }],
+     identification: [{ position: 80 }],
+     selectionField: [{ position: 80 }],
+     fieldGroup: [{ position: 80, label: 'Feeding', qualifier: 'itemGroup' }] }
+  Feeding;
+  @UI: { lineItem: [{ position: 90, label: 'Outcome', importance: #HIGH }],
+     identification: [{ position: 90 }],
+     selectionField: [{ position: 90 }],
+     fieldGroup: [{ position: 90, label: 'Outcome', qualifier: 'itemGroup' }] }
+  Outcome;
+    
+}

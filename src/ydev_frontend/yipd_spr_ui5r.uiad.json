@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Service Package Request",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Service Package Request"
+  },
+  "ui5AppDetails": {
+    "appId": "zipdspr.zipdspr"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_C42EBE845A695409A16DC3323BF0445051E4A493_TM",
+    "semanticObject": "yipd_spr",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_C42EBE845A695409A16DC3323BF0445051E4A493_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Service Package Request"
+      }
+    }
+  ]
+}

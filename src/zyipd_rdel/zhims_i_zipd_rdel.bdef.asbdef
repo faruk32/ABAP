@@ -1,0 +1,27 @@
+managed implementation in class zbp_hims_i_zipd_rdel unique;
+strict ( 2 );
+
+define behavior for ZHIMS_I_ZIPD_RDEL //alias <alias_name>
+persistent table zipd_rdel
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) SERVICEREQNO, ITEMNO;
+  mapping for zipd_rdel
+    {
+      ServiceReqNo    = service_req_no;
+      ItemNo          = item_no;
+      IpdAddmission   = ipd_addmission;
+      Investigation   = investigation;
+      ServiceReqDate  = service_req_date;
+      Delivered       = delivered;
+      DeliveryDate    = delivery_date;
+      DeliveryTime    = delivery_time;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+}

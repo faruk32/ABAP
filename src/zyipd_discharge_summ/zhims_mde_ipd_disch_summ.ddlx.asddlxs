@@ -1,0 +1,505 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'IPD Discharge Summary',
+    typeNamePlural: 'IPD Discharge Summary'
+//    description:{
+//        label: 'Manage IPD Discharge Summary',
+//        type: #STANDARD
+//    }
+ }
+annotate entity ZHIMS_C_IPD_DISCH_SUMM with
+{
+  @UI.facet: [{
+  //            id: 'patient_Id',          // Tab for General Information
+            id: 'Gen_Info',          // Tab for General Information
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            label: 'General Information',
+            position: 10
+            },
+            {
+            id: 'GenData',
+            purpose: #STANDARD,
+            parentId: 'Gen_Info',
+            position: 10,
+            targetQualifier: 'GenGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'General Information'
+            },
+  //              {  // Tab for Consultant Name
+  //              id: 'Consultant',
+  //              purpose: #STANDARD,
+  //              type:#COLLECTION,
+  //              position: 20,
+  //              label: 'Consultants Name'
+  //              },
+
+            {
+            id: 'ConsultantData',
+            purpose: #STANDARD,
+            type: #LINEITEM_REFERENCE,
+            position: 20,
+            targetElement: '_unddoc',
+            label: 'Consultants Name'
+            },
+  //              {  // Tab for Referred Consultant
+  //              id: 'Ref',
+  //              purpose: #STANDARD,
+  //              type:#COLLECTION,
+  //              label: 'Referred Consultant'
+  //              },
+            {
+            id: 'RefData',
+            purpose: #STANDARD,
+            type: #LINEITEM_REFERENCE,
+            position: 30,
+            targetElement: '_refdoc',
+            label: 'Referred Consultant'
+            },
+  //              {  // Tab for Manage by ICU
+  //              id: 'ICU',
+  //              purpose: #STANDARD,
+  //              type:#COLLECTION,
+  //              label: 'Manage by ICU'
+  //              },
+            {
+            id: 'ICUData',
+            purpose: #STANDARD,
+            type: #LINEITEM_REFERENCE,
+            position: 40,
+            targetElement: '_icu',
+            label: 'Manage by ICU'
+            },
+            {
+            id: 'Separate',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 50,
+            label: 'Print Case Summary Separately'
+            },
+            {
+            id: 'SeparateData',
+            purpose: #STANDARD,
+            parentId: 'Separate',
+            position: 50,
+            targetQualifier: 'SeparateGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Print Case Summary Separately'
+            },
+            {
+            id: 'Dia',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 60,
+            label: 'Final Diagonsis'
+            },
+            {
+            id: 'DiaData',
+            purpose: #STANDARD,
+            parentId: 'Dia',
+            position: 60,
+            targetQualifier: 'DiaGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Final Diagonsis'
+            },
+            {
+            id: 'Clinic',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 70,
+            label: 'Clinical Summary'
+            },
+            {
+            id: 'ClinicData',
+            purpose: #STANDARD,
+            parentId: 'Clinic',
+            position: 70,
+            targetQualifier: 'ClinicGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Clinical Summary'
+            },
+            {
+            id: 'Condition',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 80,
+            label: 'Condition of the Patient at discharge'
+            },
+            {
+            id: 'ConditionData',
+            purpose: #STANDARD,
+            parentId: 'Condition',
+            position: 80,
+            targetQualifier: 'ConditionGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Condition of the Patient at discharge'
+            },
+            {
+            id: 'Rest',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 90,
+            label: 'Rest'
+            },
+            {
+            id: 'RestData',
+            purpose: #STANDARD,
+            parentId: 'Rest',
+            position: 90,
+            targetQualifier: 'RestGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Rest'
+            },
+            {
+            id: 'Diet',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 100,
+            label: 'Diet'
+            },
+            {
+            id: 'DietData',
+            purpose: #STANDARD,
+            parentId: 'Diet',
+            position: 100,
+            targetQualifier: 'DietGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Diet'
+            },
+            {
+            id: 'Fluid',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 110,
+            label: 'Fluid Intake'
+            },
+            {
+            id: 'FluidData',
+            purpose: #STANDARD,
+            parentId: 'Fluid',
+            position: 110,
+            targetQualifier: 'FluidGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Fluid Intake'
+            },
+            {
+            id: 'Advice',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 120,
+            label: 'Other Advices'
+            },
+            {
+            id: 'AdviceData',
+            purpose: #STANDARD,
+            parentId: 'Advice',
+            position: 120,
+            targetQualifier: 'AdviceGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Other Advices'
+            },
+  //            {  // Tab for Discharge After Medicine
+  //            id: 'AftmedInfo',
+  //            purpose: #STANDARD,
+  //            type:#COLLECTION,
+  //            position: 125,
+  //            label: 'Medicine At The Time of Discharge'
+  //            },
+  //            {                                        ///////change on 11.07.25
+  //            id: 'AftmedInfo',
+  //            purpose: #STANDARD,
+  //            type: #LINEITEM_REFERENCE,
+  //            position: 135,
+  //            targetElement: '_aftmed',
+  //            label: 'Medicine At The Time of Discharge'
+  //            },
+  //            {  // Tab for Discharge Medicine
+  //            id: 'Medicine',
+  //            purpose: #STANDARD,
+  //            type:#COLLECTION,
+  //            position: 130,
+  //            label: 'Discharge Medicine'
+  //            },
+            {
+  //            id: 'MedicineData',
+            id: 'ItemInfo',
+            purpose: #STANDARD,
+            type: #LINEITEM_REFERENCE,
+            position: 130,
+            targetElement: '_med',
+            label: 'Discharge Medicine'
+            },
+            {
+            id: 'Review',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 140,
+            label: 'Review With'
+            },
+            {
+            id: 'ReviewData',
+            purpose: #STANDARD,
+            parentId: 'Review',
+            position: 140,
+            targetQualifier: 'ReviewGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Review With'
+            },
+            {
+            id: 'Attach',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 150,
+            label: 'Attachment'
+            },
+            {
+            id: 'AttachData',
+            purpose: #STANDARD,
+            parentId: 'Attach',
+            position: 150,
+            targetQualifier: 'AttachGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Attachment'
+            },
+            {
+            id: 'Sug',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 160,
+            label: 'Suggested Plan/Remarks'
+            },
+            {
+            id: 'SugData',
+            purpose: #STANDARD,
+            parentId: 'Sug',
+            position: 160,
+            targetQualifier: 'SugGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Suggested Plan/Remarks'
+            },
+            {
+            id: 'Choose',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 170,
+            label: 'Choose'
+            },
+            {
+            id: 'ChooseData',
+            purpose: #STANDARD,
+            parentId: 'Choose',
+            position: 170,
+            targetQualifier: 'ChooseGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Choose'
+            },
+            {
+            id: 'Apvd',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 180,
+            label: 'Approved'
+            },
+            {
+            id: 'ApvdData',
+            purpose: #STANDARD,
+            parentId: 'Apvd',
+            position: 180,
+            targetQualifier: 'ApvdGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Approved'
+            },
+            {
+            id: 'log',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 190,
+            label: 'Log Information'
+            },
+            {
+            id: 'logData',
+            purpose: #STANDARD,
+            parentId: 'log',
+            position: 190,
+            targetQualifier: 'LogGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Log Information'
+            }
+            ]
+  @UI: { lineItem: [{ position: 10, label: 'UHID' }],
+         identification: [{ position: 10, label: 'UHID'}],
+  //         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'GenGroup' }]}
+
+
+  patient_id;
+  @UI: {
+         lineItem: [{ position: 20, label: 'Admission Id' }],
+         identification: [{ position: 20 }],
+  //         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Admission Id', qualifier: 'GenGroup' }]}
+  adm_id;
+  @UI: { lineItem: [{ position:5, label: 'Discharge Id' }],
+       identification: [{ position: 5 }],
+  //       selectionField: [{ position: 5 }],
+       fieldGroup: [{ position: 5, label: 'Discharge Id', qualifier: 'GenGroup' }]}
+  discharge_id;
+  @UI: {
+  //         lineItem: [{ position: 20, label: 'Admission Id' }],
+  //         identification: [{ position: 20 }],
+         selectionField: [{ position: 15 }]
+  //         fieldGroup: [{ position: 20, label: 'Admission Id', qualifier: 'GenGroup' }]
+         }
+  zpatientname;
+  @UI: { lineItem: [{ position: 30, label: 'Date' }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Date', qualifier: 'GenGroup' }]}
+  ddate;
+  @UI: { lineItem: [{ position: 40, label: 'Time' }],
+         identification: [{ position: 40 }],
+  //         selectionField: [{ position: 40 }],
+         fieldGroup: [{ position: 40, label: 'Time', qualifier: 'GenGroup' }]}
+  dtime;
+  //  @UI.lineItem: [{position: 45, label: 'Print', importance: #HIGH}]
+  @UI: { lineItem: [{ type: #FOR_ACTION, dataAction: 'print', label: 'Generate Print' }] }
+  @EndUserText.label: 'Print'
+  @UI.fieldGroup: [{ position: 45, label: 'Print' , qualifier: 'GenGroup'}]
+  @UI.identification: [{ position: 45 }, { type: #FOR_ACTION, dataAction: 'print', label: 'Generate Print'}]
+  attachment;
+
+  @UI: { lineItem: [{ position: 50, label: 'Print Case Summary Separately' }],
+         identification: [{ position: 50 }],
+         fieldGroup: [{ position: 10, label: 'Print Case Summary Separately', qualifier: 'SeparateGroup' }]}
+  pcss;
+  @UI: { lineItem: [{ position: 60, label: 'Final Diagnosis' }],
+         identification: [{ position: 60 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 10, label: 'Final Diagnosis', qualifier: 'DiaGroup' }]}
+  diag;
+  @UI: { lineItem: [{ position: 61, label: 'Reason for Admission, Diagnosis and Co-morbidities' }],
+         identification: [{ position: 61 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 20, label: 'Reason for Admission, Diagnosis and Co-morbidities', qualifier: 'DiaGroup' }]}
+  reaofadm;
+  @UI: { lineItem: [{ position: 62, label: 'OT Note' }],
+         identification: [{ position: 62 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 20, label: 'OT Note', qualifier: 'ClinicGroup' }]}
+  ot_note;
+  @UI: { lineItem: [{ position: 70, label: 'Clinical Summary' }],
+         identification: [{ position: 70 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 10, label: 'Clinical Summary', qualifier: 'ClinicGroup' }]}
+  clinical_smry;
+  @UI: { lineItem: [{ position: 71, label: 'Diagnostic and Therapeutic Procedures Performed' }],
+         identification: [{ position: 71 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 20, label: 'Diagnostic and Therapeutic Procedures Performed', qualifier: 'ClinicGroup' }]}
+  proce;
+  @UI: { lineItem: [{ position: 80, label: 'Condition of the Patient at discharge' }],
+         identification: [{ position: 80 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 10, label: 'Condition of the Patient at discharge', qualifier: 'ConditionGroup' }]}
+  cond_pat;
+  @UI: { lineItem: [{ position: 90, label: 'Rest' }],
+         identification: [{ position: 90 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 10, label: 'Rest', qualifier: 'RestGroup' }]}
+  rest;
+  @UI: { lineItem: [{ position: 100, label: 'Diet' }],
+         identification: [{ position: 100 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 10, label: 'Diet', qualifier: 'DietGroup' }]}
+  diet;
+  @UI: { lineItem: [{ position: 110, label: 'Fluid Intake' }],
+         identification: [{ position: 110 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 10, label: 'Fluid Intake', qualifier: 'FluidGroup' }]}
+  fluid_intake;
+  @UI: { lineItem: [{ position: 120, label: 'Other Advices' }],
+         identification: [{ position: 120 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 10, label: 'Other Advices', qualifier: 'AdviceGroup' }]}
+  other_avc;
+  @UI: { lineItem: [{ position: 121, label: 'Therapeutic equipment at the time of discharge' }],
+         identification: [{ position: 121 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 10, label: 'Therapeutic equipment at the time of discharge', qualifier: 'AdviceGroup' }]}
+  therape;
+  @UI: { lineItem: [{ position: 130, label: 'Review With' }],
+         identification: [{ position: 130 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 10, label: 'Review With', qualifier: 'ReviewGroup' }]}
+  review;
+  @UI: { lineItem: [{ position: 140, label: 'Attachment' }],
+         identification: [{ position: 140 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 10, label: 'Attachment', qualifier: 'AttachGroup' }]}
+  attach;
+  @UI: { lineItem: [{ position: 150, label: 'Suggested Plan/Remarks' }],
+         identification: [{ position: 150 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 10, label: 'Suggested Plan/Remarks', qualifier: 'SugGroup' }]}
+  sugg_plan;
+  @UI: { lineItem: [{ position: 160, label: 'For Angiography/Angioplasty' }],
+         identification: [{ position: 160 }],
+         fieldGroup: [{ position: 10, label: 'For Angiography/Angioplasty', qualifier: 'ChooseGroup' }]}
+  angio;
+  @UI: { lineItem: [{ position: 170, label: 'For Medical patient like DM,HTN,COPD,Sepsis Etc' }],
+         identification: [{ position: 170 }],
+         fieldGroup: [{ position: 10, label: 'For Medical patient like DM,HTN,COPD,Sepsis Etc', qualifier: 'ChooseGroup' }]}
+  med_pat_copd;
+  @UI: { lineItem: [{ position: 180, label: 'For Cardiac surgeries' }],
+         identification: [{ position: 180 }],
+         fieldGroup: [{ position: 10, label: 'For Cardiac surgeries', qualifier: 'ChooseGroup' }]}
+  card_surg;
+  @UI: { lineItem: [{ position: 190, label: 'For Orthopedic cases' }],
+         identification: [{ position: 190 }],
+         fieldGroup: [{ position: 10, label: 'For Orthopedic cases', qualifier: 'ChooseGroup' }]}
+  ortho;
+  @UI: { lineItem: [{ position: 200, label: 'For Surgeries like appendicectomy, Cholecystectomy,Hernia Operation,Lumpectomy,' }],
+         identification: [{ position: 200 }],
+         fieldGroup: [{ position: 10, label: 'For Surgeries like appendicectomy, Cholecystectomy,Hernia Operation,Lumpectomy,', qualifier: 'ChooseGroup' }]}
+  surg_append;
+  @UI: { lineItem: [{ position: 201, label: 'For Newborn' }],
+         identification: [{ position: 201 }],
+         fieldGroup: [{ position: 201, label: 'For Newborn', qualifier: 'ChooseGroup' }]}
+  newborn;
+  @UI: { lineItem: [{ position: 202, label: 'For Pediatrics' }],
+         identification: [{ position: 202 }],
+         fieldGroup: [{ position: 202, label: 'For Pediatrics', qualifier: 'ChooseGroup' }]}
+  peadiatric;
+  @UI: { lineItem: [{ position: 203, label: 'For Gynaecology / Obstetrics' }],
+         identification: [{ position: 203 }],
+         fieldGroup: [{ position: 203, label: 'For Gynaecology / Obstetrics', qualifier: 'ChooseGroup' }]}
+  gynea;
+  @UI: { lineItem: [{ position: 204, label: 'For Oncology' }],
+         identification: [{ position: 204 }],
+         fieldGroup: [{ position: 204, label: 'For Oncology', qualifier: 'ChooseGroup' }]}
+  onco;
+  @UI: { lineItem: [{ position: 210, label: 'Approved?' }],
+         identification: [{ position: 210 }],
+         fieldGroup: [{ position: 10, label: 'Approved?', qualifier: 'ApvdGroup' }]}
+  appvd;
+  @UI: { lineItem: [{ position: 215, label: 'Created By' }],
+       identification: [{ position: 215 }],
+       fieldGroup: [{ position: 215, label: 'Created By', qualifier: 'LogGroup' }]}
+  createdby;
+  @UI: { lineItem: [{ position: 216}],
+         identification: [{ position: 216 }],
+         fieldGroup: [{ position: 216, label: 'Changed By', qualifier: 'LogGroup' }]}
+  changedby;
+  @UI: { lineItem: [{ position: 220, label: 'Local Last Change' }],
+         identification: [{ position: 220 }],
+         fieldGroup: [{ position: 10, label: 'Local Last Change', qualifier: 'LogGroup' }]}
+  zlcllastchanged;
+  @UI: { lineItem: [{ position: 230}],
+         identification: [{ position: 230 }],
+         fieldGroup: [{ position: 10, label: 'Created At', qualifier: 'LogGroup' }]}
+
+
+  zcreatedat;
+
+
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition: Pharmacy Hide Refund'
+define service ZHIMS_C_ZPHAR_HIDERFND_SD {
+  expose ZHIMS_C_zphar_hiderfnd;
+  expose ZHIMS_C_ZPHAR_HIDERFND_I;
+}

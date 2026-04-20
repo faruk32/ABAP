@@ -1,0 +1,645 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo:{
+    typeName: 'Dental Prescription',
+    typeNamePlural: 'Dental Prescription',
+    description:{
+        label:'Dental Prescription',
+        type: #STANDARD
+        }
+ }
+annotate entity zhims_c_zdental_pres with
+{
+
+  @UI.facet: [{
+   id:'Patient_Id',
+   purpose: #STANDARD,
+   type: #COLLECTION,
+   label: 'BASIC DATA',
+   position: 10
+   },
+         {
+         id: 'BasicData',
+         purpose: #STANDARD,
+         parentId: 'Patient_Id',
+         position: 10,
+         targetQualifier: 'BasicGroup',
+         type: #FIELDGROUP_REFERENCE,
+         label: 'BASIC DATA'
+         },
+  //  { id: 'PhyExam',
+  //    purpose: #STANDARD,
+  //    type:#COLLECTION,
+  //    label: 'PHYSICAL EXAMINATION',
+  //    position: 20
+  //    },
+  //           {
+  //                id: 'PhyExamVit',
+  //                purpose: #STANDARD,
+  //                parentId: 'PhyExam',
+  //                position: 20,
+  //                targetQualifier: 'PhyExamVit',
+  //                type: #FIELDGROUP_REFERENCE
+  //                label: 'Vital Signs'
+  //                },
+    { id: 'History',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'HISTORY',
+    position: 30
+    },
+         {
+         id: 'Historydef',
+         purpose: #STANDARD,
+         parentId: 'History',
+         position: 30,
+         targetQualifier: 'Historydef',
+         type: #FIELDGROUP_REFERENCE,
+         label: 'HISTORY'
+         },
+   { id: 'PAIN',
+   purpose: #STANDARD,
+   type:#COLLECTION,
+   label: 'PAIN SCREENING',
+   position: 40
+   },
+           {
+            id: 'PAINdef',
+            purpose: #STANDARD,
+            parentId: 'PAIN',
+            position: 40,
+            targetQualifier: 'PAINdef',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'PAIN SCREENING'
+            },
+   { id: 'PastMed',
+   purpose: #STANDARD,
+   type:#COLLECTION,
+   label: 'PAST MEDICAL , FAMILY AND SOCIAL HISTORY',
+   position: 50
+   },
+         {
+         id: 'PastMedDef',
+         purpose: #STANDARD,
+         parentId: 'PastMed',
+         position: 50,
+         targetQualifier: 'PastMedDef',
+         type: #FIELDGROUP_REFERENCE,
+         label: 'PAST MEDICAL , FAMILY AND SOCIAL HISTORY'
+         },
+   { id: 'CurrMed',
+   purpose: #STANDARD,
+   type:#COLLECTION,
+   label: 'CURRENT MEDICATIONS',
+   position: 60
+   },
+         {
+         id: 'CurrMedDef',
+         purpose: #STANDARD,
+         parentId: 'CurrMed',
+         position: 60,
+         targetQualifier: 'CurrMedDef',
+         type: #FIELDGROUP_REFERENCE,
+         label: 'CURRENT MEDICATIONS'
+         },
+  //  { id: 'PrimaryTH',
+  //    purpose: #STANDARD,
+  //    type:#COLLECTION,
+  //    label: 'PRIMARY TEETH',
+  //    position: 70
+  //  },
+   { id: 'PhyExam',
+     purpose: #STANDARD,
+     type:#COLLECTION,
+     label: 'EXAMINATION',
+     position: 70
+     },
+          {
+           id: 'PrimaryT',
+           purpose: #STANDARD,
+           parentId: 'PhyExam',
+           position: 70,
+           targetQualifier: 'PrimaryT',
+           type: #FIELDGROUP_REFERENCE,
+           label: 'PRIMARY TEETH'
+           },
+           {
+           id: 'PermanentT',
+           purpose: #STANDARD,
+           parentId: 'PhyExam',
+           position: 80,
+           targetQualifier: 'PermanentT',
+           type: #FIELDGROUP_REFERENCE,
+           label: 'PERMANENT TEETH'
+           },
+           {
+           id: 'PeriodontalIndx',
+           purpose: #STANDARD,
+           parentId: 'PhyExam',
+           position: 90,
+           targetQualifier: 'PeriodontalIndx',
+           type: #FIELDGROUP_REFERENCE,
+           label: 'PERIODONTAL INDEX'
+           },
+    { id: 'PhyOth',
+     purpose: #STANDARD,
+     type:#COLLECTION,
+     label: 'OTHERS',
+     position: 75
+     },
+           {
+           id: 'Others',
+           purpose: #STANDARD,
+           parentId: 'PhyOth',
+           position: 95,
+           targetQualifier: 'Others',
+           type: #FIELDGROUP_REFERENCE,
+           label: 'OTHERS'
+           },
+  { id: 'Oral1',
+     purpose: #STANDARD,
+     type:#COLLECTION,
+     label: '.',
+     position: 100
+   },
+           {
+           id: 'Oral',
+           purpose: #STANDARD,
+           parentId: 'Oral1',
+           position: 100,
+           targetQualifier: 'Oral',
+           type: #FIELDGROUP_REFERENCE,
+            label: '.'
+           },
+    {
+     id: 'ProDia',
+     purpose: #STANDARD,
+     type:#COLLECTION,
+     label: 'PROVISIONAL/FINAL DIAGNOSIS',
+     position:110
+     },
+          {
+          id: 'ProDiaDef',
+          purpose: #STANDARD,
+          parentId: 'ProDia',
+          position: 110,
+          targetQualifier: 'ProDiaDef',
+          type: #FIELDGROUP_REFERENCE,
+          label: 'PROVISIONAL/FINAL DIAGNOSIS'
+          },
+     {
+     id: 'TreatPlan',
+     purpose: #STANDARD,
+     type:#COLLECTION,
+     label: 'TREATMENT PLAN',
+     position: 120
+     },
+            {
+            id: 'TreatPlanDef',
+            purpose: #STANDARD,
+            parentId: 'TreatPlan',
+            position: 120,
+            targetQualifier: 'TreatPlanDef',
+            type: #FIELDGROUP_REFERENCE,
+            label: ''
+            },
+            {
+            id:'MedInfo',
+            purpose: #STANDARD,
+            position: 80,
+            parentId: 'TreatPlan',
+            type: #LINEITEM_REFERENCE,
+
+            targetElement: '_med'
+
+             },
+  //   {
+  //   id: 'REMARK',          // Tab for Log Information
+  //   purpose: #STANDARD,
+  //   type:#COLLECTION,
+  //   position: 130
+  //  label: 'LOG Information'
+  //   },
+  //           {
+  //           id: 'Remarks',
+  //           purpose: #STANDARD,
+  //           parentId: 'REMARK',
+  //           position: 130,
+  //           targetQualifier: 'Remarks',
+  //           type: #FIELDGROUP_REFERENCE,
+  //           label: 'LOG Information'
+  //           } ,
+    {
+   id: 'LOG_INFO',          // Tab for Log Information
+   purpose: #STANDARD,
+   type:#COLLECTION,
+   position: 140,
+   label: 'LOG INFORMATION'
+   },
+
+     {
+     id: 'LOGINFO',
+     purpose: #STANDARD,
+     parentId: 'LOG_INFO',
+     position: 140,
+     targetQualifier: 'LOGINFO',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'LOG INFORMATION'
+     } ]
+
+
+  @UI: {  lineItem:  [ { position: 5, label: 'OPD Bill NO'} ,{ type: #FOR_ACTION, dataAction: 'Print', label: 'Print' }],
+        selectionField: [ { position: 5 } ],
+        identification: [{ position: 5 , label: 'OPD Bill NO'} ,{ type: #FOR_ACTION, dataAction: 'Print', label: 'Update Print' }],
+        fieldGroup: [{ position: 5 , label: 'OPD Bill NO',qualifier: 'BasicGroup'}]}
+  @EndUserText.label: 'OPD Bill'
+  opd_bill;
+  
+   @EndUserText.label: 'Retrive Data'
+  //@UI.fieldGroup: [{ position: 6, label: 'Retrive Data', qualifier: 'GenGroup' }]  //Object Page
+  predata;
+
+  @UI: {  lineItem:       [ { position: 6 ,label: 'Patient Id'} ],
+        identification: [{ position: 6 }],
+        fieldGroup: [ { position: 6,label: 'Patient Id', qualifier: 'BasicGroup' } ],
+        selectionField: [ { position: 6 } ] }
+  patient_id;
+
+  @UI: {  lineItem:       [ { position: 7 ,label: 'Patient Name' } ],
+      identification: [{ position:7 }],
+      fieldGroup: [ { position: 7, label: 'Patient Name', qualifier: 'BasicGroup' } ],
+      selectionField: [ { position: 7 } ] }
+        @EndUserText.label: 'Patient Name'
+  pat_name;
+
+  @UI: {  lineItem:     [  {  position: 8, label: 'Doctor Name' } ],
+       identification: [{ position: 8 }],
+       fieldGroup: [ { position: 8, label: 'Doctor Name', qualifier: 'BasicGroup', importance: #HIGH } ] }
+  Doctorname;
+
+
+  @UI: {  lineItem:     [  {  position: 14, label: 'Visit Date' } ],
+          identification: [{ position: 14 }],
+          fieldGroup: [ { position: 14, label: 'Visit Date', qualifier: 'BasicGroup' } ] }
+  vdate;
+
+  @UI: {  lineItem:     [  {  position: 10, label: 'Prescription' } ],
+      identification: [{ position: 10 }],
+      fieldGroup: [ { position: 10, label: 'Prescription', qualifier: 'BasicGroup' } ] }
+  attachment;
+
+  @UI: {  lineItem:     [  {  position: 15, label: 'Billing Date' } ],
+        identification: [{ position: 15 }],
+        fieldGroup: [ { position: 15, label: 'Billing Date' , qualifier: 'BasicGroup'} ] }
+  zdate;
+
+  @UI: {  lineItem:     [  {  position: 11, label: 'Age'  } ],
+        identification: [{ position: 11 }],
+        fieldGroup: [ { position: 11, label: 'Age' , qualifier: 'BasicGroup'} ] }
+  zage;
+
+  @UI: {  lineItem:     [  {  position: 12, label: 'Age unit' } ],
+         identification: [{ position: 12 }],
+          fieldGroup: [ { position: 12, label: 'Age Unit', qualifier: 'BasicGroup' } ] }
+  zage_unit;
+
+  @UI: {  lineItem:     [  {  position: 13, label: 'Gender' } ],
+          identification: [{ position: 13 }],
+          fieldGroup: [ { position: 13, label: 'Gender', qualifier: 'BasicGroup' } ] }
+  zgender;
+
+  @UI: {  lineItem:     [  {  position: 16, label: 'Payer' } ],
+          identification: [{ position: 16 }],
+          fieldGroup: [ { position: 16, label: 'Payer', qualifier: 'BasicGroup' } ] }
+  Payername;
+
+  @UI: {  lineItem:     [  {  position: 16, label: 'Capillary Blood Glucose' } ],
+       identification: [{ position: 16 }],
+       fieldGroup: [ { position: 16, label: 'Capillary Blood Glucose' , qualifier: 'PhyExamVit'} ] }
+  capbldgluco;
+
+  @UI: {  lineItem:     [  {  position: 17, label: 'Pulse' } ],
+          identification: [{ position: 17 }],
+          fieldGroup: [ { position: 17, label: 'Pulse', qualifier: 'PhyExamVit' } ] }
+  pulse;
+
+  @UI: {  lineItem:     [  {  position: 18, label: 'Hight' } ],
+          identification: [{ position: 18 }],
+          fieldGroup: [ { position: 18, label: 'Hight', qualifier: 'PhyExamVit' } ] }
+  height;
+
+  @UI: {  lineItem:     [  {  position: 19, label: 'Body Surfce Area' } ],
+          identification: [{ position: 19 }],
+          fieldGroup: [ { position: 19, label: 'Body Surface Area', qualifier: 'PhyExamVit' } ] }
+  bodysur;
+
+  @UI: {  lineItem:     [  {  position: 20, label: 'Temperature' } ],
+          identification: [{ position: 20 }],
+          fieldGroup: [ { position: 20, label: 'Temperture', qualifier: 'PhyExamVit' } ] }
+  bodytemp;
+
+  @UI: {  lineItem:     [  {  position: 21, label: 'BMI' } ],
+          identification: [{ position: 21 }],
+          fieldGroup: [ { position: 21, label: 'BMI' , qualifier: 'PhyExamVit'} ] }
+  bmi;
+
+  @UI: {  lineItem:     [  {  position: 22, label: 'Weight' } ],
+          identification: [{ position: 22 }],
+          fieldGroup: [ { position: 22, label: 'Weight', qualifier: 'PhyExamVit' } ] }
+  weight;
+
+  @UI: {  lineItem:     [  {  position: 23, label: 'spO2' } ],
+          identification: [{ position: 23 }],
+          fieldGroup: [ { position: 23, label: 'spO2', qualifier: 'PhyExamVit' } ] }
+  spo2;
+
+  @UI: {  lineItem:     [  {  position: 24, label: 'Pulse' } ],
+          identification: [{ position: 24 }],
+          fieldGroup: [ { position: 24, label: 'Pulse', qualifier: 'PhyExamVit' } ] }
+  resprate;
+
+  @UI: {  lineItem:     [  {  position: 25, label: 'Respiratory Rate' } ],
+          identification: [{ position: 25 }],
+          fieldGroup: [ { position: 25, label: 'Respiratory Rate', qualifier: 'PhyExamVit' } ] }
+  bodypres;
+
+  @UI: {  lineItem:     [  {  position: 26, label: 'Head Curcumference' } ],
+          identification: [{ position: 26 }],
+          fieldGroup: [ { position: 26, label: 'Head Curcumference', qualifier: 'PhyExamVit' } ] }
+  headcircum;
+
+  @UI: {  lineItem:     [  {  position: 27, label: 'Chief complaint' } ],
+          identification: [{ position: 27 }],
+           fieldGroup: [ { position: 27, label: 'Chief complaint' , qualifier: 'Historydef'} ] }
+  @UI.multiLineText: true
+  chiefcomp;
+
+  @UI: {  lineItem:     [  {  position: 28, label: 'History of Present Illness' } ],
+         identification: [{ position: 28 }],
+           fieldGroup: [ { position: 28, label: 'History of Present Illness', qualifier: 'Historydef' } ]}
+  @UI.multiLineText: true
+  histprestillness;
+  
+  @UI: { identification: [{ position: 79 }],
+       fieldGroup: [ { position: 79, label: 'Allergy Profile' , qualifier: 'Historydef'} ]}
+  @UI.multiLineText: true
+  allergy;
+
+  @UI: {  lineItem:     [  {  position: 29, label: 'Pain Screening' } ],
+         identification: [{ position: 29 }],
+        fieldGroup: [ { position: 29, label: 'Pain Screening', qualifier: 'PAINdef' } ]}
+  Painscreening;
+
+  @UI: {  lineItem:     [  {  position: 30, label: 'Pain Score' } ],
+  identification: [{ position: 30 }],
+        fieldGroup: [ { position: 30, label: 'Pain Score', qualifier: 'PAINdef' } ]}
+  Painscore;
+
+  @UI: {  lineItem:     [  {  position: 31, label: 'Pain Management' } ],
+  identification: [{ position: 31 }],
+        fieldGroup: [ { position: 31, label: 'Pain Management', qualifier: 'PAINdef' } ]}
+  Painmanage;
+
+  @UI: {  lineItem:     [  {  position: 32, label: 'Past Medical / Dental History' } ],
+        identification: [{ position: 32 }],
+        fieldGroup: [ { position: 32, label: 'Past Medical / Dental History' , qualifier: 'PastMedDef'} ] }
+  @UI.multiLineText: true
+  medhist;
+
+  @UI: {  lineItem:     [  {  position: 33, label: 'Family History' } ],
+        identification: [{ position: 33 }],
+        fieldGroup: [ { position: 33, label: 'Family History', qualifier: 'PastMedDef' } ] }
+  @UI.multiLineText: true
+  famhist;
+
+  @UI: {  lineItem:     [  {  position: 34, label: 'Social History' } ],
+        identification: [{ position: 34 }],
+        fieldGroup: [ { position: 34, label: 'Social History', qualifier: 'PastMedDef' } ]}
+  @UI.multiLineText: true
+  sochist;
+
+  @UI: {  lineItem:     [  {  position: 35, label: 'CURRENT MEDICATIONS' } ],
+         identification: [{ position: 35 }],
+        fieldGroup: [ { position: 35, label: 'CURRENT MEDICATIONS', qualifier: 'CurrMedDef' } ]}
+  @UI.multiLineText: true
+  currmed;
+
+  @UI: {  lineItem:     [  {  position: 36, label: 'E1' } ],
+        identification: [{ position: 36 }],
+        fieldGroup: [ { position: 36, label: 'E1' , qualifier: 'PrimaryT'} ]}
+  El;
+  @UI: {  lineItem:     [  {  position: 37, label: 'D1' } ],
+        identification: [{ position: 37 }],
+         fieldGroup: [ { position: 37, label: 'D1' , qualifier: 'PrimaryT'} ]}
+  Dl;
+  @UI: {  lineItem:     [  {  position: 38, label: 'C1' } ],
+        identification: [{ position: 38 }],
+        fieldGroup: [ { position: 38, label: 'C1' , qualifier: 'PrimaryT'} ]}
+  Cl;
+  @UI: {  lineItem:     [  {  position: 39, label: 'B1' } ],
+        identification: [{ position: 39 }],
+        fieldGroup: [ { position: 39, label: 'B1', qualifier: 'PrimaryT' } ]}
+  Bl;
+  @UI: {  lineItem:     [  {  position: 40, label: 'A1' } ],
+        identification: [{ position: 40 }],
+        fieldGroup: [ { position: 40, label: 'A1' , qualifier: 'PrimaryT'} ]}
+  Al;
+  @UI: {  lineItem:     [  {  position: 41, label: 'A2' } ],
+       identification: [{ position: 41 }],
+        fieldGroup: [ { position: 41, label: 'A2', qualifier: 'PrimaryT' } ]}
+  Ar;
+  @UI: {  lineItem:     [  {  position: 42, label: 'B2' } ],
+        identification: [{ position: 42 }],
+        fieldGroup: [ { position: 42, label: 'B2' , qualifier: 'PrimaryT'} ]}
+  Br;
+  @UI: {  lineItem:     [  {  position: 43, label: 'C2' } ],
+         identification: [{ position: 43 }],
+        fieldGroup: [ { position: 43, label: 'C2' , qualifier: 'PrimaryT' } ]}
+  Cr;
+  @UI: {  lineItem:     [  {  position: 44, label: 'D2' } ],
+        identification: [{ position: 44 }],
+        fieldGroup: [ { position: 44, label: 'D2' , qualifier: 'PrimaryT'} ]}
+  Dr;
+  @UI: {  lineItem:     [  {  position: 45, label: 'E2' } ],
+       identification: [{ position: 45 }],
+        fieldGroup: [ { position: 45, label: 'E2' , qualifier: 'PrimaryT'} ]}
+  Er;
+
+  @UI: {  lineItem:     [  {  position: 46, label: '8' } ],
+        identification: [{ position: 46 }],
+        fieldGroup: [ { position: 46, label: '8' , qualifier: 'PermanentT'} ]}
+  L8;
+  @UI: {  lineItem:     [  {  position: 47, label: '7' } ],
+        identification: [{ position: 47 }],
+        fieldGroup: [ { position: 47, label: '7' , qualifier: 'PermanentT'} ]}
+  L7;
+  @UI: {  lineItem:     [  {  position: 48, label: '6' } ],
+        identification: [{ position: 48 }],
+        fieldGroup: [ { position: 48, label: '6' , qualifier: 'PermanentT'} ]}
+  L6;
+  @UI: {  lineItem:     [  {  position: 49, label: '5' } ],
+        identification: [{ position: 49 }],
+        fieldGroup: [ { position: 49, label: '5' , qualifier: 'PermanentT'} ]}
+  L5;
+  @UI: {  lineItem:     [  {  position: 50, label: '4' } ],
+        identification: [{ position: 50 }],
+        fieldGroup: [ { position: 50, label: '4' , qualifier: 'PermanentT'} ]}
+  L4;
+  @UI: {  lineItem:     [  {  position: 51, label: '3' } ],
+        identification: [{ position: 51 }],
+        fieldGroup: [ { position: 51, label: '3' , qualifier: 'PermanentT'} ]}
+  L3;
+  @UI: {  lineItem:     [  {  position: 52, label: '2' } ],
+        identification: [{ position: 52 }],
+        fieldGroup: [ { position: 52, label: '2' , qualifier: 'PermanentT'} ]}
+  L2;
+  @UI: {  lineItem:     [  {  position: 53, label: '1' } ],
+       identification: [{ position: 53 }],
+        fieldGroup: [ { position: 53, label: '1' , qualifier: 'PermanentT'} ]}
+  L1;
+  @UI: {  lineItem:     [  {  position: 54, label: '8' } ],
+        identification: [{ position: 54 }],
+        fieldGroup: [ { position: 54, label: '8' , qualifier: 'PermanentT'} ]}
+  R8;
+  @UI: {  lineItem:     [  {  position: 55, label: '7' } ],
+       identification: [{ position: 55 }],
+        fieldGroup: [ { position: 55, label: '7' , qualifier: 'PermanentT'} ]}
+  R7;
+  @UI: {  lineItem:     [  {  position: 56, label: '6' } ],
+        identification: [{ position: 56 }],
+        fieldGroup: [ { position: 56, label: '6' , qualifier: 'PermanentT'} ]}
+  R6;
+  @UI: {  lineItem:     [  {  position: 57, label: '5' } ],
+        identification: [{ position: 57 }],
+        fieldGroup: [ { position: 57, label: '5' , qualifier: 'PermanentT'} ]}
+  R5;
+  @UI: {  lineItem:     [  {  position: 58, label: '4' } ],
+         identification: [{ position: 58 }],
+        fieldGroup: [ { position: 58, label: '4' , qualifier: 'PermanentT'} ]}
+  R4;
+  @UI: {  lineItem:     [  {  position: 59, label: '3' } ],
+        identification: [{ position: 59 }],
+        fieldGroup: [ { position: 59, label: '3' , qualifier: 'PermanentT'} ]}
+  R3;
+  @UI: {  lineItem:     [  {  position: 60, label: '2' } ],
+        identification: [{ position: 60 }],
+        fieldGroup: [ { position: 60, label: '2' , qualifier: 'PermanentT'} ]}
+  R2;
+  @UI: {  lineItem:     [  {  position: 61, label: '1' } ],
+        identification: [{ position: 61 }],
+        fieldGroup: [ { position: 61, label: '1' , qualifier: 'PermanentT'} ]}
+  R1;
+
+
+  @UI: {  lineItem:     [  {  position: 62, label: '16' } ],
+       identification: [{ position: 62 }],
+        fieldGroup: [ { position: 62, label: '16' , qualifier: 'PeriodontalIndx'} ]}
+  C16;
+  @UI: {  lineItem:     [  {  position: 63, label: '11' } ],
+        identification: [{ position: 63 }],
+        fieldGroup: [ { position: 63, label: '11' , qualifier: 'PeriodontalIndx'} ]}
+  C11;
+  @UI: {  lineItem:     [  {  position: 64, label: '26' } ],
+        identification: [{ position: 64 }],
+        fieldGroup: [ { position: 64, label: '26' , qualifier: 'PeriodontalIndx'} ]}
+  C26;
+  @UI: {  lineItem:     [  {  position: 65, label: '46' } ],
+        identification: [{ position: 65 }],
+        fieldGroup: [ { position: 65, label: '46' , qualifier: 'PeriodontalIndx'} ]}
+  C46;
+  @UI: {  lineItem:     [  {  position: 66, label: '31' } ],
+        identification: [{ position: 66 }],
+        fieldGroup: [ { position: 66, label: '31' , qualifier: 'PeriodontalIndx'} ]}
+  C31;
+  @UI: {  lineItem:     [  {  position: 67, label: '36' } ],
+        identification: [{ position: 67 }],
+        fieldGroup: [ { position: 67, label: '36' , qualifier: 'PeriodontalIndx'} ]}
+  C36;
+
+  @UI: {  lineItem:     [  {  position: 69, label: 'Others' } ],
+    identification: [{ position: 69 }],
+    fieldGroup: [ { position: 69, label: 'Others' , qualifier: 'Others'} ]}
+  @UI.multiLineText: true
+  others;
+
+
+  @UI: {  lineItem:     [  {  position: 68, label: 'Oral hygiene status' } ],
+        identification: [{ position: 68 }],
+        fieldGroup: [ { position: 68, label: 'Oral hygiene status' , qualifier: 'Others'} ]}
+  OralHygSts;
+  //        @UI: {  lineItem:     [  {  position: 69, label: 'Soft Tissue Examination' } ],
+  //               identification: [{ position: 69 }],
+  //              fieldGroup: [ { position: 69, label: 'Soft Tissue Examination' , qualifier: 'Oral'} ]}
+  //        @UI.multiLineText: true
+  //    StExamin;
+  //        @UI: {  lineItem:     [  {  position: 70, label: 'TMJ Examination' } ],
+  //              identification: [{ position: 70 }],
+  //              fieldGroup: [ { position: 70, label: 'TMJ Examination' , qualifier: 'Oral'} ]}
+  //        @UI.multiLineText: true
+  //    TmjExamin;
+  //        @UI: {  lineItem:     [  {  position: 71, label: 'Extra Oral Examination' } ],
+  //               identification: [{ position: 71 }],
+  //              fieldGroup: [ { position: 71, label: 'Extra Oral Examination' , qualifier: 'Oral' } ]}
+  //        @UI.multiLineText: true
+  //    EoExamin;
+
+  @UI: {  lineItem:     [  {  position: 72, label: 'PROVISIONAL DIAGNOSIS/ FINAL DIAGNOSIS' } ],
+        identification: [{ position: 72 }],
+        fieldGroup: [ { position: 72, label: 'PROVISIONAL DIAGNOSIS/ FINAL DIAGNOSIS' , qualifier: 'ProDiaDef'} ]}
+  @UI.multiLineText: true
+  FDiagnosis;
+  @UI: {  lineItem:     [  {  position: 73, label: 'Investigations Planned and Findings' } ],
+        identification: [{ position: 73 }],
+        fieldGroup: [ { position: 73, label: 'Investigations Planned and Findings' , qualifier: 'TreatPlanDef'} ]}
+  @UI.multiLineText: true
+  Investigation;
+
+
+  @UI: {  lineItem:     [  {  position: 74, label: 'Main Lines of Treatment' } ],
+        identification: [{ position: 74 }],
+        fieldGroup: [ { position: 74, label: 'Main Lines of Treatment' , qualifier: 'TreatPlanDef'} ]}
+  @UI.multiLineText: true
+  Treatment;
+  @UI: {  lineItem:     [  {  position: 75, label: 'Hospitalization Required' } ],
+        identification: [{ position: 75 }],
+        fieldGroup: [ { position: 75, label: 'Hospitalization Required' , qualifier: 'TreatPlanDef'} ]}
+  Hospitalization;
+  @UI: {  lineItem:     [  {  position: 76, label: 'Estimated Length Of Stay' } ],
+       identification: [{ position: 76 }],
+        fieldGroup: [ { position: 76, label: 'Estimated Length Of Stay' , qualifier: 'TreatPlanDef'} ]}
+  @UI.multiLineText: true
+  Stay;
+
+  @UI: {  lineItem:     [  {  position: 77, label: 'Remarks' } ],
+       identification: [{ position: 77 }],
+       fieldGroup: [ { position: 77, label: 'Remarks' , qualifier: 'TreatPlanDef'} ]}
+  @UI.multiLineText: true
+  remarks;
+     @UI: {  lineItem:     [  {  position: 78, label: 'follow-up-date' } ],
+        identification: [{ position: 78 }],
+        fieldGroup: [ { position: 78, label: 'follow-up-date' , qualifier: 'TreatPlanDef'} ]}
+  @UI.multiLineText: true
+  fdate;
+
+  @UI: {  lineItem:     [  {  position: 80, label: 'Created By' } ],
+       identification: [{ position: 80 }],
+       fieldGroup: [ { position: 80, label: 'Created By' , qualifier: 'LOGINFO'} ]}
+  Zcreatedby;
+  @UI: {  lineItem:     [  {  position: 81, label: 'Created Date' } ],
+       identification: [{ position: 81 }],
+        fieldGroup: [ { position: 81, label: 'Created Date' , qualifier: 'LOGINFO'} ]}
+  Zcreatedat;
+  @UI: {  lineItem:     [  {  position: 82, label: 'Changed By' } ],
+       identification: [{ position: 82 }],
+        fieldGroup: [ { position: 82, label: 'Changed By' , qualifier: 'LOGINFO'} ]}
+
+  Zchngdby;
+  @UI: {  lineItem:     [  {  position: 83, label: 'Local Last changed' } ],
+        identification: [{ position: 83 }],
+        fieldGroup: [ { position: 83, label: 'Local Last changed' , qualifier: 'LOGINFO'} ]}
+  Zlcllastchanged;
+  @UI: {  lineItem:     [  {  position: 84, label: 'Last changed ' } ],
+       identification: [{ position: 84 }],
+        fieldGroup: [ { position: 84, label: 'Last changed' , qualifier: 'LOGINFO'} ]}
+  Zlastchanged;
+}

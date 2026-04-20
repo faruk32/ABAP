@@ -1,0 +1,26 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Payer Division Type Table', 
+    typeNamePlural: 'Payer Division Type Tables' 
+      }
+}
+annotate entity ZC_PAYERDIV
+    with 
+{
+@UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'ZC_PAYERDIV', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Payer Division Type Table', 
+    position: 1 
+  } ]
+    Division;
+    
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Ophthalmology",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Ophthalmology"
+  },
+  "ui5AppDetails": {
+    "appId": "opdpresophthal.opdpresophthal"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_F4111538330607B483DFA1C7622B407B0914B337_TM",
+    "semanticObject": "ypres_ophthal",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_F4111538330607B483DFA1C7622B407B0914B337_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Ophthalmology"
+      }
+    }
+  ]
+}

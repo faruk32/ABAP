@@ -1,0 +1,61 @@
+managed implementation in class zbp_hims_i_zopd_nursing_statio unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZOPD_NURSING_STATION //alias <alias_name>
+persistent table zopd_nurse_presc with additional save
+draft table zopd_nurse_predt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+//etag master <field_name>
+{
+  create;
+  update(features : instance);
+  delete(features : instance);
+  field ( readonly ) Patientname, Gender, Patientid, Opddate, Doctorname, Zchngdby, Zcreatedat, Zcreatedby, Zlastchanged, Zlcllastchanged;
+  field ( readonly : update ) Opdbill;
+  mapping for zopd_nurse_presc
+    {
+      Opdbill         = opdbill;
+      Patientname     = patientname;
+      Gender          = gender;
+      Patientid       = patientid;
+      Opddate         = opddate;
+      Doctorname      = doctorname;
+      doctorid        = doctorid;
+      Bodytemp        = bodytemp;
+      Bodypres        = bodypres;
+      Resprate        = resprate;
+      Height          = height;
+      Weight          = weight;
+      Spo2            = spo2;
+      Pulse           = pulse;
+      Capbldgluco     = capbldgluco;
+      Bmi             = bmi;
+      Headcircum      = headcircum;
+      Bodysur         = bodysur;
+      Painscore       = painscore;
+      Emrnote         = emrnote;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  draft action Resume;
+  draft action Activate optimized;
+  draft action(features : instance) Edit;
+  draft action Discard;
+  draft determine action Prepare
+  {
+    //  determination sys_fields ;
+  }
+  determination CalculateBMI on modify { field Height, Weight; }
+  determination opdbilldata on modify { create; }
+  side effects
+  {
+    field Height affects field Bmi;
+    field Weight affects field Bmi;
+  }
+}

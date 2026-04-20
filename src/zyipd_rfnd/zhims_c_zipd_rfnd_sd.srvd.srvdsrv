@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition: IPD Refund'
+define service ZHIMS_C_ZIPD_RFND_SD {
+  expose ZHIMS_C_ZIPD_RFND;
+}

@@ -1,0 +1,842 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'OPD Orthopadic Department',
+    typeNamePlural: 'OPD Orthopadic Department',
+    description:{
+        label: 'OPD Orthopadic Department',
+        type: #STANDARD
+    }
+ }
+annotate view ZHIMS_C_PRESC_ORTHO with
+{
+  @UI.facet: [{
+     id: 'patient_Id',
+     purpose: #STANDARD,
+     type:#COLLECTION,
+
+     label: 'Patient Information',
+     position: 10
+     },
+     {
+     id: 'BasicData',
+     purpose: #STANDARD,
+     parentId: 'patient_Id',
+     position: 10,
+     targetQualifier: 'BasicGroup',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Basic Data'
+     }
+     ,
+     {
+     id: 'History',
+     purpose: #STANDARD,
+     type:#COLLECTION,
+     label: 'HISTORY',
+     position: 20
+     },
+     {
+     id: 'HistoryInj',
+     purpose: #STANDARD,
+     parentId: 'History',
+     position: 10,
+     targetQualifier: 'HistoryInj',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'History of Injury'
+     },
+     {
+     id: 'Historydef',
+     purpose: #STANDARD,
+     parentId: 'History',
+     position: 20,
+     targetQualifier: 'Historydef',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'History'
+     },
+     {
+    id: 'PAIN',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'PAIN SCREENING',
+    position: 30
+    },
+    {
+    id: 'PAINdef',
+    purpose: #STANDARD,
+    parentId: 'PAIN',
+    position: 30,
+    targetQualifier: 'PAINdef',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'PAIN SCREENING'
+    },
+    {
+    id: 'PastMed',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'PAST MEDICAL , FAMILY AND SOCIAL HISTORY',
+    position: 40
+    },
+    {
+    id: 'PastMedDef',
+    purpose: #STANDARD,
+    parentId: 'PastMed',
+    position: 40,
+    targetQualifier: 'PastMedDef',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'PAST MEDICAL , FAMILY AND SOCIAL HISTORY'
+    },
+    {
+    id: 'CurrMed',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'CURRENT MEDICATION',
+    position: 50
+    },
+    {
+    id: 'CurrMedDef',
+    purpose: #STANDARD,
+    parentId: 'CurrMed',
+    position: 50,
+    targetQualifier: 'CurrMedDef',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'CURRENT MEDICATIONS'
+    },
+    {
+    id: 'PhyExam',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'PHYSICAL EXAMINATION',
+    position: 60
+    },
+    {
+    id: 'PhyExamVit',
+    purpose: #STANDARD,
+    parentId: 'PhyExam',
+    position: 10,
+    targetQualifier: 'PhyExamVit',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'VITAL SIGNS'
+    },
+    {
+    id: 'PhyExamSkin',
+    purpose: #STANDARD,
+    parentId: 'PhyExam',
+    position: 20,
+    targetQualifier: 'PhyExamSkin',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'SKIN'
+    },
+    {
+    id: 'PhyExamNeruo',
+    purpose: #STANDARD,
+    parentId: 'PhyExam',
+    position: 30,
+    targetQualifier: 'PhyExamNeruo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'NEUROLOGY/PSYCHIATRIC'
+    },
+    {
+    id: 'PhyExamLymp',
+    purpose: #STANDARD,
+    parentId: 'PhyExam',
+    position: 40,
+    targetQualifier: 'PhyExamLymp',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'LYMPHATIC'
+    },
+    {
+    id: 'PhyExamMusc',
+    purpose: #STANDARD,
+    parentId: 'PhyExam',
+    position: 50,
+    targetQualifier: 'PhyExamMusc',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'MUSCULOSKELETAL'
+    },
+    {
+    id: 'BodyArea',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'BODY AREAS',
+    position: 70
+    },
+    {
+    id: 'HeadNeck',
+    purpose: #STANDARD,
+    parentId: 'BodyArea',
+    position: 10,
+    targetQualifier: 'HeadNeck',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'HEAD & NECK'
+    },
+    {
+    id: 'PhySPR',
+    purpose: #STANDARD,
+    parentId: 'BodyArea',
+    position: 20,
+    targetQualifier: 'PhySPR',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'SPINR, RIBS & PELVIS'
+    },
+    {
+    id: 'PhyRUE',
+    purpose: #STANDARD,
+    parentId: 'BodyArea',
+    position: 30,
+    targetQualifier: 'PhyRUE',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'RUE'
+    },
+    {
+    id: 'PhyLUE',
+    purpose: #STANDARD,
+    parentId: 'BodyArea',
+    position: 40,
+    targetQualifier: 'PhyLUE',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'LUE'
+    },
+    {
+    id: 'PhyRLE',
+    purpose: #STANDARD,
+    parentId: 'BodyArea',
+    position: 50,
+    targetQualifier: 'PhyRLE',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'RUE'
+    },
+    {
+    id: 'PhyLLE',
+    purpose: #STANDARD,
+    parentId: 'BodyArea',
+    position: 60,
+    targetQualifier: 'PhyLLE',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'LUE'
+    },
+    {
+    id: 'PhyAbn',
+    purpose: #STANDARD,
+    parentId: 'BodyArea',
+    position: 70,
+    targetQualifier: 'PhyAbn',
+    type: #FIELDGROUP_REFERENCE,
+    label: '.'
+    },
+    {
+    id: 'ProDia',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'PROVISIONAL/FINAL DIAGNOSIS',
+    position:80
+    },
+    {
+    id: 'ProDiaDef',
+    purpose: #STANDARD,
+    parentId: 'ProDia',
+    position: 80,
+    targetQualifier: 'ProDiaDef',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'PROVISIONAL/FINAL DIAGNOSIS'
+    },
+                  {
+     id: 'MedInfo',
+     purpose: #STANDARD,
+     type: #LINEITEM_REFERENCE,
+     position: 85,
+     targetElement: '_med',
+     label: 'Medications'
+
+     },
+    {
+    id: 'TreatPlan',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'MANAGEMENT PLAN',
+    position: 90
+    },
+    {
+    id: 'TreatPlanDef',
+    purpose: #STANDARD,
+    parentId: 'TreatPlan',
+    position: 90,
+    targetQualifier: 'TreatPlanDef',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'MANAGEMENT PLAN'
+    },
+      {
+    id: 'idFollow',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: '.',
+    position: 95
+    },
+    {
+      id: 'idchFollow',
+      purpose: #STANDARD,
+      parentId: 'idFollow',
+      position: 95,
+      targetQualifier: 'Follow',
+      type: #FIELDGROUP_REFERENCE,
+      label: '.'
+      },
+    {
+    id: 'LOG_INFO',          // Tab for Log Information
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    position: 100,
+    label: 'LOG Information'
+    },
+    {
+    id: 'LOGINFO',
+    purpose: #STANDARD,
+    parentId: 'LOG_INFO',
+    position: 100,
+    targetQualifier: 'LOG_INFO',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'LOG Information'
+    }
+
+     ]
+  @UI: { lineItem: [{ position: 10 , label: 'OPD Bill',importance: #HIGH},
+  { type: #FOR_ACTION, dataAction: 'Print', label: 'Generate Print',  emphasized: true }
+  ],
+  identification: [{ position: 10 },
+  { type: #FOR_ACTION, dataAction: 'Print', label: 'Generate Print', emphasized: true , position: 10, importance: #HIGH }
+
+  ],
+  selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 10, label: 'OPD Bill', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'OPD Bill'
+  OpdBill;
+
+
+  @EndUserText.label: 'previous data'
+  //    Zuuid;
+  prevdata;
+
+  @UI: { lineItem: [{ position: 20, label: 'Patient Name',importance: #HIGH }],
+     identification: [{ position: 20 }],
+     selectionField: [{ position: 20 }],
+     fieldGroup: [{ position: 20, label: 'Patient Name', qualifier: 'BasicGroup' }] }
+  Patientname;
+  @UI: { lineItem: [{ position: 25, label: 'Payer Name',importance: #HIGH }],
+   identification: [{ position: 25 }],
+   selectionField: [{ position: 25 }],
+   fieldGroup: [{ position: 25, label: 'Payer Name', qualifier: 'BasicGroup' }] }
+  Payername;
+  @UI: { lineItem: [{ position: 30, label: 'Gender',importance: #HIGH }],
+   identification: [{ position: 30 }],
+   fieldGroup: [{ position: 30, label: 'Gender', qualifier: 'BasicGroup' }] }
+  Gender;
+  @UI: { lineItem: [{ position: 35, label: 'Age',importance: #HIGH }],
+   identification: [{ position: 35 }],
+   fieldGroup: [{ position: 35, label: 'Age', qualifier: 'BasicGroup' }] }
+  Age;
+  @UI: { lineItem: [{ position: 40, label: 'Age Unit',importance: #HIGH }],
+   identification: [{ position: 40 }],
+   fieldGroup: [{ position: 40, label: 'Age Unit', qualifier: 'BasicGroup' }] }
+  AgeUnit;
+  @UI: { lineItem: [{ position: 45, label: 'Patient Id',importance: #HIGH }],
+   identification: [{ position: 45 }],
+   selectionField: [{ position: 45 }],
+   fieldGroup: [{ position: 45, label: 'Patient Id', qualifier: 'BasicGroup' }] }
+  Patientid;
+  @UI: { lineItem: [{ position: 50 , label: 'Prescription',importance: #HIGH}],
+      identification: [{ position: 50 }],
+      fieldGroup: [{ position: 50, label: 'Prescription', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Prescription'
+  Attachment;
+  @UI: { lineItem: [{ position: 55, label: 'OPD Date' ,importance: #HIGH}],
+  identification: [{ position: 55 }],
+  selectionField: [{ position: 55 }],
+  fieldGroup: [{ position: 55, label: 'OPD Date', qualifier: 'BasicGroup' }] }
+  Opddate;
+  @UI: { lineItem: [{ position: 60, label: 'Doctor Name',importance: #HIGH }],
+  identification: [{ position: 60 }],
+  selectionField: [{ position: 60 }],
+  fieldGroup: [{ position: 60, label: 'Doctor Name', qualifier: 'BasicGroup' }] }
+  Doctorname;
+
+
+  //  Doctorid;
+
+  @UI: { lineItem: [{ position: 65, label: 'History of Injury' }],
+    identification: [{ position: 65 }],
+    fieldGroup: [{ position: 65, label: 'History of Injury', qualifier: 'HistoryInj' }] }
+  @EndUserText.label: 'History of Injury'
+  InjHist;
+
+  @UI: { lineItem: [{ position: 70, label: 'Mode of Injury' }],
+   identification: [{ position: 70 }],
+   fieldGroup: [{ position: 70, label: 'Mode of Injury', qualifier: 'HistoryInj' }] }
+  @EndUserText.label: 'Mode of Injury'
+  @UI.multiLineText: true
+  InjHistTxt;
+
+  @UI: { lineItem: [{ position: 75, label: 'Chief Complaint' }],
+    identification: [{ position: 75 }],
+    fieldGroup: [{ position: 75, label: 'Chief Complaint', qualifier: 'Historydef' }] }
+  @EndUserText.label: 'Chief Complaint'
+  @UI.multiLineText: true
+  ChiefComp;
+  @UI: { lineItem: [{ position: 80, label: 'History of Present Complaint' }],
+  identification: [{ position: 80 }],
+  //  selectionField: [{ position: 40 }],
+  fieldGroup: [{ position: 80, label: 'History of Present Complaint', qualifier: 'Historydef' }] }
+  @EndUserText.label: 'History of Present Complaint'
+  @UI.multiLineText: true
+  HistPrstIll;
+  @UI: { lineItem: [{ position: 81, label: 'Allergy' }],
+  identification: [{ position: 81 }],
+  //  selectionField: [{ position: 40 }],
+  fieldGroup: [{ position: 81, label: 'Allergy', qualifier: 'Historydef' }] }
+  @EndUserText.label: 'Allergy'
+  @UI.multiLineText: true
+  allergy;
+  @UI: { lineItem: [{ position: 85, label: 'Pain Screening' }],
+     identification: [{ position: 85 }],
+     //  selectionField: [{ position: 40 }],
+     fieldGroup: [{ position: 85, label: 'Pain Screening', qualifier: 'PAINdef' }] }
+  @EndUserText.label: 'Pain Screening'
+  PainScrn;
+
+  @UI: { lineItem: [{ position: 90, label: 'Pain Score' }],
+   identification: [{ position: 90 }],
+   //  selectionField: [{ position: 40 }],
+   fieldGroup: [{ position: 90, label: 'Pain Score', qualifier: 'PAINdef' }] }
+  @EndUserText.label: 'Pain Score'
+  PainScore;
+
+  @UI: { lineItem: [{ position: 95, label: 'Pain Management' }],
+  identification: [{ position: 95 }],
+  //  selectionField: [{ position: 40 }],
+  fieldGroup: [{ position: 95, label: 'Pain Management', qualifier: 'PAINdef' }] }
+  @EndUserText.label: 'Pain Management'
+  PainManage;
+
+  @UI: { lineItem: [{ position: 100, label: 'Past Medical History' }],
+  identification: [{ position: 100 }],
+  fieldGroup: [{ position: 100, label: 'Past Medical History', qualifier: 'PastMedDef' }] }
+  @EndUserText.label: 'Past Medical History'
+  @UI.multiLineText: true
+  PastMedHist;
+
+  @UI: { lineItem: [{ position: 105, label: 'Family History' }],
+   identification: [{ position: 105 }],
+   fieldGroup: [{ position: 105, label: 'Family History', qualifier: 'PastMedDef' }] }
+  @EndUserText.label: 'Family History'
+  @UI.multiLineText: true
+  FamilyHist;
+
+  @UI: { lineItem: [{ position: 110, label: 'Social History' }],
+  identification: [{ position: 110 }],
+  fieldGroup: [{ position: 110, label: 'Social History', qualifier: 'PastMedDef' }] }
+  @EndUserText.label: 'Social History'
+  @UI.multiLineText: true
+  SocialHist;
+
+  @UI: { lineItem: [{ position: 115, label: 'Current Medication' }],
+  identification: [{ position: 115 }],
+  fieldGroup: [{ position: 115, label: 'Current Medication', qualifier: 'CurrMedDef' }] }
+  @EndUserText.label: 'Current Medication'
+  @UI.multiLineText: true
+  CurrMedi;
+
+  @UI: { lineItem: [{ position: 120, label: 'BP' }],
+   identification: [{ position: 120 }],
+   fieldGroup: [{ position: 120, label: 'BP', qualifier: 'PhyExamVit' }] }
+  @EndUserText.label: 'BP'
+  PhyBp;
+
+  @UI: { lineItem: [{ position: 125, label: 'Temperature' }],
+   identification: [{ position: 125 }],
+   fieldGroup: [{ position: 125, label: 'Temperature', qualifier: 'PhyExamVit' }] }
+  @EndUserText.label: 'Temperature'
+  PhyTemp;
+
+  @UI: { lineItem: [{ position: 130, label: 'Respiratory rate' }],
+   identification: [{ position: 130 }],
+   fieldGroup: [{ position: 130, label: 'Respiratory rate', qualifier: 'PhyExamVit' }] }
+  @EndUserText.label: 'Respiratory rate'
+  PhyResp;
+
+  @UI: { lineItem: [{ position: 135, label: 'Pulse-rate' }],
+   identification: [{ position: 135 }],
+   fieldGroup: [{ position: 135, label: 'Pulse-rate', qualifier: 'PhyExamVit' }] }
+  @EndUserText.label: 'Pulse-rate'
+  PhyPulse;
+
+  @UI: { lineItem: [{ position: 140, label: 'Height' }],
+   identification: [{ position: 140 }],
+   fieldGroup: [{ position: 140, label: 'Height', qualifier: 'PhyExamVit' }] }
+  @EndUserText.label: 'Height'
+  PhyHeight;
+
+  @UI: { lineItem: [{ position: 145, label: 'Weight' }],
+   identification: [{ position: 145 }],
+   fieldGroup: [{ position: 145, label: 'Weight', qualifier: 'PhyExamVit' }] }
+  @EndUserText.label: 'Weight'
+  PhyWeight;
+
+  // Start changed by Ishani Jana
+
+  @UI: { lineItem: [{ position: 146 }],
+         identification: [{ position: 146 }],
+         fieldGroup: [{ position: 146, qualifier: 'PhyExamVit' }] }
+  PhySpO2;
+
+  @UI: { lineItem: [{ position: 147 }],
+         identification: [{ position: 147 }],
+         fieldGroup: [{ position: 147, qualifier: 'PhyExamVit' }] }
+  @EndUserText.label: 'Capilary Blood Glucose'
+  PhyCapbldgluco;
+
+  @UI: { lineItem: [{ position: 148 }],
+         identification: [{ position: 148 }],
+         fieldGroup: [{ position: 148, qualifier: 'PhyExamVit' }] }
+  PhyBmi;
+
+  @UI: { lineItem: [{ position: 149 }],
+         identification: [{ position: 149 }],
+         fieldGroup: [{ position: 149, qualifier: 'PhyExamVit' }] }
+  PhyHeadcircum;
+
+  @UI: { lineItem: [{ position: 150 }],
+         identification: [{ position: 150 }],
+         fieldGroup: [{ position: 150, qualifier: 'PhyExamVit' }] }
+  PhyBodysur;
+
+  @UI: { lineItem: [{ position: 151 }],
+         identification: [{ position: 151 }],
+         fieldGroup: [{ position: 151, qualifier: 'PhyExamVit' }] }
+  PhyPainscore;
+
+  // End changed by Ishani Jana
+
+  @UI: { lineItem: [{ position: 152, label: 'Nurshing Station Note' }],
+  identification: [{ position: 152 }],
+  fieldGroup: [{ position: 152, label: 'Nurshing Station Note', qualifier: 'PhyExamVit' }] }
+  @EndUserText.label: 'Nurshing Station Note'
+  PhyNote;
+
+  @UI: { lineItem: [{ position: 153, label: 'Nutrition' }],
+     identification: [{ position: 153 }],
+     fieldGroup: [{ position: 153, label: 'Nutrition', qualifier: 'PhyExamVit' }] }
+  @EndUserText.label: 'Nutrition'
+  Nutrition;
+
+  @UI: { lineItem: [{ position: 154, label: 'Prognosis' }],
+     identification: [{ position: 154 }],
+     fieldGroup: [{ position: 154, label: 'Prognosis', qualifier: 'PhyExamVit' }] }
+  @EndUserText.label: 'Prognosis'
+  Prognosis;
+
+  @UI: { lineItem: [{ position: 155, label: 'GENERAL APPEARANCE' }],
+     identification: [{ position: 155 }],
+     fieldGroup: [{ position: 155, label: 'GENERAL APPEARANCE', qualifier: 'PhyExamVit' }] }
+  @EndUserText.label: 'GENERAL APPEARANCE'
+  @UI.multiLineText: true
+  GenApper;
+
+  @UI: { lineItem: [{ position: 156, label: 'Inspection and palpatition and skin' }],
+   identification: [{ position: 156 }],
+   fieldGroup: [{ position: 156, label: 'Inspection and palpatition and skin', qualifier: 'PhyExamSkin' }] }
+  @EndUserText.label: 'Inspection and palpatition and skin'
+  SkinInsp;
+
+  @UI: { lineItem: [{ position: 160, label: 'Head & Neck' }],
+   identification: [{ position: 160 }],
+   fieldGroup: [{ position: 160, label: 'Head & Neck', qualifier: 'PhyExamSkin' }] }
+  @EndUserText.label: 'Head & Neck'
+  SkinHn;
+
+  @UI: { lineItem: [{ position: 165, label: 'Trunk' }],
+   identification: [{ position: 165 }],
+   fieldGroup: [{ position: 165, label: 'Trunk', qualifier: 'PhyExamSkin' }] }
+  @EndUserText.label: 'Trunk'
+  SkinTrunk;
+
+  @UI: { lineItem: [{ position: 170, label: 'RUE' }],
+   identification: [{ position: 170 }],
+   fieldGroup: [{ position: 170, label: 'RUE', qualifier: 'PhyExamSkin' }] }
+  @EndUserText.label: 'RUE'
+  SkinRue;
+
+  @UI: { lineItem: [{ position: 175, label: 'LUE' }],
+   identification: [{ position: 175 }],
+   fieldGroup: [{ position: 175, label: 'LUE', qualifier: 'PhyExamSkin' }] }
+  @EndUserText.label: 'LUE'
+  SkinLue;
+
+  @UI: { lineItem: [{ position: 180, label: 'RLE' }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 180, label: 'RLE', qualifier: 'PhyExamSkin' }] }
+  @EndUserText.label: 'RLE'
+  SkinRle;
+
+  @UI: { lineItem: [{ position: 185, label: 'LLE' }],
+   identification: [{ position: 185 }],
+   fieldGroup: [{ position: 185, label: 'LLE', qualifier: 'PhyExamSkin' }] }
+  @EndUserText.label: 'LLE'
+  SkinLle;
+
+  @UI: { lineItem: [{ position: 190, label: 'Abnormal Findings' }],
+    identification: [{ position: 190 }],
+    fieldGroup: [{ position: 190, label: 'Abnormal Findings', qualifier: 'PhyExamSkin' }] }
+  @EndUserText.label: 'Abnormal Findings'
+  @UI.multiLineText: true
+  SkinAbn;
+
+  @UI: { lineItem: [{ position: 195, label: 'Test Coordination' }],
+    identification: [{ position: 195 }],
+    fieldGroup: [{ position: 195, label: 'Test Coordination', qualifier: 'PhyExamNeruo' }] }
+  @EndUserText.label: 'Test Coordination'
+  NpTest;
+
+  @UI: { lineItem: [{ position: 200, label: 'Deep tendon reflex/Babinski' }],
+    identification: [{ position: 200 }],
+    fieldGroup: [{ position: 200, label: 'Deep tendon reflex/Babinski', qualifier: 'PhyExamNeruo' }] }
+  @EndUserText.label: 'Deep tendon reflex/Babinski'
+  NpTendon;
+
+  @UI: { lineItem: [{ position: 205, label: 'Sensation' }],
+    identification: [{ position: 205 }],
+    fieldGroup: [{ position: 205, label: 'Sensation', qualifier: 'PhyExamNeruo' }] }
+  @EndUserText.label: 'Sensation'
+  NpSensation;
+
+  @UI: { lineItem: [{ position: 210, label: 'Orientation(time,palace,person)' }],
+    identification: [{ position: 210 }],
+    fieldGroup: [{ position: 210, label: 'Orientation(time,palace,person)', qualifier: 'PhyExamNeruo' }] }
+  @EndUserText.label: 'Orientation(time,palace,person)'
+  NpOrientation;
+
+  @UI: { lineItem: [{ position: 215, label: 'Mood and affect' }],
+    identification: [{ position: 215 }],
+    fieldGroup: [{ position: 215, label: 'Mood and affect', qualifier: 'PhyExamNeruo' }] }
+  @EndUserText.label: 'Mood and affect'
+  NpMood;
+
+  @UI: { lineItem: [{ position: 220, label: 'Abnormal Findings' }],
+    identification: [{ position: 220 }],
+    fieldGroup: [{ position: 220, label: 'Abnormal Findings', qualifier: 'PhyExamNeruo' }] }
+  @EndUserText.label: 'Abnormal Findings'
+  @UI.multiLineText: true
+  NpAbn;
+
+  @UI: { lineItem: [{ position: 225, label: 'Palpation of lymph (Neck,axilla,groin)' }],
+    identification: [{ position: 225 }],
+    fieldGroup: [{ position: 225, label: 'Palpation of lymph (Neck,axilla,groin)', qualifier: 'PhyExamLymp' }] }
+  @EndUserText.label: 'Palpation of lymph (Neck,axilla,groin)'
+  LmPalp;
+
+  @UI: { lineItem: [{ position: 230, label: 'Abnormal Findings' }],
+    identification: [{ position: 230 }],
+    fieldGroup: [{ position: 230, label: 'Abnormal Findings', qualifier: 'PhyExamLymp' }] }
+  @EndUserText.label: 'Abnormal Findings'
+  @UI.multiLineText: true
+  LmAbn;
+
+  @UI: { lineItem: [{ position: 235, label: 'Gait and Station' }],
+    identification: [{ position: 235 }],
+    fieldGroup: [{ position: 235, label: 'Gait and Station', qualifier: 'PhyExamMusc' }] }
+  @EndUserText.label: 'Gait and Station'
+  GaitSta;
+
+  @UI: { lineItem: [{ position: 236, label: 'Abnormal Findings' }],
+    identification: [{ position: 236 }],
+    fieldGroup: [{ position: 236, label: 'Abnormal Findings', qualifier: 'PhyExamMusc' }] }
+  @EndUserText.label: 'Abnormal Findings'
+  @UI.multiLineText: true
+  GaitAbn;
+
+  @UI: { lineItem: [{ position: 240, label: 'Inspection & Palpation' }],
+    identification: [{ position: 240 }],
+    fieldGroup: [{ position: 240, label: 'Inspection & Palpation', qualifier: 'HeadNeck' }] }
+  @EndUserText.label: 'Inspection & Palpation'
+  HnInsp;
+
+  @UI: { lineItem: [{ position: 250, label: 'Range Of Movements' }],
+    identification: [{ position: 250 }],
+    fieldGroup: [{ position: 250, label: 'Range Of Movements', qualifier: 'HeadNeck' }] }
+  @EndUserText.label: 'Range Of Movements'
+  HnMove;
+
+  @UI: { lineItem: [{ position: 255, label: 'Test For Stability' }],
+    identification: [{ position: 255 }],
+    fieldGroup: [{ position: 255, label: 'Test For Stability', qualifier: 'HeadNeck' }] }
+  @EndUserText.label: 'Test For Stability'
+  HnStability;
+
+  @UI: { lineItem: [{ position: 260, label: 'Muscle Strength,Tone,Atrophy,Abnormal' }],
+    identification: [{ position: 260 }],
+    fieldGroup: [{ position: 260, label: 'Muscle Strength,Tone,Atrophy,Abnormal', qualifier: 'HeadNeck' }] }
+  @EndUserText.label: 'Muscle Strength,Tone,Atrophy,Abnormal'
+  HnMuscle;
+
+  @UI: { lineItem: [{ position: 265, label: 'Inspection & Palpation' }],
+   identification: [{ position: 265 }],
+   fieldGroup: [{ position: 265, label: 'Inspection & Palpation', qualifier: 'PhySPR' }] }
+  @EndUserText.label: 'Inspection & Palpation'
+  SrpInsp;
+
+  @UI: { lineItem: [{ position: 270, label: 'Range Of Movements' }],
+    identification: [{ position: 270 }],
+    fieldGroup: [{ position: 270, label: 'Range Of Movements', qualifier: 'PhySPR' }] }
+  @EndUserText.label: 'Range Of Movements'
+  SrpMove;
+
+  @UI: { lineItem: [{ position: 275, label: 'Test For Stability' }],
+    identification: [{ position: 275 }],
+    fieldGroup: [{ position: 275, label: 'Test For Stability', qualifier: 'PhySPR' }] }
+  @EndUserText.label: 'Test For Stability'
+  SrpStability;
+
+  @UI: { lineItem: [{ position: 280, label: 'Muscle Strength,Tone,Atrophy,Abnormal' }],
+    identification: [{ position: 280 }],
+    fieldGroup: [{ position: 280, label: 'Muscle Strength,Tone,Atrophy,Abnormal', qualifier: 'PhySPR' }] }
+  @EndUserText.label: 'Muscle Strength,Tone,Atrophy,Abnormal'
+  SrpMuscle;
+
+  @UI: { lineItem: [{ position: 285, label: 'Inspection & Palpation' }],
+    identification: [{ position: 285 }],
+    fieldGroup: [{ position: 285, label: 'Inspection & Palpation', qualifier: 'PhyRUE' }] }
+  @EndUserText.label: 'Inspection & Palpation'
+  RueInsp;
+
+  @UI: { lineItem: [{ position: 290, label: 'Range Of Movements' }],
+   identification: [{ position: 290 }],
+   fieldGroup: [{ position: 290, label: 'Range Of Movements', qualifier: 'PhyRUE' }] }
+  @EndUserText.label: 'Range Of Movements'
+  RueMove;
+
+  @UI: { lineItem: [{ position: 300, label: 'Test For Stability' }],
+    identification: [{ position: 300 }],
+    fieldGroup: [{ position: 300, label: 'Test For Stability', qualifier: 'PhyRUE' }] }
+  @EndUserText.label: 'Test For Stability'
+  RueStability;
+
+  @UI: { lineItem: [{ position: 305, label: 'Muscle Strength,Tone,Atrophy,Abnormal' }],
+    identification: [{ position: 305 }],
+    fieldGroup: [{ position: 305, label: 'Muscle Strength,Tone,Atrophy,Abnormal', qualifier: 'PhyRUE' }] }
+  @EndUserText.label: 'Muscle Strength,Tone,Atrophy,Abnormal'
+  RueMuscle;
+
+  @UI: { lineItem: [{ position: 310, label: 'Inspection & Palpation' }],
+   identification: [{ position: 310 }],
+   fieldGroup: [{ position: 310, label: 'Inspection & Palpation', qualifier: 'PhyLUE' }] }
+  @EndUserText.label: 'Inspection & Palpation'
+  LueInsp;
+
+  @UI: { lineItem: [{ position: 315, label: 'Range Of Movements' }],
+   identification: [{ position: 315 }],
+   fieldGroup: [{ position: 315, label: 'Range Of Movements', qualifier: 'PhyLUE' }] }
+  @EndUserText.label: 'Range Of Movements'
+  LueMove;
+
+  @UI: { lineItem: [{ position: 320, label: 'Test For Stability' }],
+    identification: [{ position: 320 }],
+    fieldGroup: [{ position: 320, label: 'Test For Stability', qualifier: 'PhyLUE' }] }
+  @EndUserText.label: 'Test For Stability'
+  LueStability;
+
+  @UI: { lineItem: [{ position: 325, label: 'Muscle Strength,Tone,Atrophy,Abnormal' }],
+   identification: [{ position: 325 }],
+   fieldGroup: [{ position: 325, label: 'Muscle Strength,Tone,Atrophy,Abnormal', qualifier: 'PhyLUE' }] }
+  @EndUserText.label: 'Muscle Strength,Tone,Atrophy,Abnormal'
+  LueMuscle;
+
+  @UI: { lineItem: [{ position: 330, label: 'Inspection & Palpation' }],
+   identification: [{ position: 330 }],
+   fieldGroup: [{ position: 330, label: 'Inspection & Palpation', qualifier: 'PhyRLE' }] }
+  @EndUserText.label: 'Inspection & Palpation'
+  RleInsp;
+
+  @UI: { lineItem: [{ position: 335, label: 'Range Of Movements' }],
+   identification: [{ position: 335 }],
+   fieldGroup: [{ position: 335, label: 'Range Of Movements', qualifier: 'PhyRLE' }] }
+  @EndUserText.label: 'Range Of Movements'
+  RleMove;
+
+  @UI: { lineItem: [{ position: 340, label: 'Test For Stability' }],
+    identification: [{ position: 340 }],
+    fieldGroup: [{ position: 340, label: 'Test For Stability', qualifier: 'PhyRLE' }] }
+  @EndUserText.label: 'Test For Stability'
+  RleStability;
+
+  @UI: { lineItem: [{ position: 345, label: 'Muscle Strength,Tone,Atrophy,Abnormal' }],
+   identification: [{ position: 345 }],
+   fieldGroup: [{ position: 345, label: 'Muscle Strength,Tone,Atrophy,Abnormal', qualifier: 'PhyRLE' }] }
+  @EndUserText.label: 'Muscle Strength,Tone,Atrophy,Abnormal'
+  RleMuscle;
+
+  @UI: { lineItem: [{ position: 355, label: 'Inspection & Palpation' }],
+   identification: [{ position: 355 }],
+   fieldGroup: [{ position: 355, label: 'Inspection & Palpation', qualifier: 'PhyLLE' }] }
+  @EndUserText.label: 'Inspection & Palpation'
+  LleInsp;
+
+  @UI: { lineItem: [{ position: 360, label: 'Range Of Movements' }],
+   identification: [{ position: 360 }],
+   fieldGroup: [{ position: 360, label: 'Range Of Movements', qualifier: 'PhyLLE' }] }
+  @EndUserText.label: 'Range Of Movements'
+  LleMove;
+
+  @UI: { lineItem: [{ position: 365, label: 'Test For Stability' }],
+    identification: [{ position: 365 }],
+    fieldGroup: [{ position: 365, label: 'Test For Stability', qualifier: 'PhyLLE' }] }
+  @EndUserText.label: 'Test For Stability'
+  LleStability;
+
+  @UI: { lineItem: [{ position: 370, label: 'Muscle Strength,Tone,Atrophy,Abnormal' }],
+   identification: [{ position: 370 }],
+   fieldGroup: [{ position: 370, label: 'Muscle Strength,Tone,Atrophy,Abnormal', qualifier: 'PhyLLE' }] }
+  @EndUserText.label: 'Muscle Strength,Tone,Atrophy,Abnormal'
+  LleMuscle;
+
+  @UI: { lineItem: [{ position: 375, label: 'Abnormal Findings' }],
+    identification: [{ position: 375 }],
+    fieldGroup: [{ position: 375, label: 'Abnormal Findings', qualifier: 'PhyAbn' }] }
+  @EndUserText.label: 'Abnormal Findings'
+  @UI.multiLineText: true
+  MusAbn;
+
+  @UI.fieldGroup: [{ position: 380, label: 'PROVISIONAL/FINAL DIAGNOSIS', qualifier: 'ProDiaDef' }]
+  @UI.multiLineText: true
+  PfDiagnosis;
+
+  @UI.fieldGroup: [{ position: 380, label: 'Investigation Planned', qualifier: 'TreatPlanDef' }]
+  @UI.multiLineText: true
+  TreatInves;
+  @UI.fieldGroup: [{ position: 385, label: 'Main Lines Of Treatment', qualifier: 'TreatPlanDef' }]
+  @UI.multiLineText: true
+  TreatMain;
+
+  @UI.fieldGroup: [{ position: 390, label: 'Hospitalization Required-', qualifier: 'TreatPlanDef' }]
+  HosRequir;
+
+  @UI.fieldGroup: [{ position: 395, label: 'Estimated Length Of Stay', qualifier: 'TreatPlanDef' }]
+  HosStay;
+
+  @UI.fieldGroup: [{ position: 214, label: 'Remarks', qualifier: 'Follow' }]
+  @UI.multiLineText: true
+  remarks;
+  @UI.fieldGroup: [{ position: 215, label: 'If Others', qualifier: 'Follow' }]
+  @UI.multiLineText: true
+  ifother;
+  @UI.fieldGroup: [{ position: 216, label: 'Follow Up Date', qualifier: 'Follow' }]
+  followdate;
+
+  @UI.fieldGroup: [{ position: 400, label: 'Time', qualifier: 'BasicGroup' }]
+  Zdate;
+  @UI.fieldGroup: [{ position: 405, label: 'Time', qualifier: 'BasicGroup' }]
+  Ztime;
+  @UI.fieldGroup: [{ position: 410, label: 'Created By', qualifier: 'LOG_INFO' }]
+  Zcreatedby;
+  @UI.fieldGroup: [{ position: 415, label: 'Created Date & Time', qualifier: 'LOG_INFO' }]
+  Zcreatedat;
+  @UI.fieldGroup: [{ position: 420, label: 'Changed By', qualifier: 'LOG_INFO' }]
+  Zchangedby;
+  @UI.fieldGroup: [{ position: 425, label: 'Changed Date & Time', qualifier: 'LOG_INFO' }]
+  Zlcllastchanged;
+}

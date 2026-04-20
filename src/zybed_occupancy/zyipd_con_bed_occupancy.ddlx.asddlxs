@@ -1,0 +1,43 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Bed Occupancy',
+    typeNamePlural: 'Bed Occupancies'
+//    title: { value: 'Bedid' }
+  }
+}
+annotate view ZYIPD_CON_BED_OCCUPANCY with
+{
+  //  @UI.selectionField: [{ position: 10 }]
+  //  @Consumption.filter: { selectionType: #SINGLE, mandatory: true }
+  //  p_location;
+  //
+  //  @UI.selectionField: [{ position: 20 }]
+  //  @Consumption.filter: { selectionType: #SINGLE, mandatory: true }
+  //  p_date;
+  //
+  //  @UI.selectionField: [{ position: 30 }]
+  //  @Consumption.filter: { selectionType: #SINGLE }
+  //  p_time;
+
+  //  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  ////  @UI.dataPoint: { title: 'Bed', criticality: #NONE }
+  //  Bedid;
+  //
+  //  @UI.lineItem: [{ position: 20 }]
+  //  Locations;
+  //
+  //  @UI.lineItem: [{ position: 30 }]
+  //  BedStatus;
+  //
+  //  @UI.lineItem: [{ position: 40 }]
+  //  OccupiedFlag;
+  @UI.lineItem: [
+    { position: 10, value: 'Bedid',label: 'Bed Id' },
+    { position: 20, value: 'Locations',label: 'Location' },
+    { position: 30, value: 'BedStatus', criticality: 'OccupiedFlag',label: 'Bed Status' }
+    
+  ]
+ 
+  BedStatus;
+}

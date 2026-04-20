@@ -1,0 +1,65 @@
+managed implementation in class zbp_hims_i_zopd_urology unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZOPD_UROLOGY //alias <alias_name>
+persistent table zopd_urology
+draft table zopd_urologydt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+//etag master <field_name>
+{
+  create;
+  update (features : instance);
+  delete (features : instance);
+  field ( numbering : managed ) Zuuid;
+  field ( readonly ) Zuuid;
+  field ( readonly : update) Opdbill;
+  field (mandatory : create) predata;
+//  field (mandatory) chiefcomp, Histprill, Allergy, Provdia, maintreat, Followdt;
+
+  field ( readonly ) patientname,
+//  phybp, phytemp, phyres, phypulse, phyreh,
+  gender, patientid, opddate, doctorname, doctorid, age, ageunit, payername, attachment, mimetype, filename,
+  zcreatedby, zcreatedat, zchangedby, zlcllastchanged, zlastchanged;
+
+  field ( features : instance ) Painscore, Painmanage, Neckab, Skinab, Lymab, Respab, Cardab, Neuroab, Genab,
+  Gasab, Hosest;
+  association _child { create; with draft; }
+  draft action Resume;
+  draft action Activate optimized;
+  draft action (features : instance)Edit;
+  draft action Discard;
+  draft determine action Prepare;
+  determination fetchopd_data on modify { create; }
+  determination sys_datetime on save { create; }
+  determination fetchPreviousData on modify {field predata; create; }
+//  validation MANDATORY_FIELD_CHECK on save { create; update; }
+  action ( features : instance ) urology_print;
+  side effects
+  {
+    field Painscrn affects field Painscore, field Painmanage, $self;
+    field Hosreq affects field Hosest, $self;
+    action urology_print affects field attachment, $self;
+  }
+}
+
+define behavior for ZHIMS_I_ZOPD_UROLOGY_MED //alias <alias_name>
+persistent table zopd_urology_med
+draft table zurology_meddt
+lock dependent by _parent
+authorization dependent by _parent
+early numbering
+//etag master <field_name>
+{
+
+  update;
+  delete;
+  field ( readonly ) Opdbill, Slno, Zuuid;
+//  field (mandatory) Molecule;
+  mapping for zopd_urology_med corresponding;
+  association _parent { with draft; }
+//  validation mandatory_check on save { create; update;}
+
+}

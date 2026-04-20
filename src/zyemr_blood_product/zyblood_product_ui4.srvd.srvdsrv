@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for Blood Product'
+define service ZYBLOOD_PRODUCT_UI4 {
+  expose ZBLOOD_C_PRODUCT;
+}

@@ -1,0 +1,59 @@
+managed implementation in class zbp_hims_i_ipd_pobill_hd_treat unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_IPD_POBILL_HD_TREAT //alias <alias_name>
+persistent table zyipd_postbil_hd
+draft table zyipd_post_tredt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+//etag master <field_name>
+{
+  mapping for zyipd_postbil_hd corresponding;
+  create ( authorization : global );
+ update ( features : instance );
+  delete ( features : instance );
+  draft action Resume;
+  draft action Activate optimized;
+  draft action (features : instance) Edit;
+  draft action Discard;
+  draft determine action Prepare {   }
+  field ( readonly : update ) patient_id, adm_id;
+  field ( readonly ) ipd_bill, patname, zdate, ztime;
+  association _TREATMENT { create; with draft; }
+  determination FETCH_PATIENTDATA on modify { create; }
+}
+
+define behavior for ZHIMS_I_IPDPOST_EMR_NRL_TREAT //alias <alias_name>
+persistent table zemr_nrl_tre_sht
+draft table zipd_treshtdt
+lock dependent by _HDR
+authorization dependent by _HDR
+//etag master <field_name>
+early numbering
+{
+  mapping for zemr_nrl_tre_sht corresponding;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Patientid, Episodeid;
+  field ( readonly ) Patname, Age, Ageunit, Gender, Bedno, Zchngdby, Zcreatedat, Zcreatedby, Zlastchanged, Zlcllastchanged;
+  field ( mandatory ) Rmodoc, Zdate, Ztime;
+  field ( readonly : update ) Slno, Refby;
+  determination sys_fields on modify { create; }
+  action ( features : instance ) print;
+  action ( features : instance ) cumulative_print;
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+  validation checkzdate on save {create; update;}
+  determination fetchPat on modify { create; }
+  determination fetchbedno on modify { field Zdate; }
+
+  side effects
+  {
+    action print affects field attachment, $self;
+    action cumulative_print affects field c_attachment, $self;
+    field Episodeid affects field Patname, field Age, field Ageunit, field Gender, field Consdoc, $self;
+    field zdate affects field Bedno, $self;
+  }
+  association _HDR { with draft; }
+}

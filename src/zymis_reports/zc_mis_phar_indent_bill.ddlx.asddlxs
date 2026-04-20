@@ -1,0 +1,100 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'patientid'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'patientid'
+annotate view ZC_MIS_PHAR_INDENT_BILL with
+{
+  @UI.facet: [{
+    id:'HdrInfo',
+    purpose: #STANDARD,
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Indent & Bill Creation Gap' ,
+    targetQualifier: 'GenGroup'
+     }]
+  @UI: { lineItem: [{ position: 10 }],
+     selectionField: [{ position: 10 }],
+     fieldGroup: [{ position: 10, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Indent No'
+  indno;
+  @UI: { lineItem: [{ position: 20 }],
+   selectionField: [{ position: 20 }],
+       fieldGroup: [{ position: 20, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Molecule Name'
+  molecule;
+    @UI: { lineItem: [{ position: 25 }],
+   selectionField: [{ position: 25 }],
+       fieldGroup: [{ position: 25, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Location'
+  zloc_detl;
+  @UI: { lineItem: [{ position: 30 }],
+   selectionField: [{ position: 30 }],
+       fieldGroup: [{ position: 30, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Indent Quantity'
+  Qty1;
+  @UI: { lineItem: [{ position: 40 }],
+   selectionField: [{ position: 40 }],
+       fieldGroup: [{ position: 40, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Indent Creation Date'
+  indcdate;
+  @UI: { lineItem: [{ position: 50 }],
+  selectionField: [{ position: 50 }],
+      fieldGroup: [{ position: 50, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Indent Creation Time'
+  indctime;
+  @UI: { lineItem: [{ position: 60 }],
+  selectionField: [{ position: 60 }],
+      fieldGroup: [{ position: 60, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Pharmacy Bill no'
+  billno;
+  @UI: { lineItem: [{ position: 70 }],
+  selectionField: [{ position: 70 }],
+      fieldGroup: [{ position: 70, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Medicine Name'
+  drugdes;
+  @UI: { lineItem: [{ position: 75 }],
+  selectionField: [{ position: 75 }],
+      fieldGroup: [{ position: 75, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Medicine Quantity'
+  billqty;
+  @UI: { lineItem: [{ position: 80 }],
+  selectionField: [{ position: 80 }],
+      fieldGroup: [{ position: 80, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Bill generation Date'
+  billcdate;
+  @UI: { lineItem: [{ position: 90 }],
+  selectionField: [{ position: 90 }],
+      fieldGroup: [{ position: 90, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Bill generation time'
+  billctime;
+  @UI: { lineItem: [{ position: 95 }],
+  selectionField: [{ position: 95 }],
+      fieldGroup: [{ position: 95, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Time Gap'
+  labels;
+  @UI: {
+  //   lineItem: [{ position: 100 }],
+  //   selectionField: [{ position: 100 }],
+      fieldGroup: [{ position: 100, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Gap between indent creation & bill generation (days)'
+  gdays;
+  @UI: {
+  //     lineItem: [{ position: 110 }],
+  //     selectionField: [{ position: 110 }],
+    fieldGroup: [{ position: 110, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Gap between indent creation & bill generation (hours)'
+  ghours;
+  @UI: {
+  //     lineItem: [{ position: 120 }],
+  //     selectionField: [{ position: 120 }],
+    fieldGroup: [{ position: 120, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Gap between indent creation & bill generation (mintues)'
+  gmin;
+  @UI: {
+  //   lineItem: [{ position: 130 }],
+  //   selectionField: [{ position: 130 }],
+    fieldGroup: [{ position: 130, qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Gap between indent creation & bill generation (seconds)'
+  gsecond;
+}

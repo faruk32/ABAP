@@ -1,0 +1,46 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Payer wise Discount',
+    typeNamePlural: 'Final bill head'
+      }
+ }
+annotate entity ZC_BILLHEAD_DISCOUNT with
+{
+  @UI.facet: [ {
+  id: 'ZI_BILLHEAD_DISCOUNT',
+  purpose: #STANDARD,
+  type: #IDENTIFICATION_REFERENCE,
+  label: 'Payer wise Discount',
+  position: 1
+  } ]
+  @UI.hidden: true
+  @UI.identification: [ { position: 10 } ]
+  @UI.lineItem: [ { position: 10, label: 'Service Material ' } ]
+  Mtart;
+  @UI.hidden: true
+  @UI.identification: [ { position: 30 } ]
+  @UI.lineItem: [ { position: 30, label: 'Material Group' } ]
+  Billhead;
+  @UI.hidden: true
+  @UI.identification: [ { position: 30 } ]
+  @UI.lineItem: [ { position: 30, label: 'Material Group' } ]
+  Subbillhead;
+
+  @UI.identification: [ { position: 50 } ]
+  @UI.lineItem: [ { position: 50, label: 'Payer Category' } ]
+  Payer;
+
+  @UI.identification: [ { position: 40, label: 'Payer uhid' } ]
+  @UI.lineItem: [ { position: 40, label: 'Payer uhid' } ]
+  Payeruhid;
+
+  @UI.identification: [ { position: 60, label: 'Payer' } ]
+  @UI.lineItem: [ { position: 60, label: 'Payer' } ]
+  Name;
+  @UI.identification: [ { position: 70 } ]
+  @UI.lineItem: [ { position: 70, label: 'Discount(%)' } ]
+  @EndUserText.label: 'Discount(%)'
+  discount;
+
+}

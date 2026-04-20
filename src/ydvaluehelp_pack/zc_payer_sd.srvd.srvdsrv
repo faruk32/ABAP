@@ -1,0 +1,4 @@
+@EndUserText.label: 'Sarvice Defination For Patyer Table'
+define service ZC_PAYER_SD {
+  expose ZC_PAYER;
+}

@@ -1,0 +1,49 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <Patient_name>
+        <tt:value ref=".ROOT.PATIENT_NAME"/>
+      </Patient_name>
+      <Indent_no>
+        <tt:value ref=".ROOT.INDENT_NO"/>
+      </Indent_no>
+      <Patient_id>
+        <tt:value ref=".ROOT.PATIENT_ID"/>
+      </Patient_id>
+      <Bill_date>
+        <tt:value ref=".ROOT.BILL_DATE"/>
+      </Bill_date>
+       <Bill_time>
+        <tt:value ref=".ROOT.BILL_TIME"/>
+      </Bill_time>
+      <Bed_no>
+        <tt:value ref=".ROOT.BED_NO"/>
+      </Bed_no>
+      <Table1>
+        <HeaderRow/>
+        <tt:loop ref=".ROOT.ROW1">
+          <Row1>
+            <Molecule>
+              <tt:value ref="MOLECULE"/>
+            </Molecule>
+            <Qty>
+              <tt:value ref="QTY"/>
+            </Qty>
+          </Row1>
+          <FooterRow/>
+          <FooterRow/>
+        </tt:loop>
+      </Table1>
+      <authcheck>
+        <tt:value ref=".ROOT.AUTHCHECK"/>
+      </authcheck>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

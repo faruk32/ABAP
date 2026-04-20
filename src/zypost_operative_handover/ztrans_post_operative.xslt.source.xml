@@ -1,0 +1,148 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <Patientinfo>
+        <Pname>
+          <tt:value ref="ROOT.PNAME"/>
+        </Pname>
+        <age>
+          <tt:value ref="ROOT.AGE"/>
+        </age>
+        <sex>
+          <tt:value ref="ROOT.SEX"/>
+        </sex>
+        <uhid>
+          <tt:value ref="ROOT.UHID"/>
+        </uhid>
+        <inpno>
+          <tt:value ref="ROOT.INPNO"/>
+        </inpno>
+        <consultant>
+          <tt:value ref="ROOT.CONSULTANT"/>
+        </consultant>
+      </Patientinfo>
+      <wrap1>
+        <picu_cb>
+          <tt:value ref="ROOT.PICU_CB"/>
+        </picu_cb>
+        <nicu_cb>
+          <tt:value ref="ROOT.NICU_CB"/>
+        </nicu_cb>
+        <itu_cb>
+          <tt:value ref="ROOT.ITU_CB"/>
+        </itu_cb>
+        <icu_cb>
+          <tt:value ref="ROOT.ICU_CB"/>
+        </icu_cb>
+        <ward_cb>
+          <tt:value ref="ROOT.WARD_CB"/>
+        </ward_cb>
+        <surgeryname>
+          <tt:value ref="ROOT.SURGERYNAME"/>
+        </surgeryname>
+        <drug>
+          <tt:value ref="ROOT.DRUG"/>
+        </drug>
+        <procedure>
+          <tt:value ref="ROOT.PROCEDURE"/>
+        </procedure>
+        <input_ml>
+          <tt:value ref="ROOT.INPUT_ML"/>
+        </input_ml>
+        <output_ml>
+          <tt:value ref="ROOT.OUTPUT_ML"/>
+        </output_ml>
+        <blood_ml>
+          <tt:value ref="ROOT.BLOOD_ML"/>
+        </blood_ml>
+        <transfusion>
+          <tt:value ref="ROOT.TRANSFUSION"/>
+        </transfusion>
+        <intraoperative>
+          <tt:value ref="ROOT.INTRAOPERATIVE"/>
+        </intraoperative>
+        <temperature>
+          <tt:value ref="ROOT.TEMPERATURE"/>
+        </temperature>
+        <hr>
+          <tt:value ref="ROOT.HR"/>
+        </hr>
+        <rr>
+          <tt:value ref="ROOT.RR"/>
+        </rr>
+        <bp>
+          <tt:value ref="ROOT.BP"/>
+        </bp>
+        <crt>
+          <tt:value ref="ROOT.CRT"/>
+        </crt>
+        <spo2>
+          <tt:value ref="ROOT.SPO2"/>
+        </spo2>
+        <peripheries>
+          <tt:value ref="ROOT.PERIPHERIES"/>
+        </peripheries>
+        <inotropic_1>
+          <tt:value ref="ROOT.INOTROPIC"/>
+        </inotropic_1>
+        <drains>
+          <tt:value ref="ROOT.DRAINS"/>
+        </drains>
+        <uncuffed_cb>
+          <tt:value ref="ROOT.UNCUFFED_CB"/>
+        </uncuffed_cb>
+        <cuffed_cb>
+          <tt:value ref="ROOT.CUFFED_CB"/>
+        </cuffed_cb>
+        <size_of_ett>
+          <tt:value ref="ROOT.SIZE_OF_ETT"/>
+        </size_of_ett>
+        <length_of_ett>
+          <tt:value ref="ROOT.LENGTH_OF_ETT"/>
+        </length_of_ett>
+      </wrap1>
+      <wrap2>
+        <no_cb>
+          <tt:value ref="ROOT.NO_CB"/>
+        </no_cb>
+        <yes_cb>
+          <tt:value ref="ROOT.YES_CB"/>
+        </yes_cb>
+        <arrival_time>
+          <tt:value ref="ROOT.ARRIVAL_TIME"/>
+        </arrival_time>
+        <anesthesiologist_name>
+          <tt:value ref="ROOT.ANESTHESIOLOGIST_NAME"/>
+        </anesthesiologist_name>
+        <anesthesiologist_sign>
+          <tt:value ref="ROOT.ANESTHESIOLOGIST_SIGN"/>
+        </anesthesiologist_sign>
+        <doc_sign>
+          <tt:value ref="ROOT.DOC_SIGN"/>
+        </doc_sign>
+        <doc_name>
+          <tt:value ref="ROOT.DOC_NAME"/>
+        </doc_name>
+      </wrap2>
+      <wrap3>
+        <blank/>
+        <advice_post_operative>
+          <tt:value ref="ROOT.ADVICE_POST_OPERATIVE"/>
+        </advice_post_operative>
+      </wrap3>
+      <sysdate>
+        <tt:value ref="ROOT.SYSDATE"/>
+      </sysdate>
+      <systime>
+        <tt:value ref="ROOT.SYSTIME"/>
+      </systime>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

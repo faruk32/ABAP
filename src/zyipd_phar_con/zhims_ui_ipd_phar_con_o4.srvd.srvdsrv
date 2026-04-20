@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZHIMS_C_YIPD_PHAR_CON'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZHIMS_C_YIPD_PHAR_CON'
+  }
+}
+define service ZHIMS_UI_IPD_PHAR_CON_O4 provider contracts odata_v4_ui {
+  expose ZHIMS_C_YIPD_PHAR_CON;
+}

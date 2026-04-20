@@ -1,0 +1,234 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Incident Reporting Form',
+        typeNamePlural: 'Incident Reporting Forms',
+        title: {
+            type: #STANDARD, value: 'IncidentDate'
+        }
+    }
+    }
+annotate entity ZINCIDENT_C_REPORT with
+{
+
+  @UI.facet: [
+    {
+    id: 'Category',
+    purpose: #STANDARD,
+    position: 10,
+    targetQualifier: 'Category',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Details of the Incident'
+    },
+      {
+    id: 'PatientDetails',
+    purpose: #STANDARD,
+    position: 20,
+    targetQualifier: 'PatientDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Patient Details'
+    },
+        {
+    id: 'StaffDetails',
+    purpose: #STANDARD,
+    position: 30,
+    targetQualifier: 'StaffDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Staff/Outsourced/Visitors/Others'
+    },
+      {
+    id: 'IncidentType',
+    purpose: #STANDARD,
+    position: 40,
+    targetQualifier: 'IncidentType',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Type of Incident'
+    },
+     {
+    id: 'IncidentOverview',
+    purpose: #STANDARD,
+    position: 50,
+    targetQualifier: 'IncidentOverview',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Overview of Incident'
+    },
+    {
+    id: 'ImmediateAction',
+    purpose: #STANDARD,
+    position: 60,
+    targetQualifier: 'ImmediateAction',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Immediate Action taken'
+    },
+    {
+    id: 'MedicalIntervention',
+    purpose: #STANDARD,
+    position: 70,
+    targetQualifier: 'MedicalIntervention',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Medical Intervention'
+    },
+        {
+    id: 'ReportingPerson',
+    purpose: #STANDARD,
+    position: 80,
+    targetQualifier: 'ReportingPerson',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Person Reporting the Incident'
+    },
+        {
+    id: 'InvolvedPerson',
+    purpose: #STANDARD,
+    position: 90,
+    targetQualifier: 'InvolvedPerson',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Person Involved in the Incident'
+    },
+       {
+    id: 'SupervisorDetails',
+    purpose: #STANDARD,
+    position: 100,
+    targetQualifier: 'SupervisorDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Department Head / Supervisor Details'
+    },
+       {
+    id: 'InChargeDetails',
+    purpose: #STANDARD,
+    position: 110,
+    targetQualifier: 'InChargeDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Department Head / In Charge Details'
+    },
+      {
+    id: 'IncRepDetails',
+    purpose: #STANDARD,
+    position: 120,
+    targetQualifier: 'IncRepDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Incident Report Details'
+    }
+     ]
+
+  @UI.identification: [{ type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  /** @UI.lineItem: [{ position: 10, label: 'Patient ID' }]
+   PatientId; **/
+  @UI.lineItem: [{ position: 20, label: 'Incident Date' },
+   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.fieldGroup: [{ position: 22, qualifier: 'Category' }]
+  IncidentDate;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Category' }]
+  Time;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Category' }]
+  Location;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Category' }]
+  Department;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Category' }]
+  PersonInvolved;
+  @UI.hidden: true
+  IsOthers;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Category', hidden: #( IsOthers ) }]
+  //@UI.hidden: #( IsOthers )
+  @UI.multiLineText: true
+  OthersText;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'Category' }]
+  Attachment;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'Category' }]
+  SerialNum;
+  @UI.lineItem: [{ position: 30, label: 'Name' }]
+  @UI.fieldGroup: [{ position: 110, qualifier: 'PatientDetails' }]
+  PatientName;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'PatientDetails' }]
+  Uhid;
+  @UI.fieldGroup: [{ position: 130, qualifier: 'PatientDetails' }]
+  @UI.lineItem: [{ position: 40, label: 'Age' }]
+  Age;
+  @UI.fieldGroup: [{ position: 140, qualifier: 'PatientDetails' }]
+  @UI.lineItem: [{ position: 50, label: 'Sex' }]
+  Sex;
+  @UI.fieldGroup: [{ position: 150, qualifier: 'StaffDetails' }]
+  StaffName;
+  @UI.fieldGroup: [{ position: 160, qualifier: 'StaffDetails' }]
+  StaffDesg;
+  @UI.fieldGroup: [{ position: 170, qualifier: 'StaffDetails' }]
+  StaffDep;
+  @UI.fieldGroup: [{ position: 175, qualifier: 'StaffDetails' }]
+  EmpID;
+  @UI.fieldGroup: [{ position: 180, qualifier: 'IncidentType' }]
+  ClinAssocInc;
+  @UI.fieldGroup: [{ position: 190, qualifier: 'IncidentType' }]
+  MedInc;
+  @UI.fieldGroup: [{ position: 200, qualifier: 'IncidentType' }]
+  PersAccInj;
+  @UI.fieldGroup: [{ position: 210, qualifier: 'IncidentType' }]
+  SecInc;
+  @UI.fieldGroup: [{ position: 220, qualifier: 'IncidentType' }]
+  FireInc;
+  @UI.fieldGroup: [{ position: 230, qualifier: 'IncidentType' }]
+  LabInc;
+  @UI.fieldGroup: [{ position: 240, qualifier: 'IncidentType' }]
+  RadInc;
+  @UI.fieldGroup: [{ position: 250, qualifier: 'IncidentType' }]
+  EquipProp;
+  @UI.fieldGroup: [{ position: 260, qualifier: 'IncidentType' }]
+  ViolenceAbuse;
+  @UI.fieldGroup: [{ position: 270, qualifier: 'IncidentType' }]
+  OthersInc;
+  @UI.hidden: true
+  IsOthersIncDescrip;
+  @UI.fieldGroup: [{ position: 275, qualifier: 'IncidentType' }]
+  @UI.hidden: #( IsOthersIncDescrip )
+  OthersIncDescrip;
+  @UI.fieldGroup: [{ position: 280, qualifier: 'IncidentOverview' }]
+  @UI.multiLineText: true
+  OverviewInc;
+  @UI.fieldGroup: [{ position: 290, qualifier: 'ImmediateAction' }]
+  @UI.multiLineText: true
+  ImmediateAction;
+  @UI.fieldGroup: [{ position: 300, qualifier: 'MedicalIntervention' }]
+  MedInterv;
+  @UI.hidden: true
+  IsMedInterv;
+  @UI.fieldGroup: [{ position: 310, qualifier: 'MedicalIntervention', hidden: #( IsMedInterv ) }]
+  @UI.multiLineText: true
+  MedIntervExp;
+  @UI.fieldGroup: [{ position: 320, qualifier: 'ReportingPerson' }]
+  ReportName;
+  @UI.fieldGroup: [{ position: 330, qualifier: 'ReportingPerson' }]
+  ReportDept;
+  @UI.fieldGroup: [{ position: 340, qualifier: 'InvolvedPerson' }]
+  InvolveName;
+  @UI.fieldGroup: [{ position: 350, qualifier: 'InvolvedPerson' }]
+  InvolveDep;
+  @UI.fieldGroup: [{ position: 360, qualifier: 'SupervisorDetails' }]
+  @UI.multiLineText: true
+  SuprCmnt;
+  @UI.fieldGroup: [{ position: 370, qualifier: 'SupervisorDetails' }]
+  SuprName;
+  @UI.fieldGroup: [{ position: 380, qualifier: 'SupervisorDetails' }]
+  SuprDesig;
+  @UI.fieldGroup: [{ position: 390, qualifier: 'SupervisorDetails' }]
+  SuprDate;
+  @UI.fieldGroup: [{ position: 400, qualifier: 'SupervisorDetails' }]
+  SuprTime;
+  @UI.fieldGroup: [{ position: 410, qualifier: 'InChargeDetails' }]
+  @UI.multiLineText: true
+  InchargeCmnt;
+  @UI.fieldGroup: [{ position: 420, qualifier: 'InChargeDetails' }]
+  InchargeName;
+  @UI.fieldGroup: [{ position: 430, qualifier: 'InChargeDetails' }]
+  InchargeDesig;
+  @UI.fieldGroup: [{ position: 440, qualifier: 'InChargeDetails' }]
+  InchargeDate;
+  @UI.fieldGroup: [{ position: 450, qualifier: 'InChargeDetails' }]
+  InchargeTime;
+  @UI.fieldGroup: [{ position: 460, qualifier: 'IncRepDetails' }]
+  RepRecName;
+  @UI.fieldGroup: [{ position: 470, qualifier: 'IncRepDetails' }]
+  RepRecDate;
+  @UI.fieldGroup: [{ position: 480, qualifier: 'IncRepDetails' }]
+  RepRecTime;
+  @UI.fieldGroup: [{ position: 465, qualifier: 'IncRepDetails' }]
+  IncRepNum;
+
+}

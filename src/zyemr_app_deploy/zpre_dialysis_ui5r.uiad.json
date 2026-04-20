@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Pre Dialysis",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pre Dialysis"
+  },
+  "ui5AppDetails": {
+    "appId": "predialysis.predialysis"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_561EDF7C7AE1C870AEA9AF1556118E587D3D170C_TM",
+    "semanticObject": "zpre_dialysis",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_561EDF7C7AE1C870AEA9AF1556118E587D3D170C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pre Dialysis"
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+managed implementation in class zbp_hims_i_opd_cs unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_OPD_CS //alias <alias_name>
+draft table zopd_cs_dt
+persistent table zopd_cs
+lock master
+total etag zlastchanged
+authorization master ( instance )
+etag master zlcllastchanged
+early numbering
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Zdoctorid, zlcllastchanged, zlastchanged;
+  field ( mandatory ) Zdoctorname, Zclinictype, Zvalidfrom;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  association _child { create; with draft; }
+}
+
+define behavior for ZHIMS_I_OPD_CS_ITM //alias <alias_name>
+draft table zopd_cs_itm_dt
+persistent table zopd_cs_item
+lock dependent by _parent
+authorization dependent by _parent
+etag master zlastchanged
+early numbering
+{
+
+  update;
+  delete;
+  field ( readonly ) Zdoctorid, Zslno, zlastchanged;
+  association _parent { with draft; }
+
+
+
+}

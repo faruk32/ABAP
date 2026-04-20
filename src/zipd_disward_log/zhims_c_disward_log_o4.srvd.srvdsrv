@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Def for ZHIMS_C_DISWARD_LOG_O4'
+define service ZHIMS_C_DISWARD_LOG_O4 {
+  expose ZIPD_C_DISCHARGE_LOG_DETAILS;
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Sarvice Defination For BEDASSIGN Table'
+define service ZC_BEDASSIGN_SD {
+  expose ZC_BEDASSIGN;
+}

@@ -1,0 +1,44 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+define behavior for ZHIMS_C_PHAR_BILL //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+  use action dynamicUI;
+  use action Edit;
+  use action Resume;
+  use action Discard;
+  use action Activate;
+  use action Prepare;
+  use action submitinvoice;
+  use action Print;
+  use association _drugItem { create; with draft;   }
+  use association _drugItemIPD { create; with draft; }
+//   use association _rcpt { create; with draft; }
+}
+
+define behavior for ZHIMS_C_PHAR_DRUG_ITM //alias <alias_name>
+{
+  use update;
+  use delete;
+  use action cancelopd;
+  use action returnopd;
+//  use action refund;
+
+  use association _pharBill { with draft; }
+
+}
+
+define behavior for ZHIMS_C_IPD_PHAR_DRUG //alias <alias_name>
+{
+  use update;
+  use delete;
+  use action cancelipd;
+//  use action refund;
+
+  use association _pharBill { with draft; }
+
+}

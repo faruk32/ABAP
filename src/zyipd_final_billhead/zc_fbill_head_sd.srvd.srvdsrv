@@ -1,0 +1,5 @@
+@EndUserText.label: 'SD for IPD final bill head'
+define service ZC_FBILL_HEAD_SD {
+  expose ZC_FBILL_HEAD;
+  expose ZC_BILLHEAD_DISCOUNT;
+}

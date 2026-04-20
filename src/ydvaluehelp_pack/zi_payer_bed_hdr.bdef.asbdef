@@ -1,0 +1,21 @@
+managed implementation in class zbp_i_payer_bed_hdr unique;
+strict ( 2 );
+with draft;
+define behavior for ZI_PAYER_BED_HDR //alias <alias_name>
+persistent table zpayer_rate_hd
+draft table zpayer_bed_dt
+lock master
+total etag zlastchanged
+authorization master ( instance )
+etag master zlcllastchanged
+{
+  create;
+  update;
+  delete;
+  field ( mandatory : create, readonly: update ) Payer, Uhid;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+}

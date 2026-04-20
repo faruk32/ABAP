@@ -1,0 +1,17 @@
+@Metadata.layer: #CORE
+
+
+
+
+ annotate entity ZYDOC_C_DETAILS
+    with 
+{
+   @UI: {lineItem: [ { position : 10, label: 'Doctor ID' } ]}
+   Id;
+    @UI: {lineItem: [ { position : 20, label: 'Doctor Name' } ]}
+      Name;
+     @UI: {lineItem: [ { position : 30, label: 'Doctor Department' } ]}
+      Department;
+      }
+ 
+ 

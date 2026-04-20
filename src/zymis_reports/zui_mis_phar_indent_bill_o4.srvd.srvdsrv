@@ -1,0 +1,6 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_MIS_PHAR_INDENT_BILL'
+}
+define service ZUI_MIS_PHAR_INDENT_BILL_O4 {
+  expose ZC_MIS_PHAR_INDENT_BILL;
+}

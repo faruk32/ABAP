@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service for ZHIMS_C_PRESC_NEPHRO_O4'
+define service ZHIMS_C_PRESC_NEPHRO_O4 {
+  expose ZHIMS_C_PRESC_NEPHRO;
+  expose ZHIMS_C_NEPHRO_MED;
+}

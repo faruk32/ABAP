@@ -1,0 +1,4 @@
+@EndUserText.label: 'Doctor Details'
+define service Zydoc_details {
+  expose ZYDOC_C_DETAILS;
+}

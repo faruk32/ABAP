@@ -1,0 +1,581 @@
+<!--<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+<tt:root name="ROOT"/>
+
+<tt:template>
+</tt:template>
+
+</tt:transform>-->
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+  <tt:root name="ROOT"/>
+  <tt:template>
+    <form1>
+      <opdbill>
+        <tt:value ref="ROOT.OPDBILL"/>
+      </opdbill>
+      <uhid>
+        <tt:value ref="ROOT.UHID"/>
+      </uhid>
+      <patname>
+        <tt:value ref="ROOT.PATNAME"/>
+      </patname>
+      <docname>
+        <tt:value ref="ROOT.DOCNAME"/>
+      </docname>
+      <billdate>
+        <tt:value ref="ROOT.BILLDATE"/>
+      </billdate>
+      <patage>
+        <tt:value ref="ROOT.PATAGE"/>
+      </patage>
+      <gender>
+        <tt:value ref="ROOT.GENDER"/>
+      </gender>
+      <Vistdate>
+        <tt:value ref="ROOT.VISTDATE"/>
+      </Vistdate>
+      <payername>
+        <tt:value ref="ROOT.PAYERNAME"/>
+      </payername>
+      <chiefvalue>
+        <tt:value ref="ROOT.CHIEFVALUE"/>
+      </chiefvalue>
+      <present_his>
+        <tt:value ref="ROOT.PRESENT_HIS"/>
+      </present_his>
+      <allergy>
+        <tt:value ref="ROOT.ALLERGY"/>
+      </allergy>
+      <nopain>
+        <tt:value ref="ROOT.NOPAIN"/>
+      </nopain>
+      <pain>
+        <tt:value ref="ROOT.PAIN"/>
+      </pain>
+      <pain_m_n>
+        <tt:value ref="ROOT.PAIN_M_N"/>
+      </pain_m_n>
+      <pain_m_y>
+        <tt:value ref="ROOT.PAIN_M_Y"/>
+      </pain_m_y>
+      <pain_scoretxt>
+        <tt:value ref="ROOT.PAIN_SCORETXT"/>
+      </pain_scoretxt>
+      <pain_score>
+        <tt:value ref="ROOT.PAIN_SCORE"/>
+      </pain_score>
+      <past_medi>
+        <tt:value ref="ROOT.PAST_MEDI"/>
+      </past_medi>
+      <family_hist>
+        <tt:value ref="ROOT.FAMILY_HIST"/>
+      </family_hist>
+      <social_hist>
+        <tt:value ref="ROOT.SOCIAL_HIST"/>
+      </social_hist>
+      <current_medi>
+        <tt:value ref="ROOT.CURRENT_MEDI"/>
+      </current_medi>
+      <bp>
+        <tt:value ref="ROOT.BP"/>
+      </bp>
+      <temp>
+        <tt:value ref="ROOT.TEMP"/>
+      </temp>
+      <rr>
+        <tt:value ref="ROOT.RR"/>
+      </rr>
+      <pulse>
+        <tt:value ref="ROOT.PULSE"/>
+      </pulse>
+      <height>
+        <tt:value ref="ROOT.HEIGHT"/>
+      </height>
+      <weight>
+        <tt:value ref="ROOT.WEIGHT"/>
+      </weight>
+
+      <!-- Start changed by Ishani Jana -->
+      <SpO2>
+        <tt:value ref="ROOT.SPO2"/>
+      </SpO2>
+
+      <CapBldGluco>
+        <tt:value ref="ROOT.CAPBLDGLUCO"/>
+      </CapBldGluco>
+
+      <BMI>
+        <tt:value ref="ROOT.BMI"/>
+      </BMI>
+
+      <HeadCircum>
+        <tt:value ref="ROOT.HEADCIRCUM"/>
+      </HeadCircum>
+
+      <BodySur>
+        <tt:value ref="ROOT.BODYSUR"/>
+      </BodySur>
+
+      <PainScore>
+        <tt:value ref="ROOT.PAINSCORE"/>
+      </PainScore>
+      <!-- End changed by Ishani Jana -->
+
+      <appearance>
+        <tt:value ref="ROOT.APPEARANCE"/>
+      </appearance>
+
+      <lefttable>
+        <tt:loop ref=".ROOT.LROW2">
+          <LRow2>
+            <skinspn>
+              <tt:value ref="SKINSPN"/>
+            </skinspn>
+            <skinspa>
+              <tt:value ref="SKINSPA"/>
+            </skinspa>
+          </LRow2>
+        </tt:loop>
+        <tt:loop ref=".ROOT.LROW3">
+          <LRow3>
+            <skhnn>
+              <tt:value ref="SKHNN"/>
+            </skhnn>
+            <skhna>
+              <tt:value ref="SKHNA"/>
+            </skhna>
+          </LRow3>
+        </tt:loop>
+        <tt:loop ref=".ROOT.LROW4">
+          <LRow4>
+            <trunkn>
+              <tt:value ref="TRUNKN"/>
+            </trunkn>
+            <trunka>
+              <tt:value ref="TRUNKA"/>
+            </trunka>
+          </LRow4>
+        </tt:loop>
+        <tt:loop ref=".ROOT.LROW5">
+          <LRow5>
+            <skruen>
+              <tt:value ref="SKRUEN"/>
+            </skruen>
+            <skruea>
+              <tt:value ref="SKRUEA"/>
+            </skruea>
+          </LRow5>
+        </tt:loop>
+        <tt:loop ref=".ROOT.LROW6">
+          <LRow6>
+            <skluen>
+              <tt:value ref="SKLUEN"/>
+            </skluen>
+            <skluea>
+              <tt:value ref="SKLUEA"/>
+            </skluea>
+          </LRow6>
+        </tt:loop>
+        <tt:loop ref=".ROOT.LROW7">
+          <LRow7>
+            <skrlen>
+              <tt:value ref="SKRLEN"/>
+            </skrlen>
+            <skrlea>
+              <tt:value ref="SKRLEA"/>
+            </skrlea>
+          </LRow7>
+        </tt:loop>
+        <tt:loop ref=".ROOT.LROW8">
+          <LRow8>
+            <skllen>
+              <tt:value ref="SKLLEN"/>
+            </skllen>
+            <skllea>
+              <tt:value ref="SKLLEA"/>
+            </skllea>
+          </LRow8>
+        </tt:loop>
+        <tt:loop ref=".ROOT.LROW10">
+          <LRow10>
+            <skabn>
+              <tt:value ref="SKABN"/>
+            </skabn>
+          </LRow10>
+        </tt:loop>
+      </lefttable>
+
+      <righttable>
+        <tt:loop ref=".ROOT.RROW2">
+          <RRow2>
+            <nptestn>
+              <tt:value ref="NPTESTN"/>
+            </nptestn>
+            <nptesta>
+              <tt:value ref="NPTESTA"/>
+            </nptesta>
+          </RRow2>
+        </tt:loop>
+        <tt:loop ref=".ROOT.RROW3">
+          <RRow3>
+            <nptendonn>
+              <tt:value ref="NPTENDONN"/>
+            </nptendonn>
+            <nptendona>
+              <tt:value ref="NPTENDONA"/>
+            </nptendona>
+          </RRow3>
+        </tt:loop>
+        <tt:loop ref=".ROOT.RROW4">
+          <RRow4>
+            <npsenn>
+              <tt:value ref="NPSENN"/>
+            </npsenn>
+            <npsena>
+              <tt:value ref="NPSENA"/>
+            </npsena>
+          </RRow4>
+        </tt:loop>
+        <tt:loop ref=".ROOT.RROW5">
+          <RRow5>
+            <npornn>
+              <tt:value ref="NPORNN"/>
+            </npornn>
+            <nporna>
+              <tt:value ref="NPORNA"/>
+            </nporna>
+          </RRow5>
+        </tt:loop>
+        <tt:loop ref=".ROOT.RROW6">
+          <RRow6>
+            <npmoodn>
+              <tt:value ref="NPMOODN"/>
+            </npmoodn>
+            <npmooda>
+              <tt:value ref="NPMOODA"/>
+            </npmooda>
+          </RRow6>
+        </tt:loop>
+
+        <tt:loop ref=".ROOT.RROW8">
+          <RRow8>
+            <npabn>
+              <tt:value ref="NPABN"/>
+            </npabn>
+          </RRow8>
+        </tt:loop>
+
+        <tt:loop ref=".ROOT.RROW10">
+          <RRow10>
+            <lymphn>
+              <tt:value ref="LYMPHN"/>
+            </lymphn>
+            <lympha>
+              <tt:value ref="LYMPHA"/>
+            </lympha>
+          </RRow10>
+        </tt:loop>
+
+        <tt:loop ref=".ROOT.RROW12">
+          <RRow12>
+            <lymphabn>
+              <tt:value ref="LYMPHABN"/>
+            </lymphabn>
+          </RRow12>
+        </tt:loop>
+
+      </righttable>
+
+      <!--<npabn>
+        <tt:value ref="ROOT.NPABN"/>
+      </npabn>
+
+      <lymphabn>
+        <tt:value ref="ROOT.LYMPHABN"/>
+      </lymphabn>-->
+
+      <mus_tab>
+        <tt:loop ref=".ROOT.MUS_ROW">
+          <mus_row>
+            <muscn>
+              <tt:value ref="MUSCN"/>
+            </muscn>
+            <musca>
+              <tt:value ref="MUSCA"/>
+            </musca>
+          </mus_row>
+        </tt:loop>
+        <tt:loop ref=".ROOT.MUS_ROW2">
+          <mus_row2>
+            <muscabn>
+              <tt:value ref="MUSCABN"/>
+            </muscabn>
+          </mus_row2>
+        </tt:loop>
+      </mus_tab>
+
+      <body_tab>
+        <body_header/>
+        <BRow1/>
+
+        <tt:loop ref=".ROOT.BROW2">
+          <BRow2>
+            <hninpn>
+              <tt:value ref="HNINPN"/>
+            </hninpn>
+            <hninpa>
+              <tt:value ref="HNINPA"/>
+            </hninpa>
+            <srpinpn>
+              <tt:value ref="SRPINPN"/>
+            </srpinpn>
+            <srpinpa>
+              <tt:value ref="SRPINPA"/>
+            </srpinpa>
+            <ruinpn>
+              <tt:value ref="RUINPN"/>
+            </ruinpn>
+            <ruinpa>
+              <tt:value ref="RUINPA"/>
+            </ruinpa>
+            <luinpn>
+              <tt:value ref="LUINPN"/>
+            </luinpn>
+            <luinpa>
+              <tt:value ref="LUINPA"/>
+            </luinpa>
+            <rlinpn>
+              <tt:value ref="RLINPN"/>
+            </rlinpn>
+            <rlinpa>
+              <tt:value ref="RLINPA"/>
+            </rlinpa>
+            <llinpn>
+              <tt:value ref="LLINPN"/>
+            </llinpn>
+            <llinpa>
+              <tt:value ref="LLINPA"/>
+            </llinpa>
+          </BRow2>
+        </tt:loop>
+
+        <tt:loop ref=".ROOT.BROW3">
+          <BRow3>
+            <hnrann>
+              <tt:value ref="HNRANN"/>
+            </hnrann>
+            <hnrana>
+              <tt:value ref="HNRANA"/>
+            </hnrana>
+            <srprann>
+              <tt:value ref="SRPRANN"/>
+            </srprann>
+            <srprana>
+              <tt:value ref="SRPRANA"/>
+            </srprana>
+            <rurann>
+              <tt:value ref="RURANN"/>
+            </rurann>
+            <rurana>
+              <tt:value ref="RURANA"/>
+            </rurana>
+            <lurann>
+              <tt:value ref="LURANN"/>
+            </lurann>
+            <lurana>
+              <tt:value ref="LURANA"/>
+            </lurana>
+            <rlrann>
+              <tt:value ref="RLRANN"/>
+            </rlrann>
+            <rlrana>
+              <tt:value ref="RLRANA"/>
+            </rlrana>
+            <llrann>
+              <tt:value ref="LLRANN"/>
+            </llrann>
+            <llrana>
+              <tt:value ref="LLRANA"/>
+            </llrana>
+          </BRow3>
+        </tt:loop>
+
+        <tt:loop ref=".ROOT.BROW4">
+          <BRow4>
+            <hntestn>
+              <tt:value ref="HNTESTN"/>
+            </hntestn>
+            <hntesta>
+              <tt:value ref="HNTESTA"/>
+            </hntesta>
+            <srptestn>
+              <tt:value ref="SRPTESTN"/>
+            </srptestn>
+            <srptesta>
+              <tt:value ref="SRPTESTA"/>
+            </srptesta>
+            <rutestn>
+              <tt:value ref="RUTESTN"/>
+            </rutestn>
+            <rutesta>
+              <tt:value ref="RUTESTA"/>
+            </rutesta>
+            <lutestn>
+              <tt:value ref="LUTESTN"/>
+            </lutestn>
+            <lutesta>
+              <tt:value ref="LUTESTA"/>
+            </lutesta>
+            <rltestn>
+              <tt:value ref="RLTESTN"/>
+            </rltestn>
+            <rltesta>
+              <tt:value ref="RLTESTA"/>
+            </rltesta>
+            <lltestn>
+              <tt:value ref="LLTESTN"/>
+            </lltestn>
+            <lltesta>
+              <tt:value ref="LLTESTA"/>
+            </lltesta>
+          </BRow4>
+        </tt:loop>
+
+        <tt:loop ref=".ROOT.BROW5">
+          <BRow5>
+            <hnmusn>
+              <tt:value ref="HNMUSN"/>
+            </hnmusn>
+            <hnmusa>
+              <tt:value ref="HNMUSA"/>
+            </hnmusa>
+            <srpmusn>
+              <tt:value ref="SRPMUSN"/>
+            </srpmusn>
+            <srpmusa>
+              <tt:value ref="SRPMUSA"/>
+            </srpmusa>
+            <rumusn>
+              <tt:value ref="RUMUSN"/>
+            </rumusn>
+            <rumusa>
+              <tt:value ref="RUMUSA"/>
+            </rumusa>
+            <lumusn>
+              <tt:value ref="LUMUSN"/>
+            </lumusn>
+            <lumusa>
+              <tt:value ref="LUMUSA"/>
+            </lumusa>
+            <rlmusn>
+              <tt:value ref="RLMUSN"/>
+            </rlmusn>
+            <rlmusa>
+              <tt:value ref="RLMUSA"/>
+            </rlmusa>
+            <llmusn>
+              <tt:value ref="LLMUSN"/>
+            </llmusn>
+            <llmusa>
+              <tt:value ref="LLMUSA"/>
+            </llmusa>
+          </BRow5>
+        </tt:loop>
+
+        <tt:loop ref=".ROOT.BROW6">
+          <BRow6>
+            <bodyabn>
+              <tt:value ref="BODYABN"/>
+            </bodyabn>
+          </BRow6>
+        </tt:loop>
+      </body_tab>
+      <!--<bodyabn>
+        <tt:value ref="ROOT.BODYABN"/>
+      </bodyabn>-->
+      <prdiago>
+        <tt:value ref="ROOT.PRDIAGO"/>
+      </prdiago>
+      <invsplan>
+        <tt:value ref="ROOT.INVSPLAN"/>
+      </invsplan>
+
+      <medic>
+        <tt:loop ref=".ROOT.MED_ROW">
+          <med_row>
+            <medi_name>
+              <tt:value ref="MEDI_NAME"/>
+            </medi_name>
+            <route>
+              <tt:value ref="ROUTE"/>
+            </route>
+            <dosage>
+              <tt:value ref="DOSAGE"/>
+            </dosage>
+            <value>
+              <tt:value ref="VALUE"/>
+            </value>
+            <duration>
+              <tt:value ref="DURATION"/>
+            </duration>
+            <when>
+              <tt:value ref="WHEN"/>
+            </when>
+          </med_row>
+        </tt:loop>
+        <tt:loop ref="ROOT.NOTE">
+          <note>
+            <notetxt>
+              <tt:value ref="NOTETXT"/>
+            </notetxt>
+            <notevalue>
+              <tt:value ref="NOTEVALUE"/>
+            </notevalue>
+          </note>
+        </tt:loop>
+      </medic>
+
+      <mainlines>
+        <tt:value ref="ROOT.MAINLINES"/>
+      </mainlines>
+      <hr_yes>
+        <tt:value ref="ROOT.HR_YES"/>
+      </hr_yes>
+      <hr_no>
+        <tt:value ref="ROOT.HR_NO"/>
+      </hr_no>
+      <hr_stay>
+        <tt:value ref="ROOT.HR_STAY"/>
+      </hr_stay>
+      <remarks>
+        <tt:value ref="ROOT.REMARKS"/>
+      </remarks>
+      <ifoth>
+        <tt:value ref="ROOT.IFOTH"/>
+      </ifoth>
+      <followdate>
+        <tt:value ref="ROOT.FOLLOWDATE"/>
+      </followdate>
+      <docname_f>
+        <tt:value ref="ROOT.DOCNAME_F"/>
+      </docname_f>
+      <degree>
+        <tt:value ref="ROOT.DEGREE"/>
+      </degree>
+      <reg_no>
+        <tt:value ref="ROOT.REG_NO"/>
+      </reg_no>
+      <date>
+        <tt:value ref="ROOT.DATE"/>
+      </date>
+      <time>
+        <tt:value ref="ROOT.TIME"/>
+      </time>
+      <signature>
+        <tt:value ref="ROOT.SIGNATURE"/>
+      </signature>
+    </form1>
+  </tt:template>
+</tt:transform>

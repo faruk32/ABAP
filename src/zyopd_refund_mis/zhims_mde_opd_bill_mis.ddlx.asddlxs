@@ -1,0 +1,202 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'OPD Refund Bill',
+    typeNamePlural: 'OPD Refund Bills',
+    description:{
+        label: 'Manage OPD Bill',
+        type: #STANDARD
+    }
+ }
+annotate view ZHIMS_C_REFUND_HDR_MIS with
+{
+  @UI.facet: [{
+            id: 'patient_Id',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            label: 'General Information'
+            },
+            {
+            id: 'BasicData',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 10,
+            targetQualifier: 'BasicGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Basic Data'
+            },
+            {
+            id: 'DoctorData',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 20,
+            targetQualifier: 'DoctorGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Doctor'
+            },
+            {
+            id: 'EitherData',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 30,
+            targetQualifier: 'EitherGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Either'
+            },
+
+  //                     { id: 'Item',      // For Bill Settlement Bar
+  //          purpose: #STANDARD,
+  //          type:#COLLECTION,
+  //          label: 'Clinic Booking',
+  //          position: 20
+  //          },
+
+         {
+         id: 'ClinicInfo',    // for Item Details
+         purpose: #STANDARD,
+         type: #LINEITEM_REFERENCE,
+         position: 30,
+      //   parentId: 'Item',
+         targetElement: '_CLINICZ',
+         label: 'Clinic Booking'
+
+         },
+         {
+         id: 'SerInfo',    // for Item Details
+         purpose: #STANDARD,
+         type: #LINEITEM_REFERENCE,
+         position: 20,
+      //   parentId: 'Item',
+         targetElement: '_SERVICE',
+         label: 'Service'
+
+         },
+        { id: 'Bill',      // For Bill Settlement Bar
+        purpose: #STANDARD,
+        type:#COLLECTION,
+        label: 'Refund Amount',
+        position: 40
+        },
+        {
+        id: 'BillSettle',
+        purpose: #STANDARD,
+        parentId: 'Bill',
+        position: 40,
+        targetQualifier: 'BillGroup',
+        type: #FIELDGROUP_REFERENCE,
+        label: 'Refund Amount'
+        }
+//        { id: 'Other',      // For Bill Settlement Bar
+//        purpose: #STANDARD,
+//        type:#COLLECTION,
+//        label: 'Other Adjustments',
+//        position: 50
+//        },
+//        {
+//        id: 'OtherAdjustment',
+//        purpose: #STANDARD,
+//        parentId: 'Other',
+//        position: 50,
+//        targetQualifier: 'OtherGroup',
+//        type: #FIELDGROUP_REFERENCE,
+//        label: 'Other Adjustments'
+//        }
+            ]
+// { type: #FOR_ACTION, dataAction: 'SUBMITINVOICE', label: 'Invoice Generation', emphasized: true }
+//   @UI.lineItem: [ {type: #FOR_ACTION, dataAction: 'ActionName', label: 'ButtonLabel'} ] ,{ type: #FOR_ACTION, dataAction: 'SUBMITINVOICE', label: 'Invoice Generation' }
+  @UI: { lineItem: [{ position: 15 , label: 'UHID'}],
+         identification: [{ position: 15 }],
+         selectionField: [{ position: 15 }],
+         fieldGroup: [{ position: 15, label: 'UHID', qualifier: 'BasicGroup' }] }
+  patient_id;
+  @UI: { lineItem: [{ position: 10, label: 'OPD Bill' }],
+       identification: [{ position: 10 }],
+       selectionField: [{ position: 10 }],
+       fieldGroup: [{ position: 10, label: 'OPD Bill', qualifier: 'BasicGroup' }] }
+  opd_bill;
+  @UI: { lineItem: [{ position: 20 }],
+     identification: [{ position: 20 }],
+     selectionField: [{ position: 20 }],
+     fieldGroup: [{ position: 20, label: 'Scheme', qualifier: 'BasicGroup' }]}
+  scheme;
+  @UI: { lineItem: [{ position: 30 }],
+     identification: [{ position: 30 }],
+     selectionField: [{ position: 30 }],
+     fieldGroup: [{ position: 30, label: 'Payer', qualifier: 'EitherGroup' }] }
+  payer;
+  @UI: { lineItem: [{ position: 40 }],
+     identification: [{ position: 40 }],
+     selectionField: [{ position: 40 }],
+     fieldGroup: [{ position: 40, label: 'Reference No', qualifier: 'EitherGroup' }] }
+  ref;
+  @UI: { lineItem: [{ position: 50 }],
+     identification: [{ position: 50 }],
+     selectionField: [{ position: 50 }],
+     fieldGroup: [{ position: 50, label: 'Validity Date', qualifier: 'EitherGroup' }] }
+  vdate;
+  @UI: { lineItem: [{ position: 60 }],
+     identification: [{ position: 60 }],
+     selectionField: [{ position: 60 }],
+     fieldGroup: [{ position: 60, label: 'TPA Corporate', qualifier: 'BasicGroup' }] }
+  tpa_cor;
+  @UI: { lineItem: [{ position: 70 }],
+     identification: [{ position: 70 }],
+     fieldGroup: [{ position: 70, label: 'Patient Source', qualifier: 'BasicGroup' }] }
+  pat_src;
+  @UI: { lineItem: [{ position: 80 }],
+     identification: [{ position: 80 }],
+     fieldGroup: [{ position: 10, label: 'External Doctor', qualifier: 'DoctorGroup' }] }
+  ext_doctor;
+  @UI: { lineItem: [{ position: 90 }],
+     identification: [{ position: 90 }],
+     fieldGroup: [{ position: 20, label: 'Hospital Doctor', qualifier: 'DoctorGroup' }] }
+  int_doctor;
+  @UI: { lineItem: [{ position: 100 }],
+     identification: [{ position: 100 }],
+     fieldGroup: [{ position: 10, label: 'Either', qualifier: 'EitherGroup' }] }
+  either;
+//  @UI: { lineItem: [{ position: 110 }],
+//     identification: [{ position: 110 }] ,
+//     fieldGroup: [{ position: 10, label: 'Bill Settlement', qualifier: 'BillGroup' }] }
+//  bill_settle;
+  @UI: { lineItem: [{ position: 120 }],
+     identification: [{ position: 120 }],
+     fieldGroup: [{ position: 20, label: 'OPD Bill Gross Amount', qualifier: 'BillGroup' }] }
+  gross_amount;
+  @UI: { lineItem: [{ position: 130 }],
+     identification: [{ position: 130 }],
+     fieldGroup: [{ position: 30, label: 'OPD Bill Discount(%)', qualifier: 'BillGroup' }] }
+  discount;
+  @UI: { lineItem: [{ position: 140 }],
+     identification: [{ position: 140 }],
+     fieldGroup: [{ position: 40, label: 'OPD Bill Amount', qualifier: 'BillGroup' }] }
+  net_amount;
+  @UI: { lineItem: [{ position: 140 }],
+     identification: [{ position: 140 }],
+     fieldGroup: [{ position: 40, label: 'OPD Refund Bill Amount', qualifier: 'BillGroup' }] }
+     refund_amount;
+  
+//  @UI: { lineItem: [{ position: 150 }],
+//   identification: [{ position: 150 }],
+//   fieldGroup: [{ position: 50, label: 'Reference', qualifier: 'BillGroup' }] }
+//  bill_ref;
+//  @UI: { lineItem: [{ position: 160 }],
+//   identification: [{ position: 160 }],
+//   fieldGroup: [{ position: 10, label: 'Amount', qualifier: 'OtherGroup' }] }
+//  other_amount;
+////  @UI: { lineItem: [{ position: 170 }],
+////   identification: [{ position: 170 }],
+////   fieldGroup: [{ position: 20, label: 'Reference', qualifier: 'OtherGroup' }] }
+////  oref;
+//  @UI: { lineItem: [{ position: 180 }],
+//   identification: [{ position: 180 }],
+//   fieldGroup: [{ position: 30, label: 'Net Amount', qualifier: 'OtherGroup' }] }
+//  amount;
+//  @UI: { lineItem: [{ position: 170 }],
+//     identification: [{ position: 170 }] }
+//  zlcllastchanged;
+//  @UI: { lineItem: [{ position: 160 }],
+//     identification: [{ position: 160 }]
+//     }
+//  zlastchanged;
+
+}

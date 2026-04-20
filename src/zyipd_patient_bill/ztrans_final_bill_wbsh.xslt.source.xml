@@ -1,0 +1,317 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <!--<SubHeader>
+        <tt:value ref=".ROOT.SubHeader"/>
+      </SubHeader>-->
+      <bill_no>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </bill_no>
+      <inp_no>
+        <tt:value ref=".ROOT.INP_NO"/>
+      </inp_no>
+      <bed_no>
+        <tt:value ref=".ROOT.BED_NO"/>
+      </bed_no>
+      <pat_name>
+        <tt:value ref=".ROOT.PAT_NAME"/>
+      </pat_name>
+      <pat_add>
+        <tt:value ref=".ROOT.PAT_ADD"/>
+      </pat_add>
+      <tel_no>
+        <tt:value ref=".ROOT.TEL_NO"/>
+      </tel_no>
+      <pat_code>
+        <tt:value ref=".ROOT.PAT_CODE"/>
+      </pat_code>
+      <Adm_date>
+        <tt:value ref=".ROOT.ADM_DATE"/>
+      </Adm_date>
+      <adm_time>
+        <tt:value ref=".ROOT.ADM_TIME"/>
+      </adm_time>
+      <sex>
+        <tt:value ref=".ROOT.SEX"/>
+      </sex>
+      <age>
+        <tt:value ref=".ROOT.AGE"/>
+      </age>
+      <polica_sta>
+        <tt:value ref=".ROOT.POLICA_STA"/>
+      </polica_sta>
+      <Dis_date>
+        <tt:value ref=".ROOT.DIS_DATE"/>
+      </Dis_date>
+      <Bed_type>
+        <tt:value ref=".ROOT.BED_TYPE"/>
+      </Bed_type>
+      <type>
+        <tt:value ref=".ROOT.TYPE"/>
+      </type>
+      <Doctor_name>
+        <tt:value ref=".ROOT.DOCTOR_NAME"/>
+      </Doctor_name>
+      <bill_date>
+        <tt:value ref=".ROOT.BILL_DATE"/>
+      </bill_date>
+      <insuarance>
+        <tt:value ref=".ROOT.INSUARANCE"/>
+      </insuarance>
+      <status>
+        <tt:value ref=".ROOT.STATUS"/>
+      </status>
+      <nature>
+        <tt:value ref=".ROOT.NATURE"/>
+      </nature>
+      <sanc_amt>
+        <tt:value ref=".ROOT.SANC_AMT"/>
+      </sanc_amt>
+      <Tra_ref_no>
+        <tt:value ref=".ROOT.TRA_REF_NO"/>
+      </Tra_ref_no>
+      <Summary_tab>
+        <HeaderRow/>
+        <tt:loop ref=".ROOT.SUMMARY">
+          <Summary>
+            <Sl_no>
+              <tt:value ref="SL_NO"/>
+            </Sl_no>
+            <Bill_head_parti>
+              <tt:value ref="BILL_HEAD_PARTI"/>
+            </Bill_head_parti>
+            <Bill_head_amt>
+              <tt:value ref="BILL_HEAD_AMT"/>
+            </Bill_head_amt>
+          </Summary>
+        </tt:loop>
+        <tt:loop ref=".ROOT.SUMMARY_FOOTER">
+          <Summary_footer>
+            <Gross_amt>
+              <tt:value ref="GROSS_AMT"/>
+            </Gross_amt>
+            <Phar_refnd_amt>
+              <tt:value ref="PHAR_REFND_AMT"/>
+            </Phar_refnd_amt>
+            <Net_amt>
+              <tt:value ref="NET_AMT"/>
+            </Net_amt>
+            <Less_pymt_amt>
+              <tt:value ref="LESS_PYMT_AMT"/>
+            </Less_pymt_amt>
+            <Net_pay_amt>
+              <tt:value ref="NET_PAY_AMT"/>
+            </Net_pay_amt>
+          </Summary_footer>
+        </tt:loop>
+      </Summary_tab>
+      <Refund_tab>
+        <Refund_hdr/>
+        <tt:loop ref=".ROOT.REFUND_ITEM">
+          <Refund_item>
+            <Ref_date>
+              <tt:value ref="REF_DATE"/>
+            </Ref_date>
+            <Refund_no>
+              <tt:value ref="REFUND_NO"/>
+            </Refund_no>
+            <Refund_amt>
+              <tt:value ref="REFUND_AMT"/>
+            </Refund_amt>
+          </Refund_item>
+        </tt:loop>
+      </Refund_tab>
+      <Table2>
+        <HeaderRow/>
+      </Table2>
+      <Bed_charge_tab>
+        <Bed_charge_hdr/>
+        <tt:loop ref=".ROOT.BED_ITEM">
+          <Bed_item>
+            <Bed_date>
+              <tt:value ref="BED_DATE"/>
+            </Bed_date>
+            <Bed_Particular>
+              <tt:value ref="BED_PARTICULAR"/>
+            </Bed_Particular>
+            <Bed_Qty>
+              <tt:value ref="BED_QTY"/>
+            </Bed_Qty>
+            <Bed_Rate>
+              <tt:value ref="BED_RATE"/>
+            </Bed_Rate>
+            <Bed_amt>
+              <tt:value ref="BED_AMT"/>
+            </Bed_amt>
+          </Bed_item>
+        </tt:loop>
+        <tt:loop ref=".ROOT.BED_FOOTER">
+          <Bed_footer>
+            <Bed_total_amt>
+              <tt:value ref="Bed_total_amt"/>
+            </Bed_total_amt>
+          </Bed_footer>
+        </tt:loop>
+      </Bed_charge_tab>
+      <Inv_tab>
+        <Inv_hdr/>
+        <tt:loop ref=".ROOT.INV">
+          <Inv>
+            <Inv_date>
+              <tt:value ref="INV_DATE"/>
+            </Inv_date>
+            <Inv_particular>
+              <tt:value ref="INV_PARTICULAR"/>
+            </Inv_particular>
+            <INV_qty>
+              <tt:value ref="INV_QTY"/>
+            </INV_qty>
+            <Inv_Rate>
+              <tt:value ref="INV_RATE"/>
+            </Inv_Rate>
+            <Inv_amount>
+              <tt:value ref="INV_AMOUNT"/>
+            </Inv_amount>
+          </Inv>
+        </tt:loop>
+        <tt:loop ref=".ROOT.INV_FOOTER">
+          <Inv_footer>
+            <Inv_total_amt>
+              <tt:value ref="INV_TOTAL_AMT"/>
+            </Inv_total_amt>
+          </Inv_footer>
+        </tt:loop>
+      </Inv_tab>
+      <Phar_tab>
+        <Pharmacy_hdr/>
+        <tt:loop ref=".ROOT.PHARMACY">
+          <Pharmacy>
+            <Phar_date>
+              <tt:value ref="PHAR_DATE"/>
+            </Phar_date>
+            <Phar_particular>
+              <tt:value ref="PHAR_PARTICULAR"/>
+            </Phar_particular>
+            <Phar_Batch>
+              <tt:value ref="PHAR_BATCH"/>
+            </Phar_Batch>
+            <Phar_exp_date>
+              <tt:value ref="PHAR_EXP_DATE"/>
+            </Phar_exp_date>
+            <Phar_qty>
+              <tt:value ref="PHAR_QTY"/>
+            </Phar_qty>
+            <Phar_rate>
+              <tt:value ref="PHAR_RATE"/>
+            </Phar_rate>
+            <Phar_amount>
+              <tt:value ref="PHAR_AMOUNT"/>
+            </Phar_amount>
+          </Pharmacy>
+        </tt:loop>
+        <tt:loop ref=".ROOT.PHARMACY_FOOTER">
+          <Pharmacy_footer>
+            <Phar_total_amt>
+              <tt:value ref="PHAR_AMOUNT"/>
+            </Phar_total_amt>
+          </Pharmacy_footer>
+        </tt:loop>
+      </Phar_tab>
+      <Doctor_Tab>
+        <Doctor_hdr/>
+        <tt:loop ref=".ROOT.DOCTOR">
+          <Doctor>
+            <doc_date>
+              <tt:value ref="DOC_DATE"/>
+            </doc_date>
+            <doc_particular>
+              <tt:value ref="DOC_PARTICULAR"/>
+            </doc_particular>
+            <Doc_rate>
+              <tt:value ref="DOC_RATE"/>
+            </Doc_rate>
+          </Doctor>
+        </tt:loop>
+        <tt:loop ref=".ROOT.DOCTOR_FOOTER">
+          <Doctor_footer>
+            <Doc_total_amt>
+              <tt:value ref="Doc_total_amt"/>
+            </Doc_total_amt>
+          </Doctor_footer>
+        </tt:loop>
+      </Doctor_Tab>
+      <Equip_tab>
+        <Equip_hdr/>
+        <tt:loop ref=".ROOT.EQUIP">
+          <Equip>
+            <Equip_date>
+              <tt:value ref="EQUIP_DATE"/>
+            </Equip_date>
+            <Equip_particular>
+              <tt:value ref="EQUIP_PARTICULAR"/>
+            </Equip_particular>
+            <Equip_qty>
+              <tt:value ref="EQUIP_QTY"/>
+            </Equip_qty>
+            <Equip_rate>
+              <tt:value ref="EQUIP_RATE"/>
+            </Equip_rate>
+            <Equip_amt>
+              <tt:value ref="EQUIP_AMT"/>
+            </Equip_amt>
+          </Equip>
+        </tt:loop>
+        <tt:loop ref=".ROOT.EQUIP_FOOTER">
+          <Equip_footer>
+            <Equip_total_amt>
+              <tt:value ref="EQUIP_TOTAL_AMT"/>
+            </Equip_total_amt>
+          </Equip_footer>
+        </tt:loop>
+      </Equip_tab>
+      <Other_tab>
+        <Other/>
+        <tt:loop ref=".ROOT.OTHER">
+          <Other>
+            <Other_Date>
+              <tt:value ref="OTHER_DATE"/>
+            </Other_Date>
+            <Other_particular>
+              <tt:value ref="OTHER_PARTICULAR"/>
+            </Other_particular>
+            <Other_qty>
+              <tt:value ref="OTHER_QTY"/>
+            </Other_qty>
+            <Other_rate>
+              <tt:value ref="OTHER_RATE"/>
+            </Other_rate>
+            <Other_amount>
+              <tt:value ref="OTHER_AMOUNT"/>
+            </Other_amount>
+          </Other>
+        </tt:loop>
+        <tt:loop ref=".ROOT.OTHER_FOOTER">
+          <Other_footer>
+            <Other_total_amt>
+              <tt:value ref="OTHER_TOTAL_AMT"/>
+            </Other_total_amt>
+          </Other_footer>
+        </tt:loop>
+      </Other_tab>
+
+      <total_amt>
+        <tt:value ref=".ROOT.TOTAL_AMT"/>
+      </total_amt>
+      <total_amt_txt>
+        <tt:value ref=".ROOT.TOTAL_AMT_TXT"/>
+      </total_amt_txt>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

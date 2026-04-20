@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service for Incident Investigation'
+define service ZINCIDENT_INVEST_UI4 {
+  expose ZINCIDENT_C_INVEST;
+}

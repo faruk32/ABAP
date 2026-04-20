@@ -1,0 +1,99 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Bed Assignment',
+    typeNamePlural: 'Bed Assignment',
+    description:{
+        label: 'Manage Bed Assignment',
+        type: #STANDARD
+    }
+ }
+annotate view ZHIMS_C_IPD_BED with
+{
+
+  @UI.facet: [{
+            id: 'patient_Id',          // Tab for General Information
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            label: 'General Information'
+            },
+            {
+            id: 'GenData',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 10,
+            targetQualifier: 'GenGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'General Information'
+            },
+            {
+            id:'ItemInfo',
+            purpose: #STANDARD,
+            position: 20,
+            type: #LINEITEM_REFERENCE,
+            targetElement: '_child'
+            }
+            ]
+
+  @UI: { lineItem: [{ position: 10, label: 'UHID' }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'GenGroup' }]}
+  PatientId;
+
+  @UI: { lineItem: [{ position: 20, label: 'Admission Id' }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Admission Id', qualifier: 'GenGroup' }]}
+  AdmId;
+
+  @UI: { lineItem: [{ position: 30, label: 'Admission Bed ID' }],
+        identification: [{ position: 30 }],
+        selectionField: [{ position: 30 }],
+        fieldGroup: [{ position: 30, label: 'Admission Bed ID', qualifier: 'GenGroup' }]}
+  BedId;
+
+  @UI: { lineItem: [{ position: 40, label: 'Admission Bed Type' }],
+         identification: [{ position: 40 }],
+         selectionField: [{ position: 40 }],
+         fieldGroup: [{ position: 40, label: 'Admission Bed Type', qualifier: 'GenGroup' }]}
+  BedType;
+  @UI: { lineItem: [{ position: 50, label: 'Admission Rate Type' }],
+         identification: [{ position: 50 }],
+         selectionField: [{ position: 50 }],
+         fieldGroup: [{ position: 50, label: 'Admission Rate Type', qualifier: 'GenGroup' }]}
+  Ratetyp;
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 50, label: 'Availability' }],
+        identification: [{ position: 50 }],
+        selectionField: [{ position: 50 }],
+        fieldGroup: [{ position: 50, label: 'Availability', qualifier: 'GenGroup' }]}
+  Availability;
+  @UI: { lineItem: [{ position: 55, label: 'Net Amount' }],
+      identification: [{ position: 55 }],
+      selectionField: [{ position: 55 }],
+      fieldGroup: [{ position: 55, label: 'Net Amount', qualifier: 'GenGroup' }]}
+  Bednetamount;
+
+  @UI: { lineItem: [{ position: 60, label: 'Admission Effective Date' }],
+     identification: [{ position: 60 }],
+     selectionField: [{ position: 60 }],
+     fieldGroup: [{ position: 60, label: 'Admission Effective Date', qualifier: 'GenGroup' }]}
+  EffDate;
+
+  @UI: { lineItem: [{ position: 61, label: 'Admission Effective Time' }],
+     identification: [{ position: 61 }],
+     selectionField: [{ position: 61 }],
+     fieldGroup: [{ position: 61, label: 'Admission Effective Time', qualifier: 'GenGroup' }]}
+  EffTime;
+
+  //  @UI: { lineItem: [{ position: 110 , label: 'Effective Time'}],
+  //        identification: [{ position: 110 }],
+  //        fieldGroup: [{ position: 110, label: 'Effective Time', qualifier: 'GenGroup' }]}
+  //  Zlcllastchanged;
+  //
+  //  @UI: { lineItem: [{ position: 120 , label: 'Effective Time'}],
+  //        identification: [{ position: 120 }],
+  //        fieldGroup: [{ position: 120, label: 'Effective Time', qualifier: 'GenGroup' }]}
+  //  Zlastchanged;
+
+}

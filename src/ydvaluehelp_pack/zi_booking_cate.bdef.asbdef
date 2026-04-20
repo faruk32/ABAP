@@ -1,0 +1,14 @@
+managed implementation in class zbp_i_booking_cate unique;
+strict ( 2 );
+
+define behavior for ZI_BOOKING_CATE //alias <alias_name>
+persistent table zbooking_cate
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+//  field ( readonly ) Bookcate;
+}

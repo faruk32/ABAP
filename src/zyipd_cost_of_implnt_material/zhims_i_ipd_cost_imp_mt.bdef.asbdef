@@ -1,0 +1,52 @@
+managed implementation in class ZBP_I_IPD_COST_IMP_MT unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZHIMS_I_IPD_COST_IMP_MT
+persistent table zipd_cost_imp_mt
+extensible
+draft table zipd_cst_imp_m_d
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( global )
+{
+  field ( mandatory : create )
+  Matnr, Location;
+
+  field ( readonly )
+//  Sarvpackage,
+//  Matgrp,
+  Zcreatedby,
+  Zcreatedat,
+  Zchngdby,
+  Zlcllastchanged,
+  Zlastchanged;
+
+  field ( readonly : update )
+  Matnr, location;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zipd_cost_imp_mt corresponding extensible
+    {
+      Matnr           = matnr;
+      Location        = location;
+      Sarvpackage     = sarvpackage;
+      Matgrp          = matgrp;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+
+}

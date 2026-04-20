@@ -1,0 +1,200 @@
+managed implementation in class zbp_i_payer_rate_hd unique;
+strict ( 2 );
+with draft;
+define behavior for ZI_PAYER_RATE_HD //alias <alias_name>
+persistent table zpayer_rate_hd with additional save
+draft table zpayer_rate_hddt
+lock master
+total etag zlcllastchanged
+authorization master ( global )
+etag master zlastchanged
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) Payer, uhid;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  static action UploadExcel parameter ZMU_PATIENT_REG_ABSTRACT;
+  validation CheckDateRange on save { create; update; }
+  static function DownloadTemplate result [1] ZDOWNLOAD_PAT_REG_ABSTRATCT;
+  association _child { create; with draft; }
+  association _bed { create; with draft; }
+  association _doc { create; with draft; }
+  association _ot { create; with draft; }
+}
+
+define behavior for ZI_PAYER_RATE_ITEM //alias <alias_name>
+persistent table zpayer_rate_itm with additional save
+draft table zpayer_rate_idt
+lock dependent by _parent
+authorization dependent by _parent
+{
+  update;
+  delete;
+  field ( readonly ) uhid, Payer, slno;
+  field ( readonly : update ) matnr;
+  field ( numbering : managed ) slno;
+  field ( mandatory  ) location, validfo, validto;
+  mapping for zpayer_rate_itm
+    {
+      payer       = payer;
+      uhid        = uhid;
+      matnr       = matnr;
+      slno        = slno;
+      location    = location;
+      matdesc     = matdesc;
+      matgrp      = matgrp;
+      form        = form;
+      cuky_field  = cuky_field;
+      rate        = rate;
+      rate1       = rate1;
+      rate2       = rate2;
+      rate3       = rate3;
+      rate4       = rate4;
+      rate5       = rate5;
+      rate6       = rate6;
+      rate7       = rate7;
+      rate8       = rate8;
+      geisorate   = geisorate;
+      pvtisorate  = pvtisorate;
+      nursrate    = nursrate;
+      paedwrdrate = paedwrdrate;
+      picurate    = picurate;
+      nicurate    = nicurate;
+      iculrate    = iculrate;
+      burnrate    = burnrate;
+      gedis       = gedis;
+      icudis      = icudis;
+      exedis      = exedis;
+      doudis      = doudis;
+      sindis      = sindis;
+      suidis      = suidis;
+      isodis      = isodis;
+      outdis      = outdis;
+      geisodis    = geisodis;
+      pvtisodis   = pvtisodis;
+      nursdis     = nursdis;
+      paedwrddis  = paedwrddis;
+      picudis     = picudis;
+      nicurdis    = nicurdis;
+      iculdis     = iculdis;
+      burndis     = burndis;
+      validfo     = validfo;
+      validto     = validto;
+    }
+  association _parent { with draft; }
+  determination service_charge on modify { create; field matnr; }
+  validation mandatory_field_service on save { create; update; }
+  validation check_material_dtrange on save { create; update; }
+
+}
+
+define behavior for ZI_PAYER_BED_ITEM//alias <alias_name>
+persistent table zbed_master with additional save
+draft table zbed_masterdt
+lock dependent by _parent
+authorization dependent by _parent
+{
+  update;
+  delete;
+  field ( readonly ) uhid, Payer, Slno;
+  field ( readonly : update ) Bedid;
+  field ( numbering : managed ) Slno;
+  field ( mandatory ) location, validfo, validto;
+  mapping for zbed_master corresponding;
+  association _parent { with draft; }
+  validation check_bed_dtrange on save { create; update; field Bedid; }
+  validation mandatory_field_bed on save { create; update; }
+}
+
+define behavior for ZI_PAYER_DOC_ITEM //alias <alias_name>
+persistent table zdoc_payer_rate with additional save
+draft table zdoc_payer_ratdt
+lock dependent by _parent
+authorization dependent by _parent
+{
+  update;
+  delete;
+  field ( readonly ) uhid, Payer, Slno;
+  field ( readonly : update ) Docid, Dept;
+  field ( numbering : managed ) Slno;
+  field ( mandatory  ) location, validfo, validto;
+  association _parent { with draft; }
+  mapping for zdoc_payer_rate
+    {
+      Payer           = payer;
+      Uhid            = uhid;
+      Dept            = dept;
+      Docid           = docid;
+      Slno            = slno;
+      location        = location;
+      Docname         = docname;
+      Deptname        = deptname;
+      Subdivision     = subdivision;
+      Matnr           = matnr;
+      Matdesc         = matdesc;
+      Matgrp          = matgrp;
+      CukyField       = cuky_field;
+      Rate            = rate;
+      Icurate         = icurate;
+      Exerate         = exerate;
+      Dourate         = dourate;
+      Sinrate         = sinrate;
+      Suirate         = suirate;
+      Isorate         = isorate;
+      Outrate         = outrate;
+      geisorate       = geisorate;
+      pvtisorate      = pvtisorate;
+      nursrate        = nursrate;
+      paedwrdrate     = paedwrdrate;
+      picurate        = picurate;
+      nicurate        = nicurate;
+      iculrate        = iculrate;
+      burnrate        = burnrate;
+      Gedis           = gedis;
+      Icudis          = icudis;
+      Exedis          = exedis;
+      Doudis          = doudis;
+      Sindis          = sindis;
+      Suidis          = suidis;
+      Isodis          = isodis;
+      Outdis          = outdis;
+      geisodis        = geisodis;
+      pvtisodis       = pvtisodis;
+      nursdis         = nursdis;
+      paedwrddis      = paedwrddis;
+      picudis         = picudis;
+      nicurdis        = nicurdis;
+      iculdis         = iculdis;
+      burndis         = burndis;
+      validfo         = validfo;
+      validto         = validto;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  determination doctor_charge on modify { create; field Docid; }
+  validation check_doctor_dtrange on save { create; update; field Docid; }
+  validation mandatory_field_doctor on save { create; update; }
+}
+
+define behavior for ZI_PAYER_OT_ITEM//alias <alias_name>
+persistent table zot_master
+draft table zot_master_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+//early numbering
+{
+  update;
+  delete;
+  field ( readonly ) uhid, Payer;
+  field ( readonly : update ) Slno;
+  association _parent { with draft; }
+}

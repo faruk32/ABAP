@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Cancel Master",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Cancel Master"
+  },
+  "ui5AppDetails": {
+    "appId": "ymiscancel.ymiscancel"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_C303A1FBB0605C2E1B8BD4623353C8F407EA3462_TM",
+    "semanticObject": "ymis_cancel",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_C303A1FBB0605C2E1B8BD4623353C8F407EA3462_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Cancel Master"
+      }
+    }
+  ]
+}

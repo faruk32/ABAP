@@ -1,0 +1,67 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Leave Item',
+    typeNamePlural: 'Leave Items',
+    description:{
+    label: 'Doctor Scheduling Leave Details',
+    type: #STANDARD
+    }
+}
+annotate entity zopd_c_doc_lev_log_details with
+{
+  @UI.facet: [{
+        id:'ItemInfo',
+        purpose: #STANDARD,
+        position: 30,
+        type: #FIELDGROUP_REFERENCE,
+        label: 'Doctor Scheduling Leave',
+        targetQualifier: 'itemGroup'
+        }]
+  //Logid;
+  @UI: { lineItem: [{ position: 10, label: 'Department', importance: #HIGH }],
+          identification: [{ position: 10 }],
+          selectionField: [{ position: 10 }],
+          fieldGroup: [{ position: 10, label: 'Department', qualifier: 'itemGroup' }] }
+
+  Dept;
+  @UI: { lineItem: [{ position: 20, label: 'Doctor Name', importance: #HIGH }],
+          identification: [{ position: 20 }],
+          selectionField: [{ position: 20 }],
+          fieldGroup: [{ position: 20, label: 'Doctor Name', qualifier: 'itemGroup' }] }
+  Docname;
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 30, label: 'Serial No', importance: #HIGH }],
+        identification: [{ position: 30 }],
+        selectionField: [{ position: 30 }],
+        fieldGroup: [{ position: 30, label: 'Serial No', qualifier: 'itemGroup' }] }
+  Slno;
+  @UI: { lineItem: [{ position: 40, label: 'From Date', importance: #HIGH }],
+        identification: [{ position: 40 }],
+        selectionField: [{ position: 40 }],
+        fieldGroup: [{ position: 40, label: 'From Date', qualifier: 'itemGroup' }] }
+  Fromdt;
+  @UI: { lineItem: [{ position: 50, label: 'To Date', importance: #HIGH }],
+       identification: [{ position: 50 }],
+       selectionField: [{ position: 50 }],
+       fieldGroup: [{ position: 50, label: 'To Date', qualifier: 'itemGroup' }] }
+  Todt;
+  @UI: { lineItem: [{ position: 60, label: 'Remarks', importance: #HIGH }],
+       identification: [{ position: 60 }],
+  //       selectionField: [{ position: 60 }],
+       fieldGroup: [{ position: 60, label: 'Remarks', qualifier: 'itemGroup' }] }
+  Remarks;
+  @UI: { lineItem: [{ position: 70, label: 'Changed By' }],
+   identification: [{ position: 70 }],
+   fieldGroup: [{ position: 70, label: 'Changed By', qualifier: 'itemGroup' }] }
+  Zchangedby;
+  @UI: { lineItem: [{ position: 80, label: 'Changed At' }],
+   identification: [{ position: 80 }],
+   fieldGroup: [{ position: 80, label: 'Changed At', qualifier: 'itemGroup' }] }
+  Zchangeat;
+  @UI: { lineItem: [{ position: 90, label: 'Changing Operation'}],
+    identification: [{ position: 90 }],
+    selectionField: [{ position: 90 }],
+    fieldGroup: [{ position: 90, label: 'Changing Operation', qualifier: 'itemGroup' }] }
+  ChangingOperation;
+
+}

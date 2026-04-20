@@ -1,0 +1,5 @@
+@EndUserText.label: 'SD for OPD Urology'
+define service ZHIMS_C_ZOPD_UROLOGY_SD {
+  expose ZHIMS_C_ZOPD_UROLOGY;
+  expose ZHIMS_C_ZOPD_UROLOGY_MED;
+}

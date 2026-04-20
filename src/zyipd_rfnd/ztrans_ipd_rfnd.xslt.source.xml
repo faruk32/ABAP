@@ -1,0 +1,41 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+      <zpat_name>
+        <tt:value ref="ROOT.ZPAT_NAME"/>
+      </zpat_name>
+      <ref_no>
+        <tt:value ref="ROOT.REF_NO"/>
+      </ref_no>
+      <pat_id>
+        <tt:value ref="ROOT.PAT_ID"/>
+      </pat_id>
+      <refund_date_time>
+        <tt:value ref="ROOT.REFUND_DATE_TIME"/>
+      </refund_date_time>
+      <Ref_time>
+        <tt:value ref="ROOT.REF_TIME"/>
+      </Ref_time>
+      <pat_name>
+        <tt:value ref="ROOT.PAT_NAME"/>
+      </pat_name>
+      <Amountinword>
+        <tt:value ref="ROOT.AMOUNTINWORD"/>
+      </Amountinword>
+      <Amount>
+        <tt:value ref="ROOT.AMOUNT"/>
+      </Amount>
+      <Paymode>
+        <tt:value ref="ROOT.PAYMODE"/>
+      </Paymode>
+      <Ref_by>
+        <tt:value ref="ROOT.REF_BY"/>
+      </Ref_by>
+    </form1>
+  </tt:template>
+
+</tt:transform>

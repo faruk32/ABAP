@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service defination of EMR CLABSI Prevent'
+define service ZHIMS_SD_EMR_CLABSI_PREVENT {
+  expose ZHIMS_C_EMR_CLABSI_PREVENT;
+  expose ZHIMS_C_EMR_CLABSI_MAIN_BUND;
+}

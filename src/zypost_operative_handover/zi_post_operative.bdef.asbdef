@@ -1,0 +1,78 @@
+managed implementation in class zbp_i_post_operative unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_POST_OPERATIVE alias PostOperative
+persistent table zpost_operative
+draft table zop_adv_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+{
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  field ( numbering : managed ) zuuid;
+  field ( mandatory : create ) AdmId;
+  field ( readonly : update ) AdmId;
+  field ( readonly ) Zuuid, PatientName, Age, Sex, Consultant, EntryDate, EntryTime;
+
+  mapping for zpost_operative
+    {
+      Zuuid                = zuuid;
+      AdmId                = adm_id;
+      PatientName          = patient_name;
+      Age                  = age;
+      Sex                  = sex;
+      Consultant           = consultant;
+      ShiftTo              = shift_to;
+      EntryDate            = entry_date;
+      EntryTime            = entry_time;
+      SurgeryName          = surgery_name;
+      DrugsUsed            = drugs_used;
+      IvFluid              = iv_fluid;
+      FluidInput           = fluid_input;
+      FluidOutput          = fluid_output;
+      BloodLoss            = blood_loss;
+      BloodTransfusion     = blood_transfusion;
+      IntraOperative       = intra_operative;
+      Temperature          = temperature;
+      Hr                   = hr;
+      Rr                   = rr;
+      Bp                   = bp;
+      Crt                  = crt;
+      Peripheries          = peripheries;
+      Spo2                 = spo2;
+      Inotropic            = inotropic;
+      drains               = drains;
+      EtTube               = et_tube;
+      EttSize              = ett_size;
+      EttLength            = ett_length;
+      SurgeonNote          = surgeon_note;
+      ArrivalTime          = arrival_time;
+      AnesthesiologistName = anesthesiologist_name;
+      AnesthesiologistSign = anesthesiologist_sign;
+      DoctorName           = doctor_name;
+      DoctorSign           = doctor_sign;
+      PostOpAdvice         = postop_advice;
+      Attachment           = attachment;
+      Mimetype             = mimetype;
+      Filename             = filename;
+      Zcreatedby           = zcreatedby;
+      Zcreatedat           = zcreatedat;
+      Zchangedby           = zchangedby;
+      Zlcllastchanged      = zlcllastchanged;
+      Zlastchanged         = zlastchanged;
+    }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}

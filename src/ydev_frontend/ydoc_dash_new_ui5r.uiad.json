@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Doctor Dashboard"
+  },
+  "ui5AppDetails": {
+    "appId": "ydocdashboardnew"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_61FA431EA775F5F8004DD0F09369B0E53F2B113C_TM",
+    "semanticObject": "ydoc_dash_new",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_61FA431EA775F5F8004DD0F09369B0E53F2B113C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Doctor Dashboard"
+      }
+    }
+  ]
+}

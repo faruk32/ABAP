@@ -1,0 +1,58 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <Heading>
+        <tt:value ref=".ROOT.HEADING"/>
+      </Heading>
+      <Receipt_No>
+        <tt:value ref=".ROOT.RECEIPT_NO"/>
+      </Receipt_No>
+      <INP_No>
+        <tt:value ref=".ROOT.INP_NO"/>
+      </INP_No>
+      <Receipt_Date_Time>
+        <tt:value ref=".ROOT.RECEIPT_DATE_TIME"/>
+      </Receipt_Date_Time>
+      <Receipt_Time>
+        <tt:value ref=".ROOT.RECEIPT_TIME"/>
+      </Receipt_Time>
+      <Patient_Code>
+        <tt:value ref=".ROOT.PATIENT_CODE"/>
+      </Patient_Code>
+      <Note_tab>
+        <tt:loop ref=".ROOT.Row1">
+          <Row1>
+            <Recept_item>
+              <tt:value ref="RECEPT_ITEM"/>
+            </Recept_item>
+            <!--<Amt_word>
+              <tt:value ref="AMT_WORD"/>
+            </Amt_word>
+            <Pay_mode>
+              <tt:value ref="PAY_MODE"/>
+            </Pay_mode>
+            <Amt>
+              <tt:value ref="AMT"/>
+            </Amt>
+            <Doc_no>
+              <tt:value ref="DOC_NO"/>
+            </Doc_no>
+            <Bank>
+              <tt:value ref="BANK"/>
+            </Bank>
+            <Date>
+              <tt:value ref="DATE"/>
+            </Date>-->
+          </Row1>
+        </tt:loop>
+      </Note_tab>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

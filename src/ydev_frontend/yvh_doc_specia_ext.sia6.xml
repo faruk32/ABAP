@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_SIA6" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <SIA6>
+    <MAIN_OBJECT>
+     <NAME>YVH_DOC_SPECIA_EXT</NAME>
+     <TYPE>SIA6</TYPE>
+     <DESCRIPTION>Doctor Specialization Text</DESCRIPTION>
+     <RESPONSIBLE>CB9980000010</RESPONSIBLE>
+     <MASTER_LANGUAGE>EN</MASTER_LANGUAGE>
+     <MASTER_SYSTEM>KBZ</MASTER_SYSTEM>
+     <PACKAGE_REF>
+      <PACKAGE_NAME>YDEV_FRONTEND</PACKAGE_NAME>
+     </PACKAGE_REF>
+     <ABAP_LANGU_VERSION>5</ABAP_LANGU_VERSION>
+    </MAIN_OBJECT>
+    <APP_ID>YVH_DOC_SPECIA_EXT</APP_ID>
+    <APP_TYPE>EXT</APP_TYPE>
+    <ABAP_LANGUAGE_VERSION>5</ABAP_LANGUAGE_VERSION>
+    <UI_APP_ID>YVH_DOC_SPECIA_UI5R</UI_APP_ID>
+    <SERVICE>
+     <item>
+      <REL_NAME>ZC_SPECIALIZATIONTEXT_UI           0001</REL_NAME>
+      <REL_TYPE>IWSV</REL_TYPE>
+      <APP_ID>YVH_DOC_SPECIA_EXT</APP_ID>
+      <SRVC_NAME>A4D8F5296D1A5E0BA220B2CDE6B88B</SRVC_NAME>
+      <SRVC_TYPE>HT</SRVC_TYPE>
+      <UIAD_SRC>YVH_DOC_SPECIA_UI5R</UIAD_SRC>
+      <TEXT>UI for ZC_SPECIALIZATIONTEXT</TEXT>
+      <TYPE_TEXT>OData V2</TYPE_TEXT>
+     </item>
+    </SERVICE>
+    <PUBLISH_STATUS>p</PUBLISH_STATUS>
+   </SIA6>
+  </asx:values>
+ </asx:abap>
+</abapGit>

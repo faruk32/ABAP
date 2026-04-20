@@ -1,0 +1,30 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Religion', 
+    typeNamePlural: 'Religion' 
+      }
+}
+annotate entity zc_religion
+    with 
+{
+
+  @UI.facet: [ {
+    id: 'zc_religion', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Religion Table', 
+    position: 1 
+  } ]
+ @UI.identification: [ { position: 1 } ]
+ @UI.lineItem: [ { position: 1, label: 'Serial No' } ]
+//         fieldGroup: [{ position: 10, label: 'Serial No.', qualifier: 'GenGroup' }] }
+    sl_no;
+  @UI: { lineItem: [{ position: 20, label: 'Religion' }], 
+         identification: [{ position: 20, label: 'Religion' }],
+         selectionField: [{ position: 20 }]}
+       
+//         fieldGroup: [{ position: 20, label: 'Religion', qualifier: 'GenGroup' }] }
+    religion;
+    
+}

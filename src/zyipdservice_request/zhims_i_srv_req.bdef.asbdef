@@ -1,0 +1,24 @@
+managed implementation in class zbp_hims_i_srv_req unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_SRV_REQ //alias <alias_name>
+persistent table zipd_srv_req
+draft table zipd_srv_reqdt
+lock master
+total etag zlastchanged
+authorization master ( instance )
+etag master zlcllastchanged
+{
+  create;
+  update;
+  delete;
+//  field ( readonly ) material;
+
+  field ( readonly : update ) material;
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+//  static action UploadExcel parameter ZMU_SERVICE_REQUEST;
+}

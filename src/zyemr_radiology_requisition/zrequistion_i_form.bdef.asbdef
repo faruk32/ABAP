@@ -1,0 +1,68 @@
+managed implementation in class zbp_requistion_i_form unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZREQUISTION_I_FORM alias RequisitionForm
+persistent table zrequisition_frm
+draft table zreq_form_dt
+lock master total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+{
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) Zuid, PatientName, Age, Sex, EntryDate, BedNum, Consultant;
+  field ( numbering : managed ) Zuid;
+  field ( mandatory : create ) PatientCode;
+  field ( readonly : update ) PatientCode;
+
+  mapping for zrequisition_frm
+    {
+      zuid               = Zuid;
+      PatientName        = patient_name;
+      PatientCode        = patient_code;
+      Age                = age;
+      sex                = Sex;
+      BedNum             = bed_num;
+      consultant         = Consultant;
+      ClinicalHistory    = clinical_history;
+      UsgWholeAbd        = usg_whole_abd;
+      UsgUpperAbd        = usg_upper_abd;
+      UsgLowerAbd        = usg_lower_abd;
+      UsgKub             = usg_kub;
+      UsgPelvis          = usg_pelvis;
+      UsgPregnancy       = usg_pregnancy;
+      OtherComment       = other_comment;
+      OtherType          = other_type;
+      XrayComment        = xray_comment;
+      XrayType           = xray_type;
+      DopplerComment     = doppler_comment;
+      DopplerType        = doppler_type;
+      EntryDate          = entry_date;
+      SignDetail         = sign_det;
+      RadiologistComment = radiologist_comment;
+      Attachment         = attachment;
+      Mimetype           = mimetype;
+      Filename           = filename;
+      Zcreatedby         = zcreatedby;
+      Zcreatedat         = zcreatedat;
+      Zchangedby         = zchangedby;
+      Zlcllastchanged    = zlcllastchanged;
+      Zlastchanged       = zlastchanged;
+    }
+
+  determination setsignature on modify{ field SignDetail; }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+    field SignDetail affects $self;
+  }
+}

@@ -1,0 +1,308 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Physician Initial Assessment',
+        typeNamePlural: 'Assessments',
+        title: {
+            type: #STANDARD, value: 'PatientCode'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZINIT_C_ASSESSMENT_v2 with
+{
+  @UI.facet: [
+       {
+      id: 'PatientDetails',
+      purpose: #STANDARD,
+      position: 10,
+      targetQualifier: 'PatientDetails',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Patient Details'
+      },
+      {
+      id: 'ChiefComplaints',
+      purpose: #STANDARD,
+      position: 20,
+      targetQualifier: 'ChiefComplaints',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Chief Complaints'
+      },
+      {
+      id: 'History',
+      purpose: #STANDARD,
+      position: 30,
+      targetQualifier: 'History',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'History'
+      },
+      {
+      id: 'Allergy',
+      purpose: #STANDARD,
+      position: 40,
+      targetQualifier: 'Allergy',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Allergy to drugs / food (If Any)'
+      },
+      {
+      id: 'PainAssessment',
+      purpose: #STANDARD,
+      position: 50,
+      targetQualifier: 'PainAssessment',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Pain Assessment'
+      },
+      {
+      id: 'ClinicalExamination',
+      purpose: #STANDARD,
+      position: 60,
+      targetQualifier: 'ClinicalExamination',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Clinical Examination'
+      },
+      {
+      id: 'SystemicExamination',
+      purpose: #STANDARD,
+      position: 65,
+      targetQualifier: 'SystemicExamination',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Systemic Examination'
+      },
+      {
+      id: 'ProvisionalDiagnosis',
+      purpose: #STANDARD,
+      position: 70,
+      targetQualifier: 'ProvisionalDiagnosis',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Provisional Diagnosis'
+      },
+      {
+      id: 'Investigate',
+      purpose: #STANDARD,
+      position: 80,
+      targetQualifier: 'Investigate',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Investigations as Adviced'
+      },
+      {
+      id: 'Intervention',
+      purpose: #STANDARD,
+      position: 85,
+      targetQualifier: 'Intervention',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Intervention/Medication as Adviced'
+      },
+      {
+      id: 'Plans',
+      purpose: #STANDARD,
+      position: 90,
+      targetQualifier: 'Plans',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Plans'
+      },
+      {
+      id: 'PeopleInvolved',
+      purpose: #STANDARD,
+      position: 100,
+      targetQualifier: 'PeopleInvolved',
+      type: #COLLECTION,
+      label: 'People Involved'
+      },
+      {
+      parentId: 'PeopleInvolved',
+      id: 'MedicalOfficer',
+      purpose: #STANDARD,
+      position: 110,
+      targetQualifier: 'MedicalOfficer',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Medical Officer'
+      },
+            {
+      parentId: 'PeopleInvolved',
+      id: 'Patient',
+      purpose: #STANDARD,
+      position: 120,
+      targetQualifier: 'Patient',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Patient'
+      },
+            {
+      parentId: 'PeopleInvolved',
+      id: 'Consultant',
+      purpose: #STANDARD,
+      position: 130,
+      targetQualifier: 'Consultant',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Consultant'
+      }
+       ]
+     // Zuuid;
+  @UI.identification: [{ type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.lineItem: [{ position: 10, label: 'Admission Id' },
+   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  // @UI.fieldGroup: [{ position: 10, qualifier: 'PatientDetails', label: 'PatientCode' }]
+  PatientCode;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PatientDetails', label: 'UHID No' }]
+  PatientId;
+  @UI.lineItem: [{ position: 20, label: 'Patient Name' }]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PatientDetails', label: 'Patient Name' }]
+  PatientName;
+  @UI.lineItem: [{ position: 30, label: 'Age' }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'PatientDetails', label: 'Age' }]
+  Age;
+  @UI.lineItem: [{ position: 40, label: 'Sex' }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientDetails', label: 'Sex' }]
+  Sex;
+  @UI.lineItem: [{ position: 60, label: 'Name of Consultant' }]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'PatientDetails', label: 'Name of Consultant' }]
+  ConsultantName;
+  @UI.lineItem: [{ position: 50, label: 'Patient Entry Date' }]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'PatientDetails', label: 'Patient Entry Date' }]
+  AdmissionDate;
+  @UI.lineItem: [{ position: 70, label: 'Date' }]
+  @UI.fieldGroup: [{ position: 70, qualifier: 'PatientDetails', label: 'Date' }]
+  EntryDate;
+  @UI.lineItem: [{ position: 80, label: 'Time' }]
+  @UI.fieldGroup: [{ position: 80, qualifier: 'PatientDetails', label: 'Time' }]
+  EntryTime;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ChiefComplaints', label: 'Description (500 Chars)' }]
+  @UI.multiLineText: true
+  ChiefComplaints;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'History', label: 'History of Present Illness (1000 Chars)' }]
+  @UI.multiLineText: true
+  HistPresentIllness;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'History', label: 'History of Past Illness (1000 Chars)' }]
+  @UI.multiLineText: true
+  HistPastIllness;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'History', label: 'Family History (500 Chars)' }]
+  @UI.multiLineText: true
+  FamilyHistory;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'History', label: 'Personal History (1000 Chars)' }]
+  @UI.multiLineText: true
+  PersonalHistory;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'History', label: 'Obsterics/Gynecology History(1000 Chars)' }]
+  @UI.multiLineText: true
+  GynecologyHistory;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'History', label: 'Medication History (1000 Chars)' }]
+  @UI.multiLineText: true
+  MedicationHistory;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Allergy', label: 'Description (1000 Chars)' }]
+  @UI.multiLineText: true
+  Allergy;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PainAssessment', label: 'Level' }]
+  PainAssessment;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ClinicalExamination', label: 'Pulse Rate' }]
+  PulseRate;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'ClinicalExamination', label: 'Unit' }]
+  PRUnit;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'ClinicalExamination', label: 'Temperature' }]
+  Temperature;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'ClinicalExamination', label: 'Unit' }]
+  TempUnit;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'ClinicalExamination', label: 'Respiratory Rate' }]
+  RespiratoryRate;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'ClinicalExamination', label: 'Unit' }]
+  RRUnit;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'ClinicalExamination', label: 'Blood Pressure' }]
+  BloodPressure;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'ClinicalExamination', label: 'Unit' }]
+  BPUnit;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'ClinicalExamination', label: 'Other Relevant Findings' }]
+  OtherRelevantFinding;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'ClinicalExamination', label: 'spO2' }]
+  Spo2;
+  @UI.fieldGroup: [{ position: 130, qualifier: 'ClinicalExamination', label: 'Unit' }]
+  SPUnit;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'ClinicalExamination', label: 'CBG' }]
+  Cbc;
+  @UI.fieldGroup: [{ position: 140, qualifier: 'ClinicalExamination', label: 'Unit' }]
+  CBCUnit;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'ClinicalExamination', label: 'GCS' }]
+  GCS;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'SystemicExamination', label: 'Cardiovascular System (500 Chars)' }]
+  @UI.multiLineText: true
+  CardiovascularSystem;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'SystemicExamination', label: 'Respiratory System (500 Chars)' }]
+  @UI.multiLineText: true
+  RespiratorySystem;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'SystemicExamination', label: 'Abdomen (500 Chars)' }]
+  @UI.multiLineText: true
+  Abdomen;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'SystemicExamination', label: 'CNS (500 Chars)' }]
+  @UI.multiLineText: true
+  Cns;
+  @UI.fieldGroup: [{ position: 121, qualifier: 'SystemicExamination', label: 'Genitourinary System (500 Chars)' }]
+  @UI.multiLineText: true
+  GenitourinarySystem;
+  @UI.fieldGroup: [{ position: 122, qualifier: 'SystemicExamination', label: 'Musculoskeletal System (500 Chars)' }]
+  @UI.multiLineText: true
+  MusculoskeletalSystem;
+  @UI.fieldGroup: [{ position: 130, qualifier: 'SystemicExamination', label: 'Other Systemic Examination (500 Chars)' }]
+  @UI.multiLineText: true
+  OtherSystemicExam;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ProvisionalDiagnosis', label: 'Description (1000 Chars)' }]
+  @UI.multiLineText: true
+  ProvisionalDiagnosis;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Investigate', label: 'Description (1000 Chars)' }]
+  @UI.multiLineText: true
+  InvestigationAdvised;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Intervention', label: 'Description (1000 Chars)' }]
+  @UI.multiLineText: true
+  MedicationAdvised;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Plans', label: 'Diet Plan (500 Chars)' }]
+  @UI.multiLineText: true
+  DietPlan;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Plans', label: 'Further Plan of Care (500 Chars)' }]
+  @UI.multiLineText: true
+  FurtherPlan;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Plans', label: 'Rehabilitation Plan (500 Chars)' }]
+  @UI.multiLineText: true
+  RehabilitationPlan;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Plans', label: 'Outcome Expectation (500 Chars)' }]
+  @UI.multiLineText: true
+  OutcomeExpectation;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'MedicalOfficer', label: 'Signature of M.O.' }]
+  SignMo;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'MedicalOfficer', label: 'Name in Block Letter' }]
+  NameMo;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'MedicalOfficer', label: 'Registration Number' }]
+  RegistrationNumber;
+  //  @UI.fieldGroup: [{ position: 40, qualifier: 'MedicalOfficer', label: 'Date & Time' }]
+  //  DateTime1;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'MedicalOfficer', label: 'Date' }]
+  date1;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'MedicalOfficer', label: 'Time' }]
+  time1;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Patient', label: 'Signature of Patient / Relatives' }]
+  SignPatient;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Patient', label: 'Name (Relationship)' }]
+  NamePatient;
+  //  @UI.fieldGroup: [{ position: 30, qualifier: 'Patient', label: 'Date & Time' }]
+  //  DateTime2;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Patient', label: 'Date' }]
+  date2;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Patient', label: 'Time' }]
+  time2;
+
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Consultant', label: 'Signature of Consultant' }]
+  SignConsultant;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Consultant', label: 'Name in Block Letters' }]
+  NameConsultant;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'Consultant', label: 'Registration Number' }]
+  RegNumberConsultant;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'Consultant', label: 'Date' }]
+  Date3;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'Consultant', label: 'Time' }]
+  Time3;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'PatientDetails', label: 'Attachment' }]
+  Attachment;
+  /**   Mimetype;
+     Filename;
+     Zcreatedby;
+     Zcreatedat;
+     Zchangedby;
+     Zlcllastchanged;
+     Zlastchanged; **/
+
+}

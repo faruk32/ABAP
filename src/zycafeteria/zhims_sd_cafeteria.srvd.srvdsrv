@@ -1,0 +1,6 @@
+@EndUserText.label: 'SD for CAFETERIA'
+define service ZHIMS_SD_CAFETERIA {
+  expose ZHIMS_C_CAFETERIA_HD;
+  expose ZHIMS_C_CAFETERIA_ITEM;
+  expose ZHIMS_C_CAFETERIA_RCPT;
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Payer Rate Type Structure",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Payer Rate Type Structure"
+  },
+  "ui5AppDetails": {
+    "appId": "payerratestr"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1F7D79516DF124BB0A4366E46E51930232E97D03_TM",
+    "semanticObject": "YPAYRASTR",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1F7D79516DF124BB0A4366E46E51930232E97D03_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Payer Rate Type Structure"
+      }
+    }
+  ]
+}

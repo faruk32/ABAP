@@ -1,0 +1,5 @@
+@EndUserText.label: 'SD for OPD Neonatal'
+define service ZHIMS_C_OPD_ZNEONATOLOGY_SD {
+  expose ZHIMS_C_OPD_ZNEONATOLOGY_P;
+  expose ZHIMS_C_NEON_MED;
+}

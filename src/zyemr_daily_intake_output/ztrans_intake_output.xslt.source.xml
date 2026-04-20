@@ -1,0 +1,105 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+      <Pname>
+        <tt:value ref="ROOT.PNAME"/>
+      </Pname>
+      <age>
+        <tt:value ref="ROOT.AGE"/>
+      </age>
+      <sex>
+        <tt:value ref="ROOT.SEX"/>
+      </sex>
+      <underDR>
+        <tt:value ref="ROOT.UNDERDR"/>
+      </underDR>
+      <UHID>
+        <tt:value ref="ROOT.UHID"/>
+      </UHID>
+      <Entry_date>
+        <tt:value ref="ROOT.ENTRY_DATE"/>
+      </Entry_date>
+      <table>
+        <tt:loop ref="ROOT.ROW1">
+          <Row1>
+            <Time>
+              <tt:value ref="TIME"/>
+            </Time>
+            <oral_rt>
+              <tt:value ref="ORAL_RT"/>
+            </oral_rt>
+            <blood>
+              <tt:value ref="BLOOD"/>
+            </blood>
+            <tpn>
+              <tt:value ref="TPN"/>
+            </tpn>
+            <medicine>
+              <tt:value ref="MEDICINE"/>
+            </medicine>
+            <med_amt>
+              <tt:value ref="MED_AMT"/>
+            </med_amt>
+            <iv>
+              <tt:value ref="IV"/>
+            </iv>
+            <iv_amt>
+              <tt:value ref="IV_AMT"/>
+            </iv_amt>
+            <tot_intake>
+              <tt:value ref="TOT_INTAKE"/>
+            </tot_intake>
+            <urine>
+              <tt:value ref="URINE"/>
+            </urine>
+            <rtasp>
+              <tt:value ref="RTASP"/>
+            </rtasp>
+            <stool>
+              <tt:value ref="STOOL"/>
+            </stool>
+            <vomit>
+              <tt:value ref="VOMIT"/>
+            </vomit>
+            <drain1>
+              <tt:value ref="DRAIN1"/>
+            </drain1>
+            <drain2>
+              <tt:value ref="DRAIN2"/>
+            </drain2>
+            <tot_output>
+              <tt:value ref="TOT_OUTPUT"/>
+            </tot_output>
+          </Row1>
+        </tt:loop>
+      </table>
+      <specialnote>
+        <tt:value ref="ROOT.SPECIALNOTE"/>
+      </specialnote>
+      <final_intake>
+        <tt:value ref="ROOT.FINAL_INTAKE"/>
+      </final_intake>
+      <final_output>
+        <tt:value ref="ROOT.FINAL_OUTPUT"/>
+      </final_output>
+      <final_balance>
+        <tt:value ref="ROOT.FINAL_BALANCE"/>
+      </final_balance>
+      <NurseM>
+        <tt:value ref="ROOT.NURSEM"/>
+      </NurseM>
+      <NurseE>
+        <tt:value ref="ROOT.NURSEE"/>
+      </NurseE>
+      <NurseN>
+        <tt:value ref="ROOT.NURSEN"/>
+      </NurseN>
+    </form1>
+  </tt:template>
+
+
+</tt:transform>

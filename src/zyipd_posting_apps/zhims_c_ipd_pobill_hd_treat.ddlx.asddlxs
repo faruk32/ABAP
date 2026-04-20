@@ -1,0 +1,73 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'patient_id'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'patient_id'
+annotate view ZHIMS_C_IPD_POBILL_HD_TREAT with
+{
+  @UI.facet: [{
+            id: 'patient_Id',          // Tab for General Information
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            label: 'General Information'
+            },
+            {
+            id: 'GenData',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 10,
+            targetQualifier: 'hdrGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'General Information'
+            },
+            {
+            id:'ItemInfo',
+            purpose: #STANDARD,
+            position: 20,
+            type: #LINEITEM_REFERENCE,
+            targetElement: '_TREATMENT'
+            }
+            ]
+  @UI.lineItem: [{position: 5, label: 'IPD Bill No', importance: #HIGH  }
+  ]
+  @UI.selectionField: [{ position: 5 }]
+  @EndUserText.label: 'IPD Bill No'
+  @UI.fieldGroup: [{ position: 5, label: 'IPD Bill No' , qualifier: 'hdrGroup'}]
+  @UI.identification: [{ position: 5 }
+  ]
+  ipd_bill;
+
+  @UI.lineItem: [{position: 10, label: 'UHID', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'UHID'
+  @UI.fieldGroup: [{ position: 10, label: 'UHID' , qualifier: 'hdrGroup'}]
+  @UI.identification: [{ position: 10 }]
+  patient_id;
+
+  @UI.lineItem: [{position: 15, label: 'Addmission Id', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 15 }]
+  @EndUserText.label: 'Addmission Id'
+  @UI.fieldGroup: [{ position: 15, label: 'Addmission Id' , qualifier: 'hdrGroup'}]
+  //  @UI.identification: [{ position: 15 }]
+  adm_id;
+
+  @UI.lineItem: [{position: 16, label: 'Patient Name', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 16 }]
+  @EndUserText.label: 'Patient Name'
+  @UI.fieldGroup: [{ position: 16, label: 'Patient Name' , qualifier: 'hdrGroup'}]
+  patname;
+
+  @UI.lineItem: [{position: 20, label: 'Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Date'
+  @UI.fieldGroup: [{ position: 20, label: 'Date' , qualifier: 'hdrGroup'}]
+  //  @UI.identification: [{ position: 20 }]
+  zdate;
+
+  @UI.lineItem: [{position: 25, label: 'Time', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 25 }]
+  @EndUserText.label: 'Time'
+  @UI.fieldGroup: [{ position: 25, label: 'Time' , qualifier: 'hdrGroup'}]
+  //  @UI.identification: [{ position: 25 }]
+  ztime;
+}

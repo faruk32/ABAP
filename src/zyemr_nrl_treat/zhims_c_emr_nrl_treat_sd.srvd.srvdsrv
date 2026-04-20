@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service defination for Normal EMR Treat'
+define service ZHIMS_C_EMR_NRL_TREAT_SD {
+  expose ZHIMS_C_EMR_NRL_TREAT;
+  expose ZHIMS_I_PATIENT_REG;
+  expose ZVH_EXT_HOS_DOC;
+}

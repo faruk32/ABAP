@@ -1,0 +1,8 @@
+@EndUserText.label: 'SD for IPD Surgery'
+define service ZHIMS_C_IPD_SURG_HDR_SD {
+  expose ZHIMS_C_IPD_SURG_HDR;
+  expose ZHIMS_C_IPD_SURG_PRO_I;
+  expose ZHIMS_C_IPD_SURG_ROLE_I;
+  expose ZHIMS_C_IPD_SURG_DRUG_I;
+  expose ZHIMS_C_IPD_SURG_MATE_I;
+}

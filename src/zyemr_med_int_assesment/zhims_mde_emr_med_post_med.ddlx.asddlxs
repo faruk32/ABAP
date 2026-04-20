@@ -1,0 +1,67 @@
+@Metadata.layer: #CORE
+//@UI.headerInfo:{
+//    typeName: 'Prescribing Medicine',
+//    typeNamePlural: 'Prescribing Medicine'
+////    description:{
+////        label: 'Manage Prescribing Medicine',
+////        type: #STANDARD
+////    }
+// }
+annotate entity ZHIMS_C_EMR_MED_POST_MED with
+{
+  @UI.facet: [{
+   id:'ItemInfo',
+   purpose: #STANDARD,
+   position: 90,
+   type: #FIELDGROUP_REFERENCE,
+   label: 'Prescribing Medicine',
+   targetQualifier: 'itemGroup'
+    }]
+
+  @UI: { lineItem: [{ position: 10, label: 'Medicine Name', importance: #HIGH }],
+      identification: [{ position: 10 }],
+      selectionField: [{ position: 10 }],
+      fieldGroup: [{ position: 10, label: 'Medicine Name', qualifier: 'itemGroup' }] }
+  //    patient_id;
+  //    adm_id;
+  //    discharge_id;
+  drug;
+
+  @UI: { lineItem: [{ position: 20, label: 'Molecule', importance: #HIGH }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Molecule', qualifier: 'itemGroup' }] }
+  molecule;
+  @UI: { lineItem: [{ position: 30, label: 'Dose', importance: #HIGH }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Dose', qualifier: 'itemGroup' }] }
+  dose;
+  @UI: { lineItem: [{ position: 40, label: 'Route', importance: #HIGH }],
+     identification: [{ position: 40 }],
+     selectionField: [{ position: 40 }],
+     fieldGroup: [{ position: 40, label: 'Route', qualifier: 'itemGroup' }] }
+  route;
+  @UI: { lineItem: [{ position: 50, label: 'Frequency Time', importance: #HIGH }],
+           identification: [{ position: 50 }],
+           selectionField: [{ position: 50 }],
+           fieldGroup: [{ position: 50, label: 'Frquency Time', qualifier: 'itemGroup' }] }
+  freq_time;
+
+  @UI: { lineItem: [{ position: 70, label: 'Date', importance: #HIGH }],
+       identification: [{ position: 70 }],
+       selectionField: [{ position: 70 }],
+       fieldGroup: [{ position: 70, label: 'Date', qualifier: 'itemGroup' }] }
+  zdate;
+  @UI: { lineItem: [{ position: 80, label: 'Time', importance: #HIGH }],
+     identification: [{ position: 80 }],
+     selectionField: [{ position: 80 }],
+     fieldGroup: [{ position: 80, label: 'Time', qualifier: 'itemGroup' }] }
+  ztime;
+  @UI: { lineItem: [{ position: 90, label: 'Doctor Name', importance: #HIGH }],
+     identification: [{ position: 90 }],
+     selectionField: [{ position: 90 }],
+     fieldGroup: [{ position: 90, label: 'Doctor Name', qualifier: 'itemGroup' }] }
+  doctor_name;
+
+}

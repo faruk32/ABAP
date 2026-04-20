@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Booking Category",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Booking Category"
+  },
+  "ui5AppDetails": {
+    "appId": "bookingcategory"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_8E8925F1DB2A9A1178EFDA82B1A575F538367711_TM",
+    "semanticObject": "ybooking_cate",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_8E8925F1DB2A9A1178EFDA82B1A575F538367711_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Booking Category"
+      }
+    }
+  ]
+}

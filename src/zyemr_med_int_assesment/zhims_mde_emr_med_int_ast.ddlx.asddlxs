@@ -1,0 +1,381 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Emergency Medicine Initial Assessment',
+    typeNamePlural: 'Emergency Medicine Initial Assessment',
+    description:{
+        label: 'Emergency Medicine Initial Assessment',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_EMR_MED_INT_AST with
+{
+  @UI.facet: [{
+
+          id: 'patientId',          // Tab for General Information
+          purpose: #STANDARD,
+          type:#COLLECTION,
+          label: 'General Information',
+          position: 10
+          },
+          {
+          id: 'GenData',
+          purpose: #STANDARD,
+          parentId: 'patientId',
+          position: 10,
+          targetQualifier: 'GenInfo',
+          type: #FIELDGROUP_REFERENCE,
+          label: 'General Information'
+          },
+          {
+          id: 'DES_INFO',          // Tab for General Information
+          purpose: #STANDARD,
+          type:#COLLECTION,
+          label: 'History',
+          position: 20
+          },
+          {
+          id: 'Des',
+          purpose: #STANDARD,
+          parentId: 'DES_INFO',
+          position: 20,
+          targetQualifier: 'Des',
+          type: #FIELDGROUP_REFERENCE,
+          label: 'History'
+          },
+
+          {
+          id: 'MedicineReconcilation',
+          purpose: #STANDARD,
+          type: #LINEITEM_REFERENCE,
+          position: 30,
+          targetElement: '_premed',
+          label: 'Medication History'
+          },
+          {
+          id: 'CLINFO',          // Tab for Cinical Findings
+          purpose: #STANDARD,
+          type:#COLLECTION,
+          position: 40,
+          label: 'General Examination'
+          },
+          {
+          id: 'CL_INFO',
+          purpose: #STANDARD,
+          parentId: 'CLINFO',
+          position: 40,
+          targetQualifier: 'CL_INFO',
+          type: #FIELDGROUP_REFERENCE,
+          label: 'General Examination'
+          },
+          {
+          id: 'SYSINFO',          // Tab for Cinical Findings
+          purpose: #STANDARD,
+          type:#COLLECTION,
+          position: 50,
+          label: 'System Examination'
+          },
+          {
+          id: 'SYS_INFO',
+          purpose: #STANDARD,
+          parentId: 'SYSINFO',
+          position: 50,
+          targetQualifier: 'SYS_INFO',
+          type: #FIELDGROUP_REFERENCE,
+          label: 'System Examination'
+          },
+          {
+          id: 'OSYSINFO',          // Tab for Cinical Findings
+          purpose: #STANDARD,
+          type:#COLLECTION,
+          position: 60,
+          label: 'Other Systemetic Examination'
+          },
+          {
+          id: 'OSYS_INFO',
+          purpose: #STANDARD,
+          parentId: 'OSYSINFO',
+          position: 50,
+          targetQualifier: 'OSYS_INFO',
+          type: #FIELDGROUP_REFERENCE,
+          label: 'System Examination'
+          },
+          {
+          id: 'DIET_PLAN',          // Tab for Cinical Findings
+          purpose: #STANDARD,
+          type:#COLLECTION,
+          position: 70,
+          label: 'Diet Plan'
+          },
+          { 
+          id: 'DIET',
+          purpose: #STANDARD,
+          parentId: 'DIET_PLAN',
+          position: 50,
+          targetQualifier: 'DIET',
+          type: #FIELDGROUP_REFERENCE,
+          label: 'Diet Plan'
+          },
+          {
+          id: 'INVST_INFO',          // Tab for Cinical Findings
+          purpose: #STANDARD,
+          type:#COLLECTION,
+          position: 80,
+          label: 'Investigation'
+          },
+          { 
+          id: 'INVST',
+          purpose: #STANDARD,
+          parentId: 'INVST_INFO',
+          position: 80,
+          targetQualifier: 'INVST',
+          type: #FIELDGROUP_REFERENCE,
+          label: 'Investigation'
+          },
+          {
+          id: 'MedicinePrescribing',
+          purpose: #STANDARD,
+          type: #LINEITEM_REFERENCE,
+          position: 90,
+          targetElement: '_postmed',
+          label: 'Medicine Prescribing'
+          },
+          {
+          id: 'OTH_info',          // Tab for Cinical Findings
+          purpose: #STANDARD,
+          type:#COLLECTION,
+          position: 100,
+          label: 'Others'
+          },
+          { 
+          id: 'OTH',
+          purpose: #STANDARD,
+          parentId: 'OTH_info',
+          position: 100,
+          targetQualifier: 'OTH',
+          type: #FIELDGROUP_REFERENCE,
+          label: 'Others'
+          }
+//          {
+//          id: 'LOG_info',          // Tab for Cinical Findings
+//          purpose: #STANDARD,
+//          type:#COLLECTION,
+//          position: 110,
+//          label: 'Log Information'
+//          },
+//          {
+//           id: 'logData',
+//           purpose: #STANDARD,
+//           parentId: 'LOG_info',
+//           position: 110,
+//           targetQualifier: 'LogGroup',
+//           type: #FIELDGROUP_REFERENCE,
+//           label: 'Log Information'
+//           }
+]
+
+  @UI.lineItem: [{ position: 10, label: 'UHID', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'GenInfo' }]  //Object Page
+  @UI.identification: [{ position: 10 },{ type: #FOR_ACTION, dataAction: 'print', label: 'Update Print', emphasized: true }]
+  patientid;
+
+  @UI.lineItem: [{ position: 20, label: 'Patient Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Patient Name', qualifier: 'GenInfo' }]  //Object Page
+  patname;
+
+  //    @UI.lineItem: [{ position: 40, label: 'Age', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 30  }]
+  @UI.fieldGroup: [{ position: 30, label: 'Age', qualifier: 'GenInfo' }]  //Object Page
+  age;
+
+  //    @UI.lineItem: [{ position: 45, label: 'Age Unit', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Age Unit', qualifier: 'GenInfo' }]  //Object Page
+  ageunit;
+
+  //    @UI.lineItem: [{ position: 50, label: 'Sex', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Sex', qualifier: 'GenInfo' }]  //Object Page
+  gender;
+
+  //    @UI.lineItem: [{ position: 70, label: 'Relation', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Relation', qualifier: 'GenInfo' }]  //Object Page
+  rel;
+
+  //    @UI.lineItem: [{ position: 80, label: 'Rel Phone No', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Rel Phone No', qualifier: 'GenInfo' }]  //Object Page
+  rel_phone;
+
+  //    @UI.lineItem: [{ position: 90, label: 'Address', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Address', qualifier: 'GenInfo' }]  //Object Page
+  @EndUserText.label: 'Address'
+  zadd;
+
+  //    @UI.lineItem: [{ position: 100, label: 'Rel Address', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Rel Address', qualifier: 'GenInfo' }]  //Object Page
+  zrel_add;
+  
+  @UI.lineItem: [{ position: 95, label: 'Attachment', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 95, label: 'Attachment', qualifier: 'GenInfo' }]  //Object Pag
+  attachment;
+
+  //    @UI.lineItem: [{ position: 110, label: 'Date', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Date', qualifier: 'GenInfo' }]  //Object Page
+  zdate;
+
+  //    @UI.lineItem: [{ position: 120, label: 'Time', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Time', qualifier: 'GenInfo' }]  //Object Page
+  ztime;
+
+  //    @UI.lineItem: [{ position: 130, label: 'Attending Doctor', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 120 }]
+  @UI.fieldGroup: [{ position: 120, label: 'Attending Doctor', qualifier: 'GenInfo' }]  //Object Page
+  attend_doc;
+
+  //    @UI.lineItem: [{ position: 140, label: 'Brought By', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 130 }]
+  @UI.fieldGroup: [{ position: 130, label: 'Brought By', qualifier: 'GenInfo' }]  //Object Page
+  brought;
+
+  //    @UI.lineItem: [{ position: 150, label: 'Addmission Under-1', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 140 }]
+  @UI.fieldGroup: [{ position: 140, label: 'Addmission Under-1', qualifier: 'GenInfo' }]  //Object Page
+  adm_und1;
+
+  //    @UI.lineItem: [{ position: 160, label: 'Addmission Under-2', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 150 }]
+  @UI.fieldGroup: [{ position: 150, label: 'Addmission Under-2', qualifier: 'GenInfo' }]  //Object Page
+  adm_und2;
+
+  //    @UI.lineItem: [{ position: 170, label: 'Addmission Under-3', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 160 }]
+  @UI.fieldGroup: [{ position: 160, label: 'Addmission Under-3', qualifier: 'GenInfo' }]  //Object Page
+  adm_und3;
+
+  //    @UI.lineItem: [{ position: 180, label: 'Addmission Under-4', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 170 }]
+  @UI.fieldGroup: [{ position: 170, label: 'Addmission Under-4', qualifier: 'GenInfo' }]  //Object Page
+  adm_und4;
+
+
+  @UI.identification: [{ position: 180 }]
+  @UI.fieldGroup: [{ position: 180, label: 'Chief Complains', qualifier: 'Des' }]  //Object Page
+  chief_comp;
+  @UI.identification: [{ position: 190 }]
+  @UI.fieldGroup: [{ position: 190, label: 'History of Present illness', qualifier: 'Des' }]  //Object Page
+  present_history;
+  @UI.identification: [{ position: 200 }]
+  @UI.fieldGroup: [{ position: 200, label: 'History of Past illness', qualifier: 'Des' }]  //Object Page
+  past_history;
+  @UI.identification: [{ position: 210 }]
+  @UI.fieldGroup: [{ position: 210, label: 'Family History', qualifier: 'Des' }]  //Object Page
+  family_history;
+  @UI.identification: [{ position: 220 }]
+  @UI.fieldGroup: [{ position: 220, label: 'Allergy To drugs/food if present', qualifier: 'Des' }]  //Object Page
+  allergy_to;
+  @UI.identification: [{ position: 230 }]
+  @UI.fieldGroup: [{ position: 230, label: 'Obstetrics/Gynecology History', qualifier: 'Des' }]  //Object Page
+  gynec_history;
+
+
+  @UI.identification: [{ position: 240 }]
+  @UI.fieldGroup: [{ position: 240, label: 'Pulse Rate', qualifier: 'CL_INFO' }]  //Object Page
+  pulse_rate;
+  @UI.identification: [{ position: 250 }]
+  @UI.fieldGroup: [{ position: 250, label: 'Temperaturre', qualifier: 'CL_INFO' }]  //Object Page
+  ztemp;
+  @UI.identification: [{ position: 260 }]
+  @UI.fieldGroup: [{ position: 260, label: 'Respiratory Rate', qualifier: 'CL_INFO' }]  //Object Page
+  rr;
+  @UI.identification: [{ position: 270 }]
+  @UI.fieldGroup: [{ position: 270, label: 'Blood Presure', qualifier: 'CL_INFO' }]  //Object Page
+  bp;
+  @UI.identification: [{ position: 280 }]
+  @UI.fieldGroup: [{ position: 280, label: 'SpO2', qualifier: 'CL_INFO' }]  //Object Page
+  spo2;
+  @UI.identification: [{ position: 290 }]
+  @UI.fieldGroup: [{ position: 290, label: 'CBG', qualifier: 'CL_INFO' }]  //Object Page
+  cbg;
+  @UI.identification: [{ position: 300 }]
+  @UI.fieldGroup: [{ position: 300, label: 'LMP', qualifier: 'CL_INFO' }]  //Object Page
+  lmp;
+  @UI.identification: [{ position: 310 }]
+  @UI.fieldGroup: [{ position: 310, label: 'Pain Score', qualifier: 'CL_INFO' }]  //Object Page
+  pain_scr;
+  @UI.identification: [{ position: 320 }]
+  @UI.fieldGroup: [{ position: 320, label: 'Cardiovascular System', qualifier: 'SYS_INFO' }]  //Object Page
+  cvs;
+  @UI.identification: [{ position: 330 }]
+  @UI.fieldGroup: [{ position: 330, label: 'Respiratory System', qualifier: 'SYS_INFO' }]  //Object Page
+  rs;
+  @UI.identification: [{ position: 340 }]
+  @UI.fieldGroup: [{ position: 340, label: 'Airway', qualifier: 'SYS_INFO' }]  //Object Page
+  airway;
+  @UI.identification: [{ position: 350 }]
+  @UI.fieldGroup: [{ position: 350, label: 'Abdomen', qualifier: 'SYS_INFO' }]  //Object Page
+  abdomen;
+  @UI.identification: [{ position: 360 }]
+  @UI.fieldGroup: [{ position: 360, label: 'CNS', qualifier: 'SYS_INFO' }]  //Object Page
+  cns;
+  @UI.identification: [{ position: 370 }]
+  @UI.fieldGroup: [{ position: 370, label: 'GCS', qualifier: 'SYS_INFO' }]  //Object Page
+  gcs;
+  @UI.identification: [{ position: 380 }]
+  @UI.fieldGroup: [{ position: 380, label: 'Pupils', qualifier: 'SYS_INFO' }]  //Object Page
+  pupils;
+  @UI.identification: [{ position: 390 }]
+  @UI.fieldGroup: [{ position: 390, label: 'Provisional Diagnosis', qualifier: 'OSYS_INFO' }]  //Object Page
+  prov_diagnosis;
+  @UI.identification: [{ position: 400 }]
+  @UI.fieldGroup: [{ position: 400, label: 'Last food taken at', qualifier: 'DIET' }]  //Object Page
+  food_taken;
+  @UI.identification: [{ position: 410 }]
+  @UI.fieldGroup: [{ position: 410, label: 'ECG', qualifier: 'INVST' }]  //Object Page
+  ecg;
+  @UI.identification: [{ position: 420 }]
+  @UI.fieldGroup: [{ position: 420, label: 'Electrolyte', qualifier: 'INVST' }]  //Object Page
+  electrolyte;
+  @UI.identification: [{ position: 430 }]
+  @UI.fieldGroup: [{ position: 430, label: 'CBG', qualifier: 'INVST' }]  //Object Page
+  cbg_i;
+  @UI.identification: [{ position: 440 }]
+  @UI.fieldGroup: [{ position: 440, label: 'Blood Gases', qualifier: 'INVST' }]  //Object Page
+  blood_gases;
+  @UI.identification: [{ position: 450 }]
+  @UI.fieldGroup: [{ position: 450, label: 'HCG/UPT', qualifier: 'INVST' }]  //Object Page
+  hcg;
+  @UI.identification: [{ position: 460 }]
+  @UI.fieldGroup: [{ position: 460, label: 'Chest X-ray', qualifier: 'INVST' }]  //Object Page
+  chest;
+  @UI.identification: [{ position: 470 }]
+  @UI.fieldGroup: [{ position: 470, label: 'Trop I', qualifier: 'INVST' }]  //Object Page
+  trop_i;
+  @UI.identification: [{ position: 480 }]
+  @UI.fieldGroup: [{ position: 480, label: 'CBC', qualifier: 'INVST' }]  //Object Page
+  cbc;
+  @UI.identification: [{ position: 490 }]
+  @UI.fieldGroup: [{ position: 490, label: 'Others', qualifier: 'INVST' }]  //Object Page
+  other;
+  @UI.identification: [{ position: 500 }]
+  @UI.fieldGroup: [{ position: 500, label: 'Dispposition', qualifier: 'OTH' }]  //Object Page
+  disposition;
+  @UI.identification: [{ position: 510 }]
+  @UI.fieldGroup: [{ position: 510, label: 'Others Hospital', qualifier: 'OTH' }]  //Object Page
+  hother;
+  @UI: { lineItem: [{ position: 520, label: 'Local Last Change' }],
+        identification: [{ position: 520 }],
+        fieldGroup: [{ position: 520, label: 'Local Last Change', qualifier: 'OTH' }]}
+  Zlcllastchanged;
+  @UI: { lineItem: [{ position: 530}],
+         identification: [{ position: 530 }],
+         fieldGroup: [{ position: 530, label: 'Local Last Change', qualifier: 'OTH' }]}
+  Zlastchanged;
+
+}

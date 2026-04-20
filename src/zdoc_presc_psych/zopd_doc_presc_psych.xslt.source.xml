@@ -1,0 +1,261 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+      <opd_bill>
+        <tt:value ref=".ROOT.OPD_BILL"/>
+      </opd_bill>
+      <patname>
+        <tt:value ref=".ROOT.PATNAME"/>
+      </patname>
+      <doc_name>
+        <tt:value ref=".ROOT.DOC_NAME"/>
+      </doc_name>
+      <bill_date>
+        <tt:value ref=".ROOT.BILL_DATE"/>
+      </bill_date>
+      <pat_age>
+        <tt:value ref=".ROOT.PAT_AGE"/>
+      </pat_age>
+      <uhid>
+        <tt:value ref=".ROOT.UHID"/>
+      </uhid>
+      <gender>
+        <tt:value ref=".ROOT.GENDER"/>
+      </gender>
+      <Vist_date>
+        <tt:value ref=".ROOT.VIST_DATE"/>
+      </Vist_date>
+      <payername>
+        <tt:value ref=".ROOT.PAYERNAME"/>
+      </payername>
+      <nopain>
+        <tt:value ref=".ROOT.NOPAIN"/>
+      </nopain>
+      <pain>
+        <tt:value ref=".ROOT.PAIN"/>
+      </pain>
+      <pain_score>
+        <tt:value ref=".ROOT.PAIN_SCORE"/>
+      </pain_score>
+      <pmd_no>
+        <tt:value ref=".ROOT.PMD_NO"/>
+      </pmd_no>
+      <pmd_yes>
+        <tt:value ref=".ROOT.PMD_YES"/>
+      </pmd_yes>
+      <past_medi>
+        <tt:value ref=".ROOT.PAST_MEDI"/>
+      </past_medi>
+      <family_hist>
+        <tt:value ref=".ROOT.FAMILY_HIST"/>
+      </family_hist>
+      <social_hist>
+        <tt:value ref=".ROOT.SOCIAL_HIST"/>
+      </social_hist>
+      <informant>
+        <tt:value ref=".ROOT.INFORMANT"/>
+      </informant>
+
+      <chiefvalue>
+        <tt:value ref=".ROOT.CHIEFVALUE"/>
+      </chiefvalue>
+
+      <present_val>
+        <tt:value ref=".ROOT.PRESENT_VAL"/>
+      </present_val>
+       <allergy>
+        <tt:value ref=".ROOT.ALLERGY"/>
+      </allergy>
+
+      <occup>
+        <tt:value ref=".ROOT.OCCUP"/>
+      </occup>
+      <marital_st>
+        <tt:value ref=".ROOT.MARITAL_ST"/>
+      </marital_st>
+      <education>
+        <tt:value ref=".ROOT.EDUCATION"/>
+      </education>
+      <accomp>
+        <tt:value ref=".ROOT.ACCOMP"/>
+      </accomp>
+      <religion>
+        <tt:value ref=".ROOT.RELIGION"/>
+      </religion>
+      <prime_lan>
+        <tt:value ref=".ROOT.PRIME_LAN"/>
+      </prime_lan>
+      <personal_hist>
+        <tt:value ref=".ROOT.PERSONAL_HIST"/>
+      </personal_hist>
+      <current_medi>
+        <tt:value ref=".ROOT.CURRENT_MEDI"/>
+      </current_medi>
+      <speech>
+        <tt:value ref=".ROOT.SPEECH"/>
+      </speech>
+      <mood_affect>
+        <tt:value ref=".ROOT.MOOD_AFFECT"/>
+      </mood_affect>
+      <thought>
+        <tt:value ref=".ROOT.THOUGHT"/>
+      </thought>
+      <association>
+        <tt:value ref=".ROOT.ASSOCIATION"/>
+      </association>
+      <abno_tho>
+        <tt:value ref=".ROOT.ABNO_THO"/>
+      </abno_tho>
+      <memory>
+        <tt:value ref=".ROOT.MEMORY"/>
+      </memory>
+      <orient>
+        <tt:value ref=".ROOT.ORIENT"/>
+      </orient>
+      <atten_concern>
+        <tt:value ref=".ROOT.ATTEN_CONCERN"/>
+      </atten_concern>
+      <langua>
+        <tt:value ref=".ROOT.LANGUA"/>
+      </langua>
+      <knowl>
+        <tt:value ref=".ROOT.KNOWL"/>
+      </knowl>
+      <judge>
+        <tt:value ref=".ROOT.JUDGE"/>
+      </judge>
+      <bp>
+        <tt:value ref=".ROOT.BP"/>
+      </bp>
+      <temp>
+        <tt:value ref=".ROOT.TEMP"/>
+      </temp>
+      <resp>
+        <tt:value ref=".ROOT.RESP"/>
+      </resp>
+      <height>
+        <tt:value ref=".ROOT.HEIGHT"/>
+      </height>
+      <weight>
+        <tt:value ref=".ROOT.WEIGHT"/>
+      </weight>
+      <pulse>
+        <tt:value ref=".ROOT.PULSE"/>
+      </pulse>
+      <regularity>
+        <tt:value ref=".ROOT.REGULARITY"/>
+      </regularity>
+      <char>
+        <tt:value ref=".ROOT.CHAR"/>
+      </char>
+      <genapp>
+        <tt:value ref=".ROOT.GENAPP"/>
+      </genapp>
+      <hr_yes>
+        <tt:value ref=".ROOT.HR_YES"/>
+      </hr_yes>
+      <hr_no>
+        <tt:value ref=".ROOT.HR_NO"/>
+      </hr_no>
+      <elos>
+        <tt:value ref=".ROOT.ELOS"/>
+      </elos>
+      <curr_date>
+        <tt:value ref=".ROOT.CURR_DATE"/>
+      </curr_date>
+      <curr_time>
+        <tt:value ref=".ROOT.CURR_TIME"/>
+      </curr_time>
+      <signature>
+        <tt:value ref=".ROOT.SIGNATURE"/>
+      </signature>
+      <pdfd>
+        <tt:value ref=".ROOT.PDFD"/>
+      </pdfd>
+      <med_inv>
+
+        <tt:loop ref="ROOT.MED_HEAD">
+          <med_head>
+            <MED_HEAD_NAME>
+              <tt:value ref="MED_HEAD_NAME"/>
+            </MED_HEAD_NAME>
+            <MED_HEAD_ROUT>
+              <tt:value ref="MED_HEAD_ROUT"/>
+            </MED_HEAD_ROUT>
+            <MED_HEAD_FRE>
+              <tt:value ref="MED_HEAD_FRE"/>
+            </MED_HEAD_FRE>
+            <MED_HEAD_VALU>
+              <tt:value ref="MED_HEAD_VALU"/>
+            </MED_HEAD_VALU>
+            <MED_HEAD_DUR>
+              <tt:value ref="MED_HEAD_DUR"/>
+            </MED_HEAD_DUR>
+            <MED_HEAD_WHEN>
+              <tt:value ref="MED_HEAD_WHEN"/>
+            </MED_HEAD_WHEN>
+          </med_head>
+        </tt:loop>
+        <tt:loop ref="ROOT.MED_ITEM">
+          <med_item>
+            <med_name>
+              <tt:value ref="MED_NAME"/>
+            </med_name>
+            <med_route>
+              <tt:value ref="MED_ROUTE"/>
+            </med_route>
+            <med_fre>
+              <tt:value ref="MED_FRE"/>
+            </med_fre>
+            <med_valu>
+              <tt:value ref="MED_VALU"/>
+            </med_valu>
+            <med_dur>
+              <tt:value ref="MED_DUR"/>
+            </med_dur>
+            <med_when>
+              <tt:value ref="MED_WHEN"/>
+            </med_when>
+          </med_item>
+        </tt:loop>
+        <tt:loop ref="ROOT.NOTE">
+          <note>
+            <notetxt>
+              <tt:value ref="NOTETXT"/>
+            </notetxt>
+            <notevalue>
+              <tt:value ref="NOTEVALUE"/>
+            </notevalue>
+          </note>
+        </tt:loop>
+      </med_inv>
+      <REMARKS>
+        <tt:value ref=".ROOT.REMARKS"/>
+      </REMARKS>
+      <IFOTHER>
+        <tt:value ref=".ROOT.IFOTHER"/>
+      </IFOTHER>
+      <DOCNAME2>
+        <tt:value ref=".ROOT.DOCNAME2"/>
+      </DOCNAME2>
+      <DOC_DEGREE>
+        <tt:value ref=".ROOT.DOC_DEGREE"/>
+      </DOC_DEGREE>
+      <DOC_REG>
+        <tt:value ref=".ROOT.DOC_REG"/>
+      </DOC_REG>
+      <FOLLOW_DATE>
+        <tt:value ref=".ROOT.FOLLOW_DATE"/>
+      </FOLLOW_DATE>
+      <inv_plan>
+        <tt:value ref=".ROOT.INV_PLAN"/>
+      </inv_plan>
+      <medi_adv>
+        <tt:value ref=".ROOT.MEDI_ADV"/>
+      </medi_adv>
+    </form1>
+  </tt:template>
+</tt:transform>

@@ -1,0 +1,117 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'OPD Bill Clinic Booking',
+typeNamePlural: 'OPD Bill Clinic Booking'
+
+}
+annotate entity ZMIS_OPD_BILL_CLINICBOOKING
+    with 
+{
+@UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'OPD Clinic Tele Booking'
+  },
+        {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'OPD Clinic Tele Booking',
+  targetQualifier: 'hdrGroup'
+
+  }]
+ @UI.lineItem: [{ position: 5, label: 'Bill No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 5 }]
+  @UI.fieldGroup: [{ position: 5, label: 'Bill No', qualifier: 'hdrGroup' }]  //Object Page
+  opd_bill;
+  @UI.lineItem: [{ position: 1, label: 'Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Date', qualifier: 'hdrGroup' }]  //Object Page
+  zdate;
+  @UI.lineItem: [{ position: 2, label: 'Time', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 2 }]
+  @UI.fieldGroup: [{ position: 2, label: 'Time', qualifier: 'hdrGroup' }]  //Object Page
+  ztime;
+  @UI.lineItem: [{ position: 10, label: 'Patient Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Id', qualifier: 'hdrGroup' }]  //Object Page
+  patient_id;
+  @UI.lineItem: [{ position: 15, label: 'Patient Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Patient Name', qualifier: 'hdrGroup' }]  //Object Page
+  pat_name;
+  @UI.lineItem: [{ position: 16, label: 'Booking Category', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 16 }]
+  @UI.fieldGroup: [{ position: 16, label: 'Booking Category', qualifier: 'hdrGroup' }]  //Object Page
+  booking_cat;
+   @UI.lineItem: [{ position: 17, label: 'Clinic Type', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 17 }]
+  @UI.fieldGroup: [{ position: 17, label: 'Clinic Type', qualifier: 'hdrGroup' }]  //Object Page
+  clinic_type;
+  @UI.lineItem: [{ position: 35, label: 'Doctor Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 35 }]
+  @UI.fieldGroup: [{ position: 35, label: 'Doctor Name', qualifier: 'hdrGroup' }]  //Object Page
+  DoctorName;
+  @UI.lineItem: [{ position: 36, label: 'Department', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 36 }]
+  @UI.fieldGroup: [{ position: 36, label: 'Department', qualifier: 'hdrGroup' }]  //Object Page
+  DOC_DEPT;
+  @UI.lineItem: [{ position: 40, label: 'Payer Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Payer Name', qualifier: 'hdrGroup' }]  //Object Page
+  payername;
+  @UI.lineItem: [{ position: 60, label: 'Discount Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Discount Amount', qualifier: 'hdrGroup' }]  //Object Page
+  discount;
+//    @UI.lineItem: [{ position: 61, label: 'Status', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 61 }]
+//  @UI.fieldGroup: [{ position: 61, label: 'Status', qualifier: 'hdrGroup' }]  //Object Page
+//  refundstatus;
+//    @UI.lineItem: [{ position: 62, label: 'Cancel Reason', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 62 }]
+//  @UI.fieldGroup: [{ position: 62, label: 'Cancel Reason', qualifier: 'hdrGroup' }]  //Object Page
+//  cancel_rsn;
+  @UI.lineItem: [{ position: 50, label: 'Gross Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Gross Amount', qualifier: 'hdrGroup' }]  //Object Page
+  gross_amount;
+  @UI.lineItem: [{ position: 55, label: 'Disc%', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 55 }]
+  @UI.fieldGroup: [{ position: 55, label: 'Disc%', qualifier: 'hdrGroup' }]  //Object Page
+  disc;
+   @UI.lineItem: [{ position: 65, label: 'Cancel Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 65 }]
+  @UI.fieldGroup: [{ position: 65, label: 'Cancel Amount', qualifier: 'hdrGroup' }]  //Object Page
+  cancel_amount;
+  @UI.lineItem: [{ position: 80, label: 'Net Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Net Amount', qualifier: 'hdrGroup' }]  //Object Page
+  net_amount;
+  @UI.lineItem: [{ position: 90, label: 'Receipt Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Receipt Amount', qualifier: 'hdrGroup' }]  //Object Page
+  rcpt_amount;
+  //   Cuky;
+  @UI.lineItem: [{ position: 90, label: 'Refund Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Refund Amount', qualifier: 'hdrGroup' }]  //Object Page
+  refund_amount;
+  @UI.lineItem: [{ position: 100, label: 'Due Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Due Amount', qualifier: 'hdrGroup' }]  //Object Page
+  due_amount;
+  @UI.lineItem: [{ position: 110, label: 'Remarks', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Remarks', qualifier: 'hdrGroup' }]  //Object Page
+  remarks;
+  @UI.lineItem: [{ position: 101, label: 'Mobile Number', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 101 }]
+  @UI.fieldGroup: [{ position: 101, label: 'Mobile Number', qualifier: 'hdrGroup' }]  //Object Page
+  patmobile;   
+    
+}

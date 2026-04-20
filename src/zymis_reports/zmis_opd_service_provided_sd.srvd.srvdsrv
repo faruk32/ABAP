@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_OPD_SERVICE_PROVIDED'
+define service ZMIS_OPD_SERVICE_PROVIDED_SD {
+  expose ZMIS_OPD_SERVICE_PROVIDED;
+}

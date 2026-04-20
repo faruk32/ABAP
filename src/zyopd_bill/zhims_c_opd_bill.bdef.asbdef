@@ -1,0 +1,58 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+
+with managed instance filter;
+
+define behavior for ZHIMS_C_OPD_BILL
+use etag //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Resume;
+  use action Activate;
+  use action Edit;
+  use action Discard;
+  use action Prepare;
+  use action receipt ;
+
+  use association _child { create; with draft;}
+  use association _child1 { create; with draft; }
+  use association _rcpt { create; with draft; }
+  use action submitInvoice;
+  use action Print external 'Print';
+  use action Prescription;
+  use action PathLabAPI;
+//  use action cancelBill;
+
+}
+
+define behavior for ZHIMS_C_CLINIC_BOOK  //alias <alias_name>
+{
+  use update;
+  use delete;
+  use action refundClinic;
+  use action cancelclinic;
+//  use action Create5booking;
+  use association _parent{with draft;}
+}
+
+define behavior for ZHIM_C_SERVICES //alias <alias_name>
+{
+  use update;
+  use delete;
+  use action refundService;
+  use action cancelservice;
+  use association _parent{with draft;}
+}
+
+define behavior for ZHIMS_C_OPD_RCPT  //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _parent{with draft;}
+}

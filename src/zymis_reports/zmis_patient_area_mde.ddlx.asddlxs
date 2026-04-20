@@ -1,0 +1,57 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'Patient Area',
+typeNamePlural: 'Patient Area'
+
+}
+annotate entity ZMIS_PATIENT_AREA with
+{
+  @UI.facet: [{
+   id:'Collection',
+   purpose: #STANDARD,
+   type: #COLLECTION,
+   label: 'Patient Area'
+   },
+         {
+   id:'HeaderInfo',
+   purpose: #STANDARD,
+   parentId: 'Collection',
+   position: 20,
+   type: #FIELDGROUP_REFERENCE,
+   label: 'Patient Area',
+   targetQualifier: 'hdrGroup'
+
+   }]
+  @UI.selectionField: [{ position: 1 }]
+  @EndUserText.label: 'Date'
+  BILL_DATE;
+  @UI.lineItem: [{ position: 2, label: 'Registration No', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 2 }]
+  @UI.fieldGroup: [{ position: 2, label: 'Registration No', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Registration No'
+  customerid;
+
+  @UI.lineItem: [{ position: 10, label: 'OPD/IPD NO', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'OPD/IPD NO', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'OPD/IPD NO'
+  opd_ipd_id;
+  @UI.selectionField: [{ position: 11 }]
+  @EndUserText.label: 'Type'
+  @Consumption.valueHelpDefinition: [{entity: { name: 'YVH_PATIENT_TYPE', element: 'value_low' } }]
+  @Consumption.filter: {  multipleSelections: true }
+  patient_type;
+  @UI.lineItem: [{ position: 15, label: 'Pin No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Pin No', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Pin No'
+  pin_code;
+  @UI.lineItem: [{ position: 20, label: 'Plant', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Plant', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Plant'
+  Plant;
+  //  location;
+
+}

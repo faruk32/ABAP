@@ -1,0 +1,76 @@
+managed implementation in class zbp_i_operation_note unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_OPERATION_NOTE alias OperationNote
+persistent table zoperation_note
+draft table zop_note_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+{
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  field ( numbering : managed ) zuuid;
+  field ( mandatory : create ) AdmId;
+  field ( readonly : update ) AdmId;
+  field ( readonly ) Zuuid, PatientName, Age, Sex, Consultant, EntryDate, SysDates, SysTime;
+
+  mapping for zoperation_note
+    {
+      Zuuid             = zuuid;
+      AdmId             = adm_id;
+      PatientName       = patient_name;
+      Age               = age;
+      Sex               = sex;
+      Consultant        = consultant;
+      Surgeon           = surgeon;
+      AsstSurgeon       = asst_surgeon;
+      Anaesthetist      = anaesthetist;
+      OtNurse           = ot_nurse;
+      Technician        = technician;
+      PreDiagnosis      = pre_diagnosis;
+      SurgicalProcedure = surgical_procedure;
+      IncisionTime      = incision_time;
+      Site              = site;
+      Weight            = weight;
+      EntryDate         = entry_date;
+      EndTime           = end_time;
+      PostDiagnosis     = post_diagnosis;
+      PeriComplications = peri_complications;
+      OperationNotes    = operation_notes;
+      Findings          = findings;
+      ProcedureNotes    = procedure_notes;
+      SurgicalSpecimene = surgical_specimene;
+      Drain             = drain;
+      SpecialLines      = special_lines;
+      Catheters         = catheters;
+      AmtBloodLoss      = amt_blood_loss;
+      BloodTransfused   = blood_transfused;
+      SurgeonName       = surgeon_name;
+      SurgeonSign       = surgeon_sign;
+      SysDates          = sys_date;
+      SysTime           = sys_time;
+      Attachment        = attachment;
+      Mimetype          = mimetype;
+      Filename          = filename;
+      Zcreatedby        = zcreatedby;
+      Zcreatedat        = zcreatedat;
+      Zchangedby        = zchangedby;
+      Zlcllastchanged   = zlcllastchanged;
+      Zlastchanged      = zlastchanged;
+    }
+
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Sarvice Defination For OCCUPATION Table'
+define service ZC_OCCUPATION_SD {
+  expose ZC_OCCUPATION;
+}

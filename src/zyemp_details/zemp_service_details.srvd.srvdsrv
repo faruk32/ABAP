@@ -1,0 +1,4 @@
+@EndUserText.label: 'service definition'
+define service Zemp_service_details {
+  expose ZYEMP_C_DETAILS;
+}

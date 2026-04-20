@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Service Request Type",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Service Request Type"
+  },
+  "ui5AppDetails": {
+    "appId": "ysrvreq.ysrvreq"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_BEED762BF458B71B84D9EBC220657DCF56C82DDA_TM",
+    "semanticObject": "ysrv_req",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_BEED762BF458B71B84D9EBC220657DCF56C82DDA_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Service Request Type"
+      }
+    }
+  ]
+}

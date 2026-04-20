@@ -1,0 +1,42 @@
+managed implementation in class zbp_i_service_config unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_SERVICE_CONFIG //alias <alias_name>
+persistent table zservice_config
+draft table zsrv_config_dt
+lock master
+total etag LastChangedAt
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) Material;
+//  field ( readonly ) MaterialDescription, MaterialGroup, ServiceTypeDescription;
+  //  field ( readonly : update ) Material;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  //  static action uploadExcel parameter ZSPR_UPLOAD result [1] $self;
+
+  mapping for zservice_config
+    {
+      Material               = material;
+      MaterialDescription    = mat_desc;
+      MaterialGroup          = matgrp;
+      ServiceType            = service_type;
+      ServiceTypeDescription = service_type_desc;
+      CreatedBy              = zcreatedby;
+      CreatedAt              = zcreatedat;
+      LastChangedBy          = zchngdby;
+      LocalLastChangedAt     = zlcllastchanged;
+      LastChangedAt          = zlastchanged;
+    }
+}

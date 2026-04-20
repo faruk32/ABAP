@@ -1,0 +1,62 @@
+managed implementation in class ZIPD_R_SPR_API_LOG unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZIPD_I_SPR_API_LOG alias SPR_API
+persistent table zspr_api_log
+extensible
+draft table zspr_api_log_d
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( global )
+{
+  field ( mandatory : create )
+  AdmID,
+  Patientid,
+  Sprno,
+  Zdate;
+
+  field ( readonly )
+  Zcreatedby,
+  Zcreatedat,
+  Zchngdby,
+  Zlcllastchanged,
+  Zlastchanged;
+
+  field ( readonly : update )
+  AdmID,
+  Patientid,
+  Sprno,
+  Zdate;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zspr_api_log corresponding extensible
+    {
+      AdmID           = adm_id;
+      Patientid       = patientid;
+      Sprno           = sprno;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      Url             = url;
+      Json            = json;
+      Flag            = flag;
+      SystemDate      = system_date;
+      SystemTime      = system_time;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+
+}

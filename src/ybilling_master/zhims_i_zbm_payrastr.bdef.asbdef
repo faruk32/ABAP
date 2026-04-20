@@ -1,0 +1,138 @@
+managed implementation in class zbp_hims_i_zbm_payrastr unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZBM_PAYRASTR //alias <alias_name>
+persistent table zbm_payrastr
+draft table zbm_payrastr_dt
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) Payer;
+  mapping for zbm_payrastr {
+  Payer = payer;
+  Tpacor = tpacor;
+  Rate = rate;
+  Ratetyp = ratetyp;
+  Servcharg = servcharg;
+  Service = service;
+  CukyField = cuky_field;
+  Fromdt = fromdt;
+  Todt = todt;
+  Zchngdby = zchngdby;
+  Zcreatedat = zcreatedat;
+  Zcreatedby = zcreatedby;
+  Zlastchanged = zlastchanged;
+  Zlcllastchanged = zlcllastchanged;
+
+
+  }
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  determination setValidDate on save { create; }
+  association _bhitm { create; with draft; }
+  association _bshitm { create; with draft;}
+  association _sditm { create;  with draft;}
+
+
+}
+
+define behavior for ZHIMS_I_ZBM_PAYRASTR_BH //alias <alias_name>
+persistent table zbm_payrastr_bh
+draft table zbm_payrastr_bdt
+lock dependent by _header
+authorization dependent by _header
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Payer, Itemno;
+  mapping for zbm_payrastr_bh {
+      Payer         =   payer           ;
+      Itemno        =   itemno          ;
+      Billhead      =   billhead        ;
+      Dept          =   dept            ;
+      Zincrement    =   zincrement      ;
+      Incrounded    =   incrounded      ;
+      Incroundedtyp =   incroundedtyp   ;
+      Disc          =   disc            ;
+      Discrounded   =   discrounded     ;
+      Discroundedtyp =   discroundedtyp  ;
+      CukyField      =   cuky_field      ;
+      Sarvicechrg    =   sarvicechrg     ;
+      Service = service;
+      Zcreatedby     =   zcreatedby      ;
+      Zcreatedat     =   zcreatedat      ;
+      Zchngdby       =   zchngdby        ;
+      Zlcllastchanged =   zlcllastchanged ;
+      Zlastchanged    =   zlastchanged    ;
+
+  }
+  association _header{with draft;}
+}
+
+define behavior for ZHIMS_I_ZBM_PAYRASTR_BSH //alias <alias_name>
+persistent table zbm_payrastr_bsh
+draft table zbm_payrastr_shd
+lock dependent by _header
+authorization dependent by _header
+early numbering
+
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Payer, Itemno;
+  mapping for zbm_payrastr_bsh {
+      Payer         =   payer           ;
+      Itemno        =   itemno          ;
+      Billsubhead   = billsubhead       ;
+      Sarvicechrg   = sarvicechrg       ;
+      Service = service;
+      Zcreatedby     =   zcreatedby      ;
+      Zcreatedat     =   zcreatedat      ;
+      Zchngdby       =   zchngdby        ;
+      Zlcllastchanged =   zlcllastchanged ;
+      Zlastchanged    =   zlastchanged    ;
+
+  }
+  association _header{with draft;}
+}
+
+define behavior for ZHIMS_I_ZBM_PAYRASTR_SD //alias <alias_name>
+persistent table zbm_payrastr_sd
+draft table zbm_payrastr_sdt
+lock dependent by _header
+authorization dependent by _header
+early numbering
+
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Payer, Itemno;
+  mapping for zbm_payrastr_sd {
+      Payer         =   payer           ;
+      Itemno        =   itemno          ;
+      Lowlimit      =   lowlimit        ;
+      Upperlimit    =   upperlimit      ;
+      Points        =   points          ;
+      Disc          =   disc            ;
+      Zcreatedby     =   zcreatedby      ;
+      Zcreatedat     =   zcreatedat      ;
+      Zchngdby       =   zchngdby        ;
+      Zlcllastchanged =   zlcllastchanged ;
+      Zlastchanged    =   zlastchanged    ;
+
+  }
+  association _header{with draft;}
+}

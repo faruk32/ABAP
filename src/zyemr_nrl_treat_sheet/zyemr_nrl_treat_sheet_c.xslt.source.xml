@@ -1,0 +1,65 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <PatientName>
+        <tt:value ref=".ROOT.PATIENTNAME"/>
+      </PatientName>
+      <PatientID>
+        <tt:value ref=".ROOT.PATIENTID"/>
+      </PatientID>
+      <BedNo>
+        <tt:value ref=".ROOT.BEDNO"/>
+      </BedNo>
+      <Gender>
+        <tt:value ref=".ROOT.GENDER"/>
+      </Gender>
+      <Age>
+        <tt:value ref=".ROOT.AGE"/>
+      </Age>
+      <ConsultantName>
+        <tt:value ref=".ROOT.CONSULTANTNAME"/>
+      </ConsultantName>
+      <Date>
+        <tt:value ref=".ROOT.DATE"/>
+      </Date>
+      <Time>
+        <tt:value ref=".ROOT.TIME"/>
+      </Time>
+
+      <rmodoc>
+        <tt:value ref=".ROOT.RMODOC"/>
+      </rmodoc>
+      <docid>
+        <tt:value ref=".ROOT.DOCID"/>
+      </docid>
+      <Table1>
+        <tt:loop ref="ROOT.ROW1">
+          <Row1>
+            <Date>
+              <tt:value ref="DATE"/>
+            </Date>
+            <Time>
+              <tt:value ref="TIME"/>
+            </Time>
+            <Preparedby>
+              <tt:value ref="PREPAREDBY"/>
+            </Preparedby>
+            <Prg_note_trtmnt>
+              <tt:value ref="PRG_NOTE_TRTMNT"/>
+            </Prg_note_trtmnt>
+            <invsord>
+              <tt:value ref="INVSORD"/>
+            </invsord>
+          </Row1>
+        </tt:loop>
+      </Table1>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

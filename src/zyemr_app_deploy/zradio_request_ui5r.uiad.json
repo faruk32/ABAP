@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Radiology Request",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Radiology Request"
+  },
+  "ui5AppDetails": {
+    "appId": "radiologyrequest.radiologyrequest"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_D1125F89A195B184171DDCB4EE6738083745B12A_TM",
+    "semanticObject": "zradio_request",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_D1125F89A195B184171DDCB4EE6738083745B12A_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Radiology Request"
+      }
+    }
+  ]
+}

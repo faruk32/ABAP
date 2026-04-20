@@ -1,0 +1,174 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'MIS Due List',
+typeNamePlural: 'MIS Due List'
+
+}
+annotate entity zmis_due_list with
+{
+  @UI.facet: [{
+              id: 'patient_Id',          // Tab for General Information
+              purpose: #STANDARD,
+              type:#COLLECTION,
+              position: 10,
+              label: 'General Information'
+              },
+              {
+              id: 'GenData',
+              purpose: #STANDARD,
+              parentId: 'patient_Id',
+              position: 10,
+              targetQualifier: 'GenGroup',
+              type: #FIELDGROUP_REFERENCE,
+              label: 'General Information'
+              }
+
+       ]
+  @UI: { lineItem: [{ position: 1 }],
+//  selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 1, label: 'Location' }] }
+  @EndUserText.label: 'Location'
+  location;
+
+  @UI: { lineItem: [{ position: 10 }],
+//  selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 10, label: 'Bed No.' }] }
+  @EndUserText.label: 'Bed No.'
+  BedNo;
+
+  @UI: { lineItem: [{ position: 20 }],
+//      selectionField: [{ position: 20 }],
+      fieldGroup: [{ position: 20, label: 'Admission Bed' }] }
+  @EndUserText.label: 'Admission Bed'
+  BedType;
+  
+  @UI: { lineItem: [{ position: 25 }],
+//      selectionField: [{ position: 20 }],
+      fieldGroup: [{ position: 25, label: 'Current Bed' }] }
+  @EndUserText.label: 'Current Bed'
+  currentBed_ty;
+
+  @UI: { lineItem: [{ position: 30 }],
+      selectionField: [{ position: 30 }],
+      fieldGroup: [{ position: 30, label: 'Patient Name' }] }
+  @EndUserText.label: 'Patient Name'
+  FullName;
+
+  @UI: { lineItem: [{ position: 40 }],
+      selectionField: [{ position: 40 }],
+      fieldGroup: [{ position: 40, label: 'Admission No.' }] }
+  @EndUserText.label: 'Admission No.'
+  AdmId;
+
+  @UI: { lineItem: [{ position: 50 }],
+      selectionField: [{ position: 50 }],
+      fieldGroup: [{ position: 50, label: 'Admission Date' }] }
+  @EndUserText.label: 'Admission Date'
+  EffDate;
+
+  @UI: { lineItem: [{ position: 60 }],
+//      selectionField: [{ position: 60 }],
+      fieldGroup: [{ position: 60, label: 'Bill Amount' }] }
+  @EndUserText.label: 'Bill Amount'
+  NetAmt;
+
+  @UI: { lineItem: [{ position: 70 }],
+//      selectionField: [{ position: 70 }],
+      fieldGroup: [{ position: 70, label: 'Deposit Amount' }] }
+  @EndUserText.label: 'Deposit Amount'
+  Deposit;
+
+  @UI: { lineItem: [{ position: 80 }],
+//      selectionField: [{ position: 80 }],
+      fieldGroup: [{ position: 80, label: 'Due Amount' }] }
+  @EndUserText.label: 'Due Amount'
+  DueAmt;
+
+  @UI: { lineItem: [{ position: 90 }],
+    selectionField: [{ position: 90 }],
+    fieldGroup: [{ position: 90, label: 'Admission Status' }] }
+  @EndUserText.label: 'Admission Status'
+  AdmStatus;
+
+  @UI: { lineItem: [{ position: 100 }],
+    selectionField: [{ position: 100 }],
+    fieldGroup: [{ position: 100, label: 'Payer' }] }
+  @EndUserText.label: 'Payer'
+  payer;
+
+  @UI: { lineItem: [{ position: 110 }],
+//    selectionField: [{ position: 110 }],
+    fieldGroup: [{ position: 110, label: 'TPA Corporate' }] }
+  @EndUserText.label: 'TPA Corporate'
+  TpaCorporate;
+
+  //  @UI: { lineItem: [{ position: 120 }],
+  //    selectionField: [{ position: 120 }],
+  //    fieldGroup: [{ position: 120, label: 'Insurance Limit' }] }
+  //  @EndUserText.label: 'Insurance Limit'
+  //  Insurance Limit *****
+
+  @UI: { lineItem: [{ position: 130 }],
+//      selectionField: [{ position: 130 }],
+      fieldGroup: [{ position: 130, label: 'Sanctioned Amount' }] }
+  @EndUserText.label: 'Sanctioned Amount'
+  SancAmt;
+  @UI: { lineItem: [{ position: 140 }],
+//      selectionField: [{ position: 130 }],
+      fieldGroup: [{ position: 140, label: 'Insurance Limit' }] }
+  @EndUserText.label: 'Insurance Limit'
+  Inslimit;
+
+  //  @UI: { lineItem: [{ position: 140 }],
+  //      selectionField: [{ position: 140 }],
+  //      fieldGroup: [{ position: 140, label: 'Estimate' }] }
+  //  @EndUserText.label: 'Estimate'
+  //  Estimate ******
+
+  @UI: { lineItem: [{ position: 150 }],
+//      selectionField: [{ position: 150 }],
+      fieldGroup: [{ position: 150, label: 'Package Amount' }] }
+  @EndUserText.label: 'Package Amount'
+  PackAmt;
+
+  @UI: { lineItem: [{ position: 160 }],
+//      selectionField: [{ position: 160 }],
+      fieldGroup: [{ position: 160, label: 'Admission Doctor(s)' }] }
+  @EndUserText.label: 'Admission Doctor(s)'
+  UnderDoc;
+
+  @UI: { lineItem: [{ position: 170 }],
+//      selectionField: [{ position: 170 }],
+      fieldGroup: [{ position: 170, label: 'Patient Impression' }] }
+  @EndUserText.label: 'Patient Impression'
+  PatImpression;
+
+  @UI: { lineItem: [{ position: 180 }],
+//      selectionField: [{ position: 180 }],
+      fieldGroup: [{ position: 180, label: 'Patient Type' }] }
+  @EndUserText.label: 'Patient Type'
+  PatType;
+
+//  @UI: { lineItem: [{ position: 190 }],
+////      selectionField: [{ position: 190 }],
+//      fieldGroup: [{ position: 190, label: 'Payer Category' }] }
+//  @EndUserText.label: 'Payer Category'
+//  PayerCat;
+  
+  @UI: { lineItem: [{ position: 190 }],
+//      selectionField: [{ position: 190 }],
+      fieldGroup: [{ position: 190, label: 'Payer Name' }] }
+  @EndUserText.label: 'Payer Name'
+  PayerName;
+
+  //  @UI: { lineItem: [{ position: 180 }],
+  //      selectionField: [{ position: 180 }],
+  //      fieldGroup: [{ position: 180, label: 'Patient ID' }] }
+  //  @EndUserText.label: 'Patient ID'
+  //  Non Medical Amount ********
+
+  @UI.hidden: true
+  Cuky;
+
+}

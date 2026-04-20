@@ -1,0 +1,64 @@
+managed implementation in class zbp_hims_i_ipd_doc_visit unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_IPD_DOC_VISIT //alias <alias_name>
+persistent table zipd_doctor with additional save
+draft table zipd_doctordt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+etag master zlcllastchanged
+//etag master <field_name>
+early numbering
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( mandatory : create, readonly : update ) patient_id, adm_id;
+  field ( readonly:update )  vdate;
+  field ( readonly )  sydate, netamount, payer, payeruhid;
+//    field ( mandatory ) prepd;
+  association _item { create; with draft; }
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { validation mandatory_field; validation ZHIMS_I_IPD_DOC_VISIT_ITM~MANDATORY_FIELD_CHECK;  }
+  determination payerfetch on modify { create; }
+  determination SetSystemTime on modify { create; }
+  internal action recalcNetAmt;
+  determination calculateNetAmt on modify { create; }
+  determination createDoctorFees on save { create; field netamount; }
+  validation mandatory_field on save { create; update; }
+
+}
+
+define behavior for ZHIMS_I_IPD_DOC_VISIT_ITM //alias <alias_name>
+persistent table zipd_doc_item with additional save
+draft table zipd_doc_itemdt
+lock dependent by _hdr
+authorization dependent by _hdr
+//etag master <field_name>
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) patient_id, adm_id, vdate, itemno, charge, cancle, cancel_rsn, calremarks, candt, cancelby;
+  field ( mandatory ) sdate, vtime;
+  association _hdr { with draft; }
+  mapping for zipd_doc_item corresponding;
+//  action ( features : instance ) canceldoctor parameter ZCANCEL_POPUP_ABSTRACT result [1] $self;
+  action ( features : instance ) canceldoctor parameter ZCANCEL_POPUP_ABSTRACT;
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+  determination sys_fields_item on modify { create; }
+  determination docfeesclassify on modify { field doc_visit_id, vtime; }
+  determination calculateNetAmt on modify { create; delete; field charge, cuky; }
+  validation docvisitfeesempty on save { create; update; }
+  side effects
+  {
+    action canceldoctor affects field _hdr.netamount, field cancle, field cancel_rsn, field calremarks, $self;
+    field doc_name affects field charge, field cuky;
+    field vtime affects field charge;
+    field charge affects field _hdr.netamount;
+  }
+}

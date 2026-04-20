@@ -1,0 +1,108 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Clinic Booking',
+    typeNamePlural: 'Clinic Bookings'
+    }
+annotate view ZHIMS_C_REFUND_CLINICZ_MIS with
+{
+  @UI.facet: [{
+  id:'ClinicInfo',
+  purpose: #STANDARD,
+  position: 30,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Clinic Booking',
+  targetQualifier: 'itemGroup'
+   }]
+
+  //  @UI: { lineItem: [{ position: 10 }],
+  //         identification: [{ position: 10 }],
+  //         selectionField: [{ position: 10 }]}
+  //    patient_id;
+//  @UI: { lineItem: [{ position: 10, label: 'OPD Bill' }
+////   { dataAction: 'Create5booking', type: #FOR_ACTION, label: 'Create Multi Booking'  }
+//   ],
+//         identification: [{ position: 10 }],
+//         selectionField: [{ position: 10 }],
+//         fieldGroup: [{ position: 10, label: 'OPD Bill', qualifier: 'itemGroup' }] }
+//  opd_id;
+  @UI: { lineItem: [{ position: 15, label: 'Serial no' }],
+        identification: [{ position: 15 }],
+        selectionField: [{ position: 15 }],
+        fieldGroup: [{ position: 15, label: 'Serial no', qualifier: 'itemGroup' }] }
+  slno;
+  @UI: { lineItem: [{ position: 20, label: 'Booking type' }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Booking type', qualifier: 'itemGroup' }] }
+  booking_type;
+  @UI: { lineItem: [{ position: 30, label: 'Booking Category' }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Booking Category', qualifier: 'itemGroup' }]}
+  book_cat;
+  @UI: { lineItem: [{ position: 40, label: 'Booking date' }],
+         identification: [{ position: 40 }],
+         selectionField: [{ position: 40 }],
+         fieldGroup: [{ position: 40, label: 'Booking date', qualifier: 'itemGroup' }]}
+  book_date;
+  @UI: { lineItem: [{ position: 41, label: 'Booking Day' }],
+         identification: [{ position: 41 }],
+         selectionField: [{ position: 41 }],
+         fieldGroup: [{ position: 41, label: 'Booking Day', qualifier: 'itemGroup' }]}
+  week_days;
+  @UI: { lineItem: [{ position: 50, label: 'Specialization' }],
+         identification: [{ position: 50 }],
+         selectionField: [{ position: 50 }],
+         fieldGroup: [{ position: 50, label: 'Specialization', qualifier: 'itemGroup' }]}
+  spec;
+  @UI: { lineItem: [{ position: 55, label: 'Doctor Name' }],
+         identification: [{ position: 55 }],
+         selectionField: [{ position: 55 }],
+         fieldGroup: [{ position: 55, label: 'Doctor Name', qualifier: 'itemGroup' }]}
+  docname;
+  @UI: { lineItem: [{ position: 60, label: 'Clinic type' }],
+         identification: [{ position: 60 }],
+         selectionField: [{ position: 60 }],
+         hidden:  true }
+  clinic_type;
+
+   @UI: { lineItem: [{ position: 71, label: 'From Time' }],
+         identification: [{ position: 71 }],
+         selectionField: [{ position: 71 }],
+         fieldGroup: [{ position: 71, label: 'From Time', qualifier: 'itemGroup' }]}
+     fromtime;
+      @UI: { lineItem: [{ position: 72, label: 'To Time' }],
+         identification: [{ position: 72 }],
+         selectionField: [{ position: 72 }],
+         fieldGroup: [{ position: 72, label: 'To Time', qualifier: 'itemGroup' }]}
+         totime;
+  @UI: { lineItem: [{ position: 21, label: 'Telebooking Id' }],
+         identification: [{ position: 21 }],
+         fieldGroup: [{ position: 21, label: 'Telebooking Id', qualifier: 'itemGroup' }]}
+  tele_book_id;
+//  @UI: { lineItem: [{ position: 90, label: 'Currency code' }],
+//         identification: [{ position: 90 }],
+//         fieldGroup: [{ position: 90, label: 'Currency code', qualifier: 'itemGroup' }]}
+//  cuky_field;
+  @UI: { lineItem: [{ position: 130, label: 'Amount' }],
+         identification: [{ position: 130 }],
+         fieldGroup: [{ position: 130, label: 'Amount', qualifier: 'itemGroup' }]}
+  amount;
+//  @UI: { lineItem: [{ position: 110, label: 'Charge' }],
+//         identification: [{ position: 110 }],
+//         fieldGroup: [{ position: 110, label: 'Charge', qualifier: 'itemGroup' }]}
+//  charge;
+  @UI: { lineItem: [{ position: 120, label: 'Discount(%)' }],
+         identification: [{ position: 120 }],
+         fieldGroup: [{ position: 120, label: 'Discount(%)', qualifier: 'itemGroup' }]}
+  disc;
+  @UI: { lineItem: [{ position: 110, label: 'Doctor Fees' }],
+         identification: [{ position: 110 }],
+         fieldGroup: [{ position: 110, label: 'Doctor Fees', qualifier: 'itemGroup' }]}
+  doctor_pymt;
+  @UI: { lineItem: [{ position: 140, label: 'Remarks' }],
+         identification: [{ position: 140 }],
+         fieldGroup: [{ position: 140, label: 'Remarks', qualifier: 'itemGroup' }]}
+  remarks;
+
+}

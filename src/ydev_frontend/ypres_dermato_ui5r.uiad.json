@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Dermatology",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Dermatology"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresdermatology.docpresdermatology"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_D3FA8B4DE11AEE0E70E60072B77696D8ABABF424_TM",
+    "semanticObject": "ypres_dermato",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_D3FA8B4DE11AEE0E70E60072B77696D8ABABF424_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Dermatology"
+      }
+    }
+  ]
+}

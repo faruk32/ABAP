@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_WARD_BED_OCCUPENCY'
+define service ZMIS_WARD_BED_OCCUPENCY_SD {
+  expose ZMIS_WARD_BED_OCCUPENCY;
+}

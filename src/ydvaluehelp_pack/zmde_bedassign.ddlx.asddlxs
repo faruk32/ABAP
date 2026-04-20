@@ -1,0 +1,34 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Bed Assign Table', 
+    typeNamePlural: 'Bed Assign Tables' 
+      }
+}
+annotate entity ZC_BEDASSIGN
+    with 
+{
+//@UI.identification: [ {
+//    position: 1 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 1 
+//  } ]
+  @UI.facet: [ {
+    id: 'ZC_BEDASSIGN', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Bed Assign Table', 
+    position: 1 
+  } ]
+   @UI.identification: [ { position: 10 } ]
+   @UI.lineItem: [ { position: 10, label: 'Bed Id' } ]
+    BedId;
+   @UI.identification: [ { position: 20 } ]
+   @UI.lineItem: [ { position: 20, label: 'Bed Type' } ]
+    BedType;
+   @UI.identification: [ { position: 30 } ]
+   @UI.lineItem: [ { position: 30, label: 'Availability' } ]
+    Availability;
+    
+}

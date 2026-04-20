@@ -1,0 +1,138 @@
+@Metadata.layer:#CORE
+@UI.headerInfo:{
+    typeName: 'OPD Receipts and Refunds',
+    typeNamePlural: 'OPD Receipt and Refunds',
+    description:{
+        label: 'OPD Receipt and Refunds',
+        type: #STANDARD
+    }
+ }
+annotate entity ZPTEST_MIS_OPD_RCPT_TF with
+{
+  @UI.lineItem: [{position: 9, label: 'Patient Id', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 9 }]
+  @EndUserText.label: 'UHID'
+  @UI.fieldGroup: [{ position: 9, label: 'Patient Id' }]
+  @UI.identification: [{ position: 9 }]
+  ZPatientId;
+  @UI.lineItem: [{position: 10, label: 'Patient Name', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Patient Name'
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Name' }]
+  @UI.identification: [{ position: 10 }]
+  patientname;
+
+  @UI.lineItem: [{position: 5, label: 'Bill Type', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 5 }]
+  @EndUserText.label: 'Bill Type'
+  @UI.fieldGroup: [{ position: 5, label: 'Bill Type' }]
+  @UI.identification: [{ position: 5 }]
+  billtype;
+
+  @UI.lineItem: [{position: 3, label: 'Bill NO', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 3 }]
+  @EndUserText.label: 'Bill NO'
+  @UI.fieldGroup: [{ position: 3, label: 'Bill NO'}]
+  @UI.identification: [{ position: 3 }]
+  BillNo;
+
+  @UI.lineItem: [{position: 4, label: 'Bill Date', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 4 }]
+  @EndUserText.label: 'Bill Date'
+  @UI.fieldGroup: [{ position: 4, label: 'Bill Date'  }]
+  @UI.identification: [{ position: 4 }]
+  billdate;
+  @UI.lineItem: [{position: 11, label: 'Payer Name', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 11 }]
+  @EndUserText.label: 'Payer Name'
+  @UI.fieldGroup: [{ position: 11, label: 'Payer Name'}]
+  @UI.identification: [{ position: 11 }]
+  payername;
+  @UI.lineItem: [{position: 1, label: 'Receipt No', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 1 }]
+  @EndUserText.label: 'Receipt No'
+  @UI.fieldGroup: [{ position: 1, label: 'Receipt No' }]
+  @UI.identification: [{ position: 1 }]
+  Rcptno;
+  @UI.lineItem: [{position: 2, label: 'Receipt Date & Time', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 2 }]
+  @EndUserText.label: 'Receipt Date & Time'
+  @UI.fieldGroup: [{ position: 2, label: 'Receipt Date & Time' }]
+  @UI.identification: [{ position: 2 }]
+  recdatetime;
+  @UI.lineItem: [{position: 14, label: 'Receipt Amount', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 7 }]
+  @EndUserText.label: 'Receipt Amount'
+  @UI.fieldGroup: [{ position: 14, label: 'Receipt Amount'  }]
+  @UI.identification: [{ position: 14 }]
+  RCPTAmt;
+  @UI.lineItem: [{position: 15, label: 'Bill Amount', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 7 }]
+  @EndUserText.label: 'Bill Amount'
+  @UI.fieldGroup: [{ position: 15, label: 'Bill Amount'  }]
+  @UI.identification: [{ position: 15 }]
+  BillAmt;
+  //  @UI.lineItem: [{position: 8, label: 'Due Amount', importance: #HIGH  }]
+  //  //  @UI.selectionField: [{ position: 8 }]
+  //  @EndUserText.label: 'Due Amount'
+  //  @UI.fieldGroup: [{ position: 8, label: 'Due Amount'  }]
+  //  @UI.identification: [{ position: 8 }]
+  //  dueamt;
+  @UI.lineItem: [{position: 12, label: 'Mode of Payment', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 12 }]
+  @EndUserText.label: 'Mode of Payment'
+  @UI.fieldGroup: [{ position: 12, label: 'Mode of Payment'  }]
+  @UI.identification: [{ position: 12 }]
+  ZpaymntMode;
+  @UI.lineItem: [{position: 13, label: 'Document No', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 6 }]
+  @EndUserText.label: 'Document No'
+  @UI.fieldGroup: [{ position: 13, label: 'Document No'  }]
+  @UI.identification: [{ position: 13 }]
+  ZdocNo;
+  @UI.lineItem: [{position: 16, label: 'Created By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 16 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ position: 16, label: 'Created By'  }]
+  @UI.identification: [{ position: 16 }]
+  refundcreatedby;
+  @UI.lineItem: [{position: 17, label: 'Changed By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 17 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ position: 17, label: 'Changed By'  }]
+  @UI.identification: [{ position: 17 }]
+  receiptchangedby;
+  @UI.lineItem: [{position: 18, label: 'Payment Done By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 18 }]
+  @EndUserText.label: 'Payment Done By'
+  @UI.fieldGroup: [{ position: 18, label: 'Payment Done By'  }]
+  @UI.identification: [{ position: 18 }]
+  payment_done;
+  @UI.lineItem: [{position: 19, label: 'Refund no', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 15 }]
+  @EndUserText.label: 'Refund no'
+  @UI.fieldGroup: [{ position: 19, label: 'Refund no'  }]
+  @UI.identification: [{ position: 19 }]
+  rfndno;
+
+  @UI.lineItem: [{position: 20, label: 'Refund Date', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 16 }]
+  @EndUserText.label: 'Refund Date'
+  @UI.fieldGroup: [{ position: 20, label: 'Refund Date'  }]
+  @UI.identification: [{ position: 20 }]
+  rfnddate;
+
+  @UI.lineItem: [{position: 21, label: 'Refund Amount', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 17 }]
+  @EndUserText.label: 'Refund Amount'
+  @UI.fieldGroup: [{ position: 21, label: 'Refund Amount'  }]
+  @UI.identification: [{ position: 21 }]
+  refundamt;
+  //  @UI.lineItem: [{position: 18, label: 'Refund By', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 18 }]
+  //  @EndUserText.label: 'Refund By'
+  //  @UI.fieldGroup: [{ position: 18, label: 'Refund By'  }]
+  //  @UI.identification: [{ position: 18 }]
+  //  refundcreatedby;
+
+}

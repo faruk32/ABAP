@@ -1,0 +1,10 @@
+CLASS zbp_i_payer_rate_hd DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_payer_rate_hd.
+PUBLIC SECTION.
+ CLASS-DATA gv_in_static_action TYPE abap_bool VALUE abap_false.
+
+ENDCLASS.
+
+
+
+CLASS ZBP_I_PAYER_RATE_HD IMPLEMENTATION.
+ENDCLASS.

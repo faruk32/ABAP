@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_FBILL_LIST'
+define service ZMIS_FBILL_LIST_SD {
+  expose ZMIS_FBILL_LIST;
+}

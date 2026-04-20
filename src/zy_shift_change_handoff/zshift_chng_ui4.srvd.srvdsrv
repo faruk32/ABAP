@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for Shift Change'
+define service ZSHIFT_CHNG_UI4 {
+  expose ZSHIFT_C_CHNG;
+}

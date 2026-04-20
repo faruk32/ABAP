@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Dialysis Note",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Dialysis Note"
+  },
+  "ui5AppDetails": {
+    "appId": "dialysisnote.dialysisnote"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_A2C167ABC8EE8C2E18A6F3CC81A6E8042A3B5DF8_TM",
+    "semanticObject": "zdialysis_note",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_A2C167ABC8EE8C2E18A6F3CC81A6E8042A3B5DF8_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Dialysis Note"
+      }
+    }
+  ]
+}

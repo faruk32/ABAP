@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Psychiatry",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Psychiatry"
+  },
+  "ui5AppDetails": {
+    "appId": "docprespsychiatry.docprespsychiatry"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1F2EBD6C38021501936828E762DDFE18BF456EF3_TM",
+    "semanticObject": "ypres_psychia",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1F2EBD6C38021501936828E762DDFE18BF456EF3_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Psychiatry"
+      }
+    }
+  ]
+}

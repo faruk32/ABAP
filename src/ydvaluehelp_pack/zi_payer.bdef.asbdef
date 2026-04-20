@@ -1,0 +1,23 @@
+managed implementation in class zbp_i_payer unique;
+strict ( 2 );
+with draft;
+define behavior for ZI_PAYER //alias <alias_name>
+persistent table zpayer_ty
+draft table zpayer_ty_dt
+lock master
+total etag Zlastchanged
+authorization master ( instance )
+etag master Zlcllastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) Payer;
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  static action UploadExcel parameter ZMU_PATIENT_REG_ABSTRACT;
+}

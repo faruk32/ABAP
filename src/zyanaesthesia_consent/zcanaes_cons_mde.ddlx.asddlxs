@@ -1,0 +1,243 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Anaesthesia Consent',
+        typeNamePlural: 'Anaesthesia Consent',
+        title: {
+            type: #STANDARD, value: 'AdmId'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZCANAES_CONS with
+{
+  @UI.facet: [
+     {
+    id: 'PatientDetails',
+    purpose: #STANDARD,
+    position: 10,
+    targetQualifier: 'PatientDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Patient Details'
+    },
+    {
+    id: 'ConsentDetails',
+    purpose: #STANDARD,
+    position: 20,
+    targetQualifier: 'ConsentDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Types of Anaesthesia'
+    },
+    {
+    id: 'Classification',
+    purpose: #STANDARD,
+    position: 30,
+    targetQualifier: 'Classification',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Physical Status Classifications'
+    },
+    {
+    id: 'Risks',
+    purpose: #STANDARD,
+    position: 40,
+    targetQualifier: 'Risks',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Risks'
+    },
+    {
+    id: 'ProcedureNotes',
+    purpose: #STANDARD,
+    position: 50,
+    targetQualifier: 'ProcedureNotes',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Specific Notes related to Procedure'
+    },
+    {
+    id: 'ActionPoints',
+    purpose: #STANDARD,
+    position: 60,
+    targetQualifier: 'ActionPoints',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Precise Action Points'
+    },
+    {
+    id: 'Consent',
+    purpose: #STANDARD,
+    position: 70,
+    targetQualifier: 'Consent',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Consent'
+    },
+     {
+    id: 'PatientDetails2',
+    purpose: #STANDARD,
+    position: 80,
+    targetQualifier: 'PatientDetails2',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Patient Details'
+    },
+     {
+    id: 'SubDetails',
+    purpose: #STANDARD,
+    position: 90,
+    targetQualifier: 'SubDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Substitute Details'
+    },
+     {
+    id: 'WitnessDetails',
+    purpose: #STANDARD,
+    position: 100,
+    targetQualifier: 'WitnessDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Witness Details'
+    },
+     {
+    id: 'InterpreterDetails',
+    purpose: #STANDARD,
+    position: 110,
+    targetQualifier: 'InterpreterDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Interpreter Details'
+    },
+     {
+    id: 'DoctorDetails',
+    purpose: #STANDARD,
+    position: 120,
+    targetQualifier: 'DoctorDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Doctor Details'
+    }]
+  @UI.identification: [{ type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.lineItem: [{ position: 10, label: 'Patient Code' },
+   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PatientDetails', label: 'PatientCode' }]
+  AdmId;
+  @UI.lineItem: [{ position: 20, label: 'Patient Name' }]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PatientDetails', label: 'Patient Name' }]
+  PatientName;
+  @UI.lineItem: [{ position: 30, label: 'Age' }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'PatientDetails', label: 'Age' }]
+  Age;
+  @UI.lineItem: [{ position: 40, label: 'Sex' }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientDetails', label: 'Sex' }]
+  Sex;
+  @UI.lineItem: [{ position: 50, label: 'Name of Consultant' }]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'PatientDetails', label: 'Name of Consultant' }]
+  Consultant;
+  @UI.lineItem: [{ position: 60, label: 'Interpreter Service' }]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'PatientDetails', label: 'Interpreter Service' }]
+  InterService;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ConsentDetails', label: 'Name' }]
+  Name;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'ConsentDetails', label: 'Under Dr.' }]
+  AdmUnder;
+  @UI.fieldGroup: [{ position: 25, qualifier: 'ConsentDetails', label: 'Authorised Dr.' }]
+  AuthDoc;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'ConsentDetails', label: 'General Anaethesia' }]
+  GeneralAnaethesia;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'ConsentDetails', label: 'Spinal / Epidural Analgesia' }]
+  Spinal;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'ConsentDetails', label: 'Nerve Block with or without Sedation' }]
+  NerveBlock;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'ConsentDetails', label: 'Intravenous Regional Anaesthesia' }]
+  Intravenous;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'ConsentDetails', label: 'Monitored Anaesthesia with Sedation' }]
+  Withsedation;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'ConsentDetails', label: 'Monitored Anaesthesia without Sedation' }]
+  Withoutsedation;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Classification', label: 'ASA 1' }]
+  Asa1;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Classification', label: 'ASA 2' }]
+  Asa2;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Classification', label: 'ASA 3' }]
+  Asa3;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Classification', label: 'ASA 4' }]
+  Asa4;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Classification', label: 'ASA 5' }]
+  Asa5;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Classification', label: 'ASA 6' }]
+  Asa6;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Classification', label: 'ASA 1 (E)' }]
+  Asa1e;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Classification', label: 'ASA 2 (E)' }]
+  Asa2e;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Classification', label: 'ASA 3 (E)' }]
+  Asa3e;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'Classification', label: 'ASA 4 (E)' }]
+  Asa4e;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'Classification', label: 'ASA 5 (E)' }]
+  Asa5e;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Risks', label: 'Patient Specific Risks' }]
+  @UI.multiLineText: true
+  PatRisk;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Risks', label: 'Cause of being high risk' }]
+  @UI.multiLineText: true
+  HighRisk;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Risks', label: 'Possible Complications' }]
+  @UI.multiLineText: true
+  PossibleComplications;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ProcedureNotes', label: 'Description' }]
+  @UI.multiLineText: true
+  ProcNotes;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ActionPoints', label: 'Description' }]
+  @UI.multiLineText: true
+  ActionPoints;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Consent', label: 'Identity not revealed anywhere' }]
+  IdentityNotRevealed;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Consent', label: 'Admittance of Observers' }]
+  Observers;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PatientDetails2', label: 'Patient Name' }]
+  PatientName2;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PatientDetails2', label: 'Signature' }]
+  PatSign;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'PatientDetails2', label: 'Date' }]
+  PatDate;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientDetails2', label: 'Time' }]
+  PatTime;
+  @UI.fieldGroup: [{ position: 05, qualifier: 'SubDetails', label: 'Name' }]
+  SubDecision;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'SubDetails', label: 'Relationship' }]
+  SubRelation;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'SubDetails', label: 'Reason' }]
+  SubReason;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'SubDetails', label: 'Signature' }]
+  SubSign;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'SubDetails', label: 'Date' }]
+  SubDate;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'SubDetails', label: 'Time' }]
+  SubTime;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'WitnessDetails', label: 'Name' }]
+  WitnessName;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'WitnessDetails', label: 'Relationship' }]
+  WitnessRelation;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'WitnessDetails', label: 'Signature' }]
+  WitnessSign;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'WitnessDetails', label: 'Date' }]
+  WitnessDate;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'WitnessDetails', label: 'Time' }]
+  WitnessTime;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'InterpreterDetails', label: 'Name' }]
+  InterpreterName;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'InterpreterDetails', label: 'Translation Given In' }]
+  InterpreterTranslation;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'InterpreterDetails', label: 'Signature' }]
+  InterpreterSign;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'InterpreterDetails', label: 'Date' }]
+  InterpreterDate;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'InterpreterDetails', label: 'Time' }]
+  InterpreterTime;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'DoctorDetails', label: 'Name' }]
+  DocName;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'DoctorDetails', label: 'Signature' }]
+  DocSign;
+  @UI.fieldGroup: [{ position: 25, qualifier: 'DoctorDetails', label: 'Registration No.' }]
+  DocReg;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'DoctorDetails', label: 'Date' }]
+  DocDate;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'DoctorDetails', label: 'Time' }]
+  DocTime;
+  @UI.lineItem: [{ position: 70, label: 'Attachment' }]
+  @UI.fieldGroup: [{ position: 70, qualifier: 'PatientDetails', label: 'Attachment' }]
+  Attachment;
+}

@@ -1,0 +1,64 @@
+managed implementation in class zbp_hims_i_zphar_rfndpay unique;
+strict ( 2 );
+
+define behavior for ZHIMS_I_zphar_rfndpay //alias <alias_name>
+persistent table zphar_rfndpay
+lock master
+authorization master ( instance )
+//etag master <field_name>
+early numbering
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) ZrfndPayNo, Amount;
+  field ( readonly: update ) ZrfndBillNo, ZpatientId;
+  association _phar_rfndpay_item { create; }
+  mapping for zphar_rfndpay
+    {
+      ZpatientId      = zpatient_id;
+      ZrfndBillNo     = zrfnd_bill_no;
+      ZrfndPayNo      = zrfnd_pay_no;
+      Zfname          = zfname;
+      Zmname          = zmname;
+      Zlname          = zlname;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      Zrefund         = zrefund;
+      Amount          = amount;
+      ZpaymntMode     = zpaymnt_mode;
+      ChequeDdNo      = cheque_dd_no;
+      ZtranDate       = ztran_date;
+      Zbank           = zbank;
+      ZrevslResn      = zrevsl_resn;
+      Cuky            = cuky;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+}
+
+define behavior for ZHIMS_I_zphar_rfndpay_item //alias <alias_name>
+persistent table zphar_rfndpay_it
+lock dependent by _phar_rfndpay
+authorization dependent by _phar_rfndpay
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) ZpatientId, ITEMNO, ZrfndPayNo, ZrfndBillNo;
+  association _phar_rfndpay;
+  mapping for zphar_rfndpay_it
+
+    {
+      ZpatientId      = zpatient_id;
+      ZrfndBillNo     = zrfnd_bill_no;
+      ZrfndPayNo      = zrfnd_pay_no;
+      ItemNo          = item_no;
+      RefundBill      = refund_bill;
+      Amount          = amount;
+      Cuky            = cuky;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+}

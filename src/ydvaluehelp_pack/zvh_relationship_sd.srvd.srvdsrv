@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service for ZVH_RELATIONSHIP'
+define service ZVH_RELATIONSHIP_SD {
+  expose ZVH_RELATIONSHIP;
+}

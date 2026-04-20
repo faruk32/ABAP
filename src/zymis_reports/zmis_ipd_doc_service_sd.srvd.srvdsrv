@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_IPD_DOC_SERVICE'
+define service ZMIS_IPD_DOC_SERVICE_SD {
+  expose ZMIS_IPD_DOC_SERVICE;
+}

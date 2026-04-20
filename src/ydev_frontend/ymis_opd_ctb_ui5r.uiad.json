@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS OPD Clinic Tele Booking",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS OPD Clinic Tele Booking"
+  },
+  "ui5AppDetails": {
+    "appId": "ymisopdctb.ymisopdctb"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_7AA2B2932AE872F62586ED680970F1024EFC3C60_TM",
+    "semanticObject": "ymis_opd_ctb",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_7AA2B2932AE872F62586ED680970F1024EFC3C60_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS OPD Clinic Tele Booking"
+      }
+    }
+  ]
+}

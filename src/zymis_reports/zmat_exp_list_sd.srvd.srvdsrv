@@ -1,0 +1,4 @@
+@EndUserText.label: 'Material Expiry List'
+define service ZMAT_EXP_LIST_SD {
+  expose zmat_exp_list;
+}

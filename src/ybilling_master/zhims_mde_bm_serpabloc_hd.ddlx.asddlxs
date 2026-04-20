@@ -1,0 +1,64 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Service Package blocked',
+    typeNamePlural: 'Service Package blocked'
+ }
+annotate entity ZHIMS_C_BM_SERPABLOC_HD
+    with 
+{
+
+ @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'Service Package blocked'
+   },
+         {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Service Package blocked',
+  targetQualifier: 'hdrGroup'
+
+   },
+         {
+  id:'ItemInfo',
+  purpose: #STANDARD,
+  position: 20,
+  label: 'Blocked For' ,
+  type: #LINEITEM_REFERENCE,
+  
+  targetElement: '_child'
+
+   }]
+   
+    @UI.lineItem: [{ position: 10, label: 'Service Package', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 10 }]
+    @UI.fieldGroup: [{ position: 10, label: 'Service Package', qualifier: 'hdrGroup' }]  //Object Page
+    Serpack;
+    
+    @UI.lineItem: [{ position: 20, label: 'Material NO', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 20 }]
+    @UI.fieldGroup: [{ position: 20, label: 'Material NO', qualifier: 'hdrGroup' }]  //Object Page
+    Matno;
+    
+    @UI.lineItem: [{ position: 30, label: 'Blocked ID', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 30 }]
+    @UI.fieldGroup: [{ position: 30, label: 'Blocked ID', qualifier: 'hdrGroup' }]  //Object Page
+    Blocid;
+    
+    @UI.lineItem: [{ position: 40, label: 'Local Last Changed', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 40 }]
+    @UI.fieldGroup: [{ position: 40, label: 'Local Last Changed', qualifier: 'hdrGroup' }]  //Object Page
+    Zlcllastchanged;
+    
+    @UI.lineItem: [{ position: 50, label: 'Last Changed', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 50 }]
+    @UI.fieldGroup: [{ position: 50, label: 'Last Changed', qualifier: 'hdrGroup' }]  //Object Page
+    Zlastchanged;
+    /* Associations */
+//    _child;
+    
+}

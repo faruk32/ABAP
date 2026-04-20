@@ -1,0 +1,12 @@
+@EndUserText: {
+  label: 'Service Definition for ZHIMS_C_IPD_POBILL_HD_TREAT'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZHIMS_C_IPD_POBILL_HD_TREAT'
+  }
+}
+define service ZHIMS_SD_IPD_PBILL_HD_TRE_O4 provider contracts odata_v4_ui {
+  expose ZHIMS_C_IPD_POBILL_HD_TREAT;
+  expose ZHIMS_C_IPDPST_EMR_NRL_TREAT;
+}

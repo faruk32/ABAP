@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination for IPD Package'
+define service ZC_SERPACK_SD {
+  expose ZC_SERPACK;
+}

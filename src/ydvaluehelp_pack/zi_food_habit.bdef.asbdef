@@ -1,0 +1,14 @@
+managed implementation in class zbp_i_food_habit unique;
+strict ( 2 );
+
+define behavior for ZI_FOOD_HABIT //alias <alias_name>
+persistent table zfood_habit
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+//  field ( readonly ) Food;
+}

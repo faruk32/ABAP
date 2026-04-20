@@ -1,0 +1,100 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Bed Charge',
+    typeNamePlural: 'Bed Charges',
+    description:{
+    label: 'Bed Charges',
+    type: #STANDARD
+    }
+    }
+annotate entity ZHIMS_C_PAT_BH_BED with
+{
+  @UI.facet: [
+  {
+             id: 'BillHeadInfo',
+             purpose: #STANDARD,
+             position: 10,
+             targetQualifier: 'BILL_HEAD_DTLS',
+             type: #FIELDGROUP_REFERENCE,
+             label: 'Bed Charges'
+             }
+           ]
+  @UI.hidden: true
+  @UI.lineItem: [{position: 10, label: 'Patient ID', importance: #LOW  }]
+  @EndUserText.label: 'Patient ID'
+  @UI.fieldGroup: [{ position: 10, label: 'Patient ID' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 10 }]
+  Patientid;
+  @UI.hidden: true
+  @UI.lineItem: [{position: 5, label: 'IPD Bill No', importance: #LOW  }]
+  @EndUserText.label: 'IPD Bill No'
+  @UI.fieldGroup: [{ position: 5, label: 'IPD Bill No' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 5 }]
+  Ipdbill;
+  @UI.hidden: true
+  @UI.lineItem: [{position: 20, label: 'Item', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Item'
+  @UI.fieldGroup: [{ position: 20, label: 'Item' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 20 }]
+  Itmno;
+  @UI.lineItem: [{position: 30, label: 'Date', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Date'
+  @UI.fieldGroup: [{ position: 30, label: 'Date' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 30 }]
+  Currentdate;
+  @UI.lineItem: [{position: 40, label: 'Bed id', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Bed id'
+  @UI.fieldGroup: [{ position: 40, label: 'Bed id' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 40 }]
+  Matnr;
+  @UI.hidden: true
+  @UI.lineItem: [{position: 50, label: 'Sub Billhead', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'IPD Package'
+  @UI.fieldGroup: [{ position: 50, label: 'Sub Billhead' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 50 }]
+  Subbillhead;
+  @UI.hidden: true
+  @UI.lineItem: [{position: 60, label: 'Billhead', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'IPD Package'
+  @UI.fieldGroup: [{ position: 60, label: 'Billhead' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 60 }]
+  Billhead;
+  @UI.lineItem: [{position: 70, label: 'Bed information', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 20 }]
+//  @EndUserText.label: 'Service Desc'
+  @UI.fieldGroup: [{ position: 70, label: 'Bed information' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 70 }]
+  Matdesc;
+  @UI.hidden: true
+  @UI.lineItem: [{position: 80, label: 'Material Group', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 20 }]
+//  @EndUserText.label: 'Material Group'
+  @UI.fieldGroup: [{ position: 80, label: 'Material Group' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 80 }]
+  Matgrp;
+  @UI.lineItem: [{position: 90, label: 'Rate', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 20 }]
+//  @EndUserText.label: 'IPD Package'
+  @UI.fieldGroup: [{ position: 90, label: 'Rate' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 90 }]
+  Rate;
+  @UI.lineItem: [{position: 100, label: 'Days', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 20 }]
+//  @EndUserText.label: 'IPD Package'
+  @UI.fieldGroup: [{ position: 100, label: 'Days' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 100 }]
+  Noofdays;
+  @UI.lineItem: [{position: 110, label: 'Amount', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 20 }]
+//  @EndUserText.label: 'IPD Package'
+  @UI.fieldGroup: [{ position: 110, label: 'Amount' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 110 }]
+  Amount;
+
+}

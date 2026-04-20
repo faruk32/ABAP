@@ -1,0 +1,25 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+define behavior for ZHIMS_C_OPD_ZNEONATOLOGY_P //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Resume;
+  use action Activate;
+  use action Edit;
+  use action Discard;
+  use action Prepare;
+  use action neonatology_print;
+  use association _med { create; with draft; }
+}
+define behavior for ZHIMS_C_NEON_MED //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _presc { with draft; }
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Radiology Request'
+define service ZRADIO_REQ_SRV {
+  expose ZRADIO_C_REQ as RadiologyRequest;
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "OPD Nursing Station",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "OPD Nursing Station"
+  },
+  "ui5AppDetails": {
+    "appId": "opdnursingstation"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_FC998B952AEE5E66B49FAD57EC49C564528156F0_TM",
+    "semanticObject": "YOPD_NURSING",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_FC998B952AEE5E66B49FAD57EC49C564528156F0_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "OPD Nursing Station"
+      }
+    }
+  ]
+}

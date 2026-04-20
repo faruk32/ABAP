@@ -1,0 +1,136 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Immediate Pre Anaesthetic',
+        typeNamePlural: 'Immediate Pre Anaesthetic',
+        title: {
+            type: #STANDARD, value: 'PatientId'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZYIMMEDIATE_C_PRE with
+{
+  @UI.facet: [
+  {
+     id: 'Patientid',
+     purpose: #STANDARD,
+     position: 10,
+     type: #COLLECTION,
+     label: 'Patient Information'
+     },
+     {
+      id: 'Patientinfo',
+      purpose: #STANDARD,
+      parentId: 'Patientid',
+      position: 10,
+      targetQualifier: 'Patientinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Patient Information'
+    },
+  {
+     id: 'Mediid',
+     purpose: #STANDARD,
+     position: 20,
+     type: #COLLECTION,
+     label: 'Medical Information'
+     },
+     {
+      id: 'Medinfo',
+      purpose: #STANDARD,
+      parentId: 'Mediid',
+      position: 10,
+      targetQualifier: 'Medinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Medical Information'
+      },
+      {
+     id: 'Signature',
+     purpose: #STANDARD,
+     position: 30,
+     type: #COLLECTION,
+     label: 'Signature of Anaesthetist'
+     },
+     {
+      id: 'Siginfo',
+      purpose: #STANDARD,
+      parentId: 'Signature',
+      position: 10,
+      targetQualifier: 'Siginfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Signature of Anaesthetist'
+      }
+    ]
+
+  @UI: {lineItem: [{ position : 10, label: 'Patientcode', importance: #HIGH  },
+    { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+    selectionField: [{ position: 10 }],
+    fieldGroup: [{ position: 10, qualifier: 'Patientinfo', label: 'Admission ID' }],
+    identification: [{ position: 10 },
+                     { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH } ] }
+  AdmId;
+  @UI: {lineItem: [{ position : 20, label: 'PatientID', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Patientinfo', label: 'Patient ID' }]}
+  PatientId;
+  @UI: {lineItem: [{ position : 30, label: 'Patient Name', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'Patientinfo', label: 'Patient Name' }]}
+  PatientName;
+  @UI: {lineItem: [{ position : 40, label: 'Age', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'Patientinfo', label: 'Age' }]}
+  Age;
+  @UI: {lineItem: [{ position : 50, label: 'Sex', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, qualifier: 'Patientinfo', label: 'Sex' }]}
+  Sex;
+  @UI: {lineItem: [{ position : 60, label: 'Consultant', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, qualifier: 'Patientinfo', label: 'Consultant' }]}
+  Consultant;
+  @UI: {lineItem: [{ position : 70, label: 'DOA', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Patientinfo', label: 'DOA' }]}
+  AdmDate;
+  @UI: {lineItem: [{ position : 80, label: 'Attachment', importance: #HIGH  }],
+  fieldGroup: [{ position: 80, qualifier: 'Patientinfo', label: 'Attachment' }]}
+  Attachment;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Medinfo', label: 'Medical History' }]
+  @UI.multiLineText: true
+  Medical;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Medinfo', label: 'Vitals' }]
+  @UI.multiLineText: true
+  Vital;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Medinfo', label: 'B.P.' }]
+  Bp;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Medinfo', label: 'H.R' }]
+  Hr;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Medinfo', label: 'Room Air SaO2' }]
+  Room;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Medinfo', label: 'Temp' }]
+  Tem;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Medinfo', label: 'Height' }]
+  Height;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Medinfo', label: 'Weight' }]
+  Weight;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Medinfo', label: 'ASA Physical Status' }]
+  Asa;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'Medinfo', label: 'Allergy' }]
+  @UI.multiLineText: true
+  Allergy;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'Medinfo', label: 'Pre-Medications' }]
+  @UI.multiLineText: true
+  PreMedi;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'Medinfo', label: 'Effect' }]
+  @UI.multiLineText: true
+  Effect;
+  @UI.fieldGroup: [{ position: 130, qualifier: 'Medinfo', label: 'Investigation Results' }]
+  @UI.multiLineText: true
+  Invest;
+  @UI.fieldGroup: [{ position: 140, qualifier: 'Siginfo', label: 'Anaesthetic Plan' }]
+  @UI.multiLineText: true
+  Anaesthetic;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Siginfo', label: 'Name of Anaesthetist' }]
+  Name;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Siginfo', label: 'Signature' }]
+  Sig;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Siginfo', label: 'Date' }]
+  Date1;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Siginfo', label: 'Time' }]
+  Time1;
+}

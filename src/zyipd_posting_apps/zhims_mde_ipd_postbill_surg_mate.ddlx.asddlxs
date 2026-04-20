@@ -1,0 +1,76 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'SURGERY MATERIAL',
+    typeNamePlural: 'SURGERY MATERIAL'
+ }
+ 
+annotate entity ZHIMS_C_IPD_POSTBILL_SURG_MATE
+    with 
+{
+     @UI.facet: [{
+  id:'SurgdrugInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'SURGERY DRUG' ,
+  targetQualifier: 'itemGroup'
+   }]
+    @UI.lineItem: [{ position: 10, label: 'Patient Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Id', qualifier: 'itemGroup' }]  //Object Page
+  patientid;
+
+  //    @UI.lineItem: [{ position: 20, label: 'Item NO', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 20 }]
+  //    @UI.fieldGroup: [{ position: 20, label: 'Item NO', qualifier: 'itemGroup' }]  //Object Page
+  //    Itemno;
+
+  @UI.lineItem: [{ position: 30, label: 'Material', importance: #HIGH }, { type: #FOR_ACTION, dataAction: 'cancelot', label: 'Cancel OT Material' }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Material', qualifier: 'itemGroup' }]  //Object Page
+  material;
+  @UI.lineItem: [{ position: 30, label: 'OT Room', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'OT Room', qualifier: 'itemGroup' }]  //Object Page
+  otroom;
+  @UI.lineItem: [{ position: 36, label: 'Start Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 36 }]
+  @UI.fieldGroup: [{ position: 36, label: 'Start Date', qualifier: 'itemGroup' }]  //Object Page
+  sursdat;
+  @UI.lineItem: [{ position: 37, label: 'End Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 37 }]
+  @UI.fieldGroup: [{ position: 37, label: 'End Date', qualifier: 'itemGroup' }]  //Object Page
+  suredat;
+  @UI.lineItem: [{ position: 38, label: 'Start Time', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 38 }]
+  @UI.fieldGroup: [{ position: 38, label: 'Start Time', qualifier: 'itemGroup' }]  //Object Page
+  surstime;
+  @UI.lineItem: [{ position: 39, label: 'End Time', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 39 }]
+  @UI.fieldGroup: [{ position: 30, label: 'End Time', qualifier: 'itemGroup' }]  //Object Page
+  suretime;
+  //    Matnr;
+  //    Cuky;
+  @UI.lineItem: [{ position: 31, label: 'Rate', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 31 }]
+  @UI.fieldGroup: [{ position: 31, label: 'Rate', qualifier: 'itemGroup' }]  //Object Page
+  rate;
+  @UI.lineItem: [{ position: 50, label: 'Remarks', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Remarks', qualifier: 'itemGroup' }]  //Object Page
+  conremarks; 
+  @UI.lineItem: [{ position: 60, label: 'Status', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Status', qualifier: 'itemGroup' }]  //Object Page
+  cancel;
+
+  //    @UI.lineItem: [{ position: 50, label: 'Fees', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Cancel Reason', qualifier: 'itemGroup' }] //Object Page
+  cancel_rsn;
+
+  //    @UI.lineItem: [{ position: 50, label: 'Fees', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Cancel Remarks', qualifier: 'itemGroup' }] //Object Page
+  remarks;
+}

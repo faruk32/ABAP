@@ -1,0 +1,117 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'BED Occupancy',
+    typeNamePlural: 'BED Occupancies',
+    description:{
+    label: 'IPD Final Bill: BED Occupancy',
+    type: #STANDARD
+    }
+    }
+annotate entity ZHIMS_C_ZIPD_FBILL_BED_I with
+{
+  @UI.facet: [
+   {
+                  id: 'BedOccuInfo',
+                  purpose: #STANDARD,
+  //                  parentId: 'Item_Info',
+                  position: 10,
+                  targetQualifier: 'BED_OCCU_DTLS',
+                  type: #FIELDGROUP_REFERENCE,
+                  label: 'Bed Occupancy Details'
+                  }
+                  ]
+
+  @UI.lineItem: [{position: 5, label: 'IPD Bill No', importance: #LOW  }]
+  @UI.selectionField: [{ position: 5 }]
+  @EndUserText.label: 'IPD Bill No'
+  @UI.fieldGroup: [{ position: 5, label: 'IPD Bill No' , qualifier: 'BED_OCCU_DTLS'}]
+  @UI.identification: [{ position: 5 }]
+  IpdBill;
+  @UI.lineItem: [{position: 10, label: 'Patient ID', importance: #LOW  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Patient ID'
+  @UI.fieldGroup: [{ position: 10, label: 'Patient ID' , qualifier: 'BED_OCCU_DTLS'}]
+  @UI.identification: [{ position: 10 }]
+  PatientId;
+  @UI.lineItem: [{position: 10, label: 'Item No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Item No'
+  @UI.fieldGroup: [{ position: 10, label: 'Item No' , qualifier: 'BED_OCCU_DTLS'}]
+  @UI.identification: [{ position: 10 }]
+  ItmNo;
+  @UI.lineItem: [{position: 20, label: 'IPD Package', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'IPD Package'
+  @UI.fieldGroup: [{ position: 20, label: 'IPD Package' , qualifier: 'BED_OCCU_DTLS'}]
+  @UI.identification: [{ position: 20 }]
+  IpdPack;
+
+  @UI.lineItem: [{position: 30, label: 'Bed Assigned', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Bed Assigned'
+  @UI.fieldGroup: [{ position: 30, label: 'Bed Assigned' , qualifier: 'BED_OCCU_DTLS'}]
+  @UI.identification: [{ position: 30 }]
+  BedAssigned;
+
+  @UI.lineItem: [{position: 40, label: 'Bed Charged', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Bed Charged'
+  @UI.fieldGroup: [{ position: 40, label: 'Bed Charged' , qualifier: 'BED_OCCU_DTLS'}]
+  @UI.identification: [{ position: 40 }]
+  BedCharged;
+
+  @UI.lineItem: [{position: 50, label: 'From Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'From Date'
+  @UI.fieldGroup: [{ position: 50, label: 'From Date' , qualifier: 'BED_OCCU_DTLS'}]
+  @UI.identification: [{ position: 50 }]
+  FromDt;
+
+  @UI.lineItem: [{position: 60, label: 'To Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'To Date'
+  @UI.fieldGroup: [{ position: 60, label: 'To Date' , qualifier: 'BED_OCCU_DTLS'}]
+  @UI.identification: [{ position: 60 }]
+  ToDt;
+
+  @UI.lineItem: [{position: 70, label: 'Days Occupied', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Days Occupied'
+  @UI.fieldGroup: [{ position: 70, label: 'Days Occupied' , qualifier: 'BED_OCCU_DTLS'}]
+  @UI.identification: [{ position: 70 }]
+  Quanty;
+
+  @UI.lineItem: [{position: 80, label: 'Charge', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Charge'
+  @UI.fieldGroup: [{ position: 80, label: 'Charge' , qualifier: 'BED_OCCU_DTLS'}]
+  @UI.identification: [{ position: 80 }]
+  Charge;
+
+  @UI.lineItem: [{position: 90, label: 'Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 90 }]
+  @EndUserText.label: 'Amount'
+  @UI.fieldGroup: [{ position: 90, label: 'Amount' , qualifier: 'BED_OCCU_DTLS'}]
+  @UI.identification: [{ position: 90 }]
+  Amount;
+  //  Cuky;
+  //  Quan;
+  @UI.lineItem: [{position: 100, label: 'Created By', importance: #LOW  }]
+  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ position: 100, label: 'Created By' , qualifier: 'BED_OCCU_DTLS'}]
+  @UI.identification: [{ position: 100 }]
+  Zcreatedby;
+
+  @UI.lineItem: [{position: 110, label: 'Changed By', importance: #LOW  }]
+  @UI.selectionField: [{ position: 110 }]
+  @EndUserText.label: 'Changed By'
+  @UI.fieldGroup: [{ position: 110, label: 'Changed By' , qualifier: 'BED_OCCU_DTLS'}]
+  @UI.identification: [{ position: 110 }]
+  Zchngdby;
+  //  Zlcllastchanged;
+  //  Zlastchanged;
+  //  /* Associations */
+  //  _FBILL_HDR;
+}

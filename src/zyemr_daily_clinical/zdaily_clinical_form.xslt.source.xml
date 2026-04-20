@@ -1,0 +1,60 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+        <Name>
+          <tt:value ref="ROOT.NAME"/>
+        </Name>
+        <Age>
+          <tt:value ref="ROOT.AGE"/>
+        </Age>
+        <Sex>
+          <tt:value ref="ROOT.SEX"/>
+        </Sex>
+        <UHID>
+          <tt:value ref="ROOT.UHID"/>
+        </UHID>
+        <INPNO>
+          <tt:value ref="ROOT.INPNO"/>
+        </INPNO>
+        <Date>
+          <tt:value ref="ROOT.DATE"/>
+        </Date>
+        <UnderDr>
+          <tt:value ref="ROOT.UNDERDR"/>
+        </UnderDr>
+        <Table1>
+          <tt:loop ref="ROOT.ROW1">
+            <Row1>
+              <Cell1>
+                <tt:value ref="TIME"/>
+              </Cell1>
+              <Cell2>
+                <tt:value ref="PULSEMIN"/>
+              </Cell2>
+              <Cell3>
+                <tt:value ref="BP"/>
+              </Cell3>
+              <Cell4>
+                <tt:value ref="RESPMIN"/>
+              </Cell4>
+              <Cell5>
+                <tt:value ref="SPO2"/>
+              </Cell5>
+              <Cell6>
+                <tt:value ref="FLOWLT"/>
+              </Cell6>
+              <Cell7>
+                <tt:value ref="TEMPINFAHRENHEIT"/>
+              </Cell7>
+            </Row1>
+          </tt:loop>
+        </Table1>
+    </form1>
+  </tt:template>
+
+
+</tt:transform>

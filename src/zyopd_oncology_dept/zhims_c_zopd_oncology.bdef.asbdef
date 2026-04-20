@@ -1,0 +1,26 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+define behavior for ZHIMS_C_ZOPD_ONCOLOGY //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Resume;
+  use action Activate;
+  use action Edit;
+  use action Discard;
+  use action Prepare;
+  use action oncology_print;
+  use association _med { create; with draft; }
+}
+
+define behavior for ZHIMS_C_ZOPD_ONCOLOGY_MEDC //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _presc { with draft; }
+}

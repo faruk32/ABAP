@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for OPD CTB'
+define service ZMIS_OPD_CTB_SD {
+  expose ZMIS_OP_CTB;
+}

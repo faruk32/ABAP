@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Doctor Visit",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Doctor Visit"
+  },
+  "ui5AppDetails": {
+    "appId": "zipddocvisit.zipddocvisit"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_DF1658FDD4721B460E05CDDD9FB047A5E6B822A6_TM",
+    "semanticObject": "yipd_doc_visit",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_DF1658FDD4721B460E05CDDD9FB047A5E6B822A6_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Doctor Visit"
+      }
+    }
+  ]
+}

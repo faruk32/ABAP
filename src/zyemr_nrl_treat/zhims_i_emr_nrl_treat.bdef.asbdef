@@ -1,0 +1,93 @@
+managed implementation in class zbp_hims_i_emr_nrl_treat unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_EMR_NRL_TREAT //alias <alias_name>
+persistent table zemr_nrl_treat with additional save
+draft table zemr_nrl_treatdt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+//etag master <field_name>
+early numbering
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( mandatory : create, readonly : update ) Patientid;
+  field ( readonly : update ) Patname, Age, Ageunit, Gender, RelPhone, Zadd;
+  field ( readonly ) Emrno;
+  field ( readonly ) Zdate, Ztime;
+  determination sys_fields on modify { create; }
+  action ( features : instance ) print_emr;
+  determination print on save { create; }
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance ) Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  mapping for zemr_nrl_treat
+    {
+      Patientid       = patientid;
+      Emrno           = emrno;
+      Patname         = patname;
+      Age             = age;
+      Ageunit         = ageunit;
+      Gender          = gender;
+      Rel             = rel;
+      RelPhone        = rel_phone;
+      Zadd            = zadd;
+      ZrelAdd         = zrel_add;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      AttendDoc       = attend_doc;
+      Brought         = brought;
+      AdmUnd1         = adm_und1;
+      AdmUnd2         = adm_und2;
+      AdmUnd3         = adm_und3;
+      AdmUnd4         = adm_und4;
+      Category        = category;
+      Triage          = triage;
+      Htn             = htn;
+      Ihd             = ihd;
+      Dm              = dm;
+      Cva             = cva;
+      Airway          = airway;
+      Ztemp           = ztemp;
+      Zunit           = zunit;
+      Hr              = hr;
+      Rr              = rr;
+      Bp              = bp;
+      Spo2            = spo2;
+      FoodTaken       = food_taken;
+      Cvs             = cvs;
+      Pa              = pa;
+      Chest           = chest;
+      Gcs             = gcs;
+      Hother          = hother;
+      Allergy         = allergy;
+      Lmp             = lmp;
+      PainScr         = pain_scr;
+      BloodAgnt       = blood_agnt;
+      Cbg             = cbg;
+      Cns             = cns;
+      Others          = others;
+      InstName        = inst_name;
+      ProDiag         = pro_diag;
+      Advice          = advice;
+      Co              = co;
+      Ho              = ho;
+      PastHistory     = past_history;
+      Medication      = medication;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  side effects { action print_emr affects field attachment; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+}

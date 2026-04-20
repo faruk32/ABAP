@@ -1,0 +1,72 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'API Pharma Configuration',
+    typeNamePlural: 'API Pharma Configuration',
+    title: {
+            type: #STANDARD, value: 'Type'
+        },
+        description :{
+        label: 'API Pharma Configuration',
+        type: #STANDARD
+    }
+ }
+annotate view ZAPI_C_PHARCONF with
+{
+  @UI.facet: [
+    {
+      id: 'GeneralInfo',
+      type: #COLLECTION,
+      label: 'General Information',
+      position: 10
+    },
+    {
+      id: 'PharConfDetails',
+      parentId: 'GeneralInfo',
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Pharma Configuration Details',
+      position: 10
+    }
+  ]
+  
+  @UI.hidden: true
+//  @UI: {
+//    lineItem: [{ position: 10, importance: #HIGH, label: 'ID' }],
+//    identification: [{ position: 10, label: 'ID' }],
+//    selectionField: [{ position: 10 }]
+//  }
+  Zuid;
+
+  @UI: {
+    lineItem: [{ position: 20, importance: #HIGH, label: 'Type' }],
+    identification: [{ position: 20, label: 'Type' }],
+    selectionField: [{ position: 20 }]
+  }
+  Type;
+
+  @UI: {
+    lineItem: [{ position: 30, importance: #MEDIUM, label: 'Material' }],
+    identification: [{ position: 30, label: 'Material' }],
+    selectionField: [{ position: 30 }]
+  }
+  Drugbatch;
+
+  @UI: {
+    lineItem: [{ position: 40, importance: #MEDIUM, label: 'Material Description' }],
+    identification: [{ position: 40, label: 'Material Description' }]
+  }
+  Drugdes;
+
+  @UI.hidden: true
+//  @UI: {
+//    lineItem: [{ position: 50, importance: #LOW, label: 'LCL Last Changed' }],
+//    identification: [{ position: 50, label: 'LCL Last Changed' }]
+//  }
+  Zlcllastchanged;
+
+@UI.hidden: true
+//  @UI: {
+//    lineItem: [{ position: 60, importance: #LOW, label: 'Last Changed' }],
+//    identification: [{ position: 60, label: 'Last Changed' }]
+//  }
+  Zlastchanged;
+}

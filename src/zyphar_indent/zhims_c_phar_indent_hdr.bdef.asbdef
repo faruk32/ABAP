@@ -1,0 +1,25 @@
+projection;
+strict ( 2 );
+use side effects;
+use draft;
+define behavior for ZHIMS_C_PHAR_INDENT_HDR //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action Print_indent;
+  use association _child { create; with draft; }
+}
+
+define behavior for ZHIMS_C_PHAR_INDENT_ITM //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _parent { with draft; }
+}

@@ -1,0 +1,103 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'OPD Refund',
+    typeNamePlural: 'OPD Refunds'
+//    title:{ value: 'Zbillno'  },
+//    description:{
+//    label: 'OPD Refund',
+//    type: #STANDARD
+//    }
+ }
+annotate entity ZHIMS_C_OPD_REFUND with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'OPD Refund'
+   },
+         {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'OPD Refund',
+  targetQualifier: 'hdrGroup'
+
+   },
+    {
+         id: 'RefundInfo',    // for Item Details
+         purpose: #STANDARD,
+         type: #LINEITEM_REFERENCE,
+         position: 30,
+         targetElement: '_item',
+         label: 'Refund Item'
+
+         }]
+
+  @UI.lineItem: [{ position: 10, label: 'OPD Bill No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'OPD Bill No', qualifier: 'hdrGroup' }] // Object Page
+  Zbillno;
+  
+  @UI.lineItem: [{ position: 15, label: 'Refund No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Refund No', qualifier: 'hdrGroup' }] // Object Page
+  Zrefundno;
+  
+  @UI.lineItem: [{ position: 16, label: 'UHID', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 16 }]
+  @UI.fieldGroup: [{ position: 16, label: 'UHID', qualifier: 'hdrGroup' }] // Object Page
+  zpatientid;
+  
+//  @UI.lineItem: [{ position: 17, label: 'Patient Name', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 17 }]
+//  @UI.fieldGroup: [{ position: 17, label: 'Patient Name', qualifier: 'hdrGroup' }] // Object Page
+//  zpatientname;
+  
+  @UI.lineItem: [{ position: 20, label: 'Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Date', qualifier: 'hdrGroup' }] // Object Page
+  Zdate;
+  
+  @UI.lineItem: [{ position: 30, label: 'Time', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Time', qualifier: 'hdrGroup' }] // Object Page
+  Ztime;
+  
+  @UI.lineItem: [{ position: 40, label: 'Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Amount', qualifier: 'hdrGroup' }] // Object Page
+  Zamount;
+//  @UI.lineItem: [{ position: 45, label: 'Curr', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 45 }]
+//  @UI.fieldGroup: [{ position: 45, label: 'Curr', qualifier: 'hdrGroup' }] // Object Page
+//  Zcukyfield;
+  @UI.lineItem: [{ position: 50, label: 'Payment Mode', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Payment Mode', qualifier: 'hdrGroup' }] // Object Page
+  Zpaymentmode;
+  
+  @UI.lineItem: [{ position: 60, label: 'Cheque No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Cheque No', qualifier: 'hdrGroup' }] // Object Page
+  Chequeno;
+  
+  @UI.lineItem: [{ position: 70, label: 'Bank', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Bank', qualifier: 'hdrGroup' }] // Object Page
+  Zbank;
+  
+  @UI.lineItem: [{ position: 80, label: 'Local Last Changed', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Local Last Changed', qualifier: 'hdrGroup' }] // Object Page
+  Zlcllastchanged;
+  
+  @UI.lineItem: [{ position: 90, label: 'Last Changed', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Last Changed', qualifier: 'hdrGroup' }] // Object Page
+  Zlastchanged;
+
+}

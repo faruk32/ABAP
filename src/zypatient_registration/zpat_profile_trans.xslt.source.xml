@@ -1,0 +1,66 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <patientname>
+        <tt:value ref="ROOT.PATIENTNAME"/>
+      </patientname>
+      <uhid>
+        <tt:value ref="ROOT.UHID"/>
+      </uhid>
+      <age>
+        <tt:value ref="ROOT.AGE"/>
+      </age>
+      <sex>
+        <tt:value ref="ROOT.SEX"/>
+      </sex>
+      <Table1>
+        <tt:loop ref=".ROOT.ALLERGIES">
+          <allergies>
+            <allergies>
+              <tt:value ref="ALLERGIES"/>
+            </allergies>
+          </allergies>
+        </tt:loop>
+        <tt:loop ref=".ROOT.DTL">
+          <dtl>
+            <date>
+              <tt:value ref="DATE"/>
+            </date>
+            <service>
+              <tt:value ref="SERVICE"/>
+            </service>
+            <consultant>
+              <tt:value ref="CONSULTANT"/>
+            </consultant>
+            <diagnosis>
+              <tt:value ref="DIAGNOSIS"/>
+            </diagnosis>
+            <medication>
+              <tt:value ref="MEDICATION"/>
+            </medication>
+            <procedure>
+              <tt:value ref="PROCEDURE"/>
+            </procedure>
+            <signature>
+              <tt:value ref="SIGNATURE"/>
+            </signature>
+          </dtl>
+        </tt:loop>
+        <tt:loop ref=".ROOT.FOOTER">
+          <footer>
+            <communica_diseases>
+              <tt:value ref="COMMUNICA_DISEASES"/>
+            </communica_diseases>
+          </footer>
+        </tt:loop>
+      </Table1>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

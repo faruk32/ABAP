@@ -1,0 +1,87 @@
+managed implementation in class zbp_incident_i_invest unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZINCIDENT_I_INVEST alias Incidentinvest
+persistent table zincident_invest
+draft table zincident_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  field ( features : instance ) otherincident, specify, otherspecify, ospecify;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( numbering : managed ) Zuid;
+  field ( readonly : update ) Zuid;
+  mapping for zincident_invest
+    {
+      Zuid               = Zuid;
+      name               = Name;
+      zdate              = Zdate;
+      ztime              = Ztime;
+      noharm             = No_Harm;
+      nearmiss           = Nearmiss;
+      adverse            = Adverse;
+      sentinel           = Sentinel;
+      clinical           = Clinical;
+      security           = Security;
+      personal           = Personal;
+      radiation          = Radiation;
+      violence           = Violence;
+      medication         = Medication;
+      vehicle            = Vehicle;
+      equipment          = Equipment;
+      fire               = Fire;
+      dietary            = Dietary;
+      otherincident      = Other_Incident;
+      specify            = Specify;
+      needle             = Needle;
+      design             = Design;
+      inadequatesuper    = Inadequate_Super;
+      environment        = Environment;
+      inadequatelack     = Inadequate_Lack;
+      failure            = Failure;
+      lackappropriate    = Lack_Appropriate;
+      improper           = Improper;
+      lackexp            = Lack_Exp;
+      inadequatefunction = Inadequate_Function;
+      personalfactor     = Personal_Factor;
+      inadequatemain     = Inadequate_Main;
+      poor               = Poor;
+      inadequatesafety   = Inadequate_Safety;
+      poorlack           = Poor_Lack;
+      inadequatespace    = Inadequate_Space;
+      unforeseeable      = Unforeseeable;
+      otherenvi          = Other_Envi;
+      otherspecify       = Other_Specify;
+      ospecify           = Ospecify;
+      rootcause          = Root_Cause;
+      corrective         = Corrective;
+      name1              = Name1;
+      desig1             = Desig1;
+      name2              = Name2;
+      desig2             = Desig2;
+      name3              = Name3;
+      desig3             = Desig3;
+      attachment         = Attachment;
+      mimetype           = Mimetype;
+      filename           = Filename;
+      zlcllastchanged    = Zlcllastchanged;
+      zlastchanged       = Zlastchanged;
+    }
+  determination sysdate on modify { create; }
+  action ( features : instance ) print_form;
+  side effects
+  {
+    field otherincident affects field specify, $self;
+    field otherspecify affects field ospecify, $self;
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}

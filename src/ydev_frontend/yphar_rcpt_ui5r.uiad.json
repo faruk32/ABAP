@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Pharmacy Receipt",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pharmacy Receipt"
+  },
+  "ui5AppDetails": {
+    "appId": "pharrcpt"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_9442EBD7114F5322B1581C0702359388BD7FA268_TM",
+    "semanticObject": "YPHAR_RCPT",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_9442EBD7114F5322B1581C0702359388BD7FA268_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pharmacy Receipt"
+      }
+    }
+  ]
+}

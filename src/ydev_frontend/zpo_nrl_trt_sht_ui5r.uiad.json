@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Post Normal Emergency Treatment Sheet",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Post Normal Emergency Treatment Sheet"
+  },
+  "ui5AppDetails": {
+    "appId": "ponrltreatsheet"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_589D5F681AED62C7B05381EDE47C003C140BA44F_TM",
+    "semanticObject": "zpo_nrl_trt_sht",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_589D5F681AED62C7B05381EDE47C003C140BA44F_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Post Normal Emergency Treatment Sheet"
+      }
+    }
+  ]
+}

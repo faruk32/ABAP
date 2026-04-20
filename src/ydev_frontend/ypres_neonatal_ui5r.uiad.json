@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Neonatal",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Neonatal"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresneonatal.docpresneonatal"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_A215E13F678521F4E9C710B0443AE9F123DA5AD7_TM",
+    "semanticObject": "ypres_neonatal",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_A215E13F678521F4E9C710B0443AE9F123DA5AD7_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Neonatal"
+      }
+    }
+  ]
+}

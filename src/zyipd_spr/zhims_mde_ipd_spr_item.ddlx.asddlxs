@@ -1,0 +1,129 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Service Package',
+    typeNamePlural: 'Service Packages',
+//    title:{ value: 'concatenated_name'  },
+    description:{
+    label: 'IPD Service Package Request',
+    type: #STANDARD
+
+    }
+ }
+annotate entity zhims_c_zipd_spr_item with
+{
+  @UI.facet: [{
+     id:'ItemInfo',
+     purpose: #STANDARD,
+     position: 20,
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Table',
+     targetQualifier: 'itemGroup'
+      }]
+  //  @UI.lineItem: [{ position: 1, label: 'Sl No', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Patient Id', qualifier: 'itemGroup' }] // Object Page
+  Patientid;
+  @UI.fieldGroup: [{ position: 50, label: 'Admission Id', qualifier: 'itemGroup' }] // Object Page
+  AdmId;
+
+  @UI.fieldGroup: [{ position: 1, label: 'Sl No', qualifier: 'itemGroup' }] // Object Page
+  Slno;
+  //  @UI.lineItem: [{ position: 2, label: 'Service Package No', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Service Package No', qualifier: 'hdrGroup' }]
+  Sprno;
+  @UI.lineItem: [{ position: 2, label: 'Bed No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 2 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Bed No', qualifier: 'itemGroup' }] // Object Page
+  Bedno;
+  //  @UI.lineItem: [{ position: 3, label: 'Material Code', importance: #LOW }]        //List Report
+  //  @UI.selectionField: [{ position: 3 }]
+  @UI.fieldGroup: [{ position: 3, label: 'Material Code', qualifier: 'itemGroup' }] // Object Page
+  Matnr;
+  @UI.lineItem: [{ position: 3, label: 'Material Group', importance: #LOW }]        //List Report
+  @UI.selectionField: [{ position: 3 }]
+  @UI.fieldGroup: [{ position: 3, label: 'Material Group', qualifier: 'itemGroup' }] // Object Page
+  Matgrp;
+  @UI.lineItem: [{ position: 5, label: 'Service Package', importance: #HIGH },{ type: #FOR_ACTION, dataAction: 'cancelSPR', label: 'Cancel Service' }] //List Report
+  @UI.identification: [{ position: 5 },{ type: #FOR_ACTION, dataAction: 'cancelSPR', label: 'Cancel Service' }]
+  @UI.selectionField: [{ position: 5 }]
+  @UI.fieldGroup: [{ position: 2, label: 'Service Package', qualifier: 'itemGroup' }] // Object Page
+  Sarvpackage;
+
+  @UI.lineItem: [{
+        position: 6,
+        label: 'Service Type',
+        importance: #HIGH,
+        criticality: 'ServiceTypeCriticality', // Binds color to the calculated field
+        criticalityRepresentation: #WITH_ICON
+    }]
+  @UI.fieldGroup: [{
+      position: 6,
+      label: 'Service Type',
+      qualifier: 'itemGroup',
+      criticality: 'ServiceTypeCriticality',
+      criticalityRepresentation: #WITH_ICON
+  }]
+  @EndUserText.label: 'Service Type'
+  ServiceTypeTag;
+
+  // Hidden field required for the color logic to work
+  @UI.hidden: true
+  ServiceTypeCriticality;
+
+  @UI.lineItem: [{ position: 10, label: 'Qty', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Qty', qualifier: 'itemGroup' }] // Object Page
+  Zqty;
+
+  @UI.lineItem: [{ position: 15, label: 'Charge', importance: #HIGH }]     //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Charge', qualifier: 'itemGroup' }] // Object Page
+  Charge;
+  @UI.lineItem: [{ position: 20, label: 'Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Amount', qualifier: 'itemGroup' }] // Object Page
+  Amt;
+  @UI.fieldGroup: [{ position: 22, label: 'Payer Category', qualifier: 'itemGroup' }] // Object Page
+  Payer;
+  @UI.fieldGroup: [{ position: 23, label: 'Payer Uhid', qualifier: 'itemGroup' }] // Object Page
+  Payeruhid;
+  @UI.lineItem: [{ position: 24, label: 'Remarks', importance: #LOW  }] //List Report
+  @UI.selectionField: [{ position: 24 }]
+  @UI.fieldGroup: [{ position: 24, label: 'Remarks', qualifier: 'itemGroup' }] // Object Page
+  Remark;
+  @UI.lineItem: [{ position: 24, label: 'Doctor Name', importance: #LOW  }] //List Report
+  @UI.selectionField: [{ position: 24 }]
+  @UI.fieldGroup: [{ position: 24, label: 'Doctor Name', qualifier: 'itemGroup' }] // Object Page
+  doctorname;
+  @UI.lineItem: [{ position: 25, label: 'Status', importance: #HIGH}] //List Report
+  @UI.selectionField: [{ position: 25 }]
+  @UI.fieldGroup: [{ position: 25, label: 'Status', qualifier: 'itemGroup' }] // Object Page
+  Cancle;
+  @UI.lineItem: [{ position: 26, label: 'Cancel Reason', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 26 }]
+  @UI.fieldGroup: [{ position: 26, label: 'Cancel Reason', qualifier: 'itemGroup' }] // Object Page
+  Cancelrsn;
+  //  @UI.lineItem: [{ position: 27, label: 'Remark', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 27 }]
+  @UI.fieldGroup: [{ position: 27, label: 'Cancel Remarks', qualifier: 'itemGroup' }] // Object Page
+  Calremarks;
+  //  @UI.lineItem: [{ position: 90, label: 'Cancel Date', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Cancel Date', qualifier: 'itemGroup' }] //Object Page
+  Candt;
+  //  @UI.lineItem: [{ position: 100, label: 'Cancel By', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 35, label: 'Cancel By', qualifier: 'itemGroup' }] //Object Page
+  Cancelby;
+  @UI.lineItem: [{ position: 40, label: 'Boolean', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Boolean', qualifier: 'itemGroup' }] // Object Page
+  Boolean;
+  @UI.lineItem: [{ position: 45, label: 'Approved', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 45 }]
+  @UI.fieldGroup: [{ position: 45, label: 'Approved', qualifier: 'itemGroup' }] // Object Page
+  Apprv;
+
+}

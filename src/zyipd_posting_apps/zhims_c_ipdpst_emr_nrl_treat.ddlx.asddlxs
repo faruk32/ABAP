@@ -1,0 +1,180 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'Episodeid'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'Episodeid'
+annotate view ZHIMS_C_IPDPST_EMR_NRL_TREAT with
+{
+  @UI.facet: [
+
+                    {
+                    id: 'ItemInfo',
+                    purpose: #STANDARD,
+                    position: 10,
+                    targetQualifier: 'GenInfo',
+                    type: #FIELDGROUP_REFERENCE,
+                    label: 'General Information'
+                    },
+                    {
+                    id: 'PRO_NOTE',          // Tab for progress note
+                    purpose: #STANDARD,
+                    type:#COLLECTION,
+                    position: 15,
+                    label: 'Progress Note'
+                    },
+                    {
+                    id: 'PROGINFO',
+                    purpose: #STANDARD,
+                    parentId: 'PRO_NOTE',
+                    position: 15,
+                    targetQualifier: 'PROGINFO',
+                    type: #FIELDGROUP_REFERENCE,
+                    label: 'Progress Note'
+                    },
+                    {
+                        id: 'LongTextSection',           // Unique ID for the section
+    type: #FIELDGROUP_REFERENCE,
+    targetQualifier: 'LongTextSection',  // Placeholder qualifier
+    label: 'Detailed Comments',
+    position: 20
+  },
+                    {
+                    id: 'LOG_INFO',          // Tab for Log Information
+                    purpose: #STANDARD,
+                    type:#COLLECTION,
+                    position: 20,
+                    label: 'LOG Information'
+                    },
+                    {
+                    id: 'LOGINFO',
+                    purpose: #STANDARD,
+                    parentId: 'LOG_INFO',
+                    position: 20,
+                    targetQualifier: 'LOGINFO',
+                    type: #FIELDGROUP_REFERENCE,
+                    label: 'LOG Information'
+                    }
+                    ]
+
+  @UI.lineItem: [{ position: 10, label: 'Episode Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Episode Id', qualifier: 'GenInfo' }]  //Object Page
+  @UI.identification: [{ position: 10 },
+  { type: #FOR_ACTION, dataAction: 'Print', label: 'Update Print', emphasized: true },
+  { type: #FOR_ACTION, dataAction: 'cumulative_print', label: 'Cumulative Print', emphasized: true }]
+  Episodeid;
+
+  @UI.lineItem: [{ position: 20, label: 'UHID', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'UHID', qualifier: 'GenInfo' }]  //Object Page
+  Patientid;
+
+  @UI.lineItem: [{ position: 25, label: 'Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 25 }]
+  @UI.fieldGroup: [{ position: 25, label: 'Date', qualifier: 'GenInfo' }]  //Object Page
+  Zdate;
+
+  @UI.lineItem: [{ position: 26, label:'Referred By', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 26 }]
+  @UI.fieldGroup: [{ position: 26, label: 'Referred By', qualifier: 'GenInfo' }]  //Object Page
+  @EndUserText.label: 'Referred By'
+  Refby;
+
+  @UI.lineItem: [{ position: 30, label: 'Patient Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Patient Name', qualifier: 'GenInfo' }]  //Object Page
+  @Consumption.filter.hidden: true
+  Patname;
+
+  //    @UI.lineItem: [{ position: 40, label: 'Age', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Age', qualifier: 'GenInfo' }]  //Object Page
+  @Consumption.filter.hidden: true
+  Age;
+
+  //    @UI.lineItem: [{ position: 45, label: 'Age Unit', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 45 }]
+  @UI.fieldGroup: [{ position: 45, label: 'Age Unit', qualifier: 'GenInfo' }]  //Object Page
+  @Consumption.filter.hidden: true
+  Ageunit;
+
+  //    @UI.lineItem: [{ position: 50, label: 'Sex', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Sex', qualifier: 'GenInfo' }]  //Object Page
+  Gender;
+
+  @UI.lineItem: [{ position: 60, label: 'Bed Number', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Bed Number', qualifier: 'GenInfo' }]  //Object Page
+  @Consumption.filter.hidden: true
+  Bedno;
+
+  //    @UI.lineItem: [{ position: 70, label: 'Name of Consultant(S)', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Name of Consultant(S)', qualifier: 'GenInfo' }]  //Object Page
+  Consdoc;
+
+  //    @UI.lineItem: [{ position: 90, label: 'Time', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Time', qualifier: 'GenInfo' }]  //Object Page
+  Ztime;
+
+  //22.05.2025
+  @UI.identification: [{ position: 95 }]
+  @UI.fieldGroup: [{ position: 95, label: 'DOCTORS', qualifier: 'GenInfo' }]  //Object Page
+  Rmodoc;
+
+  //    @UI.lineItem: [{ position: 100, label: 'Progress note & Treatment', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Progress note & Treatment', qualifier: 'PROGINFO' }]  //Object Page
+  Pronote;
+
+  @EndUserText.label: 'Print'
+  @UI.lineItem: [{ position: 71, label: 'Print', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 101, label: 'Print' , qualifier: 'GenInfo'}]
+  @UI.identification: [{ position: 101 }]
+  @Consumption.filter.hidden: true
+  attachment;
+  @EndUserText.label: 'Cumulative Print'
+  @UI.lineItem: [{ position: 80, label: 'Cumulative Print', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 102, label: 'Cumulative Print' , qualifier: 'GenInfo'}]
+  @UI.identification: [{ position: 102 }]
+  @Consumption.filter.hidden: true
+  c_attachment;
+  //22.05.2025
+  @UI.identification: [{ position: 105 }]
+  @UI.fieldGroup: [{ position: 105, label: 'Investigation & Treatement Order', qualifier: 'LongTextSection' }]  //Object Page
+  Invsord;
+  //  @UI.hidden: true
+  //  @UI.fieldGroup: [{ position: 102, label: 'Pharmacy Receipt Print' , qualifier: 'Gen_INFO'}]
+  //  mimetype;
+  //  @UI.hidden: true
+  //  @UI.fieldGroup: [{ position: 103, label: 'Pharmacy Receipt Print' , qualifier: 'Gen_INFO'}]
+  //  filename;
+
+  //    @UI.lineItem: [{ position: 110, label: 'Created By', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Created By', qualifier: 'LOGINFO' }]  //Object Page
+  Zcreatedby;
+
+  //    @UI.lineItem: [{ position: 120, label: 'Created At', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 120 }]
+  @UI.fieldGroup: [{ position: 120, label: 'Created At', qualifier: 'LOGINFO' }]  //Object Page
+  Zcreatedat;
+
+  //    @UI.lineItem: [{ position: 130, label: 'Changed By', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 130 }]
+  @UI.fieldGroup: [{ position: 130, label: 'Changed By', qualifier: 'LOGINFO' }]  //Object Page
+  Zchngdby;
+
+  //    @UI.lineItem: [{ position: 140, label: 'Local Last Changed', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 140 }]
+  @UI.fieldGroup: [{ position: 140, label: 'Local Last Changed', qualifier: 'LOGINFO' }]  //Object Page
+  Zlcllastchanged;
+
+  //    @UI.lineItem: [{ position: 150, label: 'Last Changed', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 150 }]
+  @UI.fieldGroup: [{ position: 150, label: 'Last Changed', qualifier: 'LOGINFO' }]  //Object Page
+  Zlastchanged;
+
+}

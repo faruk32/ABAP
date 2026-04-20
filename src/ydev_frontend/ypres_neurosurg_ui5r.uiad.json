@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Neurosurgery",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Neurosurgery"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresneurosurgery.docpresneurosurgery"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_739804A06DCB99B2D19264A814BC2CE53AD9465E_TM",
+    "semanticObject": "ypres_neurosurg",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_739804A06DCB99B2D19264A814BC2CE53AD9465E_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Neurosurgery"
+      }
+    }
+  ]
+}

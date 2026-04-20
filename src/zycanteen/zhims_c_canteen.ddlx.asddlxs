@@ -1,0 +1,119 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'Patientname'
+@UI.headerInfo.description.type: #STANDARD
+//@UI.headerInfo.description.value:#
+annotate view ZHIMS_C_CANTEEN with
+{
+  @UI.facet: [{
+    purpose: #STANDARD,
+    position: 10,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Canteen Information',
+    targetQualifier: 'DocInfo'
+    }]
+  @UI: { lineItem: [{ position: 10 }],
+  identification: [{ position: 10 }],
+  selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 10, label: 'Admission ID', qualifier: 'DocInfo' }] }
+  Admid;
+  @UI: { lineItem: [{ position: 20 }],
+   identification: [{ position: 20 }],
+   selectionField: [{ position: 20 }],
+   fieldGroup: [{ position: 20, label: 'Patient ID', qualifier: 'DocInfo' }] }
+  Patientid;
+
+  @EndUserText.label: 'Patient Name'
+  @UI: { lineItem: [{ position: 30 }],
+   identification: [{ position: 30 }],
+   selectionField: [{ position: 30 }],
+   fieldGroup: [{ position: 30, label: 'Patient Name', qualifier: 'DocInfo' }] }
+  Patientname;
+
+  @UI: { lineItem: [{ position: 40 }],
+     identification: [{ position: 40 }],
+     selectionField: [{ position: 40 }],
+     fieldGroup: [{ position: 40, label: 'Bed ID', qualifier: 'DocInfo' }] }
+  Bedid;
+
+  @UI: { lineItem: [{ position: 50 }],
+     identification: [{ position: 50 }],
+     selectionField: [{ position: 50 }],
+     fieldGroup: [{ position: 50, label: 'Ward', qualifier: 'DocInfo' }] }
+  Ward;
+
+  @UI: { lineItem: [{ position: 60 }],
+     identification: [{ position: 60 }],
+     selectionField: [{ position: 60 }],
+     fieldGroup: [{ position: 60, label: 'Food Habit', qualifier: 'DocInfo' }] }
+  Food;
+
+  @UI: { lineItem: [{ position: 70 }],
+     identification: [{ position: 70 }],
+     selectionField: [{ position: 70 }],
+     fieldGroup: [{ position: 70, label: 'Rate', qualifier: 'DocInfo' }] }
+  Rate;
+
+  @UI: { lineItem: [{ position: 80 }],
+     identification: [{ position: 80 }],
+     selectionField: [{ position: 80 }],
+     fieldGroup: [{ position: 80, label: 'From Date', qualifier: 'DocInfo' }] }
+  Admdate;
+
+  @UI: { lineItem: [{ position: 90 }],
+     identification: [{ position: 90 }],
+     selectionField: [{ position: 90 }],
+     fieldGroup: [{ position: 90, label: 'To Date', qualifier: 'DocInfo' }] }
+  Todate;
+
+  @EndUserText.label: 'Total Days'
+  @UI: { lineItem: [{ position: 100 }],
+     identification: [{ position: 100 }],
+     selectionField: [{ position: 100 }],
+     fieldGroup: [{ position: 100, label: 'Total Days', qualifier: 'DocInfo' }] }
+  Zdays;
+  
+  @EndUserText.label: 'Final Amount'
+  @UI: { lineItem: [{ position: 101 }],
+     identification: [{ position: 101 }],
+     selectionField: [{ position: 101 }],
+     fieldGroup: [{ position: 101, label: 'Final Amount', qualifier: 'DocInfo' }] }
+  finalamount;
+
+  @UI: { lineItem: [{ position: 110 }],
+       identification: [{ position: 110 }],
+       selectionField: [{ position: 110 }],
+       fieldGroup: [{ position: 110, label: 'Created By', qualifier: 'DocInfo' }] }
+  Zcreatedby;
+
+  @UI: { lineItem: [{ position: 120 }],
+     identification: [{ position: 120 }],
+     selectionField: [{ position: 120 }],
+     fieldGroup: [{ position: 120, label: 'Created At', qualifier: 'DocInfo' }] }
+  Zcreatedat;
+
+  @UI: { lineItem: [{ position: 130 }],
+       identification: [{ position: 130 }],
+       selectionField: [{ position: 130 }],
+       fieldGroup: [{ position: 130, label: 'Changed By', qualifier: 'DocInfo' }] }
+  Zchangedby;
+
+  //  @UI.identification: [ {
+  //    position: 140
+  //  } ]
+  //  @UI.lineItem: [ {
+  //    position: 140
+  //  } ]
+  //  @UI.selectionField: [ {
+  //    position: 140
+  //  } ]
+  //  Zlcllastchanged;
+
+  @UI: { lineItem: [{ position: 100 }],
+       identification: [{ position: 100 }],
+       selectionField: [{ position: 100 }],
+       fieldGroup: [{ position: 100, label: 'Last Changed on', qualifier: 'DocInfo' }] }
+  Zlastchanged;
+
+
+}

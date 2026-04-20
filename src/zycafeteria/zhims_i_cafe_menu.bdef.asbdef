@@ -1,0 +1,49 @@
+managed implementation in class ZBP_ZHIMS_I_CAFE_MENU unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZHIMS_I_CAFE_MENU
+persistent table ZCAFE_MENU
+extensible
+draft table ZCAFE_MENU_D
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master( global )
+{
+  field ( mandatory : create )
+   Productname;
+
+  field ( readonly )
+   Zcreatedby,
+   Zcreatedat,
+   Zchangedby,
+   Zlcllastchanged,
+   Zlastchanged;
+
+  field ( readonly : update )
+   Productname;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZCAFE_MENU corresponding extensible
+  {
+    Productname     = productname;
+    CukyField       = cuky_field;
+    Rate            = rate;
+    Zcreatedby      = zcreatedby;
+    Zcreatedat      = zcreatedat;
+    Zchangedby      = zchangedby;
+    Zlcllastchanged = zlcllastchanged;
+    Zlastchanged    = zlastchanged;
+  }
+determination setcuky on modify {create;}
+}

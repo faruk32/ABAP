@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZCHEME_RTTYP'
+define service ZC_SCHEME_RTTYP_SD {
+  expose ZC_SCHEME_RTTYP;
+}

@@ -1,0 +1,11 @@
+@Metadata.layer: #CORE
+annotate entity ZCANCEL_POPUP_ABSTRACT
+    with 
+{
+   @EndUserText.label: 'Cancel Reason'
+   
+   cancel_reson;
+   @EndUserText.label: 'Remarks'
+   remarks;
+    
+}

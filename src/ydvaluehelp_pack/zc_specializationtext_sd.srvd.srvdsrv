@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZC_SPECIALIZATIONTEXT'
+define service ZC_SPECIALIZATIONTEXT_SD {
+  expose ZC_SPECIALIZATIONTEXT;
+}

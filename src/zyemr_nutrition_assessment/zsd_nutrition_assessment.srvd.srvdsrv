@@ -1,0 +1,5 @@
+@EndUserText.label: 'nutrition assessment app'
+define service Zsd_nutrition_assessment {
+  expose ZC_NUTRITION_MAIN;
+  expose ZC_NUTRI_TABLE;
+}

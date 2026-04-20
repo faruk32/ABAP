@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Incident Invest",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Incident Invest"
+  },
+  "ui5AppDetails": {
+    "appId": "incidentinvest.incidentinvest"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_4DD1CE92927F6EAB1F69D33B99A58DAD33A7E360_TM",
+    "semanticObject": "zinc_invest",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_4DD1CE92927F6EAB1F69D33B99A58DAD33A7E360_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Incident Invest"
+      }
+    }
+  ]
+}

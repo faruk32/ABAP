@@ -1,0 +1,12 @@
+@EndUserText: {
+label: 'Service Defination for Dermatology'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZHIMS_C_PRESC_PSYCH'
+  }
+}
+define service ZOPD_C_DERMATOLOGY_SD {
+  expose ZOPD_C_DERMATOLOGY;
+  expose ZOPD_C_DERMO_MED;
+}

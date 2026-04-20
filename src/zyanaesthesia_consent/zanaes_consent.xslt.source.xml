@@ -1,0 +1,309 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+
+      <Pname>
+        <tt:value ref="ROOT.PNAME"/>
+      </Pname>
+
+      <age>
+        <tt:value ref="ROOT.AGE"/>
+      </age>
+
+      <sex>
+        <tt:value ref="ROOT.SEX"/>
+      </sex>
+
+      <uhid>
+        <tt:value ref="ROOT.UHID"/>
+      </uhid>
+
+      <inp>
+        <tt:value ref="ROOT.INP"/>
+      </inp>
+
+      <consultant>
+        <tt:value ref="ROOT.CONSULTANT"/>
+      </consultant>
+
+      <InpYes>
+        <tt:value ref="ROOT.INPYES"/>
+      </InpYes>
+
+      <InpNo>
+        <tt:value ref="ROOT.INPNO"/>
+      </InpNo>
+
+      <PatName>
+        <tt:value ref="ROOT.PATNAME"/>
+      </PatName>
+
+      <DrName>
+        <tt:value ref="ROOT.DRNAME"/>
+      </DrName>
+
+      <DrName2>
+        <tt:value ref="ROOT.DRNAME2"/>
+      </DrName2>
+
+      <GAYes>
+        <tt:value ref="ROOT.GAYES"/>
+      </GAYes>
+
+      <GANo>
+        <tt:value ref="ROOT.GANO"/>
+      </GANo>
+
+      <Row4/>
+
+      <SpinalYes>
+        <tt:value ref="ROOT.SPINALYES"/>
+      </SpinalYes>
+
+      <SpinalNo>
+        <tt:value ref="ROOT.SPINALNO"/>
+      </SpinalNo>
+
+      <Row3/>
+
+      <NBYes>
+        <tt:value ref="ROOT.NBYES"/>
+      </NBYes>
+
+      <NBNo>
+        <tt:value ref="ROOT.NBNO"/>
+      </NBNo>
+
+      <IVNo>
+        <tt:value ref="ROOT.IVNO"/>
+      </IVNo>
+
+      <IVYes>
+        <tt:value ref="ROOT.IVYES"/>
+      </IVYes>
+
+      <MASedNo>
+        <tt:value ref="ROOT.MASEDNO"/>
+      </MASedNo>
+
+      <MASedYes>
+        <tt:value ref="ROOT.MASEDYES"/>
+      </MASedYes>
+
+      <Row6/>
+
+      <MAWOSedYes>
+        <tt:value ref="ROOT.MAWOSEDYES"/>
+      </MAWOSedYes>
+
+      <MAWOSedNo>
+        <tt:value ref="ROOT.MAWOSEDNO"/>
+      </MAWOSedNo>
+
+      <Row1/>
+
+      <ASA1Yes>
+        <tt:value ref="ROOT.ASA1YES"/>
+      </ASA1Yes>
+
+      <ASA1No>
+        <tt:value ref="ROOT.ASA1NO"/>
+      </ASA1No>
+
+      <ASA2Yes>
+        <tt:value ref="ROOT.ASA2YES"/>
+      </ASA2Yes>
+
+      <ASA2No>
+        <tt:value ref="ROOT.ASA2NO"/>
+      </ASA2No>
+
+      <ASA3No>
+        <tt:value ref="ROOT.ASA3NO"/>
+      </ASA3No>
+
+      <ASA3Yes>
+        <tt:value ref="ROOT.ASA3YES"/>
+      </ASA3Yes>
+
+      <ASA4Yes>
+        <tt:value ref="ROOT.ASA4YES"/>
+      </ASA4Yes>
+
+      <ASA4No>
+        <tt:value ref="ROOT.ASA4NO"/>
+      </ASA4No>
+
+      <ASA5Yes>
+        <tt:value ref="ROOT.ASA5YES"/>
+      </ASA5Yes>
+
+      <ASA5No>
+        <tt:value ref="ROOT.ASA5NO"/>
+      </ASA5No>
+
+      <ASA6Yes>
+        <tt:value ref="ROOT.ASA6YES"/>
+      </ASA6Yes>
+
+      <ASA6No>
+        <tt:value ref="ROOT.ASA6NO"/>
+      </ASA6No>
+
+      <ASA1ENo>
+        <tt:value ref="ROOT.ASA1ENO"/>
+      </ASA1ENo>
+
+      <ASA1EYes>
+        <tt:value ref="ROOT.ASA1EYES"/>
+      </ASA1EYes>
+
+      <ASA2EYes>
+        <tt:value ref="ROOT.ASA2EYES"/>
+      </ASA2EYes>
+
+      <ASA2ENo>
+        <tt:value ref="ROOT.ASA2ENO"/>
+      </ASA2ENo>
+
+      <ASA3ENo>
+        <tt:value ref="ROOT.ASA3ENO"/>
+      </ASA3ENo>
+
+      <ASA3EYes>
+        <tt:value ref="ROOT.ASA3EYES"/>
+      </ASA3EYes>
+
+      <ASA4EYes>
+        <tt:value ref="ROOT.ASA4EYES"/>
+      </ASA4EYes>
+
+      <ASA4ENo>
+        <tt:value ref="ROOT.ASA4ENO"/>
+      </ASA4ENo>
+
+      <ASA5EYes>
+        <tt:value ref="ROOT.ASA5EYES"/>
+      </ASA5EYes>
+
+      <ASA5ENo>
+        <tt:value ref="ROOT.ASA5ENO"/>
+      </ASA5ENo>
+
+      <Row1>
+        <PatSpecRisk>
+          <tt:value ref="ROOT.PATSPECRISK"/>
+        </PatSpecRisk>
+        <HighRiskCause>
+          <tt:value ref="ROOT.HIGHRISKCAUSE"/>
+        </HighRiskCause>
+        <PossCompl>
+          <tt:value ref="ROOT.POSSCOMPL"/>
+        </PossCompl>
+      </Row1>
+
+      <IdentityYes>
+        <tt:value ref="ROOT.IDENTITYYES"/>
+      </IdentityYes>
+
+      <IdentityNo>
+        <tt:value ref="ROOT.IDENTITYNO"/>
+      </IdentityNo>
+
+      <ObsYes>
+        <tt:value ref="ROOT.OBSYES"/>
+      </ObsYes>
+
+      <ObsNo>
+        <tt:value ref="ROOT.OBSNO"/>
+      </ObsNo>
+
+      <SpecNotes>
+        <tt:value ref="ROOT.SPECNOTE"/>
+      </SpecNotes>
+
+      <ActPoint>
+        <tt:value ref="ROOT.ACTPOINT"/>
+      </ActPoint>
+
+      <PatName>
+        <tt:value ref="ROOT.PATNAME2"/>
+      </PatName>
+
+      <PatSign>
+        <tt:value ref="ROOT.PATSIGN"/>
+      </PatSign>
+
+      <PatDT>
+        <tt:value ref="ROOT.PATDT"/>
+      </PatDT>
+
+      <SubName>
+        <tt:value ref="ROOT.SUBNAME"/>
+      </SubName>
+
+      <SubRel>
+        <tt:value ref="ROOT.SUBREL"/>
+      </SubRel>
+
+      <SubReason>
+        <tt:value ref="ROOT.SUBREASON"/>
+      </SubReason>
+
+      <SubSign>
+        <tt:value ref="ROOT.SUBSIGN"/>
+      </SubSign>
+
+      <SubDT>
+        <tt:value ref="ROOT.SUBDT"/>
+      </SubDT>
+
+      <WitName>
+        <tt:value ref="ROOT.WITNAME"/>
+      </WitName>
+
+      <WitRel>
+        <tt:value ref="ROOT.WITREL"/>
+      </WitRel>
+
+      <WitSign>
+        <tt:value ref="ROOT.WITSIGN"/>
+      </WitSign>
+
+      <WitDT>
+        <tt:value ref="ROOT.WITDT"/>
+      </WitDT>
+
+      <IntName>
+        <tt:value ref="ROOT.INTNAME"/>
+      </IntName>
+
+      <IntTransl>
+        <tt:value ref="ROOT.INTTRANSL"/>
+      </IntTransl>
+
+      <IntSign>
+        <tt:value ref="ROOT.INTSIGN"/>
+      </IntSign>
+
+      <IntDT>
+        <tt:value ref="ROOT.INTDT"/>
+      </IntDT>
+
+      <DocName>
+        <tt:value ref="ROOT.DOCNAME"/>
+      </DocName>
+
+      <DocDT>
+        <tt:value ref="ROOT.DOCDT"/>
+      </DocDT>
+
+    </form1>
+  </tt:template>
+
+</tt:transform>
+

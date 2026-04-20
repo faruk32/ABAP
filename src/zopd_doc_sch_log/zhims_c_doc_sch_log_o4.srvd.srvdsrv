@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Def for ZOPD_DOC_SCH_LOG_DETAILS'
+define service ZHIMS_C_DOC_SCH_LOG_O4 {
+  expose zopd_c_doc_sch_log_details;
+  expose zopd_c_doc_sch_i_log_details;
+  expose zopd_c_doc_lev_log_details;
+}

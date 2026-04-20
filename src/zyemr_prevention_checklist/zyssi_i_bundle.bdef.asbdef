@@ -1,0 +1,138 @@
+managed implementation in class zbp_yssi_i_bundle unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZYSSI_I_BUNDLE alias bundle
+persistent table zyssi_bundle
+draft table zyssi_bun_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( numbering : managed ) zuuid;
+  field ( mandatory : create ) PatientCode;
+  field ( readonly : update ) PatientCode;
+  field ( readonly ) Zuuid,
+  PatientId,
+  PatientName,
+  Age,
+  Sex,
+  Zdate,
+  Ztime,
+  signature;
+
+  mapping for zyssi_bundle
+    {
+      zuuid           = zuuid;
+      patientcode     = patient_code;
+      patientid       = patient_id;
+      patientname     = patient_name;
+      age             = age;
+      sex             = sex;
+      zdate           = zdate;
+      ztime           = ztime;
+      surgeon         = surgeon;
+      surnm           = sur_nm;
+      surdate         = sur_date;
+      preblood        = pre_blood;
+      preoper         = preoper;
+      hair            = hair;
+      hairremark      = hair_remark;
+      surgicalant     = surgical_ant;
+      scrub           = scrub;
+      surgicalins     = surgical_ins;
+      surface         = surface;
+      surgicalsite    = surgical_site;
+      handscrub       = hand_scrub;
+      oxygen          = oxygen;
+      normoth         = normoth;
+      bloodglucose    = blood_glucose;
+      normovo         = normovo;
+      md0             = m_d0;
+      md1             = m_d1;
+      md2             = m_d2;
+      md3             = m_d3;
+      md4             = m_d4;
+      md5             = m_d5;
+      md6             = m_d6;
+      md7             = m_d7;
+      md8             = m_d8;
+      md9             = m_d9;
+      md10            = m_d10;
+      md11            = m_d11;
+      md12            = m_d12;
+      md13            = m_d13;
+      md14            = m_d14;
+      md15            = m_d15;
+      md16            = m_d16;
+      md17            = m_d17;
+      md18            = m_d18;
+      md19            = m_d19;
+      md20            = m_d20;
+      md21            = m_d21;
+      md22            = m_d22;
+      md23            = m_d23;
+      md24            = m_d24;
+      md25            = m_d25;
+      md26            = m_d26;
+      md27            = m_d27;
+      md28            = m_d28;
+      md29            = m_d29;
+      md30            = m_d30;
+      handd0          = hand_d0;
+      handd1          = hand_d1;
+      handd2          = hand_d2;
+      handd3          = hand_d3;
+      handd4          = hand_d4;
+      handd5          = hand_d5;
+      handd6          = hand_d6;
+      handd7          = hand_d7;
+      handd8          = hand_d8;
+      handd9          = hand_d9;
+      handd10         = hand_d10;
+      handd11         = hand_d11;
+      handd12         = hand_d12;
+      handd13         = hand_d13;
+      handd14         = hand_d14;
+      handd15         = hand_d15;
+      handd16         = hand_d16;
+      handd17         = hand_d17;
+      handd18         = hand_d18;
+      handd19         = hand_d19;
+      handd20         = hand_d20;
+      handd21         = hand_d21;
+      handd22         = hand_d22;
+      handd23         = hand_d23;
+      handd24         = hand_d24;
+      handd25         = hand_d25;
+      handd26         = hand_d26;
+      handd27         = hand_d27;
+      handd28         = hand_d28;
+      handd29         = hand_d29;
+      handd30         = hand_d30;
+      signature       = signature;
+      signatureduty   = signature_duty;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}

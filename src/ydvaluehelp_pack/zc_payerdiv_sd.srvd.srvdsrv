@@ -1,0 +1,4 @@
+@EndUserText.label: 'Sarvice Defination For Patyer Div Table'
+define service ZC_PAYERDIV_SD {
+  expose ZC_PAYERDIV;
+}

@@ -1,0 +1,82 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+      <Ref_no>
+        <tt:value ref=".ROOT.REF_NO"/>
+      </Ref_no>
+      <Pat_name>
+        <tt:value ref=".ROOT.PAT_NAME"/>
+      </Pat_name>
+      <Pat_code>
+        <tt:value ref=".ROOT.PAT_CODE"/>
+      </Pat_code>
+      <Bill_no>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </Bill_no>
+      <Ref_date>
+        <tt:value ref=".ROOT.REF_DATE"/>
+      </Ref_date>
+      <ref_time>
+        <tt:value ref=".ROOT.REF_TIME"/>
+      </ref_time>
+      <Cust_name>
+        <tt:value ref=".ROOT.CUST_NAME"/>
+      </Cust_name>
+      <Bill_date>
+        <tt:value ref=".ROOT.BILL_DATE"/>
+      </Bill_date>
+      <billtime>
+        <tt:value ref=".ROOT.BILLTIME"/>
+      </billtime>
+      <Table1>
+        <HeaderRow/>
+        <tt:loop ref="ROOT.REFUND_ITEM">
+          <Refund_item>
+            <Drug>
+              <tt:value ref="DRUG"/>
+            </Drug>
+            <!--<Drug><tt:value ref="DRUG"/></Drug>-->
+            <Batch>
+              <tt:value ref="BATCH"/>
+            </Batch>
+            <Exp_date>
+              <tt:value ref="EXP_DATE"/>
+            </Exp_date>
+            <!--<Exp_date><tt:value ref="DRUG"/></Exp_date>-->
+            <MRP>
+              <tt:value ref="MRP"/>
+            </MRP>
+            <qty>
+              <tt:value ref="QTY"/>
+            </qty>
+            <Disc>
+              <tt:value ref="DISC"/>
+            </Disc>
+            <Amt>
+              <tt:value ref="AMT"/>
+            </Amt>
+          </Refund_item>
+        </tt:loop>
+        <tt:loop ref="ROOT.REFUNDAMT">
+          <Refundamt>
+            <Ref_Amt>
+              <tt:value ref="REF_AMT"/>
+            </Ref_Amt>
+          </Refundamt>
+        </tt:loop>
+        <tt:loop ref="ROOT.REFUNDBY">
+          <Refundby>
+            <Ref_Dby>
+              <tt:value ref="REF_DBY"/>
+            </Ref_Dby>
+          </Refundby>
+        </tt:loop>
+      </Table1>
+    </form1>
+  </tt:template>
+
+</tt:transform>

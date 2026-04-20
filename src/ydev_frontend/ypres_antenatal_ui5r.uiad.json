@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Antenatal Care",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Antenatal Care"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresantenatal.docpresantenatal"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_98120F06A7404B32802DA599E545CE4D99925A5A_TM",
+    "semanticObject": "ypres_antenatal",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_98120F06A7404B32802DA599E545CE4D99925A5A_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Antenatal Care"
+      }
+    }
+  ]
+}

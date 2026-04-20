@@ -1,0 +1,43 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Investigation',
+    typeNamePlural: 'Investigations',
+//    title:{ value: 'concatenated_name'  },
+    description:{
+    label: 'OPD Clinical  Schedule',
+    type: #STANDARD
+    }
+}
+annotate entity ZHIMS_C_OPD_RDEL_ITEM with
+{
+  @UI.facet: [{
+    id:'ItemInfo',
+    purpose: #STANDARD,
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Delivery Details',
+    targetQualifier: 'itemGroup'
+     }]
+  @UI.lineItem: [{ position: 1, label: 'Sl No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Sl No', qualifier: 'itemGroup' }] // Object Page
+  Zslno;
+  @UI.lineItem: [{ position: 5, label: 'Investigation', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 5 }]
+  @UI.fieldGroup: [{ position: 5, label: 'Investigation', qualifier: 'itemGroup' }] // Object Page
+  Zinvestigation;
+  @UI.lineItem: [{ position: 10, label: 'Delivered', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Delivered', qualifier: 'itemGroup' }] // Object Page
+  Zdelivered;
+  @UI.lineItem: [{ position: 15, label: 'Delivered Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Delivered Date', qualifier: 'itemGroup' }] // Object Page
+  ZdelivDate;
+  @UI.lineItem: [{ position: 20, label: 'Delivered Time', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Delivered Time ', qualifier: 'itemGroup' }] // Object Page
+  ZdelivTime;
+
+}

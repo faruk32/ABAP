@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Incident Report",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Incident Report"
+  },
+  "ui5AppDetails": {
+    "appId": "incidentreport.incidentreport"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_FE5DAF144E81DEA6C79A41AFAFA008AA3466012C_TM",
+    "semanticObject": "zinc_report",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_FE5DAF144E81DEA6C79A41AFAFA008AA3466012C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Incident Report"
+      }
+    }
+  ]
+}

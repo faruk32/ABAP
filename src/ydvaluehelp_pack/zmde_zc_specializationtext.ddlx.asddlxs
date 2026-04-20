@@ -1,0 +1,31 @@
+@Metadata.layer:#CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Doctor Specialization description', 
+    typeNamePlural: 'Doctor Specialization descriptions' 
+      }
+ }
+annotate entity ZC_SPECIALIZATIONTEXT
+    with 
+{
+@UI.facet: [ {
+    id: 'ZC_SPECIALIZATIONTEXT', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Doctor Specialization description', 
+    position: 1 
+  } ]
+   @UI.identification: [ { position: 1,  label: 'Type' } ]
+ @UI.lineItem: [ { position: 1, label: 'Type' } ]
+//  @Consumption.valueHelpDefinition: [{ entity.name: 'ZVH_DOCTORS', entity.element: 'DoctorType' }]
+//      @Consumption.filter:{multipleSelections: false, selectionType: #SINGLE}
+    Type;
+   @UI.identification: [ { position: 2 , label: 'Description'} ]
+ @UI.lineItem: [ { position: 2, label: 'Description' } ]
+    Description;
+    
+     @UI.identification: [ { position: 3 , label: 'Material No'} ]
+ @UI.lineItem: [ { position: 3, label: 'Material no' } ]
+    materialno;
+    
+}

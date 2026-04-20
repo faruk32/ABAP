@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Country",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Country"
+  },
+  "ui5AppDetails": {
+    "appId": "vhcountry"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0A1A0EB146AF2CBD4072023FC58A20B198C1EEE8_TM",
+    "semanticObject": "yvh_country_nam",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0A1A0EB146AF2CBD4072023FC58A20B198C1EEE8_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Country"
+      }
+    }
+  ]
+}

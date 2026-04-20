@@ -1,0 +1,57 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+define behavior for ZHIMS_C_IPD_SURG_HDR //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Resume;
+  use action Activate;
+  use action Edit;
+  use action Discard;
+  use action Prepare;
+  use action submitinvoice external 'Post';
+
+  use association _drug { create; with draft; }
+  use association _mate { create; with draft; }
+  use association _proc { create; with draft; }
+  use association _role { create; with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_SURG_DRUG_I //alias <alias_name>
+{
+  use update;
+  use delete;
+  use action canceldrug;
+
+  use association _parent { with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_SURG_MATE_I //alias <alias_name>
+{
+  use update;
+  use delete;
+  use action cancelot;
+
+  use association _parent { with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_SURG_PRO_I //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _parent { with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_SURG_ROLE_I //alias <alias_name>
+{
+  use update;
+  use delete;
+  use action canceldoctor;
+
+  use association _parent { with draft; }
+}

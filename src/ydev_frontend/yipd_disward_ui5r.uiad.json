@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Discharge Ward",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Discharge Ward"
+  },
+  "ui5AppDetails": {
+    "appId": "yipddisward"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_F6CD32731B870B4BB60CA4930A0C3F2BF570014C_TM",
+    "semanticObject": "YIPD_DISWARD",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_F6CD32731B870B4BB60CA4930A0C3F2BF570014C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Discharge Ward"
+      }
+    }
+  ]
+}

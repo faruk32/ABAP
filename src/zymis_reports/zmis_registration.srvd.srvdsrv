@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition: MIS Registration'
+define service ZMIS_REGISTRATION {
+  expose zmis_registration;
+}

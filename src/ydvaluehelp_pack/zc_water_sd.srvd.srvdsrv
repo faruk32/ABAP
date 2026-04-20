@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination for water'
+define service ZC_WATER_SD {
+  expose ZC_WATER;
+}

@@ -1,0 +1,128 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'Clinic Tele Booking Log ',
+typeNamePlural: 'Clinic Tele Booking Log',
+    description:{
+        label: 'Clinic Tele Booking Log',
+        type: #STANDARD
+    }
+
+}
+annotate entity ZOPD_C_CTB_LOG_DETAILS with
+
+{
+  @UI.facet: [
+
+              {
+                id: 'Head_Id',
+                purpose: #STANDARD,
+                type:#COLLECTION,
+
+                label: 'Header Information',
+                position: 10
+                },
+                {
+                   id: 'GenInfo',
+                   purpose: #STANDARD,
+                   parentId: 'Head_Id',
+                   position: 10,
+                   targetQualifier: 'Gen_INFO',
+                   type: #FIELDGROUP_REFERENCE,
+                   label: 'Header Information'
+                   },
+//                    {
+//                  id: 'SLOTS',          // Tab for Bill Head Details
+//                  purpose: #STANDARD,
+//                  type:#COLLECTION,
+//                  position: 20,
+//                  label: 'Slots'
+//                  },
+                  {
+                  id: 'idSLOTS',
+                  purpose: #STANDARD,
+                  position: 20,
+                  targetElement: '_child',
+                  type: #LINEITEM_REFERENCE,
+                  label: 'Items Information'
+                  }]
+  //  Logid;
+  @UI.lineItem: [{ position: 10, label: 'Doctor Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Doctor Id', qualifier : 'Gen_INFO' }]  //Object Page
+  Doctorid;
+  @UI.lineItem: [{ position: 20, label: 'Booking Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Booking Date', qualifier: 'Gen_INFO' }]  //Object Page
+  Zbookdate;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Zcustid;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Zpatientid;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Zpatientname;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Zfname;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Zmname;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Zlname;
+  @UI.lineItem: [{ position: 30 , label: 'Doctor Name', importance: #HIGH}]
+  @UI.identification: [{ position:30  }]
+  @UI.selectionField: [{ position:30  }]
+  @UI.fieldGroup: [{ position: 30, label: 'Doctor Name', qualifier: 'Gen_INFO' }]
+  Docname;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  BookingType;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  BookCat;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  WeekDays;
+  @UI.lineItem: [{ position: 40 , label: 'Specialization', importance: #HIGH}]
+  @UI.identification: [{ position:40  }]
+  //  @UI.selectionField: [{ position:40  }]
+  @UI.fieldGroup: [{ position: 40, label: 'Specialization', qualifier: 'Gen_INFO' }]
+  Spec;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Doctype;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Fromtime;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Totime;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  TeleBookId;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Zmob;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Zpayer;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Zscheduletime;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Zclinictype;
+  //  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }] //Object Page
+  //  Zclinicschedule;
+
+  @UI.lineItem: [{ position: 50, label: 'Changed By', importance: #LOW }] //List Report
+  @UI.identification: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Changed By', qualifier: 'Gen_INFO' }]  //Object Page
+  Zchangedby;
+  @UI.lineItem: [{ position: 60, label: 'Changed At', importance: #LOW }] //List Report
+  @UI.identification: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Changed At', qualifier: 'Gen_INFO' }]  //Object Page
+  Zchangeat;
+  @UI.lineItem: [{ position: 70, label: 'Changing Operation', importance: #LOW }] //List Report
+  @UI.identification: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Changing Operation', qualifier: 'Gen_INFO' }]  //Object Page
+  ChangingOperation;
+
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 80, label: 'Last Changed At', importance: #LOW }] //List Report
+  @UI.identification: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Last Changed At', qualifier: 'Gen_INFO' }]  //Object Page
+  Zlcllastchanged;
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 90, label: 'Created At', importance: #LOW }] //List Report
+  @UI.fieldGroup: [{ position: 90, label: 'Created At', qualifier: 'Gen_INFO' }]  //Object Page
+  Zlastchanged;
+
+}

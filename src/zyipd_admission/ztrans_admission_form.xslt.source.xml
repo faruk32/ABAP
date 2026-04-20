@@ -1,0 +1,116 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <topmostSubform>
+      <gurdian_name/>
+      <Inp_no>
+        <tt:value ref="ROOT.INP_NO"/>
+      </Inp_no>
+      <cupon_no>
+        <tt:value ref="ROOT.CUPON_NO"/>
+      </cupon_no>
+      <adm_date>
+        <tt:value ref="ROOT.ADM_DATE"/>
+      </adm_date>
+      <adm_time>
+        <tt:value ref="ROOT.ADM_TIME"/>
+      </adm_time>
+      <pat_name>
+        <tt:value ref="ROOT.PAT_NAME"/>
+      </pat_name>
+      <religion>
+        <tt:value ref="ROOT.RELIGION"/>
+      </religion>
+      <parmant_add>
+        <tt:value ref="ROOT.PARMANT_ADD"/>
+      </parmant_add>
+      <polic_sta>
+        <tt:value ref="ROOT.POLIC_STA"/>
+      </polic_sta>
+      <phone_no>
+        <tt:value ref="ROOT.PHONE_NO"/>
+      </phone_no>
+      <father_spouse>
+        <tt:value ref="ROOT.FATHER_SPOUSE"/>
+      </father_spouse>
+      <key_per1>
+        <tt:value ref="ROOT.KEY_PER1"/>
+      </key_per1>
+      <locl_add>
+        <tt:value ref="ROOT.LOCL_ADD"/>
+      </locl_add>
+      <gurdian_name>
+        <tt:value ref="ROOT.GURDIAN_NAME"/>
+      </gurdian_name>
+      <gurdian_add>
+        <tt:value ref="ROOT.GURDIAN_ADD"/>
+      </gurdian_add>
+      <nature>
+        <tt:value ref="ROOT.NATURE"/>
+      </nature>
+      <food_habit>
+        <tt:value ref="ROOT.FOOD_HABIT"/>
+      </food_habit>
+      <ref_doc>
+        <tt:value ref="ROOT.REF_DOC"/>
+      </ref_doc>
+      <key_per2>
+        <tt:value ref="ROOT.KEY_PER2"/>
+      </key_per2>
+      <pat_code>
+        <tt:value ref="ROOT.PAT_CODE"/>
+      </pat_code>
+      <bed_no>
+        <tt:value ref="ROOT.BED_NO"/>
+      </bed_no>
+      <sex>
+        <tt:value ref="ROOT.SEX"/>
+      </sex>
+      <age>
+        <tt:value ref="ROOT.AGE"/>
+      </age>
+      <occup>
+        <tt:value ref="ROOT.OCCUP"/>
+      </occup>
+      <city>
+        <tt:value ref="ROOT.CITY"/>
+      </city>
+      <dist>
+        <tt:value ref="ROOT.DIST"/>
+      </dist>
+      <country>
+        <tt:value ref="ROOT.COUNTRY"/>
+      </country>
+      <pin_code>
+        <tt:value ref="ROOT.PIN_CODE"/>
+      </pin_code>
+      <mobile>
+        <tt:value ref="ROOT.MOBILE"/>
+      </mobile>
+      <loc_con_no>
+        <tt:value ref="ROOT.LOC_CON_NO"/>
+      </loc_con_no>
+      <relation>
+        <tt:value ref="ROOT.RELATION"/>
+      </relation>
+      <gurdian_con>
+        <tt:value ref="ROOT.GURDIAN_CON"/>
+      </gurdian_con>
+      <specifics>
+        <tt:value ref="ROOT.SPECIFICS"/>
+      </specifics>
+      <adm_doc>
+        <tt:value ref="ROOT.ADM_DOC"/>
+      </adm_doc>
+      <hospital_case>
+      <tt:value ref="ROOT.HOSPITAL_CASE"/>
+      </hospital_case>
+    </topmostSubform>
+
+  </tt:template>
+
+</tt:transform>

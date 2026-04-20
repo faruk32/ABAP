@@ -1,0 +1,109 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Pharmacy Advanced Refund',
+    typeNamePlural: 'Pharmacy Advanced Refunds',
+    description:{
+        label: 'Manage Pharmacy Advanced Refund',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_ZPHAR_ADVRFND with
+{
+  @UI.facet: [ 
+                  {
+                  id: 'Gen_INFO',          // Tab for General Information
+                  purpose: #STANDARD,
+                  type:#COLLECTION,
+                  label: 'General Information'
+                  },
+                  { 
+                  id: 'GenInfo',
+                  purpose: #STANDARD,
+                  parentId: 'Gen_INFO',
+                  position: 10,
+                  targetQualifier: 'Gen_INFO',
+                  type: #FIELDGROUP_REFERENCE,
+                  label: 'General Information'
+                  }
+  //                  {
+  //                  id: 'RFND_INFO',          // Tab for Refund Information
+  //                  purpose: #STANDARD,
+  //                  type:#COLLECTION,
+  //                  label: 'Refund Information'
+  //                  },
+  //                  {
+  //                  id: 'RfndInfo',
+  //                  purpose: #STANDARD,
+  //                  parentId: 'RFND_INFO',
+  //                  position: 20,
+  //                  targetQualifier: 'RFND_INFO',
+  //                  type: #FIELDGROUP_REFERENCE,
+  //                  label: 'Refund Information'
+  //                  }
+
+                  ]
+
+  @UI.lineItem: [{position: 10, label: 'Patient ID', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Patient ID'
+  @UI.fieldGroup: [{ position: 10, label: 'Patient ID' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  ZpatientId;
+
+  @UI.lineItem: [{position: 20, label: 'Advanced Refund No.', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Advanced Refund No.'
+  @UI.fieldGroup: [{ position: 20, label: 'Advanced Refund No.' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 20 }]
+  ZadvRfndNo;
+
+  @UI.lineItem: [{position: 30, label: 'Patient Name', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Patient Name'
+  @UI.fieldGroup: [{ position: 30, label: 'Patient Name' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  ZpatientName;
+
+  @UI.lineItem: [{position: 40, label: 'Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Date'
+  @UI.fieldGroup: [{ position: 40, label: 'Date' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  Zdate;
+
+  @UI.lineItem: [{position: 50, label: 'Time', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Time'
+  @UI.fieldGroup: [{ position: 50, label: 'Time' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 50 }]
+  Ztime;
+
+  @UI.lineItem: [{position: 60, label: 'Net Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Net Amount'
+  @UI.fieldGroup: [{ position: 60, label: 'Net Amount' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 60 }]
+  NetAmount;
+
+  //  @UI.lineItem: [{position: 10, label: 'Patient ID', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  //  @EndUserText.label: 'Patient ID'
+  //  @UI.fieldGroup: [{ position: 10, label: 'Patient ID' , qualifier: 'Gen_INFO'}]
+  //  @UI.identification: [{ position: 10 }]
+  //  Cuky;
+
+  @UI.lineItem: [{position: 70, label: 'Local Last Changed', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Last Changed'
+  @UI.fieldGroup: [{ position: 70, label: 'Local Last Changed' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 70 }]
+  Zlcllastchanged;
+
+  @UI.lineItem: [{position: 80, label: 'Last Changed', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Last Changed'
+  @UI.fieldGroup: [{ position: 80, label: 'Last Changed' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 80 }]
+  Zlastchanged;
+
+}

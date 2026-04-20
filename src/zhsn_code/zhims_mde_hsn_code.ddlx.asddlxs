@@ -1,0 +1,52 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'HSN Code',
+typeNamePlural: 'HSN Code'
+
+}
+annotate entity zhims_c_hsn_code with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'HSN Code'
+   },
+         {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'HSN Code',
+  targetQualifier: 'hdrGroup'
+
+   } ]
+
+  @UI.lineItem: [{ position: 1, label: 'Material', importance: #HIGH },{ type: #FOR_ACTION, dataAction: 'preview', label: 'Preview' }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Material', qualifier: 'hdrGroup' }]  //Object Page
+  matnr;
+  @UI.lineItem: [{ position: 5, label: 'HSN Code', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 5 }]
+  @UI.fieldGroup: [{ position: 5, label: 'HSN Code', qualifier: 'hdrGroup' }]  //Object Page
+  hsn;
+  @UI.lineItem: [{ position: 10, label: 'Currency Code', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Currency Code', qualifier: 'hdrGroup' }]  //Object Page
+  cury_field;
+  @UI.lineItem: [{ position: 15, label: 'CGST', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'CGST', qualifier: 'hdrGroup' }]  //Object Page
+  cgst;
+  @UI.lineItem: [{ position: 20, label: 'SGST', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'SGST', qualifier: 'hdrGroup' }]  //Object Page
+  sgst;
+  @UI.lineItem: [{ position: 25, label: 'Tax Code', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 25 }]
+  @UI.fieldGroup: [{ position: 25, label: 'Tax Code', qualifier: 'hdrGroup' }]  //Object Page
+  tax_code;
+
+}

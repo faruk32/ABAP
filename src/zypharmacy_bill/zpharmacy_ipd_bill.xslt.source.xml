@@ -1,0 +1,97 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <payername>
+        <tt:value ref=".ROOT.PAYERNAME"/>
+      </payername>
+      <Billtime>
+        <tt:value ref=".ROOT.BILLTIME"/>
+      </Billtime>
+      <indenttime>
+        <tt:value ref=".ROOT.INDENTTIME"/>
+      </indenttime>
+      <medreq>
+        <tt:value ref=".ROOT.MEDREQ"/>
+      </medreq>
+      <Billno>
+        <tt:value ref=".ROOT.BILLNO"/>
+      </Billno>
+      <Pat_name>
+        <tt:value ref=".ROOT.PAT_NAME"/>
+      </Pat_name>
+      <Pat_Code>
+        <tt:value ref=".ROOT.PAT_CODE"/>
+      </Pat_Code>
+      <Bill_date>
+        <tt:value ref=".ROOT.BILL_DATE"/>
+      </Bill_date>
+      <Pat_St>
+        <tt:value ref=".ROOT.PAT_ST"/>
+      </Pat_St>
+      <bed_no>
+        <tt:value ref=".ROOT.BED_NO"/>
+      </bed_no>
+      <Gross_amt>
+        <tt:value ref=".ROOT.GROSS_AMT"/>
+      </Gross_amt>
+      <Dis_amt>
+        <tt:value ref=".ROOT.DIS_AMT"/>
+      </Dis_amt>
+      <Total_tax>
+        <tt:value ref=".ROOT.TOTAL_TAX"/>
+      </Total_tax>
+      <Round_off>
+        <tt:value ref=".ROOT.ROUND_OFF"/>
+      </Round_off>
+      <Net_amt>
+        <tt:value ref=".ROOT.NET_AMT"/>
+      </Net_amt>
+      <Paid>
+        <tt:value ref=".ROOT.PAID"/>
+      </Paid>
+      <Due_amt>
+        <tt:value ref=".ROOT.DUE_AMT"/>
+      </Due_amt>
+      <Table1>
+        <tt:loop ref=".ROOT.IPD_ITEM">
+          <IPD_item>
+            <Sl_no1>
+              <tt:value ref="SL_NO1"/>
+            </Sl_no1>
+            <Drug_name>
+              <tt:value ref="DRUG_NAME"/>
+            </Drug_name>
+            <HSN>
+              <tt:value ref="HSN"/>
+            </HSN>
+            <Batch>
+              <tt:value ref="BATCH"/>
+            </Batch>
+            <Exp_date>
+              <tt:value ref="EXP_DATE"/>
+            </Exp_date>
+            <Rate>
+              <tt:value ref="RATE"/>
+            </Rate>
+            <qty>
+              <tt:value ref="QTY"/>
+            </qty>
+            <Disc>
+              <tt:value ref="DISC"/>
+            </Disc>
+            <Amt>
+              <tt:value ref="AMT"/>
+            </Amt>
+          </IPD_item>
+        </tt:loop>
+      </Table1>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

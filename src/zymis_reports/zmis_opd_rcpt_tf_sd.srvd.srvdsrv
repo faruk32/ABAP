@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_OPD_RCPT_TF'
+define service ZMIS_OPD_RCPT_TF_SD {
+  expose ZMIS_OPD_RCPT_TF;
+}

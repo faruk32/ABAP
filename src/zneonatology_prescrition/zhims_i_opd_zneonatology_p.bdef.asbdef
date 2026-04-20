@@ -1,0 +1,195 @@
+managed implementation in class zbp_hims_i_opd_zneonatology_p unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZHIMS_I_OPD_ZNEONATOLOGY_P //alias <alias_name>
+persistent table zneonatology_p
+draft table zneonatologydt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+//etag master <field_name>
+{
+  create;
+  update (features : instance);
+  delete (features : instance);
+  field ( numbering : managed ) Zuid;
+  field ( readonly ) Zuid;
+  field ( readonly : update ) Opdbill;
+  field ( mandatory : create ) Fetchm;
+  field ( readonly ) patientname,
+//  phybp, phytemp, phyres, Phyhr, Phyhc, Phyleng, Phyweight,
+  gender, patientid, opddate, doctorname, doctorid, age, ageunit, payername, attachment, mimetype, filename,
+  zcreatedby, zcreatedat, zchangedby, zlcllastchanged, zlastchanged;
+
+  field ( features : instance ) Painscore, Painmanage, Hosest;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action (features : instance)Edit;
+  draft action Discard;
+  draft determine action Prepare;
+  association _med { create; with draft; }
+  mapping for zneonatology_p
+    {
+      Zuid            = zuid;
+      Opdbill         = opd_bill;
+      Patientname     = patientname;
+      Payername       = payername;
+      Gender          = gender;
+      Age             = age;
+      Ageunit         = ageunit;
+      Patientid       = patientid;
+      Opddate         = opddate;
+      Doctorname      = doctorname;
+      Doctorid        = doctorid;
+      Imforment       = imforment;
+      Chiefcomp       = chiefcomp;
+      Histprill       = histprill;
+      Feedhist        = feedhist;
+      Immuhist        = immuhist;
+      Painscrn        = painscrn;
+      Painscore       = painscore;
+      Painmanage      = painmanage;
+      Pamedhist       = pamedhist;
+      Famiyhist       = famiyhist;
+      Socialhist      = socialhist;
+      Currmed         = currmed;
+      Phyhr           = phyhr;
+      Phybp           = phybp;
+      Phytemp         = phytemp;
+      Phyres          = phyres;
+      Phyleng         = phyleng;
+      Phyweight       = phyweight;
+      Phyhc           = phyhc;
+      Conpallor       = conpallor;
+      Conlcter        = conlcter;
+      Condysm         = condysm;
+      Connutri        = connutri;
+      Conabf          = conabf;
+      Eyeredness      = eyeredness;
+      Eyereflex       = eyereflex;
+      Eyepupi         = eyepupi;
+      Eyesqi          = eyesqi;
+      Eyeabf          = eyeabf;
+      Thronose        = thronose;
+      Throears        = throears;
+      Throorph        = throorph;
+      Throabf         = throabf;
+      Respeff         = respeff;
+      Respauscult     = respauscult;
+      Respoth         = respoth;
+      Respabf         = respabf;
+      Headcep         = headcep;
+      Headcran        = headcran;
+      Headsize        = headsize;
+      Headshape       = headshape;
+      Headfaci        = headfaci;
+      Headabf         = headabf;
+      Dysmminor       = dysmminor;
+      Dysmmajor       = dysmmajor;
+      Dysmabf         = dysmabf;
+      Gasabd          = gasabd;
+      Gashern         = gashern;
+      Gasliver        = gasliver;
+      Gasbowel        = gasbowel;
+      Gasabf          = gasabf;
+      Cardweight      = cardweight;
+      Cardbreath      = cardbreath;
+      Cardcyan        = cardcyan;
+      Cardpuls        = cardpuls;
+      Cardheart       = cardheart;
+      Cardmur         = cardmur;
+      Cardabf         = cardabf;
+      Neuant          = neuant;
+      Neutone         = neutone;
+      Neureflex       = neureflex;
+      Neuneuro        = neuneuro;
+      Neudev          = neudev;
+      Neuabf          = neuabf;
+      Psyappr         = psyappr;
+      Psyexc          = psyexc;
+      Psyint          = psyint;
+      Psyabf          = psyabf;
+      Skturg          = skturg;
+      Skrash          = skrash;
+      Skhem           = skhem;
+      Skneur          = skneur;
+      Skpigm          = skpigm;
+      Skoth           = skoth;
+      Skabf           = skabf;
+      Genmass         = genmass;
+      Gengenti        = gengenti;
+      Gentest         = gentest;
+      Genabf          = genabf;
+      Endmass         = endmass;
+      Endskin         = endskin;
+      Endcoar         = endcoar;
+      Endpen          = endpen;
+      Endabf          = endabf;
+      Others          = others;
+      Provdia         = provdia;
+      Invstpl         = invstpl;
+      Maintreat       = maintreat;
+      Hosreq          = hosreq;
+      Hosest          = hosest;
+      Investigation   = investigation;
+      Allergy         = allergy;
+      Remarks         = remarks;
+      Fdate           = fdate;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      Attachment      = attachment;
+      Mimetype        = mimetype;
+      Filename        = filename;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchangedby      = zchangedby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  determination fetchopd_data on modify { create; }
+  determination sys_datetime on save { create; }
+  determination fetchPreviousData on modify {field Fetchm; create; }
+  action ( features : instance ) neonatology_print;
+  side effects
+  {
+    field Painscrn affects field Painscore, field Painmanage, $self;
+    field Hosreq affects field Hosest, $self;
+    action neonatology_print affects field attachment, $self;
+  }
+}
+define behavior for zhims_i_zopd_neon_med //alias <alias_name>
+persistent table zneon_pres_med
+draft table zneon_pres_meddt
+lock dependent by _presc
+authorization dependent by _presc
+early numbering
+//etag master <field_name>
+{
+
+  update;
+  delete;
+  field ( readonly ) Opdbill, Slno, ZUID;
+
+  mapping for zneon_pres_med
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      Medcinname      = medcinname;
+      Route           = route;
+      Dosage          = dosage;
+      Value           = value;
+      Duration        = duration;
+      Zwhen           = zwhen;
+      Note            = note;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _presc { with draft; }
+
+}

@@ -1,0 +1,43 @@
+@Metadata.layer: #CORE
+annotate entity ZHIMS_C_ZBM_PAYCATLIM_I
+    with 
+{
+ @UI.facet: [
+     {
+                    id: 'ItemInfo',
+                    purpose: #STANDARD,
+                    position: 10,
+                    targetQualifier: 'ITEM_INFO',
+                    type: #FIELDGROUP_REFERENCE,
+                    label: 'Payer Category Bill Head Limit'
+                    }
+                    ]
+  @UI.lineItem: [{position: 10, label: 'Sl No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Sl No'
+  @UI.fieldGroup: [{ position: 10, label: 'Sl No' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  Itemno;
+
+  @UI.lineItem: [{position: 20, label: 'Bill Head', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Bill Head'
+  @UI.fieldGroup: [{ position: 20, label: 'Bill Head' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 20 }]
+   Billhead;
+
+  @UI.lineItem: [{position: 30, label: 'Day', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Day'
+  @UI.fieldGroup: [{ position: 30, label: 'Day' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 30 }]
+   Zday;    
+   
+  @UI.lineItem: [{position: 40, label: 'Limit', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Limit'
+  @UI.fieldGroup: [{ position: 40, label: 'Limit' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 40 }]
+      Limit;
+  
+}

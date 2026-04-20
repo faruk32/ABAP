@@ -1,0 +1,4 @@
+@EndUserText.label: 'Test Service Definition'
+define service ZPTEST_MIS_OPD_RCPT_TF {
+  expose ZPTEST_MIS_OPD_RCPT_TF;
+}

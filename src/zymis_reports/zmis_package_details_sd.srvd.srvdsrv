@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_PACKAGE_DETAILS'
+define service ZMIS_PACKAGE_DETAILS_SD {
+  expose ZMIS_PACKAGE_DETAILS;
+}

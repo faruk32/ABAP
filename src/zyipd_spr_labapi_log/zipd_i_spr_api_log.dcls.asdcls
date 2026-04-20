@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZIPD_I_SPR_API_LOG'
+@MappingRole: true
+define role ZIPD_I_SPR_API_LOG {
+  grant select on ZIPD_I_SPR_API_LOG
+  where TRUE;
+}

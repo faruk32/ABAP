@@ -1,0 +1,5 @@
+@EndUserText.label: 'SD for OPD PACKAGE'
+define service ZSD_OPD_PACKAGE {
+  expose ZC_OPD_PACKAGE_HD;
+  expose ZC_OPD_PACKAGE_IT;
+}

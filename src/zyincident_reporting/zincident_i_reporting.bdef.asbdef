@@ -1,0 +1,98 @@
+managed implementation in class zbp_incident_i_reporting unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZINCIDENT_I_REPORTING alias IncidentReporting
+persistent table zincident_report
+draft table zinc_rep_det
+lock master total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+{
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) UUID;
+  field (numbering : managed) UUID;
+  field ( readonly : update ) IncidentDate;
+  field ( mandatory : create ) IncidentDate;
+  field ( readonly ) PatientName, Age, Sex;
+  mapping for zincident_report
+    {
+      UUID            = uuid;
+      IncidentDate    = incident_date;
+      AdmId           = adm_id;
+      Time            = time;
+      Location        = location;
+      Department      = department;
+      PersonInvolved  = person_involved;
+      OthersText      = others_text;
+      PatientName     = patient_name;
+      Uhid            = uhid;
+      Age             = age;
+      Sex             = sex;
+      StaffName       = staff_name;
+      StaffDesg       = staff_desg;
+      StaffDep        = staff_dep;
+      ClinAssocInc    = clin_assoc_inc;
+      MedInc          = med_inc;
+      PersAccInj      = pers_acc_inj;
+      SecInc          = sec_inc;
+      FireInc         = fire_inc;
+      LabInc          = lab_inc;
+      RadInc          = rad_inc;
+      EquipProp       = equip_prop;
+      ViolenceAbuse   = violence_abuse;
+      OthersInc       = others_inc;
+      OthersIncDescrip = others_inc_descrip;
+      OverviewInc     = overview_inc;
+      ImmediateAction = immediate_action;
+      MedInterv       = med_interv;
+      MedIntervExp    = med_interv_exp;
+      ReportName      = report_name;
+      ReportDept      = report_dept;
+      InvolveName     = involve_name;
+      InvolveDep      = involve_dep;
+      SuprCmnt        = supr_cmnt;
+      SuprName        = supr_name;
+      SuprDesig       = supr_desig;
+      SuprDate        = supr_date;
+      SuprTime        = supr_time;
+      InchargeCmnt    = incharge_cmnt;
+      InchargeName    = incharge_name;
+      InchargeDesig   = incharge_desig;
+      InchargeDate    = incharge_date;
+      InchargeTime    = incharge_time;
+      RepRecName      = rep_rec_name;
+      RepRecDate      = rep_rec_date;
+      RepRecTime      = rep_rec_time;
+      IncRepNum       = inc_rep_num;
+      Attachment      = attachment;
+      Mimetype        = mimetype;
+      Filename        = filename;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchangedby      = zchangedby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  determination setpredefined_data on modify { field Uhid; }
+  determination description_visibility on modify { field PersonInvolved; }
+  determination medintervexp_visibility on modify { field MedInterv; }
+  determination othersinc_visibility on modify { field OthersInc; }
+  validation check_data on save { create; update;  }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+    field uhid affects field PatientName, field age, field sex;
+    field PersonInvolved affects field IsOthers;
+    field Medinterv affects field IsMedInterv;
+    field OthersInc affects field IsOthersIncDescrip;
+  }
+}

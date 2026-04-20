@@ -1,0 +1,131 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Doctor Fees Structure(OPD)',
+    typeNamePlural: 'Doctor Fees Structures(OPD)',
+    description:{
+        label: 'Doctor Fees Structure(OPD)',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_DOC_ACCO_OPD with
+{
+  @UI.facet: [{
+
+                        id: 'Bed_INFO',          // Tab for Bed Information
+                        purpose: #STANDARD,
+                        type:#COLLECTION,
+                        position: 10,
+                        label: 'Fees Information'
+                        },
+                        {
+                        id: 'BedInfo',
+                        purpose: #STANDARD,
+                        parentId: 'Bed_INFO',
+                        position: 10,
+                        targetQualifier: 'Bed_INFO',
+                        type: #FIELDGROUP_REFERENCE,
+                        label: 'Fees Information'
+                        },
+                        {
+                        id: 'Log_INFO',          // Tab for Log Information
+                        purpose: #STANDARD,
+                        type:#COLLECTION,
+                        position: 20,
+                        label: 'Log Information'
+                        },
+                        {
+                        id: 'LogInfo',
+                        purpose: #STANDARD,
+                        parentId: 'Log_INFO',
+                        position: 20,
+                        targetQualifier: 'Log_INFO',
+                        type: #FIELDGROUP_REFERENCE,
+                        label: 'Log Information'
+                        }
+
+               ]
+
+  @UI.lineItem: [{position: 10, label: 'Doctor Id' }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Doctor Id'
+  @UI.fieldGroup: [{ position: 10, label: 'Doctor Id' , qualifier: 'Bed_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  doctorid;
+
+  @UI: { lineItem: [{ position: 20, label: 'Doctor Name' }],
+         identification: [{ position: 20 }],
+       selectionField: [{ position: 20 }],
+       fieldGroup: [{ position: 20, label: 'Doctor Name', qualifier: 'Bed_INFO' }] }
+       @EndUserText.label: 'Doctor Name'
+  docname;
+  @UI: { lineItem: [{ position: 30 , label: 'Payer Category'}],
+          identification: [{ position: 30 }],
+  //        selectionField: [{ position: 30 }],
+        fieldGroup: [{ position: 30, label: 'Payer Category', qualifier: 'Bed_INFO' }] }
+        @EndUserText.label: 'Payer Category'
+  payercat;
+
+  @UI: { fieldGroup: [{ position: 35, label: 'Payer UHID', qualifier: 'Bed_INFO' }],
+         selectionField: [{ position: 35 }] }
+         @EndUserText.label: 'Payer UHID'
+  payerid;
+
+  @UI: { lineItem: [{ position: 40 }],
+        selectionField: [{ position: 40 }],
+        fieldGroup: [{ position: 40, label: 'Payer Name', qualifier: 'Bed_INFO' }] }
+        @EndUserText.label: 'Payer Name'
+  payer;
+
+  @UI: { lineItem: [{ position: 50 }],
+        selectionField: [{ position: 50 }],
+        fieldGroup: [{ position: 50, label: 'Role', qualifier: 'Bed_INFO' }] }
+        @EndUserText.label: 'Role'
+  role;
+
+  @UI: { lineItem: [{ position: 55 }],
+        selectionField: [{ position: 55 }],
+        fieldGroup: [{ position: 55, label: 'Type Of Case', qualifier: 'Bed_INFO' }] }
+        @EndUserText.label: 'Type Of Case'
+  typecase;
+
+  @UI: { fieldGroup: [{ position: 60, label: 'General', qualifier: 'Bed_INFO' }] }
+  general_per;
+
+  @UI: {fieldGroup: [{ position: 65, label: 'Cardiology', qualifier: 'Bed_INFO' }] }
+  cardiology;
+  @UI: { fieldGroup: [{ position: 70, label: 'Hematologist', qualifier: 'Bed_INFO' }] }
+  hematologist;
+
+  @UI: {fieldGroup: [{ position: 75, label: 'Padeatrict', qualifier: 'Bed_INFO' }] }
+  padeatrict;
+
+  @UI: {fieldGroup: [{ position: 80, label: 'Radiation', qualifier: 'Bed_INFO' }] }
+  radiation;
+  @UI: {fieldGroup: [{ position: 80, label: 'Radiation Fixed Rate', qualifier: 'Bed_INFO' }] }
+  radiation_fix;
+  @UI: { fieldGroup: [{ position: 85, label: 'Barchy(ICRT)', qualifier: 'Bed_INFO' }] }
+  brachy;
+  @UI: {fieldGroup: [{ position: 90, label: 'Chemo Package', qualifier: 'Bed_INFO' }] }
+  chemo;
+  @UI: {fieldGroup: [{ position: 100, label: 'PET CT', qualifier: 'Bed_INFO' }] }
+  pet_chrg_pat;
+
+  @UI: {fieldGroup: [{ position: 115, label: 'Bladder Clinic', qualifier: 'Bed_INFO' }] }
+  bladdercl;
+    @UI: { fieldGroup: [{ position: 165, label: 'Referance', qualifier: 'Bed_INFO' }] }
+  reference;
+  @UI: { fieldGroup: [{ position: 170, label: 'Referal Fixed Rate', qualifier: 'Bed_INFO' }] }
+  referal_fix_rate;
+  @UI: { fieldGroup: [{ position: 175, label: 'Pshysiotherapy', qualifier: 'Bed_INFO' }] }
+  pshysiotherapy;
+  @UI: { fieldGroup: [{ position: 200, label: 'Created By', qualifier: 'Log_INFO' }] }
+  zcreatedby;
+  @UI: { fieldGroup: [{ position: 210, label: 'Created At', qualifier: 'Log_INFO' }] }
+  zcreatedat;
+  @UI: { fieldGroup: [{ position: 220, label: 'Changed By', qualifier: 'Log_INFO' }] }
+  zchangedby;
+  @UI: { fieldGroup: [{ position: 230, label: 'Changed At', qualifier: 'Log_INFO' }] }
+  zlcllastchanged;
+  //  zlastchanged;
+
+}

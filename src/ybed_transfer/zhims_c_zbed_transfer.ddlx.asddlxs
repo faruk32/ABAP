@@ -1,0 +1,179 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+//imageUrl: 'img_url',
+typeName: 'BED Transfer',
+typeNamePlural: 'BED Transfers',
+description:{
+//lebel:'Manage Pharmacy Bills',
+//valueQualifier: 'LOG_INFO',
+type: #STANDARD
+}
+}
+annotate entity ZHIMS_C_ZBED_TRANSFER with
+{
+
+  @UI.facet: [
+                          {
+                          id: 'Gen_INFO',          // Tab for General Information
+                          purpose: #STANDARD,
+                          type:#COLLECTION,
+                          position: 10,
+                          label: 'General Information'
+                          },
+                          {
+                          id: 'GenInfo',
+                          purpose: #STANDARD,
+                          parentId: 'Gen_INFO',
+                          position: 10,
+                          targetQualifier: 'Gen_INFO',
+                          type: #FIELDGROUP_REFERENCE,
+                          label: 'General Information'
+                          },
+
+                          {
+                          id: 'Log_INFO',          // Tab for Log Information
+                          purpose: #STANDARD,
+                          type:#COLLECTION,
+                          position: 20,
+                          label: 'Log Information'
+                          },
+                          {
+                          id: 'LogInfo',
+                          purpose: #STANDARD,
+                          parentId: 'Log_INFO',
+                          position: 20,
+                          targetQualifier: 'Log_INFO',
+                          type: #FIELDGROUP_REFERENCE,
+                          label: 'Log Information'
+                          }
+                          ]
+
+
+  @UI.lineItem: [{position: 10, label: 'Admission ID', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Admission ID'
+  @UI.fieldGroup: [{ position: 10, label: 'Admission ID' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  AdmId;
+
+  @UI.lineItem: [{position: 20, label: 'Patient ID (UHID)', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Patient ID (UHID)'
+  @UI.fieldGroup: [{ position: 20, label: 'Patient ID (UHID)' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 20 }]
+  PatientId;
+
+  @UI.lineItem: [{position: 30, label: 'Serial No.', importance: #MEDIUM  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Serial No.'
+  @UI.fieldGroup: [{ position: 30, label: 'Serial No.' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  ItmNo;
+
+  @UI.lineItem: [{position: 40, label: 'Patient Name', importance: #LOW  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Patient Name'
+  @UI.fieldGroup: [{ position: 40, label: 'Patient Name' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  FullName;
+
+  @UI.lineItem: [{position: 50, label: 'Admission Date', importance: #LOW  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Admission Date'
+  @UI.fieldGroup: [{ position: 50, label: 'Admission Date' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 50 }]
+  AdmDate;
+
+  @UI.lineItem: [{position: 60, label: 'Admission Time', importance: #LOW  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Admission Time'
+  @UI.fieldGroup: [{ position: 60, label: 'Admission Time' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 60 }]
+  AdmTime;
+
+  @UI.lineItem: [{position: 70, label: 'Assigned Bed ID', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Assigned Bed ID'
+  @UI.fieldGroup: [{ position: 70, label: 'Assigned Bed ID' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 70 }]
+  AssgnedBedid;
+
+  @UI.lineItem: [{position: 80, label: 'Assigned Bed Type', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Assigned Bed Type'
+  @UI.fieldGroup: [{ position: 80, label: 'Assigned Bed Type' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 80 }]
+  AssgnedBedType;
+
+  @UI.lineItem: [{position: 90, label: 'Assigned From Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 90 }]
+  @EndUserText.label: 'Assigned From Date'
+  @UI.fieldGroup: [{ position: 90, label: 'Assigned From Date' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 90 }]
+  AssgnedFrmDt;
+
+  @UI.lineItem: [{position: 100, label: 'Assigned From Time', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Assigned From Time'
+  @UI.fieldGroup: [{ position: 100, label: 'Assigned From Time' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 100 }]
+  AssgnedFrmTm;
+
+  @UI.lineItem: [{position: 110, label: 'Transferred To Bed', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 110 }]
+  @EndUserText.label: 'Transferred To Bed'
+  @UI.fieldGroup: [{ position: 110, label: 'Transferred To Bed' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 110 }]
+  TrnsfrdBedid;
+
+  @UI.lineItem: [{position: 120, label: 'Transferred To Bed Type', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 120 }]
+  @EndUserText.label: 'Transferred To Bed Type'
+  @UI.fieldGroup: [{ position: 120, label: 'Transferred To Bed Type' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 120 }]
+  TrnsfrdBedType;
+
+  @UI.lineItem: [{position: 130, label: 'Transferred On (Date)', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 130 }]
+  @EndUserText.label: 'Transferred On (Date)'
+  @UI.fieldGroup: [{ position: 130, label: 'Transferred On (Date)' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 130 }]
+  TrnsfrdOnDt;
+
+  @UI.lineItem: [{position: 140, label: 'Transferred On (Time)', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 140 }]
+  @EndUserText.label: 'Transferred On (Time)'
+  @UI.fieldGroup: [{ position: 140, label: 'Transferred On (Time)' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 140 }]
+  TrnsfrdOnTm;
+
+  @UI.lineItem: [{position: 150, label: 'Created By', importance: #LOW  }]
+  @UI.selectionField: [{ position: 150 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ position: 150, label: 'Created By' , qualifier: 'Log_INFO'}]
+  @UI.identification: [{ position: 150 }]
+  Zcreatedby;
+
+  @UI.lineItem: [{position: 160, label: 'Created At', importance: #LOW  }]
+  @UI.selectionField: [{ position: 160 }]
+  @EndUserText.label: 'Created At'
+  @UI.fieldGroup: [{ position: 160, label: 'Created At' , qualifier: 'Log_INFO'}]
+  @UI.identification: [{ position: 160 }]
+  Zcreatedat;
+
+  @UI.lineItem: [{position: 170, label: 'Changed By', importance: #LOW  }]
+  @UI.selectionField: [{ position: 170 }]
+  @EndUserText.label: 'Changed By'
+  @UI.fieldGroup: [{ position: 170, label: 'Changed By' , qualifier: 'Log_INFO'}]
+  @UI.identification: [{ position: 170 }]
+  Zchngdby;
+
+  @UI.lineItem: [{position: 180, label: 'Last Changed At', importance: #LOW  }]
+  @UI.selectionField: [{ position: 180 }]
+  @EndUserText.label: 'Last Changed At'
+  @UI.fieldGroup: [{ position: 180, label: 'Last Changed At' , qualifier: 'Log_INFO'}]
+  @UI.identification: [{ position: 180 }]
+  Zlcllastchanged;
+  //  Zlastchanged;
+
+}

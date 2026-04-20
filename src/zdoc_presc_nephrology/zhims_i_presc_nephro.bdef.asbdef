@@ -1,0 +1,150 @@
+managed implementation in class ZHIMS_I_BP_PRESC_NEPHRO unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_PRESC_NEPHRO alias ZhimsIPrescNephro
+persistent table zpresc_nephro
+draft table zpresc_nephro_d
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( global )
+
+{
+  field ( numbering : managed ) Zuid;
+  field ( mandatory : create )
+  OpdBill;
+
+
+  field ( readonly )
+  Zcreatedby, Zcreatedat, Zchangedby, Zlcllastchanged, Zlastchanged,
+  PhyHr, PhyBp, PhyResp, PhySpo2, PhyHeight, PhyWeight,
+  Patientname, Payername, Gender, Age, AgeUnit, Patientid, Opddate,
+  Doctorname, Doctorid;
+
+  field ( readonly : update )
+  OpdBill;
+
+  field ( mandatory : create )
+  predata;
+//  field ( mandatory ) ChiefComp, HistPrstIll, Allergy, PfDiagnosis, TreatInves, TreatMain, FollowDate;
+
+  //  field ( features : instance )
+  //  MgeAbn,ChestAbn;
+
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zpresc_nephro
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Patientname     = patientname;
+      Payername       = payername;
+      Gender          = gender;
+      Age             = age;
+      AgeUnit         = age_unit;
+      Patientid       = patientid;
+      Opddate         = opddate;
+      Doctorname      = doctorname;
+      Doctorid        = doctorid;
+      ChiefComp       = chief_comp;
+      HistPrstIll     = hist_prst_ill;
+      Allergy         = allergy;
+      PainScrn        = pain_scrn;
+      PainScore       = pain_score;
+      PainManage      = pain_manage;
+      PastMedHist     = past_med_hist;
+      FamilyHist      = family_hist;
+      SocialHist      = social_hist;
+      CurrMedi        = curr_medi;
+      PhyHr           = phy_hr;
+      PhyBp           = phy_bp;
+      PhyResp         = phy_resp;
+      PhySpo2         = phy_spo2;
+      PhyHeight       = phy_height;
+      PhyWeight       = phy_weight;
+      PhyNote         = phy_note;
+      Nutrition       = nutrition;
+      Prognosis       = prognosis;
+      Appearance      = appearance;
+      MgeScrotum      = mge_scrotum;
+      MgePenNm        = mge_pen_nm;
+      MgeProstNm      = mge_prost_nm;
+      MgeAbn          = mge_abn;
+      ChestBreNm      = chest_bre_nm;
+      ChestShapePnm   = chest_shape_pnm;
+      ChestAbn        = chest_abn;
+      FgeGentNm       = fge_gent_nm;
+      FgeDischarge    = fge_discharge;
+      FgeCervix       = fge_cervix;
+      FgeUterus       = fge_uterus;
+      FgeAdenexa      = fge_adenexa;
+      FgeAbn          = fge_abn;
+      PfDiagnosis     = pf_diagnosis;
+      Remarks         = remarks;
+      IfOthers        = ifother;
+      FollowDate      = followdate;
+      TreatInves      = treat_inves;
+      TreatMain       = treat_main;
+      HosRequir       = hos_requir;
+      HosStay         = hos_stay;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      Attachment      = attachment;
+      Mimetype        = mimetype;
+      Filename        = filename;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchangedby      = zchangedby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  //  action ( features : instance ) Print;
+  association _child { create; with draft; }
+  action ( features : instance ) Print result [1] $self;
+  determination setpredefined_data on modify { create; }
+  determination fetchdata on modify { field predata; create; } //sks
+  determination SYSTEM_DATETIME on save { create; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+}
+define behavior for ZHIMS_I_NEPHRO_MED //alias <alias_name>
+persistent table zpresc_neph_med
+draft table zpresc_nemed_d
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  mapping for zpresc_neph_med
+    {
+      zuid            = zuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      medcinname      = Medcinname;
+      productstatus   = productstatus;
+      route           = Route;
+      dosage          = dosage;
+      value           = value;
+      duration        = duration;
+      zwhen           = zwhen;
+      note            = note;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchngdby        = zchngdby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  update;
+  delete;
+  field ( readonly ) OpdBill, Slno, Zuid, zlcllastchanged, zlastchanged;
+  field ( mandatory ) Medcinname;
+  association _parent { with draft; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+
+}

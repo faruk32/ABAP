@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for Bed Allocation'
+define service ZMIS_BED_ALLOCATION_SD {
+  expose ZMIS_BED_ALLOCATION;
+}

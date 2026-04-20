@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Final Bill List Split-5",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Final Bill List Split-5"
+  },
+  "ui5AppDetails": {
+    "appId": "misfbill5.misfbill5"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_2B10E84281FF05D80425C42FA4EE81AD11781569_TM",
+    "semanticObject": "ymis_fbill_5",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_2B10E84281FF05D80425C42FA4EE81AD11781569_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Final Bill List Split-5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination Payer wise ser rate'
+define service ZC_PAYER_SER_RATE_SD {
+  expose ZC_PAYER_SER_RATE;
+}

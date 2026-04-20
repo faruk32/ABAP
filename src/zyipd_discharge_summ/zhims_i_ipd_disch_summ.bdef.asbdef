@@ -1,0 +1,117 @@
+managed implementation in class zbp_hims_i_ipd_disch_summ unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_IPD_DISCH_SUMM //alias <alias_name>
+persistent table zipd_discha_summ with additional save
+draft table zipd_disc_summdt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+//etag master <field_name>
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) zlcllastchanged, zlastchanged;
+//  field ( readonly : update ) patient_id, adm_id, discharge_id;
+  field (mandatory:create, readonly:update) patient_id, adm_id;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance )Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  association _med { create; with draft; }
+  association _icu { create; with draft;}
+  association _refdoc { create; with draft;}
+  association _unddoc { create; with draft;}
+  association _aftmed { create; with draft; }
+  action(features : instance) print result [1] $self;
+  determination setDateTime on modify { create; }
+  determination updatipdbed on save {create;}
+  validation mandatory_field on save { create; update; }
+}
+
+define behavior for ZHIMS_I_IPD_DISCH_MED //alias <alias_name>
+persistent table zipd_disch_med
+draft table zipd_dis_med_dt
+lock dependent by _summ5
+authorization dependent by _summ5
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) patient_id, adm_id, itemno, discharge_id,zlcllastchanged, zlastchanged ;
+  field ( readonly ) molecule;
+  association _summ5 {with draft;}
+  determination MoleculeName on modify { create; field drug; }
+  determination discharge_summ_output on save { create; update; }
+  side effects {
+   field drug affects field molecule;
+   }
+}
+
+define behavior for ZHIMS_I_IPD_MNG_ICU //alias <alias_name>
+persistent table zipd_mng_icu
+draft table zipd_mng_icudt
+lock dependent by _summ3
+authorization dependent by _summ3
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) patient_id, adm_id,itemno, discharge_id,zlcllastchanged, zlastchanged;
+//  field ( readonly : update )doc_icu_id;
+  association _summ3 {with draft;}
+}
+
+define behavior for ZHIMS_I_IPD_REF_DOC //alias <alias_name>
+persistent table zipd_ref_doc
+draft table zipd_ref_docdt
+lock dependent by _summ2
+authorization dependent by _summ2
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) patient_id, adm_id,itemno, discharge_id,zlcllastchanged, zlastchanged;
+//  field ( readonly : update )doc_ref_id;
+  association _summ2{with draft;}
+}
+
+define behavior for ZHIMS_i_IPD_UND_DOC //alias <alias_name>
+persistent table zadm_und_doc
+draft table zadm_und_docdt
+lock dependent by _summ
+authorization dependent by _summ
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) adm_id, discharge_id, itemno,patient_id,zlcllastchanged, zlastchanged;
+//  field ( readonly : update )doc_id;
+  association _summ{with draft;}
+}
+define behavior for ZHIMS_I_IPD_DIS_AFTMED //alias <alias_name>
+persistent table zipd_dis_aftmed
+draft table zipddis_aftmeddt
+lock dependent by _summ5
+authorization dependent by _summ5
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) patient_id, adm_id, itemno, discharge_id,zlcllastchanged, zlastchanged ;
+  field ( readonly ) molecule;
+  association _summ5 {with draft;}
+  determination datetime on modify {create;}
+  determination DrugMoleculeName on modify { create; field drug; }
+  side effects {
+   field drug affects field molecule;
+   }
+}

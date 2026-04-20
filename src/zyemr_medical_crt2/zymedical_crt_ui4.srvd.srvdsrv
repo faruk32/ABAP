@@ -1,0 +1,4 @@
+@EndUserText.label: 'Definition for Medical Certificate'
+define service ZYMEDICAL_CRT_UI4 {
+  expose ZYMEDICAL_C_CRT;
+}

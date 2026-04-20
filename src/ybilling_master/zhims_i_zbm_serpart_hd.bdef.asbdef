@@ -1,0 +1,56 @@
+managed implementation in class zbp_hims_i_zbm_serpart_hd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZBM_SERPART_HD //alias <alias_name>
+persistent table zbm_serpart
+draft table zbm_serpart_dt
+lock master
+total etag zlcllastchanged
+authorization master ( instance )
+etag master zlastchanged
+//etag master <field_name>
+//early numbering
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Zlastchanged;
+  field ( readonly: update ) Serpack;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  association _child { create; with draft; }
+//  determination set_valid_date on save { create;}
+}
+
+define behavior for ZHIMS_I_ZBM_SERPART_ITEM //alias <alias_name>
+persistent table zbm_serpart_item
+draft table zbm_serpart_i_dt
+lock dependent by _parent
+authorization dependent by _parent
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Serpack, Item;
+  association _parent{with draft;}
+  mapping for zbm_serpart_item {
+        Serpack = serpack;
+        Item = item;
+        Ratety = ratety;
+        CukyField = cuky_field;
+        Charge = charge;
+        Fees = fees;
+        Points = points;
+        Tslot = tslot;
+        Validfo = validfo;
+        Validto = validto;
+        Zlcllastchanged = zlcllastchanged;
+        Zlastchanged = zlastchanged;
+
+  }
+//  determination set_valid_date on modify { create;}
+}

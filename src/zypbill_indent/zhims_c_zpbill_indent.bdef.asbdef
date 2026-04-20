@@ -1,0 +1,19 @@
+projection;
+strict ( 2 );
+
+define behavior for ZHIMS_C_ZPBILL_INDENT //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _child { create; }
+}
+
+define behavior for ZHIMS_C_ZPBILL_INDENT_I //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _parent;
+}

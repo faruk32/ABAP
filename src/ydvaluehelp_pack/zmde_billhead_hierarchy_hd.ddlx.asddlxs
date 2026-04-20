@@ -1,0 +1,96 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'IPD Package Maintain',
+    typeNamePlural: 'IPD Package Maintain'
+      }
+ }
+annotate entity ZC_BILLHEAD_HIERARCHY_HD with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'IPD Package Maintain'
+   },
+         {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 10,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'IPD Package Maintain',
+  targetQualifier: 'hdrGroup'
+
+   }
+   ]
+
+
+  @UI.lineItem: [{ position: 10, label: 'Payer Category',importance: #HIGH}]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Payer Category', qualifier: 'hdrGroup'}]
+  Payercat;
+  @UI.selectionField: [{ position: 5 }]
+  //  @UI.identification: [{ position: 10, label: 'Payer uhid', importance: #HIGH}]
+  @UI.lineItem: [{ position: 5, label: 'Payer',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 5, label: 'Payer', qualifier: 'hdrGroup'}]
+  Payeruhid;
+  //  @UI.identification: [{ position: 15, label: 'Payer Category Code', importance: #HIGH}]
+  //  @UI.lineItem: [{ position: 15, label: 'Payer Name',importance: #HIGH}]
+  //  @UI.fieldGroup: [{ position: 15, label: 'Payer Name', qualifier: 'hdrGroup'}]
+  //  Payername;
+  @UI.identification: [{ position: 30, label: 'Material Code', importance: #HIGH}]
+  @UI.lineItem: [{ position: 30, label: 'Material Code',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 30, label: 'Material Code', qualifier: 'hdrGroup'}]
+  Matcode;
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 40, label: 'Plant'}]
+  @UI.identification: [{ position: 40}]
+  @UI.fieldGroup: [{ position: 40, label: 'Plant', qualifier: 'hdrGroup'}]
+  Plant;
+
+
+
+  @UI.lineItem: [{ position: 35, label: 'Material Description'}]
+  @UI.fieldGroup: [{ position: 35, label: 'Material Description', qualifier: 'hdrGroup'}]
+  Matdes;
+  @UI.lineItem: [{ position: 36, label: 'Material Detail Description'}]
+  @UI.fieldGroup: [{ position: 36, label: 'Material Detail Description', qualifier: 'hdrGroup'}]
+  @UI.multiLineText: true
+  matdes_dtl;
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 50, label: 'Service ID'}]
+  @UI.identification: [{ position: 50}]
+  @UI.fieldGroup: [{ position: 50, label: 'Service ID', qualifier: 'hdrGroup'}]
+  Serid;
+  //    CukyField;
+  @UI.lineItem: [{ position: 60, label: 'Net Order Price'}]
+  @UI.identification: [{ position: 60}]
+  @UI.fieldGroup: [{ position: 60, label: 'Net Order Price', qualifier: 'hdrGroup'}]
+  Netprice;
+
+  @UI.lineItem: [{ position: 70, label: 'Valid From'}]
+  @UI.identification: [{ position: 70}]
+  @UI.fieldGroup: [{ position: 70, label: 'Valid From', qualifier: 'hdrGroup'}]
+  Vfrom;
+
+  @UI.lineItem: [{ position: 80, label: 'Valid To'}]
+  @UI.identification: [{ position: 80}]
+  @UI.fieldGroup: [{ position: 80, label: 'Valid To', qualifier: 'hdrGroup'}]
+  Vto;
+  @UI.lineItem: [{ position: 85, label: 'Days stay'}]
+  @UI.identification: [{ position: 85}]
+  @UI.fieldGroup: [{ position: 85, label: 'Days stay', qualifier: 'hdrGroup'}]
+  Nodaysstay;
+
+  @UI.lineItem: [{ position: 90, label: 'Department'}]
+  @UI.identification: [{ position: 90}]
+  @UI.fieldGroup: [{ position: 90, label: 'Department', qualifier: 'hdrGroup'}]
+  @Consumption.valueHelpDefinition: [{ entity.name: 'ZVH_TYPEOF_IPD', entity.element: 'value_low' },{useForValidation: true}]
+  @Consumption.filter:{multipleSelections: false, selectionType: #SINGLE}
+  Department;
+
+
+
+
+}

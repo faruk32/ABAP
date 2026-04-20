@@ -1,0 +1,60 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+typeName: 'Molecule Item',
+typeNamePlural: 'Molecule Item',
+    description:{
+    label: 'Pharmacy Indent',
+    type: #STANDARD
+    }
+}
+annotate entity ZHIMS_C_PHAR_INDENT_ITM with
+{
+  @UI.facet: [{
+    id:'ItemInfo',
+    purpose: #STANDARD,
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Molecule Item',
+    targetQualifier: 'itemGroup'
+     }]
+  //    Paitentid;
+  //    Indno;
+  //    Admid;
+
+  @UI.lineItem: [{ position: 10, label: 'Molecule', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Molecule', qualifier: 'itemGroup' }]  //Object Page
+  Molecule;
+  //    QuanField;
+
+  @UI.lineItem: [{ position: 20, label: 'Quantity', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Quantity', qualifier: 'itemGroup' }]  //Object Page
+  Qty1;
+
+  @UI.lineItem: [{ position: 30, label: 'Service Package', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Service Package', qualifier: 'itemGroup' }]  //Object Page
+  Servpackage;
+  //   @UI.lineItem: [{ position: 20, label: 'matnr', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 20 }]
+  //  @UI.fieldGroup: [{ position: 20, label: 'matnr', qualifier: 'itemGroup' }]  //Object Page
+  //    matnr;
+  //   @UI.lineItem: [{ position: 20, label: 'Location', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 20 }]
+  //  @UI.fieldGroup: [{ position: 20, label: 'location', qualifier: 'itemGroup' }]  //Object Page
+  //    location;
+
+  //     @UI.lineItem: [{ position: 50, label: 'Local Last Changed', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 50 }]
+  //  @UI.fieldGroup: [{ position: 50, label: 'Local Last Changed', qualifier: 'itemGroup' }]  //Object Page
+  //    Zlcllastchanged;
+  //
+  //     @UI.lineItem: [{ position: 60, label: 'Last changed', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 60 }]
+  //  @UI.fieldGroup: [{ position: 60, label: 'Last changed', qualifier: 'itemGroup' }]  //Object Page
+  //    Zlastchanged;
+  /* Associations */
+  //    _parent;
+
+}

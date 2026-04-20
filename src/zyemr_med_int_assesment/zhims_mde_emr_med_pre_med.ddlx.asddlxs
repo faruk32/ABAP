@@ -1,0 +1,84 @@
+@Metadata.layer: #CORE
+//@UI.headerInfo:{
+//    typeName: 'Medication History',
+//    typeNamePlural: 'Medication History'
+////    description:{
+////        label: 'Manage Medication History',
+////        type: #STANDARD
+////    }
+// }
+annotate entity ZHIMS_C_EMR_MED_PRE_MED with
+{
+  @UI.facet: [{
+  id:'ItemInfo',
+  purpose: #STANDARD,
+  position: 30,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Medication History',
+  targetQualifier: 'itemGroup'
+  }]
+  @UI: { lineItem: [{ position: 10, label: 'Drug Form', importance: #HIGH }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'Drug Form', qualifier: 'itemGroup' }] }
+  //    patient_id;
+  //    adm_id;
+  //    discharge_id;
+  drug;
+  @UI: { lineItem: [{ position: 20, label: 'Molecule', importance: #HIGH }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Molecule', qualifier: 'itemGroup' }] }
+  zmaktx;
+  @UI: { lineItem: [{ position: 30, label: 'Molecule', importance: #HIGH }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Molecule', qualifier: 'itemGroup' }] }
+  molecule;
+  @UI: { lineItem: [{ position: 40, label: 'Dose', importance: #HIGH }],
+         identification: [{ position: 40 }],
+         selectionField: [{ position: 40 }],
+         fieldGroup: [{ position: 40, label: 'Dose', qualifier: 'itemGroup' }] }
+  dose;
+  @UI: { lineItem: [{ position: 50, label: 'Route', importance: #HIGH }],
+         identification: [{ position: 50 }],
+         selectionField: [{ position: 50 }],
+         fieldGroup: [{ position: 50, label: 'Route', qualifier: 'itemGroup' }] }
+  route;
+  @UI: { lineItem: [{ position: 60, label: 'Frequency', importance: #HIGH }],
+         identification: [{ position: 60 }],
+         selectionField: [{ position: 60 }],
+         fieldGroup: [{ position: 60, label: 'Frquency', qualifier: 'itemGroup' }] }
+  freq_time;
+  //  @UI: { lineItem: [{ position: 70, label: 'Timing of Meal', importance: #HIGH }],
+  //         identification: [{ position: 70 }],
+  //         selectionField: [{ position: 70 }],
+  //         fieldGroup: [{ position: 70, label: 'Timing of Meal', qualifier: 'itemGroup' }] }
+  //    meal_time;
+//  @UI: { lineItem: [{ position: 70, label: 'Duration', importance: #HIGH }],
+//         identification: [{ position: 70 }],
+//         selectionField: [{ position: 70 }],
+//         fieldGroup: [{ position: 70, label: 'Duration', qualifier: 'itemGroup' }] }
+//  durn;
+  @UI: { lineItem: [{ position: 80, label: 'Last Dose Date', importance: #HIGH }],
+         identification: [{ position: 80 }],
+
+         fieldGroup: [{ position: 80, label: 'Last Dose Date', qualifier: 'itemGroup' }] }
+  last_dose_d;
+  @UI: { lineItem: [{ position: 90, label: 'Last Dose Time', importance: #HIGH }],
+        identification: [{ position: 90 }],
+
+        fieldGroup: [{ position: 90, label: 'Last Dose Time', qualifier: 'itemGroup' }] }
+  last_dose_t;
+  @UI: { lineItem: [{ position: 100, label: 'On Admission/Shifting', importance: #HIGH }],
+       identification: [{ position: 100 }],
+
+       fieldGroup: [{ position: 100, label: 'On Admission/Shifting', qualifier: 'itemGroup' }] }
+  on_add;
+  @UI: { lineItem: [{ position: 110, label: 'Dose(mg. mcg)', importance: #HIGH }],
+         identification: [{ position: 110 }],
+
+         fieldGroup: [{ position: 110, label: 'Dose(mg. mcg)', qualifier: 'itemGroup' }] }
+  ndose;
+
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD FOR OPD_NURSING_STATION'
+define service ZHIMS_SD_OPD_NURSING_STATION {
+  expose ZHIMS_C_ZOPD_NURSING_STATION;
+}

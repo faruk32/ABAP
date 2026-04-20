@@ -1,0 +1,5 @@
+@EndUserText.label: 'SD for OPD Upulmonology'
+define service ZHIMS_C_ZOPD_PULMONOLOGY_SD {
+  expose ZHIMS_C_ZOPD_PULMONOLOGY;
+  expose ZHIMS_C_ZOPD_PULNOMOLOGY_MED;
+}

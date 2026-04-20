@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service for MIS E Prescription'
+define service ZMIS_PRESCRIPTION_UI4 {
+  expose ZMIS_E_PRESCRIPTION;
+}

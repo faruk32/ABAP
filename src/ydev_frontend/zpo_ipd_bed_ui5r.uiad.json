@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Post IPD Bed",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Post IPD Bed"
+  },
+  "ui5AppDetails": {
+    "appId": "poipdbed"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_CF26D0B6529242A7BAC9BB1BF10E0C9EFE2B9273_TM",
+    "semanticObject": "zpo_ipd_bed",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_CF26D0B6529242A7BAC9BB1BF10E0C9EFE2B9273_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Post IPD Bed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for Neurosurdery'
+define service ZOPD_C_NEUROSURGERY_SD {
+  expose ZOPD_C_NEUROSURGERY;
+  expose ZHIMS_C_NEUROSURGERY_MED;
+}

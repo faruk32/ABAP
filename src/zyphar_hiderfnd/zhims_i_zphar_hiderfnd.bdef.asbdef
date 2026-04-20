@@ -1,0 +1,57 @@
+managed implementation in class zbp_hims_i_zphar_hiderfnd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_zphar_hiderfnd //alias <alias_name>
+persistent table zphar_hiderfnd
+draft table zphar_hiderfnddt
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+early numbering
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) ZhideRefundNo;
+  field ( readonly : update ) ZpatientId;
+  mapping for zphar_hiderfnd {
+
+  ZpatientId = zpatient_id;
+  ZhideRefundNo = zhide_refund_no;
+  Zlastchanged = zlastchanged;
+  Zlcllastchanged = zlcllastchanged;
+
+  }
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  association _zphar_hiderfnd_I { create; with draft; }
+}
+
+define behavior for ZHIMS_I_zphar_hiderfnd_i //alias <alias_name>
+persistent table zphar_hiderfnd_i
+draft table zphar_hiderf_idt
+lock dependent by _zphar_hiderfnd
+authorization dependent by _zphar_hiderfnd
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) ZhideRefundNo, ZitemNo, ZpatientId;
+  mapping for zphar_hiderfnd_i{
+
+  ZpatientId = zpatient_id;
+  ZhideRefundNo = zhide_refund_no;
+  ZitemNo = zitem_no;
+  Refund = refund;
+  Zlastchanged = zlastchanged;
+  Zlcllastchanged = zlcllastchanged;
+
+  }
+  association _zphar_hiderfnd { with draft; }
+}

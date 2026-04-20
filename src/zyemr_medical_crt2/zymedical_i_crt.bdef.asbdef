@@ -1,0 +1,65 @@
+managed implementation in class zbp_ymedical_i_crt unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZYMEDICAL_I_CRT alias Medical
+persistent table zymedical_crt
+draft table zmedical_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( readonly ) PatientName, Sex;
+  field ( readonly : update ) PatientCode;
+  field ( mandatory : create ) Patientcode;
+
+  mapping for zymedical_crt
+    {
+      patientcode     = patient_code;
+      patientname     = patient_name;
+      sex             = sex;
+      resident        = resident;
+      under           = under;
+      datefrm         = date_frm;
+      dateto          = date_to;
+      died            = died;
+      time            = time;
+      cmpyear         = cmp_year;
+      agemnth         = age_mnth;
+      ageday          = age_day;
+      agehr           = age_hr;
+      dueconsa        = due_cons_a;
+      dueconsb        = due_cons_b;
+      dueconsc        = due_cons_c;
+      intervaldth     = interval_dth;
+      useoffice       = use_office;
+      deathyesno      = death_yes_no;
+      verifdate       = verif_date;
+      doctor          = doctor;
+      date1           = date1;
+      time1           = time1;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+
+}

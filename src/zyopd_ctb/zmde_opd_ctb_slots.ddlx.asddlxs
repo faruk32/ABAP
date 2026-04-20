@@ -1,0 +1,61 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Item',
+    typeNamePlural: 'Items',
+    description:{
+    label: 'Clinic Tele booking slots',
+    type: #STANDARD
+    }
+}
+annotate entity ZHIMS_C_OPD_CTB_SLOTS with
+{
+  @UI.facet: [{
+  id:'ItemInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Clinic Tele booking slots',
+  targetQualifier: 'itemGroup'
+  }]
+  @UI: { lineItem: [{ position: 10, label: 'Tele booking ID', importance: #HIGH }],
+        identification: [{ position: 10 }],
+        selectionField: [{ position: 10 }],
+        fieldGroup: [{ position: 10, label: 'Tele booking ID', qualifier: 'itemGroup' }] }
+
+  Slno;
+  @UI: { lineItem: [{ position: 15, label: 'Slot', importance: #HIGH }],
+  //         identification: [{ position: 15 }],
+  //         selectionField: [{ position: 15 }],
+       fieldGroup: [{ position: 15, label: 'Slot', qualifier: 'itemGroup' }] }
+  @EndUserText.label: 'Slot'
+  Slot;
+  @UI: { lineItem: [{ position: 16, label: 'Patient ID ', importance: #HIGH }],
+  identification: [{ position: 16 }],
+  selectionField: [{ position: 16 }],
+  fieldGroup: [{ position: 16, label: 'Patient ID ', qualifier: 'itemGroup' }] }
+  Patientid;
+  @UI: { lineItem: [{ position: 20, label: 'Patient ', importance: #HIGH }],
+      identification: [{ position: 20 }],
+      selectionField: [{ position: 20 }],
+      fieldGroup: [{ position: 20, label: 'Patient ', qualifier: 'itemGroup' }] }
+  Patient;
+  @UI: { lineItem: [{ position: 21, label: 'Payer', importance: #HIGH }],
+  identification: [{ position: 21 }],
+  selectionField: [{ position: 21 }],
+  fieldGroup: [{ position: 21, label: 'Payer', qualifier: 'itemGroup' }] }
+  payername;
+  @UI: { lineItem: [{ position: 25, label: 'Mobile No', importance: #HIGH }],
+    identification: [{ position: 25 }],
+    selectionField: [{ position: 25 }],
+    fieldGroup: [{ position: 25, label: 'Mobile No', qualifier: 'itemGroup' }] }
+  Mob;
+
+  @UI: { lineItem: [{ position: 30, label: 'Telebooking Id', importance: #HIGH }],
+  identification: [{ position: 30 }],
+  selectionField: [{ position: 30 }],
+  fieldGroup: [{ position: 30, label: 'Telebooking Id', qualifier: 'itemGroup' }] }
+  Telebookingid;
+  /* Associations */
+
+}

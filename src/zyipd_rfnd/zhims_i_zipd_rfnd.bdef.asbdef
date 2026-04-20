@@ -1,0 +1,67 @@
+managed implementation in class zbp_hims_i_zipd_rfnd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZIPD_RFND //alias <alias_name>
+persistent table zipd_rfnd
+draft table zipd_rfnd_dt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+//etag master <field_name>
+early numbering
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) RefundNo, Zlastchanged, Zlcllastchanged,Zchngdby, Zcreatedat, Zcreatedby;
+  field ( readonly ) Zpatientid, Finalpid, Advpatid, Patientname, AdmId, RefundDate, Billtype;
+  field ( mandatory: create, readonly : update ) Billno;
+  //  field ( mandatory:create ) ZPATIENTID;
+  field ( mandatory ) PaymentMode;
+  draft action ( features : instance )Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  mapping for zipd_rfnd
+    {
+      Billno          = billno;
+      RefundNo        = refund_no;
+      ZpatientId      = zpatient_id;
+      Finalpid        = finalpid;
+      Advpatid        = advpatid;
+      RefundDate      = refund_date;
+      Patientname     = patient_name;
+      Billtype        = billtype;
+      Zfname          = zfname;
+      Zmname          = zmname;
+      Zlname          = zlname;
+      AdmId           = adm_id;
+      BedId           = bed_id;
+      Amount          = amount;
+      PaymentMode     = payment_mode;
+      ChequeDdNo      = cheque_dd_no;
+      Zbank           = zbank;
+      Remarks         = remarks;
+      ReversalReason  = reversal_reason;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      Cuky            = cuky;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  //  determination print_rfnd on save { create; field ZpatientId; }
+  determination sys_fields on modify { create; }
+  determination fetchpatient on modify {field Billno;}
+  action ( features : instance ) print_rfnd;
+  side effects
+  {
+    field Billno affects field Zpatientid, field Finalpid , field Advpatid, field AdmId, field Patientname, field Billtype;
+    action print_rfnd affects field attachment, field mimetype, field filename, $self, permissions ( action print_rfnd );
+  }
+}

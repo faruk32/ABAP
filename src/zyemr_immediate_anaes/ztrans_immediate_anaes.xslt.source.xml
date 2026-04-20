@@ -1,0 +1,82 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+  <tt:template>
+    <form1>
+      <PAGE1>
+
+        <PNAME>
+          <tt:value ref="ROOT.PNAME"/>
+        </PNAME>
+        <AGE>
+          <tt:value ref="ROOT.AGE"/>
+        </AGE>
+        <SEX>
+          <tt:value ref="ROOT.SEX"/>
+        </SEX>
+        <UHIDNO>
+          <tt:value ref="ROOT.UHIDNO"/>
+        </UHIDNO>
+        <DOA>
+          <tt:value ref="ROOT.DOA"/>
+        </DOA>
+        <MEDICAL_HISTORY>
+          <tt:value ref="ROOT.MEDICAL_HISTORY"/>
+        </MEDICAL_HISTORY>
+        <VITALS>
+          <tt:value ref="ROOT.VITALS"/>
+        </VITALS>
+        <ASA>
+          <tt:value ref="ROOT.ASA"/>
+        </ASA>
+        <WEIGHT>
+          <tt:value ref="ROOT.WEIGHT"/>
+        </WEIGHT>
+        <HEIGHT>
+          <tt:value ref="ROOT.HEIGHT"/>
+        </HEIGHT>
+        <TEMP>
+          <tt:value ref="ROOT.TEMP"/>
+        </TEMP>
+        <ROOMAIR>
+          <tt:value ref="ROOT.ROOMAIR"/>
+        </ROOMAIR>
+        <BP>
+          <tt:value ref="ROOT.BP"/>
+        </BP>
+        <HR>
+          <tt:value ref="ROOT.HR"/>
+        </HR>
+        <ALLERGY>
+          <tt:value ref="ROOT.ALLERGY"/>
+        </ALLERGY>
+        <PREMED>
+          <tt:value ref="ROOT.PREMED"/>
+        </PREMED>
+        <EFFECT>
+          <tt:value ref="ROOT.EFFECT"/>
+        </EFFECT>
+        <INVESTIGATION>
+          <tt:value ref="ROOT.INVESTIGATION"/>
+        </INVESTIGATION>
+        <ANAESTHETIC>
+          <tt:value ref="ROOT.ANAESTHETIC"/>
+        </ANAESTHETIC>
+        <SIGN>
+          <tt:value ref="ROOT.SIGN"/>
+        </SIGN>
+        <NAMEOFANAES>
+          <tt:value ref="ROOT.NAMEOFANAES"/>
+        </NAMEOFANAES>
+        <TIME>
+          <tt:value ref="ROOT.TIME"/>
+        </TIME>
+        <DATE>
+          <tt:value ref="ROOT.DATE"/>
+        </DATE>
+
+      </PAGE1>
+    </form1>
+  </tt:template>
+</tt:transform>

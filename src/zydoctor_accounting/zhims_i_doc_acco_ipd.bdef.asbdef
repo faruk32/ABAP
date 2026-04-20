@@ -1,0 +1,100 @@
+managed implementation in class ZBP_HIMS_I_DOC_ACCO_IPD unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_DOC_ACCO_IPD
+persistent table zdoc_acco_ipd
+draft table zdoc_acco_ipd_d
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( global )
+
+{
+  field ( numbering : managed ) zuid;
+  field ( mandatory : create )
+  Doctorid,
+  Payercat,
+  Role,
+  Docname,
+  Typecase;
+
+  field ( readonly )
+  zuid,
+  Zcreatedby,
+  Zcreatedat,
+  Zchangedby,
+  Zlcllastchanged,
+  Zlastchanged;
+
+  field ( readonly : update )
+  Doctorid,
+  Payercat,
+  Payerid;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zdoc_acco_ipd
+    {
+      zuid            = zuid;
+      Doctorid        = doctorid;
+      Payercat        = payercat;
+      Payerid         = payerid;
+      Payer           = payer;
+      Docname         = docname;
+      Role            = role;
+      Typecase        = typecase;
+      GeneralPer      = general_per;
+      Cardiology      = cardiology;
+      Hematologist    = hematologist;
+      Padeatrict      = padeatrict;
+      Radiation       = radiation;
+      Brachy          = brachy;
+      CukyField       = cuky_field;
+      Chemo           = chemo;
+      radiation_fix   = radiation_fix;
+      Kidneybio       = kidneybio;
+      Retuximab       = retuximab;
+      open_ot         = open_ot;
+      Nephrouro       = nephrouro;
+      Cag             = cag;
+      Cbg             = cbg;
+      PtcaSs          = ptca_ss;
+      PtcaDs          = ptca_ds;
+      PtcaTs          = ptca_ts;
+      PpmDddr         = ppm_dddr;
+      DcMriIcd        = dc_mri_icd;
+      CrtPMri         = crt_p_mri;
+      CrtDMri         = crt_d_mri;
+      Reference       = reference;
+      ReferalFixRate  = referal_fix_rate;
+      Pshysiotherapy  = pshysiotherapy;
+      all_pack        = all_pack;
+      puv_fulguration = puv_fulguration;
+      pyeloplastyopen = pyeloplastyopen;
+      pyeloplastylap  = pyeloplastylap;
+      pd_cath_inj     = pd_cath_inj;
+      phimisis_gr_a   = phimisis_gr_a;
+      hernia_gr_b     = hernia_gr_b;
+      hernia_gr_c     = hernia_gr_c;
+      udt_uni_open    = udt_uni_open;
+      udt_bil_open    = udt_bil_open;
+      overidop_gr_d   = overidop_gr_d;
+      appendix_gr_c   = appendix_gr_c;
+      cholecyst_gr_c  = cholecyst_gr_c;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchangedby      = zchangedby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  determination Setpredefined on modify { create; }
+  static action UploadExcel parameter ZMU_PATIENT_REG_ABSTRACT;
+}

@@ -1,0 +1,121 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'IPD Package',
+    typeNamePlural: 'IPD Packages'
+ }
+annotate entity ZHIMS_C_BM_IPACK_HD
+    with 
+{
+ @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'IPD Package'
+   },
+         {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'IPD Package',
+  targetQualifier: 'hdrGroup'
+
+   },
+   {  
+   id:'BedInfo',
+  purpose: #STANDARD,
+  position: 30,
+  type: #LINEITEM_REFERENCE,
+  label: 'Package Bed Detail',
+  
+  targetElement: '_child1'
+   },
+   {  
+   id:'PackInfo',
+  purpose: #STANDARD,
+  position: 40,
+  type: #LINEITEM_REFERENCE,
+  label: 'Package Detail',
+  
+  targetElement: '_child2'
+   },
+   {  
+   id:'BillInfo',
+  purpose: #STANDARD,
+  position: 50,
+  type: #LINEITEM_REFERENCE,
+  label: 'Bill Sub Head Detail',
+  
+  targetElement: '_child3'
+   },
+   {  
+   id:'SerInfo',
+  purpose: #STANDARD,
+  position: 60,
+  type: #LINEITEM_REFERENCE,
+  label: 'Service(s)',
+  
+  targetElement: '_child4'
+   }
+   
+   ]
+   
+    @UI.lineItem: [{ position: 10, label: 'IPD Package', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 10 }]
+    @UI.fieldGroup: [{ position: 10, label: 'IPD Package', qualifier: 'hdrGroup' }]  //Object Page
+    Ipdpack;
+    
+    @UI.lineItem: [{ position: 20, label: 'Bed Type', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 20 }]
+    @UI.fieldGroup: [{ position: 20, label: 'Bed Type', qualifier: 'hdrGroup' }]  //Object Page
+    Bedty;
+    
+    @UI.lineItem: [{ position: 30, label: 'No Of Days Stay', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 30 }]
+    @UI.fieldGroup: [{ position: 30, label: 'No Of Days Stay', qualifier: 'hdrGroup' }]  //Object Page
+    Noday;
+//    CukyField;
+    
+    @UI.lineItem: [{ position: 40, label: 'Package Amount(Rs)', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 40 }]
+    @UI.fieldGroup: [{ position: 40, label: 'Package Amount(Rs)', qualifier: 'hdrGroup' }]  //Object Page
+    Packamt;
+    
+    @UI.lineItem: [{ position: 50, label: 'Valid Period From', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 50 }]
+    @UI.fieldGroup: [{ position: 50, label: 'Valid Period From', qualifier: 'hdrGroup' }]  //Object Page
+    Vfrom;
+    
+    @UI.lineItem: [{ position: 60, label: 'Valid Period To', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 60 }]
+    @UI.fieldGroup: [{ position: 60, label: 'Valid Period To', qualifier: 'hdrGroup' }]  //Object Page
+    Vto;
+    
+    @UI.lineItem: [{ position: 70, label: 'Created By', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 70 }]
+    @UI.fieldGroup: [{ position: 70, label: 'Created By', qualifier: 'hdrGroup' }]  //Object Page
+    Zcreatedby;
+    
+    @UI.lineItem: [{ position: 75, label: 'Created At', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 75 }]
+    @UI.fieldGroup: [{ position: 75, label: 'Created At', qualifier: 'hdrGroup' }]  //Object Page
+    Zcreatedat;
+    
+    @UI.lineItem: [{ position: 80, label: 'Changed By', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 80 }]
+    @UI.fieldGroup: [{ position: 80, label: 'Changed By', qualifier: 'hdrGroup' }]  //Object Page
+    Zchngdby;
+    
+    @UI.lineItem: [{ position: 90, label: 'Local Last Changed', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 90 }]
+    @UI.fieldGroup: [{ position: 90, label: 'Local Last Changed', qualifier: 'hdrGroup' }]  //Object Page
+    Zlcllastchanged;
+    
+    @UI.lineItem: [{ position: 100, label: 'Last Changed', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 100 }]
+    @UI.fieldGroup: [{ position: 100, label: 'Last Changed', qualifier: 'hdrGroup' }]  //Object Page
+    Zlastchanged;
+    /* Associations */
+    
+}

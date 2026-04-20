@@ -1,0 +1,72 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Patient Details',
+    typeNamePlural: 'Patient Details',
+    description:{
+        label: 'Patient Details',
+        type: #STANDARD
+    }
+ }
+annotate entity ZDOC_PATIENT_DETAILS
+    with
+{
+
+@UI.facet: [{
+     id: 'patient_Id',
+     purpose: #STANDARD,
+     type:#COLLECTION,
+     label: 'Patient Details',
+     position: 10
+     },
+     {
+     id: 'BasicData',
+     purpose: #STANDARD,
+     parentId: 'patient_Id',
+     position: 10,
+     targetQualifier: 'BasicGroup',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Basic Data'
+     } ]
+     @UI: { lineItem: [{ position: 10, label: 'OPD ID',importance: #HIGH }],
+     identification: [{ position: 10 }],
+     fieldGroup: [{ position: 10, label: 'OPD ID', qualifier: 'BasicGroup' }] }
+    OpdId;
+
+     @UI: { lineItem: [{ position: 20, label: 'Doctor ID',importance: #HIGH }],
+     identification: [{ position: 20 }],
+     fieldGroup: [{ position: 20, label: 'Doctor ID', qualifier: 'BasicGroup' }] }
+    Doctorid;
+
+    @UI: { lineItem: [{ position: 30, label: 'Booked Date',importance: #HIGH }],
+     identification: [{ position: 30 }],
+     fieldGroup: [{ position: 30, label: 'Booked Date', qualifier: 'BasicGroup' }] }
+    BookDate;
+
+    @UI: { lineItem: [{ position: 40, label: 'Patient ID',importance: #HIGH }],
+     identification: [{ position: 40 }],
+     fieldGroup: [{ position: 40, label: 'Patient ID', qualifier: 'BasicGroup' }] }
+    PatientId;
+
+    @UI: { lineItem: [{ position: 50, label: 'Status',importance: #HIGH }],
+     identification: [{ position: 50 }],
+     fieldGroup: [{ position: 50, label: 'Status', qualifier: 'BasicGroup' }] }
+    status;
+
+    @UI: { lineItem: [{ position: 60, label: 'Patient Name',importance: #HIGH }],
+     identification: [{ position: 60 }],
+     fieldGroup: [{ position: 60, label: 'Patient Name', qualifier: 'BasicGroup' }] }
+    concatenated_name;
+
+    @UI: { lineItem: [{ position: 70, label: 'Age',importance: #HIGH }],
+     identification: [{ position: 70 }],
+     fieldGroup: [{ position: 70, label: 'Age', qualifier: 'BasicGroup' }] }
+    Age;
+
+    @UI: { lineItem: [{ position: 80, label: 'Booking Category',importance: #HIGH }],
+     identification: [{ position: 80 }],
+     fieldGroup: [{ position: 80, label: 'Booking Category', qualifier: 'BasicGroup' }] }
+    book_cat;
+
+    /* Associations */
+//    _patdet;
+}

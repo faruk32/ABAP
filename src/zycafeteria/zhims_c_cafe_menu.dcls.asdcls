@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZHIMS_C_CAFE_MENU'
+@MappingRole: true
+define role ZHIMS_C_CAFE_MENU {
+  grant select on ZHIMS_C_CAFE_MENU
+  where INHERITING CONDITIONS FROM ENTITY ZHIMS_I_CAFE_MENU REPLACING { ROOT WITH _BaseEntity };
+}

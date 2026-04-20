@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Pharmacy Sale",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Pharmacy Sale"
+  },
+  "ui5AppDetails": {
+    "appId": "ymispharsale.ymispharsale"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_5D91224350B73AF06F3D9CCBF347D5981D3D5BD5_TM",
+    "semanticObject": "ymis_phar_sale",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_5D91224350B73AF06F3D9CCBF347D5981D3D5BD5_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Pharmacy Sale"
+      }
+    }
+  ]
+}

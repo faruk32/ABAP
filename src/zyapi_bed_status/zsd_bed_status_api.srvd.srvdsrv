@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Bed Status API'
+define service ZSD_BED_STATUS_API {
+  expose ZHIMS_BED_STATUS_API;
+}

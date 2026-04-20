@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Pharmacy Refund",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pharmacy Refund"
+  },
+  "ui5AppDetails": {
+    "appId": "zpharrfnd.zpharrfnd"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_23BEFA63F6CEF64818043369E0139A66F49F3DA9_TM",
+    "semanticObject": "yphar_rfnd",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_23BEFA63F6CEF64818043369E0139A66F49F3DA9_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pharmacy Refund"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition - Consultant Referral'
+define service ZCONSULTANT_REFER_SRV {
+  expose ZCONSULTANT_C_REFER as ConsultantReferral;
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for IPD Discharge CTVS'
+define service ZHIMS_C_DISCH_CTVS_SD {
+  expose ZHIMS_C_DISCH_CTVS;
+  expose ZHIMS_C_DISCH_CTVSTY_ITEM;
+}

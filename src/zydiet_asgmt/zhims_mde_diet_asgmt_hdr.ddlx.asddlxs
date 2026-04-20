@@ -1,0 +1,92 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Diet Assignemnt',
+    typeNamePlural: 'Diet Assignemnt',
+    description:{
+        label: 'Manage Diet Assignemnt',
+        type: #STANDARD
+    }
+ }
+annotate view ZHIMS_C_DIET_ASGMT_HDR
+    with 
+{
+    @UI.facet: [{
+              id: 'patient_Id',
+              purpose: #STANDARD,
+              type:#COLLECTION,
+              label: 'General Information'
+              },
+              {
+              id: 'BasicData',
+              purpose: #STANDARD,
+              parentId: 'patient_Id',
+              position: 10,
+              targetQualifier: 'BasicGroup',
+              type: #FIELDGROUP_REFERENCE,
+              label: 'IPD Patient'
+              },
+               {
+               id: 'ItemInfo',    // for Item Details
+               purpose: #STANDARD,
+               type: #LINEITEM_REFERENCE,
+               position: 20,
+               targetElement: '_item',
+               label: 'Diet Assignemnt Details'
+               },
+              {
+              id: 'Dia',
+              purpose: #STANDARD,
+              type:#COLLECTION,
+              label: 'Diagnosis'
+              },
+              {
+              id: 'DiaData',
+              purpose: #STANDARD,
+              parentId: 'Dia',
+              position: 30,
+              targetQualifier: 'DiaGroup',
+              type: #FIELDGROUP_REFERENCE,
+              label: 'Diagnosis'
+              },
+              {
+              id: 'Remarks',
+              purpose: #STANDARD,
+              type:#COLLECTION,
+              label: 'Remarks'
+              },
+              {
+              id: 'RemarksData',
+              purpose: #STANDARD,
+              parentId: 'Remarks',
+              position: 40,
+              targetQualifier: 'RemarksGroup',
+              type: #FIELDGROUP_REFERENCE,
+              label: 'Remarks'
+              }
+              
+              ]
+
+  @UI: { lineItem: [{ position: 10 }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'BasicGroup' }]}
+    patient_id;
+  @UI: { lineItem: [{ position: 20 }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'IPD Patient', qualifier: 'BasicGroup' }]}
+    ipd_id;
+  @UI: { lineItem: [{ position: 30 }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 10, label: 'Diagnosis', qualifier: 'DiaGroup' }]}
+    diag;
+  @UI: { lineItem: [{ position: 40 }],
+         identification: [{ position: 40 }],
+         selectionField: [{ position: 40 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 10, label: 'Remarks', qualifier: 'RemarksGroup' }]}
+    remark;    
+    
+}

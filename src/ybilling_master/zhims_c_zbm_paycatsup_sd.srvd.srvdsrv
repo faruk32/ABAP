@@ -1,0 +1,7 @@
+@EndUserText.label: 'SD for ZBM_PAYCATSUP'
+define service ZHIMS_C_ZBM_PAYCATSUP_SD {
+  expose ZHIMS_C_ZBM_PAYCATSUP;
+  expose ZHIMS_C_ZBM_PAYCATSUP_MG;
+  expose ZHIMS_C_ZBM_PAYCATSUP_SP;
+  expose ZHIMS_C_ZBM_PAYCATSUP_PT;
+}

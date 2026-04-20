@@ -1,0 +1,585 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Dermatology',
+    typeNamePlural: 'Dermatology',
+    description:{
+        label: 'Dermatology',
+        type: #STANDARD
+    }
+ }
+annotate entity ZOPD_C_DERMATOLOGY with
+{
+
+  @UI.facet: [{
+            id: 'Gen',          // Tab for General Information
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 10,
+            label: 'General Information'
+            },
+            {
+            id: 'GenData',
+            purpose: #STANDARD,
+            parentId: 'Gen',
+            position: 10,
+            targetQualifier: 'GenGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'General Information'
+            },
+
+            {
+            id: 'HIS_Id',          // Tab for History
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 20,
+            label: 'History'
+            },
+            {
+            id: 'HisData',
+            purpose: #STANDARD,
+            parentId: 'HIS_Id',
+            position: 10,
+            targetQualifier: 'HisGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'History'
+            },
+            {
+            id: 'PainScrn',          // Tab for Pain Screening
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 30,
+            label: 'Pain Screening'
+            },
+            {
+            id: 'PainData',
+            purpose: #STANDARD,
+            parentId: 'PainScrn',
+            position: 20,
+            targetQualifier: 'PainGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Pain Screening'
+            },
+
+            {
+            id: 'PastMedi',          // Tab for Past Medical
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 40,
+            label: 'Past Medical,Family and Social History'
+            },
+            {
+            id: 'PastData',
+            purpose: #STANDARD,
+            parentId: 'PastMedi',
+            position: 10,
+            targetQualifier: 'PastGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Past Medical,Family and Social History'
+            },
+
+            {
+            id: 'CurrMedi',          // Tab for Current Medication
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 50,
+            label: 'Current Medications'
+            },
+            {
+            id: 'CurrData',
+            purpose: #STANDARD,
+            parentId: 'CurrMedi',
+            position: 10,
+            targetQualifier: 'CurrGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Current Medications'
+            },
+
+            {
+            id: 'PhyExam',          // Tab for Physical Examination
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 60,
+            label: 'Physical Examination'
+            },
+            {
+            id: 'PhyData',
+            purpose: #STANDARD,
+            parentId: 'PhyExam',
+            position: 10,
+            targetQualifier: 'PhyGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Measurement of any three of the following seven fital signs'
+            },
+            {
+            id: 'AppearData',
+            purpose: #STANDARD,
+            parentId: 'PhyExam',
+            position: 20,
+            targetQualifier: 'AppearGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'General Appearance of Patient(e.g. Nutrition, development)'
+            },
+            {
+            id: 'ConsData',
+            purpose: #STANDARD,
+            parentId: 'PhyExam',
+            position: 30,
+            targetQualifier: 'ConsGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Constitutional'
+            },
+            {
+            id: 'ExtreamData',
+            purpose: #STANDARD,
+            parentId: 'PhyExam',
+            position: 40,
+            targetQualifier: 'ExtreamGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Extreamities'
+            },
+            {
+            id: 'NeuroData',
+            purpose: #STANDARD,
+            parentId: 'PhyExam',
+            position: 50,
+            targetQualifier: 'NeuroGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Neuro/Psychiatric'
+            },
+            {
+            id: 'EyeData',
+            purpose: #STANDARD,
+            parentId: 'PhyExam',
+            position: 60,
+            targetQualifier: 'EyeGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Eyes'
+            },
+            {
+            id: 'NeckData',
+            purpose: #STANDARD,
+            parentId: 'PhyExam',
+            position: 70,
+            targetQualifier: 'NeckGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Neck'
+            },
+            {
+            id: 'LymData',
+            purpose: #STANDARD,
+            parentId: 'PhyExam',
+            position: 80,
+            targetQualifier: 'LymGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Lymphadenopathy'
+            },
+            {
+            id: 'GasData',
+            purpose: #STANDARD,
+            parentId: 'PhyExam',
+            position: 90,
+            targetQualifier: 'GasGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Gastrointestinal'
+            },
+            {
+            id: 'CardioData',
+            purpose: #STANDARD,
+            parentId: 'PhyExam',
+            position: 100,
+            targetQualifier: 'CardioGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Cardiovascular'
+            },
+            {
+            id: 'EarData',
+            purpose: #STANDARD,
+            parentId: 'PhyExam',
+            position: 110,
+            targetQualifier: 'EarGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Ear/Nose/Mouth/Throat'
+            },
+            {
+            id: 'MuscuData',
+            purpose: #STANDARD,
+            parentId: 'PhyExam',
+            position: 120,
+            targetQualifier: 'MuscuGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Musculoskeletal'
+            },
+            {
+            id: 'SkinData',
+            purpose: #STANDARD,
+            parentId: 'PhyExam',
+            position: 120,
+            targetQualifier: 'SkinGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Skin'
+            },
+            {
+            id: 'ProviDia',          // Tab for Provisional Diagnosis
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 70,
+            label: 'Provisional Diagnosis/ Final Diagnosis'
+            },
+            {
+            id: 'ProviData',
+            purpose: #STANDARD,
+            parentId: 'ProviDia',
+            position: 10,
+            targetQualifier: 'ProviGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Provisional Diagnosis/ Final Diagnosis'
+            },
+            {
+            id: 'TreatPlan',          // Tab for Treatment Plan
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 80,
+            label: 'Management Plan'
+            },
+            
+            {
+            id:'MedInfo',
+            purpose: #STANDARD,
+            position: 75,
+//            parentId: 'TreatPlan',
+            type: #LINEITEM_REFERENCE,
+            targetElement: '_med',
+            label: 'Medications'
+
+             },
+            {
+            id: 'TreatData',
+            purpose: #STANDARD,
+            parentId: 'TreatPlan',
+            position: 10,
+            targetQualifier: 'TreatGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Management Plan'
+            }
+            
+//            {    //Added by Ajith on 23.07.2025
+//     id: 'MedInfo',
+//     purpose: #STANDARD,
+//     type: #LINEITEM_REFERENCE,
+//     position: 90,
+//     targetElement: '_med',
+//     label: 'Medications'
+//
+//     }
+
+
+             ]
+
+  @UI: { lineItem: [{ position: 5 }],
+       identification: [{ position: 5 }],
+       fieldGroup: [{ position: 5, label: 'UUID', qualifier: 'GenGroup' }] }
+  @UI.lineItem: [{  type: #FOR_ACTION, dataAction: 'DERMATOLOGY', label: 'Generate Print', emphasized: true   }]
+    @UI.identification: [{ type: #FOR_ACTION, dataAction: 'DERMATOLOGY', label: 'Generate Print' }]
+  @UI.hidden: true
+  zuuid;
+  @UI.lineItem: [{ position: 10, label: 'OPD Bill NO', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'OPD Bill NO', qualifier: 'GenGroup' }]  //Object Page
+  //  @EndUserText.label: 'OPD Bill'
+  opd_bill;
+  
+  @EndUserText.label: 'Retrieve previous data'
+  predata;
+
+  @UI.lineItem: [{ position: 11, label: 'Patient Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 11 }]
+  @UI.fieldGroup: [{ position: 11, label: 'Patient Name', qualifier: 'GenGroup' }]  //Object Page
+
+  patientname;
+  @UI.lineItem: [{ position: 12, label: 'UHID', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 12 }]
+  @UI.fieldGroup: [{ position: 12, label: 'UHID', qualifier: 'GenGroup' }]  //Object Page
+  patientid;
+  @UI.lineItem: [{ position: 13, label: 'Sex', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 13, label: 'Sex', qualifier: 'GenGroup' }]  //Object Page
+  gender;
+  @UI.lineItem: [{ position: 14, label: 'Age', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 14, label: 'Age', qualifier: 'GenGroup' }]  //Object Page
+  zage;
+  @UI.lineItem: [{ position: 15, label: 'Age Unit', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 15, label: 'Age Unit', qualifier: 'GenGroup' }]  //Object Page
+  zage_unit;
+  @UI.lineItem: [{ position: 16, label: 'Payer Name', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 16, label: 'Payer Name', qualifier: 'GenGroup' }]  //Object Page
+  payername;
+   @UI.lineItem: [{ position: 17, label: 'Visit Date', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 17, label: 'Visit Date', qualifier: 'GenGroup' }]  //Object Page
+  zdate;
+  @UI.lineItem: [{ position: 17, label: 'Chief Complaint', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 17, label: 'Chief Complaint', qualifier: 'HisGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zchief_comp;
+  @UI.lineItem: [{ position: 20, label: 'History of Present illness', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 20, label: 'History of Present illness', qualifier: 'HisGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zhist_prst_ill;
+ 
+  @UI.lineItem: [{ position: 23, label: 'Allergy Profile', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 23, label: 'Allergy Profile', qualifier: 'HisGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zallregy_pro;   //Added by AJITH on 24.07.2025   
+
+  @UI.lineItem: [{ position: 25, label: 'Pain Screening', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 25, label: 'Pain Screening', qualifier: 'PainGroup' }]  //Object Page
+  zpain_scrn;
+  @UI.lineItem: [{ position: 26, label: 'Pain Score', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 26, label: 'Pain Score', qualifier: 'PainGroup' }]  //Object Page
+  zpain_score;
+  @UI.lineItem: [{ position: 27, label: 'Pain Management Done', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 27, label: 'Pain Management Done', qualifier: 'PainGroup' }]  //Object Page
+  zpain_mngt;
+
+
+
+  @UI.lineItem: [{ position: 50, label: 'Past Medical History/ Surgical', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 50, label: 'Past Medical History/ Surgical', qualifier: 'PastGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zpast_med_hist;
+  @UI.lineItem: [{ position: 55, label: 'Family History', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 55, label: 'Family History', qualifier: 'PastGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zfamily_hist;
+  @UI.lineItem: [{ position: 60, label: 'Social History', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 60, label: 'Social History', qualifier: 'PastGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zsocial_hist;
+  @UI.lineItem: [{ position: 65, label: 'Current Medications', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 65, label: 'Current Medications', qualifier: 'CurrGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zcurr_medi;
+  @UI.lineItem: [{ position: 70, label: 'Sitting or Standing Blood Pressure', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 70, label: 'Sitting or Standing Blood Pressure', qualifier: 'PhyGroup' }]  //Object Page
+  zphy_sbp;
+  @UI.lineItem: [{ position: 75, label: 'Supine Blood Pressure', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 75, label: 'Supine Blood Pressure', qualifier: 'PhyGroup' }]  //Object Page
+  zphy_subp;
+  @UI.lineItem: [{ position: 80, label: 'Pulse Rate and Regularity', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 80, label: 'Pulse Rate and Regularity', qualifier: 'PhyGroup' }]  //Object Page
+  zphy_prr;
+  @UI.lineItem: [{ position: 85, label: 'Respiration', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 85, label: 'Respiration', qualifier: 'PhyGroup' }]  //Object Page
+  zphy_rhy;
+  @UI.lineItem: [{ position: 90, label: 'Temperature', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 90, label: 'Temperature', qualifier: 'PhyGroup' }]  //Object Page
+  zphy_temp;
+  @UI.lineItem: [{ position: 95, label: 'Height', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 95, label: 'Height', qualifier: 'PhyGroup' }]  //Object Page
+  zphy_ht;
+  @UI.lineItem: [{ position: 98, label: 'Weight', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 98, label: 'Weight', qualifier: 'PhyGroup' }]  //Object Page
+  zphy_wt;
+  @UI.lineItem: [{ position: 100, label: 'Note', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 100, label: 'Note', qualifier: 'PhyGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zphy_note;
+  @UI.lineItem: [{ position: 103, label: 'Development', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 103, label: 'Development', qualifier: 'AppearGroup' }]  //Object Page
+  zgap_deve;
+  @UI.lineItem: [{ position: 106, label: 'Nutrition', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 106, label: 'Nutrition', qualifier: 'AppearGroup' }]  //Object Page
+  zgap_nutri;
+  @UI.lineItem: [{ position: 110, label: 'Others', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 110, label: 'Others', qualifier: 'AppearGroup' }]  //Object Page
+  zgap_others;
+  @UI.lineItem: [{ position: 115, label: 'Prognosis', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 115, label: 'Prognosis', qualifier: 'AppearGroup' }]  //Object Page
+  zgap_prg;
+
+  @UI.lineItem: [{ position: 116, label: 'Record three vitals signs', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 116, label: 'Record three vitals signs', qualifier: 'ConsGroup' }]  //Object Page
+  zrtvs;
+  @UI.lineItem: [{ position: 117, label: 'Well Developed, Well Nourished', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 117, label: 'Well Developed, Well Nourished', qualifier: 'ConsGroup' }]  //Object Page
+  zwdwn;
+  @UI.lineItem: [{ position: 118, label: 'ABNORMAL FINDINGS', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 118, label: 'ABNORMAL FINDINGS', qualifier: 'ConsGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zcons_abnrmfnd;
+  @UI.lineItem: [{ position: 120, label: 'Digital cyanosis or clubbing', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 120, label: 'Digital cyanosis or clubbing', qualifier: 'ExtreamGroup' }]  //Object Page
+  zdcoc;
+  @UI.lineItem: [{ position: 122, label: 'ABNORMAL FINDINGS', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 122, label: 'ABNORMAL FINDINGS', qualifier: 'ExtreamGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zextre_abnrmfnd;
+  @UI.lineItem: [{ position: 123, label: 'Appropriate Affect', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 123, label: 'Appropriate Affect', qualifier: 'NeuroGroup' }]  //Object Page
+  zappa;
+  @UI.lineItem: [{ position: 124, label: 'A & OX3', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 124, label: 'A & OX3', qualifier: 'NeuroGroup' }]  //Object Page
+  zaao;
+  @UI.lineItem: [{ position: 125, label: 'ABNORMAL FINDINGS', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 125, label: 'ABNORMAL FINDINGS', qualifier: 'NeuroGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zneu_abnrmfnd;
+  @UI.lineItem: [{ position: 126, label: 'Normal conjunctivae & lids', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 126, label: 'Normal conjunctivae & lids', qualifier: 'EyeGroup' }]  //Object Page
+  ncal;
+  @UI.lineItem: [{ position: 127, label: 'ABNORMAL FINDINGS', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 127, label: 'ABNORMAL FINDINGS', qualifier: 'EyeGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zeye_abnrmfnd;
+  @UI.lineItem: [{ position: 128, label: 'Thryomegaly, nodules or masses', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 128, label: 'Thryomegaly, nodules or masses', qualifier: 'NeckGroup' }]  //Object Page
+  ztnom;
+  @UI.lineItem: [{ position: 129, label: 'ABNORMAL FINDINGS', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 129, label: 'ABNORMAL FINDINGS', qualifier: 'NeckGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zneck_abnrmfnd;
+  @UI.lineItem: [{ position: 131, label: 'Neck', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 131, label: 'Neck', qualifier: 'LymGroup' }]  //Object Page
+  zlym_neck;
+  @UI.lineItem: [{ position: 132, label: 'Axillae', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 132, label: 'Axillae', qualifier: 'LymGroup' }]  //Object Page
+  zlym_axillae;
+  @UI.lineItem: [{ position: 133, label: 'Groin', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 133, label: 'Groin', qualifier: 'LymGroup' }]  //Object Page
+  zlym_groin;
+  @UI.lineItem: [{ position: 134, label: 'ABNORMAL FINDINGS', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 134, label: 'ABNORMAL FINDINGS', qualifier: 'LymGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zlym_abnrmfnd;
+  @UI.lineItem: [{ position: 135, label: 'Anal condylomata or lesions', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 135, label: 'Anal condylomata or lesions', qualifier: 'GasGroup' }]  //Object Page
+  zacol;
+  @UI.lineItem: [{ position: 136, label: 'ABNORMAL FINDINGS', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 136, label: 'ABNORMAL FINDINGS', qualifier: 'GasGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zgastro_abnrmfnd;
+  @UI.lineItem: [{ position: 137, label: 'Peripheral, edema, pulses intact', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 137, label: 'Peripheral, edema, pulses intact', qualifier: 'CardioGroup' }]  //Object Page
+  zpepi;
+  @UI.lineItem: [{ position: 138, label: 'Pulse recorded', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 138, label: 'Pulse recorded', qualifier: 'CardioGroup' }]  //Object Page
+  zpr;
+  @UI.lineItem: [{ position: 139, label: 'ABNORMAL FINDINGS', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 139, label: 'ABNORMAL FINDINGS', qualifier: 'CardioGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zcard_abnrmfnd;
+  @UI.lineItem: [{ position: 140, label: 'Normal Oropharynx/ Oral Mucosa', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 140, label: 'Normal Oropharynx/ Oral Mucosa', qualifier: 'EarGroup' }]  //Object Page
+  znoom;
+  @UI.lineItem: [{ position: 141, label: 'Normal lips, teeth, gums & Tongue', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 141, label: 'Normal lips, teeth, gums & Tongue', qualifier: 'EarGroup' }]  //Object Page
+  znltgt;
+  @UI.lineItem: [{ position: 142, label: 'ABNORMAL FINDINGS', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 142, label: 'ABNORMAL FINDINGS', qualifier: 'EarGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zear_abnrmfnd;
+  @UI.lineItem: [{ position: 143, label: 'Joint/Muscle Normal', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 143, label: 'Joint/Muscle Normal', qualifier: 'MuscuGroup' }]  //Object Page
+  zjmn;
+  @UI.lineItem: [{ position: 144, label: 'ABNORMAL FINDINGS', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 144, label: 'ABNORMAL FINDINGS', qualifier: 'MuscuGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zmuscu_abnrmfnd;
+  @UI.lineItem: [{ position: 145, label: 'Normal scalp and body hair', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 145, label: 'Normal scalp and body hair', qualifier: 'SkinGroup' }]  //Object Page
+  znsbh;
+  @UI.lineItem: [{ position: 146, label: 'Normal nail', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 146, label: 'Normal nail', qualifier: 'SkinGroup' }]  //Object Page
+  znn;
+  @UI.lineItem: [{ position: 147, label: 'Inspection and/or palpation of skin & subcutaneous tissue( e.g. rash, lesions, ulcers, susceptibility to & presence of photo damage) 
+Need EIGHT out of TEN for comprehensive exam.', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 147, label: 'Inspection and/or palpation of skin & subcutaneous tissue( e.g. rash, lesions, ulcers, susceptibility to & presence of photo damage) 
+Need EIGHT out of TEN for comprehensive exam.', qualifier: 'SkinGroup' }]  //Object Page
+  zipsst;
+  @UI.lineItem: [{ position: 148, label: 'Head and face are normal', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 148, label: 'Head and face are normal', qualifier: 'SkinGroup' }]  //Object Page
+  zhfan;
+  @UI.lineItem: [{ position: 149, label: 'Neck is normal', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 149, label: 'Neck is normal', qualifier: 'SkinGroup' }]  //Object Page
+  znin;
+  @UI.lineItem: [{ position: 151, label: 'Chest, breast, Axillae are normal', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 151, label: 'Chest, breast, Axillae are normal', qualifier: 'SkinGroup' }]  //Object Page
+  zcbaan;
+  @UI.lineItem: [{ position: 152, label: 'Abdomen is normal', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 152, label: 'Abdomen is normal', qualifier: 'SkinGroup' }]  //Object Page
+  zabn;
+  @UI.lineItem: [{ position: 153, label: 'Genitalia, Groin, buttocks are normal', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 153, label: 'Genitalia, Groin, buttocks are normal', qualifier: 'SkinGroup' }]  //Object Page
+  zggban;
+  @UI.lineItem: [{ position: 154, label: 'Back is normal', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 154, label: 'Back is normal', qualifier: 'SkinGroup' }]  //Object Page
+  zbin;
+  @UI.lineItem: [{ position: 155, label: 'Right upper extremity is normal', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 155, label: 'Right upper extremity is normal', qualifier: 'SkinGroup' }]  //Object Page
+  zruein;
+  @UI.lineItem: [{ position: 156, label: 'Left upper extremity is normal', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 156, label: 'Left upper extremity is normal', qualifier: 'SkinGroup' }]  //Object Page
+  zluein;
+  @UI.lineItem: [{ position: 157, label: 'Right lower extremity is normal', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 157, label: 'Right lower extremity is normal', qualifier: 'SkinGroup' }]  //Object Page
+  zrlein;
+  @UI.lineItem: [{ position: 158, label: 'Left lower extremity is normal', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 158, label: 'Left lower extremity is normal', qualifier: 'SkinGroup' }]  //Object Page
+  zllein;
+  @UI.lineItem: [{ position: 159, label: 'ABNORMAL FINDINGS', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 159, label: 'ABNORMAL FINDINGS', qualifier: 'SkinGroup' }]  //Object Page
+  @UI.multiLineText: true
+  zskin_abnrmfnd;
+
+  @UI.lineItem: [{ position: 185, label: 'Provisional Diagnosis/ Final Diagnosis', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 185, label: 'Provisional Diagnosis/ Final Diagnosis', qualifier: 'ProviGroup' }]  //Object Pag
+  @UI.multiLineText: true
+  zpro_dia;
+  @UI.lineItem: [{ position: 190, label: 'Investigation Planned', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 190, label: 'Investigation Planned', qualifier: 'TreatGroup' }]  //Object Pag
+  @UI.multiLineText: true
+  ztreat_inv_pln;
+  @UI.lineItem: [{ position: 195, label: 'Main Lines of Treatment', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 195, label: 'Main Lines of Treatment', qualifier: 'TreatGroup' }]  //Object Pag
+  @UI.multiLineText: true
+  ztreat_mlt;
+  @UI.lineItem: [{ position: 200, label: 'Hospitalization Required ', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 200, label: 'Hospitalization Required ', qualifier: 'TreatGroup' }]  //Object Pag
+  ztreat_hosp;
+  @UI.lineItem: [{ position: 205, label: 'If Yes, Extimated length of stay', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 205, label: 'If Yes, Extimated length of stay', qualifier: 'TreatGroup' }]  //Object Pag
+  ztreat_extm_len;
+  @UI.lineItem: [{ position: 206, label: 'Remarks', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 206, label: 'Remarks', qualifier: 'TreatGroup' }]  //Object Pag
+  @UI.multiLineText: true
+  remarks;
+  @UI.lineItem: [{ position: 207, label: 'If Others', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 207, label: 'If Others', qualifier: 'TreatGroup' }]  //Object Pag
+  @UI.multiLineText: true
+  ifother;
+  @UI.lineItem: [{ position: 208, label: 'Follow up Date', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 208, label: 'Follow up Date', qualifier: 'TreatGroup' }]  //Object Pag
+  followdate;
+  @UI.lineItem: [{ position: 209, label: 'Attachment', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 209, label: 'Attachment', qualifier: 'GenGroup' }]  //Object Pag
+  derma_attachment;
+  @UI.lineItem: [{ position: 210, label: '', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 210, label: '', qualifier: 'HisGroup' }]  //Object Pag
+  @UI.hidden: true
+  zcreatedby;
+  @UI.lineItem: [{ position: 215, label: '', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 215, label: '', qualifier: 'HisGroup' }]  //Object Pag
+  @UI.hidden: true
+  zcreatedat;
+  @UI.lineItem: [{ position: 220, label: '', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 220, label: '', qualifier: 'HisGroup' }]  //Object Pag
+  @UI.hidden: true
+  zchngdby;
+  @UI.lineItem: [{ position: 225, label: '', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 225, label: '', qualifier: 'HisGroup' }]  //Object Pag
+  @UI.hidden: true
+  zlcllastchanged;
+  @UI.lineItem: [{ position: 230, label: '', importance: #HIGH }] //List Report
+  @UI.fieldGroup: [{ position: 230, label: '', qualifier: 'HisGroup' }]  //Object Pag
+  @UI.hidden: true
+  zlastchanged;
+
+}

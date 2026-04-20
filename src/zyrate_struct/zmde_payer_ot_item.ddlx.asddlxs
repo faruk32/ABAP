@@ -1,0 +1,63 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'OT Structure',
+    typeNamePlural: 'OT Structure'
+      }
+ }
+annotate entity ZC_PAYER_OT_ITEM
+    with 
+{
+  @UI.facet: [{
+  id:'OtInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'OT Structure' ,
+  targetQualifier: 'itemGroup'
+   }] 
+    @UI.hidden: true
+  @UI.selectionField: [{ position: 20}]
+  @UI.lineItem: [{ position: 20, label: 'Payer'}]
+  @UI.fieldGroup: [{ position: 20, label: 'Payer', qualifier: 'itemGroup'}]
+    Payer;
+//    Uhid;
+    @UI.selectionField: [{ position: 10}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+  @UI.lineItem: [{ position: 10, label: 'SL No'}]
+  @UI.fieldGroup: [{ position: 10, label: 'SL No', qualifier: 'itemGroup'}]
+    Slno;
+//    @UI.selectionField: [{ position: 30}]
+//  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+//  @UI.lineItem: [{ position: 30, label: 'Material'}]
+//  @UI.fieldGroup: [{ position: 30, label: 'Material', qualifier: 'itemGroup'}]
+//    Matnr;
+    @UI.selectionField: [{ position: 40}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+  @UI.lineItem: [{ position: 40, label: 'BED RATE TYPE'}]
+  @UI.fieldGroup: [{ position: 40, label: 'BED RATE TYPE', qualifier: 'itemGroup'}]
+    Bratetype;
+    @UI.selectionField: [{ position: 50}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+  @UI.lineItem: [{ position: 50, label: 'GRADE'}]
+  @UI.fieldGroup: [{ position: 50, label: 'GRADE', qualifier: 'itemGroup'}]
+    Grade;
+//    Cukyfield;
+    @UI.selectionField: [{ position: 60}]
+  @UI.fieldGroup: [{ position: 60, label: 'OT CHARGES', qualifier: 'itemGroup'}]
+    Otcharge;
+    @UI.selectionField: [{ position: 70}]
+  @UI.fieldGroup: [{ position: 70, label: 'SURGEON FEES', qualifier: 'itemGroup'}]
+    Surfees;
+    @UI.selectionField: [{ position: 80}]
+  @UI.fieldGroup: [{ position: 80, label: 'SURGEON ASSISTANCE FEES', qualifier: 'itemGroup'}]
+    Surassfees;
+    @UI.selectionField: [{ position: 90}]
+  @UI.fieldGroup: [{ position: 90, label: 'ANAESTHETIST', qualifier: 'itemGroup'}]
+    Anaesthe;
+//    Zlcllastchanged;
+//    Zlastchanged;
+    /* Associations */
+//    _parent;
+    
+}

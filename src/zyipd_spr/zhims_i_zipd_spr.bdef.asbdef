@@ -1,0 +1,225 @@
+managed implementation in class zbp_hims_i_zipd_spr unique;
+strict ( 2 );
+with draft;
+define behavior for zhims_i_zipd_spr //alias <alias_name>
+persistent table zipd_spr with additional save
+draft table zipd_sprdt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+//etag master <field_name>
+early numbering
+{
+  create ( precheck, features : global );
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Sprno, name, Zlastchanged, Zsystdate, Zsysttime;
+  field ( mandatory : create, readonly : update ) Patientid, AdmId, Zdate;
+
+  field ( mandatory ) Manualrefno, Refby;
+
+
+  mapping for zipd_spr
+    {
+      AdmId           = adm_id;
+      Patientid       = patientid;
+      Sprno           = sprno;
+      Zdate           = zdate;
+      Payerdes        = payerdes;
+      Payer           = payer;
+      Payeruhid       = payeruhid;
+      name            = name;
+      Manualrefno     = manualrefno;
+      Ztime           = ztime;
+      Zsystdate       = zsystdate;
+      Zsysttime       = zsysttime;
+      Refby           = refby;
+      Prepareby       = prepareby;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      clinicalhist    = clinicalhist;
+      boolean         = boolean;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _child { create ( features : instance ); with draft; }
+  association _log { create; with draft; }
+  association _canlog { create; with draft; }
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { validation MANDATORY_FIELD_CHECK; }
+  determination payerclassify on modify { create; }
+  determination SetSystemTime on modify { create; }
+  determination setSprDate on modify { create; field Zdate; }
+  determination PostSaveMessage on save { create; update; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+  //    determination print on save { create; }
+  //  action Print_spr result [1] $self; commented by Rajib 23-01-2025
+  action ( features : instance ) Print_spr;
+  action ( features : instance ) PathLabAPI; //__________30-12-2025 Anannya Halder
+
+  side effects
+  {
+    action Print_spr affects field attachment, $self;
+    action PathLabAPI affects field _child.Boolean, $self;
+  }
+
+  determination path_lab_api on save { create; }
+
+
+}
+
+define behavior for zhims_i_zipd_spr_item //alias <alias_name>
+persistent table zipd_spr_item with additional save
+draft table zipd_spr_itemdt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Patientid, AdmId, zdate, Sprno, Slno, Amt, Bedno, Cancelrsn, ServiceTypeTag, Matgrp;
+  field ( features : instance ) Cancle;
+//  field ( readonly )  Cancle, Calremarks, Candt, Cancelby;
+  //  field ( readonly ) ServiceTypeTag, ServiceTypeCriticality;
+
+  mapping for zipd_spr_item
+    {
+      Patientid              = patientid;
+      AdmId                  = adm_id;
+      Sprno                  = sprno;
+      Zdate                  = zdate;
+      Slno                   = slno;
+      Bedno                  = bedno;
+      Bedtyp                 = bedtyp;
+      Payer                  = payer;
+      Payerdes               = payerdes;
+      Payeruhid              = payeruhid;
+      QuanField              = quan_field;
+      Matnr                  = matnr;
+      Sarvpackage            = sarvpackage;
+      Matgrp                 = matgrp;
+      ServiceTypeTag         = service_tag;
+      ServiceTypeCriticality = criticality;
+      //      ServiceTag         = service_tag;
+      //      ServiceCriticality = criticality;
+      Zqty                   = zqty;
+      CukyField              = cuky_field;
+      Charge                 = charge;
+      Zcreatedby             = zcreatedby;
+      Zcreatedat             = zcreatedat;
+      Zchngdby               = zchngdby;
+      Amt                    = amt;
+      Cancle                 = cancle;
+      Cancelrsn              = cancel_rsn;
+      Calremarks             = calremarks;
+      Remark                 = remark;
+      Candt                  = candt;
+      Cancelby               = cancelby;
+      Boolean                = boolean;
+      Apprv                  = apprv;
+      doctorid               = doctorid;
+      doctorname             = doctorname;
+      pharbill               = pharbill;
+      Zlcllastchanged        = zlcllastchanged;
+      Zlastchanged           = zlastchanged;
+    }
+  association _parent { with draft; }
+
+  action ( features : instance ) cancelSPR parameter ZCANCEL_POPUP_ABSTRACT;
+  determination calculateTotalAmount on modify { field Charge, Zqty; }
+  determination timecalculate on modify { create; }
+  determination createBillhead on save { create; update; }
+  validation valid_spr_amt on save { create; update; }
+  determination defaultForCreate on modify { create; }
+  determination chargeclassify on modify { create; field Sarvpackage; }
+  determination payerclassify on modify { create; }
+  determination ServiceType on modify { field Matnr, Sarvpackage; }
+  side effects
+  {
+    action cancelSPR affects entity _parent, field Cancle, field Cancelrsn, field Calremarks, $self;
+    field zqty affects field Amt;
+    field Charge affects field Amt;
+    field Sarvpackage affects field Charge, field zqty, field Amt, field QuanField, field matnr, field Matgrp;
+    field Boolean affects entity _parent, $self;
+
+  }
+}
+// Added for API Log Table
+define behavior for ZHIMS_I_SPR_LAB_LOG //alias <alias_name>
+persistent table zspr_api_log with additional save
+draft table zspr_api_logdt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+//early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Patientid, AdmId, Zdate, Sprno, Ztime, Url, Json, Flag, SystemDate, SystemTime;
+
+  mapping for zspr_api_log
+    {
+      Patientid       = patientid;
+      AdmId           = adm_id;
+      Sprno           = sprno;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      Url             = url;
+      Json            = json;
+      Flag            = flag;
+      Statuscode      = statuscode;
+      responsetxt     = responsetext;
+      SystemDate      = system_date;
+      SystemTime      = system_time;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  association _parent { with draft; }
+}
+
+// Added for API Log Table
+define behavior for ZHIMS_I_SPR_CAN_LOG //alias <alias_name>
+persistent table zspr_can_api_log with additional save
+draft table zspr_can_logdt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+//early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Patientid, AdmId, Zdate, Sprno, Ztime, Url, Json, Flag, SystemDate, SystemTime, Logid, Status;
+
+  mapping for zspr_can_api_log
+    {
+      Patientid       = patientid;
+      Status          = status;
+      Logid           = logid;
+      AdmId           = adm_id;
+      Sprno           = sprno;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      Url             = url;
+      Json            = json;
+      Flag            = flag;
+      Statuscode      = statuscode;
+      Responsetext    = responsetext;
+      SystemDate      = system_date;
+      SystemTime      = system_time;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+    }
+  association _parent { with draft; }
+}

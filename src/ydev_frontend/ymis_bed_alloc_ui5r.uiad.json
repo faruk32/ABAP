@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Bed Allocation Status",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Bed Allocation Status"
+  },
+  "ui5AppDetails": {
+    "appId": "ymisbedalloc.ymisbedalloc"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_39878CAB6C0B9C076D13CE61B0416DA1EB28DAC4_TM",
+    "semanticObject": "ymis_bed_alloc",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_39878CAB6C0B9C076D13CE61B0416DA1EB28DAC4_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Bed Allocation Status"
+      }
+    }
+  ]
+}

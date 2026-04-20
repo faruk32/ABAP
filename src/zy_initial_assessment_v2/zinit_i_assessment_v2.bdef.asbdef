@@ -1,0 +1,124 @@
+managed implementation in class zbp_init_i_assessment_v2 unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZINIT_I_ASSESSMENT_v2 alias InitialAssessment
+persistent table zinit_assess_v2
+draft table zinit_ass_dtv2
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+{
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  create (precheck );
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Zuuid, PatientId, PatientName, Age, Sex, AdmissionDate, PRUnit,
+  TempUnit, RRUnit, BPUnit, SPUnit, CBCUnit;
+  field ( readonly : update ) PatientCode;
+  field ( numbering : managed ) zuuid;
+  field ( mandatory : create ) Patientcode;
+  field ( features : instance ) GynecologyHistory;
+  field ( mandatory ) ChiefComplaints, HistPresentIllness, HistPastIllness,
+  FamilyHistory, MedicationHistory,
+  Allergy, PainAssessment, PulseRate, Temperature, RespiratoryRate, BloodPressure, OtherRelevantFinding,
+  Spo2, Cbc, GCS, cardiovascularsystem, RespiratorySystem, Abdomen, Cns, GenitourinarySystem, MusculoskeletalSystem,
+  ProvisionalDiagnosis, InvestigationAdvised, MedicationAdvised, DietPlan,
+  FurtherPlan, OutcomeExpectation;
+
+  mapping for zinit_assess_v2
+    {
+      Zuuid                 = zuuid;
+      PatientCode           = patient_code;
+      patientid             = patient_id;
+      PatientName           = patient_name;
+      Age                   = age;
+      Sex                   = sex;
+      ConsultantName        = consultant_name;
+      AdmissionDate         = adm_date;
+      EntryDate             = entry_date;
+      EntryTime             = entry_time;
+      ChiefComplaints       = chief_complaints;
+      HistPresentIllness    = hist_present_illness;
+      HistPastIllnessOpt    = hist_past_illness_opt;
+      HistPastIllness       = hist_past_illness;
+      FamilyHistory         = family_history;
+      PersonalHistory       = personal_history;
+      GynecologyHistory     = gynecology_history;
+      MedicationHistory     = medication_history;
+      Allergy               = allergy;
+      PainAssessment        = pain_assessment;
+      PulseRate             = pulse_rate;
+      prunit                = pr_unit;
+      Temperature           = temperature;
+      tempunit              = temp_unit;
+      RespiratoryRate       = respiratory_rate;
+      rrunit                = rr_unit;
+      BloodPressure         = blood_pressure;
+      bpunit                = bp_unit;
+      OtherRelevantFinding  = other_relevant_finding;
+      Spo2                  = spo2;
+      spunit                = sp_unit;
+      Cbc                   = cbc;
+      cbcunit               = cbc_unit;
+      CardiovascularSystem  = cardiovascular_system;
+      RespiratorySystem     = respiratory_system;
+      Abdomen               = abdomen;
+      Cns                   = cns;
+      Gcs                   = gcs;
+      GenitourinarySystem   = GenitourinarySystem;
+      MusculoskeletalSystem = MusculoskeletalSystem;
+      OtherSystemicExam     = other_systemic_exam;
+      ProvisionalDiagnosis  = provisional_diagnosis;
+      InvestigationAdvised  = investigation_advised;
+      MedicationAdvised     = medication_advised;
+      DietPlan              = diet_plan;
+      FurtherPlan           = further_plan;
+      RehabilitationPlan    = Rehabilitation_Plan;
+      OutcomeExpectation    = outcome_expectation;
+      SignMo                = sign_mo;
+      NameMo                = name_mo;
+      RegistrationNumber    = registration_number;
+      DateTime1             = date_time;
+      date1                 = date1;
+      time1                 = time1;
+      SignPatient           = sign_patient;
+      NamePatient           = name_patient;
+      DateTime2             = date_time2;
+      date2                 = date2;
+      time2                 = time2;
+      SignConsultant        = sign_consultant;
+      NameConsultant        = name_consultant;
+      RegNumberConsultant   = reg_number_consultant;
+      Date3                 = date3;
+      time3                 = time3;
+      Attachment            = attachment;
+      Mimetype              = mimetype;
+      Filename              = filename;
+      Zcreatedby            = zcreatedby;
+      Zcreatedat            = zcreatedat;
+      Zchangedby            = zchangedby;
+      Zlcllastchanged       = zlcllastchanged;
+      Zlastchanged          = zlastchanged;
+    }
+  determination setpredefined_data on modify { create; }
+  determination setonSave on save { create; }
+  field ( features : instance ) entrydate, entrytime, Date1, time1, Date2, Time2;
+  validation validatemandatory on save
+  { field sex, ChiefComplaints, HistPresentIllness, HistPastIllness,
+    FamilyHistory, GynecologyHistory, MedicationHistory,
+    Allergy, PainAssessment, PulseRate, Temperature, RespiratoryRate, BloodPressure, OtherRelevantFinding,
+    Spo2, Cbc, GCS, cardiovascularsystem, RespiratorySystem, Abdomen, Cns, GenitourinarySystem,
+    MusculoskeletalSystem, ProvisionalDiagnosis, InvestigationAdvised,
+    MedicationAdvised, DietPlan, FurtherPlan, RehabilitationPlan, OutcomeExpectation; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+    field Sex affects field GynecologyHistory;
+  }
+}

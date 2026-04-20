@@ -1,0 +1,84 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+  <tt:template>
+    <form1>
+      <Page1>
+
+        <NAME>
+          <tt:value ref="ROOT.NAME"/>
+        </NAME>
+
+        <AGE>
+          <tt:value ref="ROOT.AGE"/>
+        </AGE>
+
+        <SEX>
+          <tt:value ref="ROOT.SEX"/>
+        </SEX>
+
+        <UHIDNO>
+          <tt:value ref="ROOT.UHIDNO"/>
+        </UHIDNO>
+
+        <INPNO>
+          <tt:value ref="ROOT.INPNO"/>
+        </INPNO>
+
+        <NAMECON>
+          <tt:value ref="ROOT.NAMECON"/>
+        </NAMECON>
+
+        <POSTOPERATIVE>
+          <tt:value ref="ROOT.POSTOPERATIVE"/>
+        </POSTOPERATIVE>
+
+        <WOUNDCARE>
+          <tt:value ref="ROOT.WOUNDCARE"/>
+        </WOUNDCARE>
+
+        <SPECIALPATIENT>
+          <tt:value ref="ROOT.SPECIALPATIENT"/>
+        </SPECIALPATIENT>
+
+        <NUTRITIONAL>
+          <tt:value ref="ROOT.NUTRITIONAL"/>
+        </NUTRITIONAL>
+
+        <MOBILIZATION>
+          <tt:value ref="ROOT.MOBILIZATION"/>
+        </MOBILIZATION>
+
+        <SPECIALREF>
+          <tt:value ref="ROOT.SPECIALREF"/>
+        </SPECIALREF>
+
+        <YES>
+          <tt:value ref="ROOT.YES"/>
+        </YES>
+
+        <No>
+          <tt:value ref="ROOT.No"/>
+        </No>
+
+        <ANYOTHER>
+          <tt:value ref="ROOT.ANYOTHER"/>
+        </ANYOTHER>
+
+        <NAMESURGEON>
+          <tt:value ref="ROOT.NAMESURGEON"/>
+        </NAMESURGEON>
+
+        <DATETIME1>
+          <tt:value ref="ROOT.DATETIME1"/>
+        </DATETIME1>
+
+        <DATETIME2>
+          <tt:value ref="ROOT.DATETIME2"/>
+        </DATETIME2>
+
+      </Page1>
+    </form1>
+  </tt:template>
+</tt:transform>

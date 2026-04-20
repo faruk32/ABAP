@@ -1,0 +1,58 @@
+@Metadata.layer:#CORE
+@UI.headerInfo:{
+    typeName: 'Medication',
+    typeNamePlural: 'Medications'
+    }
+annotate entity ZHIMS_C_NEUROSURGERY_MED
+    with 
+{
+    @UI.facet: [{
+  id:'MedInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Medications',
+  targetQualifier: 'itemGrp'
+  }]
+//  @UI: { lineItem: [{ position: 10, label: 'OPD Bill ID' }],                  
+//      identification: [{ position: 10 }],                      
+//      selectionField: [{ position: 10 }],
+//      fieldGroup: [{ position: 10, label: 'OPD Bill ID', qualifier: 'itemGrp' ,importance: #HIGH }] }
+//  Opdbill;
+   @UI: { lineItem: [{ position: 20, label: 'Medicine Name' }],                  
+      identification: [{ position: 20 }],                      
+      selectionField: [{ position: 20 }],
+      fieldGroup: [{ position: 20, label: 'Medicine Name', qualifier: 'itemGrp'  ,importance: #HIGH }] }
+  Medcinname;
+    @UI: { lineItem: [{ position: 30, label: 'Route' }],                  
+      identification: [{ position: 30 }],                      
+      selectionField: [{ position: 30 }]}
+   @UI.fieldGroup: [{ position: 30, label: 'Route', qualifier: 'itemGrp' ,importance: #HIGH  }] 
+  Route;
+  @UI: { lineItem: [{ position: 40, label: 'Dosage' }],                  
+      identification: [{ position: 40 }],                      
+      selectionField: [{ position: 40 }]}
+   @UI.fieldGroup: [{ position: 40, label: 'Dosage', qualifier: 'itemGrp' ,importance: #HIGH  }] 
+  Dosage;
+  @UI: { lineItem: [{ position: 50, label: 'Value' }],                  
+      identification: [{ position: 50 }],                      
+      selectionField: [{ position: 50 }]}
+   @UI.fieldGroup: [{ position: 50, label: 'Value', qualifier: 'itemGrp' ,importance: #HIGH  }] 
+  Value;
+  @UI: { lineItem: [{ position: 60, label: 'Duration' }],                  
+      identification: [{ position: 60 }],                      
+      selectionField: [{ position: 60 }]}
+   @UI.fieldGroup: [{ position: 60, label: 'Duration', qualifier: 'itemGrp' ,importance: #HIGH  }] 
+  Duration;
+  @UI: { lineItem: [{ position: 70, label: 'When' }],                  
+      identification: [{ position: 70 }],                      
+      selectionField: [{ position: 70 }]}
+   @UI.fieldGroup: [{ position: 70, label: 'When', qualifier: 'itemGrp'  ,importance: #HIGH }] 
+  Zwhen;
+  @UI: { lineItem: [{ position: 80, label: 'Note' }],                  
+      identification: [{ position: 80 }],                      
+      selectionField: [{ position: 80 }]}
+   @UI.fieldGroup: [{ position: 80, label: 'Note', qualifier: 'itemGrp' ,importance: #HIGH  }] 
+  Note;
+    
+}

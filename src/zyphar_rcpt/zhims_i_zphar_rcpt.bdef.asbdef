@@ -1,0 +1,104 @@
+managed implementation in class zbp_hims_i_zphar_rcpt unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_zphar_rcpt //alias <alias_name>
+persistent table zphar_rcpt with additional save
+draft table zphar_rcptdt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+//etag master <field_name>
+early numbering
+{
+  create;
+  update(features : instance);
+  delete;
+  field ( readonly ) zfname, zlname, zmname,  Zlcllastchanged, Zlastchanged, ZpatientId, Rcptno, RecptAmt, Customerstatus, Zdate, Ztime;
+  field ( readonly : update ) BillNo;
+  //  field ( mandatory ) ZrevslResn;
+  association _rcpt_itm { create; with draft; }
+  mapping for zphar_rcpt
+    {
+      BillNo          = bill_no;
+      ZpatientId      = zpatient_id;
+      pat_name        = zpatient_name;
+      Rcptno          = rcptno;
+      ZpharNo         = zphar_no;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      TotalDueAmt     = total_due_amt;
+      RecptAmt        = recpt_amt;
+      ZrevslResn      = zrevsl_resn;
+      Cuky            = cuky;
+      rcpt_attachment = rcpt_attachment;
+      rcpt_filename   = rcpt_filename;
+      rcpt_mtype      = rcpt_mtype;
+      Customerstatus  = customer_status;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  draft action(features : instance) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  internal action recaldueamount;
+  determination sys_fields on modify { create; }
+  validation checkrcptamt on save { field RecptAmt; create; update; }
+  action printrcpt;
+  side effects { action printrcpt affects field rcpt_attachment, field rcpt_filename, field rcpt_mtype, $self; }
+
+}
+
+define behavior for ZHIMS_I_zphar_rcpt_itm //alias <alias_name>
+persistent table zphar_rcpt_itm with additional save
+draft table zphar_rcpt_itmdt
+lock dependent by _phar_rcpt
+authorization dependent by _phar_rcpt
+//etag master <field_name>
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) BillNo, ZpatientId, Itemno, zlcllastchanged, zlastchanged, Rcptno, Zcreatedby, Zchngdby;
+  field ( features : instance ) ZpaymntMode,cuky,zamt, ZmerchantBank, TraceNo, ApprvlCode, EcsNo, ChequeDdNo, ZdocNo, Zbank, Zdate;
+  determination paymentMode on modify { field ZpaymntMode; } //ADDEDE BY JAI NANDI 08.03.2026
+  field ( mandatory ) Zdate;
+ determination default_values on modify { create;  }
+  association _phar_rcpt { with draft; }
+  mapping for zphar_rcpt_itm
+    {
+      billno          = bill_no;
+      zpatientid      = zpatient_id;
+      Rcptno          = rcptno;
+      itemno          = item_no;
+      zpaymntmode     = zpaymnt_mode;
+      zamt            = zamt;
+      zmerchantbank   = zmerchant_bank;
+      traceno         = trace_no;
+      apprvlcode      = apprvl_code;
+      ecsno           = ecs_no;
+      chequeddno      = cheque_dd_no;
+      zdocno          = zdoc_no;
+      zdate           = zdate;
+      zbank           = zbank;
+      cuky            = cuky;
+      Zcreatedby      = zcreatedby;
+      Zchngdby        = zchngdby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  determination sys_field on modify { field ZpaymntMode; }
+  determination caldueamount on modify { create; field Zamt; }
+  determination Receiptdate on save { create; update; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+  side effects
+  {
+
+    field Zamt affects field _phar_rcpt.TotalDueAmt, field _phar_rcpt.RecptAmt, field _phar_rcpt.Zdate;
+    field ZpaymntMode affects field ZmerchantBank,
+        field TraceNo, field ApprvlCode, field EcsNo,
+        field ChequeDdNo, field ZdocNo, field Zdate, field Zbank, $self;
+  }
+}

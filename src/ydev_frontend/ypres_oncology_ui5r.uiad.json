@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Oncology",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Oncology"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresoncology.docpresoncology"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_AB8726277FA5190196BAD9CA97B38E11A53A0C7B_TM",
+    "semanticObject": "ypres_oncology",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_AB8726277FA5190196BAD9CA97B38E11A53A0C7B_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Oncology"
+      }
+    }
+  ]
+}

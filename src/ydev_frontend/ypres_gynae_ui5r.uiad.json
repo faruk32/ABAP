@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Obstetric and Gynaecology",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Obstetric and Gynaecology"
+  },
+  "ui5AppDetails": {
+    "appId": "ypresgynaecology.ypresgynaecology"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_601EC2701B2A5B59581D420ED12D5A84D1C5A55C_TM",
+    "semanticObject": "ypres_gynaecology",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_601EC2701B2A5B59581D420ED12D5A84D1C5A55C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Obstetric and Gynaecology"
+      }
+    }
+  ]
+}

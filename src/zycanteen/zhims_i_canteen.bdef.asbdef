@@ -1,0 +1,60 @@
+managed implementation in class ZBP_HIMS_I_CANTEEN unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZHIMS_I_CANTEEN
+persistent table zcanteen
+extensible
+draft table zcanteen_d
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( global )
+{
+
+  field ( readonly )
+  Zcreatedby,
+  Zcreatedat,
+  Zchangedby,
+  Zlcllastchanged,
+  Zlastchanged,
+  Admid,
+  Patientid,
+  Bedid,
+  Ward,
+  Food,
+  Cukyfield,
+  Rate,
+  Zdays,
+  finalamount,
+  Admdate;
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zcanteen corresponding extensible
+    {
+      Admid           = admid;
+      Patientid       = patientid;
+      Patientname     = patientname;
+      Bedid           = bedid;
+      Ward            = ward;
+      Food            = food;
+      Cukyfield       = cukyfield;
+      Rate            = rate;
+      Admdate         = admdate;
+      Todate          = todate;
+      Zdays           = zdays;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchangedby      = zchangedby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  side effects { field Todate affects field Zdays, field finalamount, $self; }
+}

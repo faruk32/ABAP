@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Doctor Accounting Report",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Doctor Accounting Report"
+  },
+  "ui5AppDetails": {
+    "appId": "docaccreport.docaccreport"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_64102D3E2AC0EC0CDC120A735B46CC4E93D7F6DB_TM",
+    "semanticObject": "ydoc_acc_report",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_64102D3E2AC0EC0CDC120A735B46CC4E93D7F6DB_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Doctor Accounting Report"
+      }
+    }
+  ]
+}

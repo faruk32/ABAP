@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Pre Anaesthesia",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pre Anaesthesia"
+  },
+  "ui5AppDetails": {
+    "appId": "preanaesthesia.preanaesthesia"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_BC7A8F044B5BA20558FD3E7824F1D3F5D371053D_TM",
+    "semanticObject": "zpre_anaesth",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_BC7A8F044B5BA20558FD3E7824F1D3F5D371053D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pre Anaesthesia"
+      }
+    }
+  ]
+}

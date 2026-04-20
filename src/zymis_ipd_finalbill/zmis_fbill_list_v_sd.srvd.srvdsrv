@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for final bill list5'
+define service ZMIS_FBILL_LIST_V_SD {
+  expose ZMIS_FBILL_LIST_V;
+}

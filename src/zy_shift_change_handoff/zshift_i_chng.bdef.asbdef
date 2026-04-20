@@ -1,0 +1,116 @@
+managed implementation in class zbp_shift_i_chng unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZSHIFT_I_CHNG alias Shiftchange
+persistent table zshift_changes
+draft table zshift_chnges_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( numbering : managed ) Zuid;
+  field ( mandatory : create ) Patientid;
+  field ( readonly : update ) Zuid, Patientid;
+  field ( readonly ) Patientname, Age, Gender, Consultant, AdmDate;
+  field ( mandatory ) diagnosis, PComplaints, CComplaints, Medical, precaution, goals, referral,
+  abnormal, AbnormnalAction, NewSigns, SignAction, LabInvest, LabPending, Radiology, RadioPending, Investigation,
+  RadioInvest, Discharge;
+  mapping for zshift_changes
+    {
+      zuid              = Zuid;
+      patientid         = Patientid;
+      patientname       = Patientname;
+      admdate           = adm_date;
+      age               = Age;
+      gender            = Gender;
+      consultant        = Consultant;
+      shift             = Shift;
+      diagnosis         = Diagnosis;
+      pcomplaints       = P_Complaints;
+      ccomplaints       = C_Complaints;
+      medical           = Medical;
+      fallscore         = Fall_Score;
+      dvtscore          = Dvt_Score;
+      bradenscore       = Braden_Score;
+      restraint         = Restraint;
+      rspecify          = R_Specify;
+      infection         = Infection;
+      ispecify          = I_Specify;
+      precaution        = Precaution;
+      shiftdate         = Shift_Date;
+      shifttime         = Shift_Time;
+      vitalsign         = Vital_Sign;
+      painscore         = Pain_Score;
+      reassessment      = Reassessment;
+      gcs               = Gcs;
+      allergy           = Allergy;
+      aspecify          = A_Specify;
+      diet              = Diet;
+      cdiet             = C_Diet;
+      abnormal          = Abnormal;
+      abnormnalaction   = Abnormnal_Action;
+      newsigns          = New_Signs;
+      signaction        = Sign_Action;
+      blood             = Blood;
+      ivline            = Iv_Line;
+      labinvest         = Lab_Invest;
+      labpending        = Lab_Pending;
+      radiology         = Radiology;
+      radiopending      = Radio_Pending;
+      intake            = Intake;
+      lunch             = Lunch;
+      dinner            = Dinner;
+      ivdrips           = Iv_Drips;
+      ivdrops           = Iv_Drops;
+      infusion          = Infusion;
+      urine             = Urine;
+      stools            = Stools;
+      emesis            = Emesis;
+      drains            = Drains;
+      ostomy            = Ostomy;
+      goals             = Goals;
+      referral          = Referral;
+      procedures        = Procedures;
+      investigation     = Investigation;
+      radioinvest       = Radio_Invest;
+      discharge         = Discharge;
+      dischargeplanned  = Discharge_Planned;
+      other             = Other;
+      attachment        = Attachment;
+      HandOver          = handover;
+      HandOverGivenBy   = handover_given_by;
+      HandOverGivenTime = handover_given_time;
+      HandOverRcvBy     = handover_rcv_by;
+      HandOverRcvTime   = handover_rcv_time;
+      mimetype          = Mimetype;
+      filename          = Filename;
+      zcreatedby        = Zcreatedby;
+      zcreatedat        = Zcreatedat;
+      zchangedby        = Zchangedby;
+      zlcllastchanged   = Zlcllastchanged;
+      zlastchanged      = Zlastchanged;
+    }
+  determination sysdate on modify { create; }
+  determination rspecify_visibility on modify { field Restraint; }
+  determination ispecify_visibility on modify { field Infection; }
+  determination aspecify_visibility on modify { field Allergy; }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form;
+  validation validatemandatory on save { create; update; }
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+    field Restraint affects field RSpecbool;
+    field Infection affects field ISpecbool;
+    field Allergy affects field ASpecbool;
+  }
+}

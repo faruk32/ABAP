@@ -1,0 +1,177 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Epidural Analgesia Record',
+        typeNamePlural: 'Epidural Analgesia Record',
+        title: {
+            type: #STANDARD, value: 'Patientid'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZYEPIDURAL_C_RCD with
+{
+  @UI.facet: [
+    {
+     id: 'Patientid',
+     purpose: #STANDARD,
+     position: 10,
+     type: #COLLECTION,
+     label: 'Patient Information'
+    },
+    {
+     id: 'Patientinfo',
+     purpose: #STANDARD,
+     parentId: 'Patientid',
+     position: 10,
+     targetQualifier: 'Patientinfo',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Patient Information'
+    },
+    {
+     id: 'Epidural',
+     purpose: #STANDARD,
+     position: 20,
+     type: #COLLECTION,
+     label: 'Epidural Analgesia Record'
+    },
+    {
+     id: 'Epiduralinfo',
+     purpose: #STANDARD,
+     parentId: 'Epidural',
+     position: 10,
+     targetQualifier: 'Epiduralinfo',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Epidural Analgesia Record'
+     },
+     {
+      id:'ItemInfo',
+      purpose: #STANDARD,
+      position: 30,
+      type: #LINEITEM_REFERENCE,
+      targetElement: '_table',
+      label: 'Analgesia Record'
+    },
+    {
+     id: 'Delivery',
+     purpose: #STANDARD,
+     position: 40,
+     type: #COLLECTION,
+     label: 'Delivery Details'
+    },
+    {
+     id: 'Deliveryinfo',
+     purpose: #STANDARD,
+     parentId: 'Delivery',
+     position: 10,
+     targetQualifier: 'Deliveryinfo',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Delivery Details'
+     },
+     {
+     id: 'Discharge',
+     purpose: #STANDARD,
+     position: 50,
+     type: #COLLECTION,
+     label: 'Discharge/Shifting Orderd by'
+    },
+    {
+     id: 'Dischargeinfo',
+     purpose: #STANDARD,
+     parentId: 'Discharge',
+     position: 10,
+     targetQualifier: 'Dischargeinfo',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Discharge/Shifting Orderd by'
+     }]
+
+  @UI: { lineItem: [{ position : 10, label: 'Admission ID', importance: #HIGH  },
+  { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+   selectionField: [{ position: 10 }],
+   identification: [{ position: 10 },
+                { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH } ],
+                  fieldGroup: [{ position: 10, qualifier: 'Patientinfo', label: 'Admission ID' }]}
+  AdmId;
+  @UI: {lineItem: [{ position : 20, label: 'UHID No', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Patientinfo', label: 'UHID No' }]}
+  PatientId;
+  @UI: {lineItem: [{ position : 30, label: 'Patient Name', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'Patientinfo', label: 'Patient Name' }]}
+  PatientName;
+  @UI: {lineItem: [{ position : 40, label: 'Age', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'Patientinfo', label: 'Age' }]}
+  Age;
+  @UI: {lineItem: [{ position : 50, label: 'Sex', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, qualifier: 'Patientinfo', label: 'Sex' }]}
+  Sex;
+  @UI: {lineItem: [{ position : 60, label: 'Consultant', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, qualifier: 'Patientinfo', label: 'Consultant' }]}
+  Consultant;
+  @UI: {lineItem: [{ position : 70, label: 'Date', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Patientinfo', label: 'Date' }]}
+  Zdate;
+  @UI: {lineItem: [{ position : 80, label: 'Time', importance: #HIGH  }],
+  fieldGroup: [{ position: 80, qualifier: 'Patientinfo', label: 'Time' }]}
+  Ztime;
+  @UI: {lineItem: [{ position : 90, label: 'Attachment', importance: #HIGH  }],
+  fieldGroup: [{ position: 90, qualifier: 'Patientinfo', label: 'Attachment' }]}
+  Attachment;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Epiduralinfo', label: 'Diagnosis' }]
+  Dia;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Epiduralinfo', label: 'Procedure Name' }]
+  Prcnm;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Epiduralinfo', label: 'Date' }]
+  Date1;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Epiduralinfo', label: 'Time' }]
+  Time1;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Epiduralinfo', label: 'Procedure done by' }]
+  Prcdby;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Epiduralinfo', label: 'CSE/Spinal/Epidural' }]
+  Cse;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Epiduralinfo', label: 'Position' }]
+  Pos;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Epiduralinfo', label: 'Space' }]
+  Spa;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Epiduralinfo', label: 'Technique(LOR/LOS)' }]
+  Tech;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'Epiduralinfo', label: 'Depth' }]
+  Depth;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'Epiduralinfo', label: 'Catheter at Skin' }]
+  Skin;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'Epiduralinfo', label: 'Attempts' }]
+  Attempt;
+  @UI.fieldGroup: [{ position: 130, qualifier: 'Epiduralinfo', label: 'Paresthesia' }]
+  Pares;
+  @UI.fieldGroup: [{ position: 140, qualifier: 'Epiduralinfo', label: 'Details' }]
+  Detail1;
+  @UI.fieldGroup: [{ position: 150, qualifier: 'Epiduralinfo', label: 'Solution Composition' }]
+  Solution;
+  @UI.fieldGroup: [{ position: 160, qualifier: 'Epiduralinfo', label: 'Anyother issues (a)' }]
+  Anyoth1;
+  @UI.fieldGroup: [{ position: 170, qualifier: 'Epiduralinfo', label: 'Anyother issues (b)' }]
+  Anyoth2;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Deliveryinfo', label: 'Delivery Details' }]
+  Delivery;
+    @UI.fieldGroup: [{ position: 20, qualifier: 'Deliveryinfo', label: 'Time' }]
+  Time2;
+    @UI.fieldGroup: [{ position: 30, qualifier: 'Deliveryinfo', label: 'APGAR' }]
+  Apgr;
+    @UI.fieldGroup: [{ position: 40, qualifier: 'Deliveryinfo', label: 'SVD / Instrumental / LSCS' }]
+  Svd;
+    @UI.fieldGroup: [{ position: 50, qualifier: 'Deliveryinfo', label: 'If LSCS Details' }]
+  Detail2;
+    @UI.fieldGroup: [{ position: 60, qualifier: 'Deliveryinfo', label: 'Catheter Removed by' }]
+  CathRemBy;
+    @UI.fieldGroup: [{ position: 70, qualifier: 'Deliveryinfo', label: 'Patient Satisfaction' }]
+  PatSat;
+    @UI.fieldGroup: [{ position: 10, qualifier: 'Dischargeinfo', label: 'Doctor Signature' }]
+  DocSig;
+    @UI.fieldGroup: [{ position: 20, qualifier: 'Dischargeinfo', label: 'Doctor Name' }]
+  DocNm;
+    @UI.fieldGroup: [{ position: 30, qualifier: 'Dischargeinfo', label: 'Date' }]
+  DocDt;
+    @UI.fieldGroup: [{ position: 40, qualifier: 'Dischargeinfo', label: 'Time' }]
+  DocTm;
+
+}

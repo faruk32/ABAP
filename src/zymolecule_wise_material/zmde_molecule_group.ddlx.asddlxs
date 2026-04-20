@@ -1,0 +1,72 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Molecule Group and short Key',
+    typeNamePlural: 'Molecule Group and short Keys'
+
+}
+annotate entity ZC_MOLECULE_GROUP with
+{
+  @UI.facet: [ {
+   id: 'ZC_MOLECULE_GROUP',
+   purpose: #STANDARD,
+   type: #IDENTIFICATION_REFERENCE,
+   label: 'Molecule Group and short Key',
+   position: 1
+  },
+       {
+         id: 'ItemInfo',    // for Item Details
+         purpose: #STANDARD,
+         type: #LINEITEM_REFERENCE,
+         position: 20,
+      //   parentId: 'Item',
+         targetElement: '_child',
+         label: 'Items'
+
+         } ]
+  @UI.lineItem: [{ position: 10, label: 'Material Code', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 10 }]
+  //  @UI.fieldGroup: [{ position: 10, label: 'Material Code', qualifier: 'basicgroup' }]
+  Matnr;
+  @UI.lineItem: [{ position: 20, label: 'Short Form Molecule', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 20 }]
+  //  @UI.fieldGroup: [{ position: 20, label: 'Short Form Molecule', qualifier: 'basicgroup' }]
+  Sfmolecule;
+  @UI.lineItem: [{ position: 15, label: 'Material Description', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 15 }]
+  //  @UI.fieldGroup: [{ position: 15, label: 'Material Description', qualifier: 'basicgroup' }]
+  Maktx;
+  @UI.lineItem: [{ position: 30, label: 'Molecule name', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 30 }]
+  //  @UI.fieldGroup: [{ position: 30, label: 'Molecule name', qualifier: 'basicgroup' }]
+  Moleculename;
+  @UI.lineItem: [{ position: 40, label: 'Molecule description', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 40 }]
+  //  @UI.fieldGroup: [{ position: 40, label: 'Molecule description', qualifier: 'basicgroup' }]
+  Moleculedes;
+  @UI.lineItem: [{ position: 50, label: 'Product status', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 50 }]
+  //  @UI.fieldGroup: [{ position: 50, label: 'Product status', qualifier: 'basicgroup' }]
+  Productstatus;
+
+  @UI.lineItem: [{ position: 60, label: 'Drug Type', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 60 }]
+  //  @UI.fieldGroup: [{ position: 60, label: 'Drug Type' }]
+  DrugType;
+
+  @UI.lineItem: [{ position: 70, label: 'Lead Time', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 70 }]
+  //  @UI.fieldGroup: [{ position: 70, label: 'Lead Time' }]
+  LeadTime;
+
+  @UI.lineItem: [{ position: 80, label: 'Ordering Cost', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 80 }]
+  //  @UI.fieldGroup: [{ position: 80, label: 'Ordering Cost'}]
+  OrderingCost;
+
+  @UI.lineItem: [{ position: 90, label: 'Location', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 90 }]
+  //  @UI.fieldGroup: [{ position: 90, label: 'Ordering Cost'}]
+  Location;
+
+}

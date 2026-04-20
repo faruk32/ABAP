@@ -1,0 +1,5 @@
+@EndUserText.label: 'SD for Service package blocked'
+define service ZHIMS_C_BM_SERPABLOC_SD {
+  expose ZHIMS_C_BM_SERPABLOC_HD;
+  expose ZHIMS_C_BM_SERPABLOC_Itm;
+}

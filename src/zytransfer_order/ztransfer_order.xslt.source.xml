@@ -1,0 +1,68 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+      <PatientName>
+        <tt:value ref="ROOT.PATIENTNAME"/>
+      </PatientName>
+      <PCode>
+        <tt:value ref="ROOT.PATIENTCODE"/>
+      </PCode>
+      <Age>
+        <tt:value ref="ROOT.AGE"/>
+      </Age>
+      <Sex>
+        <tt:value ref="ROOT.SEX"/>
+      </Sex>
+      <FromDr>
+        <tt:value ref="ROOT.FROMDR"/>
+      </FromDr>
+      <FromBed>
+        <tt:value ref="ROOT.FROMBED"/>
+      </FromBed>
+      <ToDr>
+        <tt:value ref="ROOT.TODR"/>
+      </ToDr>
+      <ToBed>
+        <tt:value ref="ROOT.TOBED"/>
+      </ToBed>
+      <PD>
+        <tt:value ref="ROOT.PROVDIAGNOSIS"/>
+      </PD>
+      <Status>
+        <tt:value ref="ROOT.CURRENTSTATUS"/>
+      </Status>
+      <Reason>
+        <tt:value ref="ROOT.SHIFTINGREASON"/>
+      </Reason>
+      <Plan>
+        <tt:value ref="ROOT.FURTHERPAN"/>
+      </Plan>
+      <Medication>
+        <tt:value ref="ROOT.MEDICATION"/>
+      </Medication>
+      <DateTime1>
+        <tt:value ref="ROOT.FROMTIMESTAMP"/>
+      </DateTime1>
+      <DateTime2>
+        <tt:value ref="ROOT.TOTIMESTAMP"/>
+      </DateTime2>
+      <Registration1>
+        <tt:value ref="ROOT.FROMREGISTRATION"/>
+      </Registration1>
+      <Registration2>
+        <tt:value ref="ROOT.TOREGISTRATION"/>
+      </Registration2>
+      <FromSign>
+        <tt:value ref="ROOT.FROMSIGN"/>
+      </FromSign>
+      <ToSign>
+        <tt:value ref="ROOT.TOSIGN"/>
+      </ToSign>
+    </form1>
+  </tt:template>
+
+</tt:transform>

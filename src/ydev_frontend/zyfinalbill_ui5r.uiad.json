@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Final Bill",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Final Bill"
+  },
+  "ui5AppDetails": {
+    "appId": "zyfinalbill"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_3015B9B888B0C8AB705DB7CFF53143B68F9083F0_TM",
+    "semanticObject": "zyfinalbill",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_3015B9B888B0C8AB705DB7CFF53143B68F9083F0_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Final Bill"
+      }
+    }
+  ]
+}

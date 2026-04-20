@@ -1,0 +1,225 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'MIS: OPD Receipt & Refund',
+    typeNamePlural: 'MIS: OPD Receipts & Refunds',
+    description:{
+        label: 'MIS: OPD Receipts & Refunds',
+        type: #STANDARD
+    }
+ }
+annotate entity ZMIS_C_OPD_PDF_HDR with
+{
+  @UI.facet: [
+                   {
+                   id: 'Gen_INFO',          // Tab for General Information
+                   purpose: #STANDARD,
+                   type:#COLLECTION,
+                   position: 10,
+                   label: 'General Information'
+                   },
+
+  //                   {
+  //                   id:'HeaderInfo1',
+  //                   purpose: #HEADER,
+  //                   type: #DATAPOINT_REFERENCE,
+  //                   position: 10,
+  //                   targetQualifier: 'HeaderInfo'
+  //                    },
+
+                    {
+                   id: 'GenInfo',
+                   purpose: #STANDARD,
+                   parentId: 'Gen_INFO',
+                   position: 10,
+                   targetQualifier: 'Gen_INFO',
+                   type: #FIELDGROUP_REFERENCE,
+                   label: 'General Information'
+                   },
+
+                   {
+                   id: 'LOG_Info',          // Tab for Log Information
+                   purpose: #STANDARD,
+                   type:#COLLECTION,
+                   position: 20,
+                   label: 'LOG Information'
+                   },
+
+                   {
+                   id: 'LOGInfo',
+                   purpose: #STANDARD,
+                   parentId: 'LOG_Info',
+                   position: 20,
+                   targetQualifier: 'LOG_Info',
+                   type: #FIELDGROUP_REFERENCE,
+                   label: 'LOG Information'
+                   },
+
+                   {
+                      id:'OPDReceipt',
+                      purpose: #STANDARD,
+                      position: 30,
+                      type: #LINEITEM_REFERENCE,
+                        label: 'OPD Receipts',
+                      //  hidden: true
+
+                      targetElement: '_rcpt_item'
+                    },
+
+                    {
+                      id:'OPDRefund',
+                      purpose: #STANDARD,
+                      position: 40,
+                      type: #LINEITEM_REFERENCE,
+                        label: 'OPD Refunds',
+                      //  hidden: true
+
+                      targetElement: '_rfnd_item'
+                     }
+                   ]
+
+  @UI.lineItem: [{position: 10, label: 'OPD Bill No', importance: #HIGH  },
+    { type: #FOR_ACTION, dataAction: 'print_pdf', label: 'Generate PDF Report',  emphasized: true }
+    ]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'OPD Bill No'
+  @UI.fieldGroup: [{ position: 10, label: 'OPD Bill No' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 10 },
+  { type: #FOR_ACTION, dataAction: 'print_pdf', label: 'Generate PDF Report', emphasized: true , position: 10, importance: #HIGH }
+  ]
+  //  @UI.hidden: true
+  OpdBill;
+
+  @UI.lineItem: [{position: 20, label: 'From Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'From Date'
+  @UI.fieldGroup: [{ position: 20, label: 'From Date' , qualifier: 'Gen_INFO'}]
+  //  @UI.identification: [{ position: 20 }]
+  MisFrmDate;
+
+  @UI.lineItem: [{position: 30, label: 'To Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'To Date'
+  @UI.fieldGroup: [{ position: 30, label: 'To Date' , qualifier: 'Gen_INFO'}]
+  MisToDate;
+
+  @UI.lineItem: [{position: 40, label: 'User', importance: #LOW  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'User'
+  @UI.fieldGroup: [{ position: 40, label: 'User' , qualifier: 'LOG_Info'}]
+  Zuser;
+
+  @UI.lineItem: [{position: 50, label: 'Report Generation Date & Time', importance: #LOW  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Report Generation Date & Time'
+  @UI.fieldGroup: [{ position: 50, label: 'Report Generation Date & Time' , qualifier: 'LOG_Info'}]
+  CrTmstmp;
+
+  @UI.lineItem: [{position: 60, label: 'Receipt No.', importance: #MEDIUM  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Receipt No.'
+  @UI.fieldGroup: [{ position: 60, label: 'Receipt No.' , qualifier: 'Gen_INFO'}]
+  Rcptno;
+
+  //  @UI.lineItem: [{position: 70, label: 'From Time', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'From Time'
+  //  @UI.fieldGroup: [{ position: 70, label: 'From Time' , qualifier: 'Gen_INFO'}]
+  //  MisFrmTime;
+  //
+  //  @UI.lineItem: [{position: 80, label: 'To Time', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 80 }]
+  //  @EndUserText.label: 'To Time'
+  //  @UI.fieldGroup: [{ position: 80, label: 'To Time' , qualifier: 'Gen_INFO'}]
+  //  MisToTime;
+
+  @UI.lineItem: [{position: 90, label: 'Total Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 90 }]
+  @EndUserText.label: 'Total Amount'
+  @UI.fieldGroup: [{ position: 90, label: 'Total Amount' , qualifier: 'Gen_INFO'}]
+  TotAmt;
+
+  //  @UI.lineItem: [{position: 100, label: 'Currency', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 100 }]
+  //  @EndUserText.label: 'Currency'
+  //  @UI.fieldGroup: [{ position: 100, label: 'Currency' , qualifier: 'Gen_INFO'}]
+  //  Cuky;
+
+  @UI.lineItem: [{position: 110, label: 'PDF', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 110 }]
+  @EndUserText.label: 'PDF'
+  @UI.fieldGroup: [{ position: 110, label: 'PDF' , qualifier: 'Gen_INFO'}]
+  Attachment;
+
+  //  @UI.lineItem: [{position: 120, label: 'PDF File Name', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 120 }]
+  //  @EndUserText.label: 'PDF File Name'
+  //  @UI.fieldGroup: [{ position: 120, label: 'PDF File Name' , qualifier: 'Gen_INFO'}]
+  //  Filename;
+
+  //  @UI.lineItem: [{position: 130, label: 'Mime Type', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 130 }]
+  //  @EndUserText.label: 'Mime Type'
+  //  @UI.fieldGroup: [{ position: 130, label: 'Mime Type' , qualifier: 'Gen_INFO'}]
+  //  Mimetype;
+
+  @UI.lineItem: [{position: 140, label: 'Created By', importance: #LOW  }]
+  @UI.selectionField: [{ position: 140 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ position: 140, label: 'Created By' , qualifier: 'LOG_Info'}]
+  Zcreatedby;
+
+  @UI.lineItem: [{position: 150, label: 'Created At', importance: #LOW  }]
+  @UI.selectionField: [{ position: 150 }]
+  @EndUserText.label: 'Created At'
+  @UI.fieldGroup: [{ position: 150, label: 'Created At' , qualifier: 'LOG_Info'}]
+  Zcreatedat;
+
+  @UI.lineItem: [{position: 160, label: 'Changed By', importance: #LOW  }]
+  @UI.selectionField: [{ position: 160 }]
+  @EndUserText.label: 'Changed By'
+  @UI.fieldGroup: [{ position: 160, label: 'Changed By' , qualifier: 'LOG_Info'}]
+  Zchngdby;
+
+  @UI.lineItem: [{position: 170, label: 'Last Changed At', importance: #LOW  }]
+  @UI.selectionField: [{ position: 170 }]
+  @EndUserText.label: 'Last Changed At'
+  @UI.fieldGroup: [{ position: 170, label: 'Last Changed At' , qualifier: 'LOG_Info'}]
+  Zlcllastchanged;
+
+  @UI.lineItem: [{position: 180, label: 'Last Changed At', importance: #LOW  }]
+  @UI.selectionField: [{ position: 180 }]
+  @EndUserText.label: 'Last Changed At'
+  @UI.fieldGroup: [{ position: 180, label: 'Last Changed At' , qualifier: 'LOG_Info'}]
+  Zlastchanged;
+
+  @UI.lineItem: [{position: 190, label: 'Logged-In Client', importance: #LOW  }]
+  @UI.selectionField: [{ position: 190 }]
+  @EndUserText.label: 'Logged-In Client'
+  @UI.fieldGroup: [{ position: 190, label: 'Logged-In Client' , qualifier: 'LOG_Info'}]
+  system_client;
+
+  @UI.lineItem: [{position: 200, label: 'Logged-In User', importance: #LOW  }]
+  @UI.selectionField: [{ position: 200 }]
+  @EndUserText.label: 'Logged-In User'
+  @UI.fieldGroup: [{ position: 200, label: 'Logged-In User' , qualifier: 'LOG_Info'}]
+  system_user;
+
+  @UI.lineItem: [{position: 210, label: 'System Language', importance: #LOW  }]
+  @UI.selectionField: [{ position: 210 }]
+  @EndUserText.label: 'System Language'
+  @UI.fieldGroup: [{ position: 210, label: 'System Language' , qualifier: 'LOG_Info'}]
+  system_language;
+
+  /* Associations */
+  //  @UI.lineItem: [{position: 220, label: 'Receipt Items', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 220 }]
+  //  @EndUserText.label: 'Receipt Items'
+  //  @UI.fieldGroup: [{ position: 220, label: 'Receipt Items' , qualifier: 'Gen_INFO'}]
+  //  _rcpt_item;
+  //
+  //  @UI.lineItem: [{position: 230, label: 'Refund Items', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 230 }]
+  //  @EndUserText.label: 'Refund Items'
+  //  @UI.fieldGroup: [{ position: 230, label: 'Refund Items' , qualifier: 'Gen_INFO'}]
+  //  _rfnd_item;
+}

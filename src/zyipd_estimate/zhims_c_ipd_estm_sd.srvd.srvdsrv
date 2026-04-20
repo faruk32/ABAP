@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for IPD Estimate'
+define service ZHIMS_C_IPD_ESTM_SD {
+  expose ZHIMS_C_IPD_ESTM;
+}

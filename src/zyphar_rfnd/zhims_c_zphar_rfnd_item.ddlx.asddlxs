@@ -1,0 +1,135 @@
+@Metadata.layer: #CORE
+
+annotate entity ZHIMS_C_ZPHAR_RFND_ITEM_PRJ with
+{
+  @UI.facet: [
+     {
+                    id: 'ItemInfo',
+                    purpose: #STANDARD,
+    //                  parentId: 'Item_Info',
+                    position: 10,
+                    targetQualifier: 'ITEM_INFO',
+                    type: #FIELDGROUP_REFERENCE,
+                    label: 'Refund Item Details'
+                    }
+                    ]
+  //  @UI.lineItem: [{position: 10, label: 'Patient ID', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Patient ID'
+  //  @UI.fieldGroup: [{ position: 10, label: 'Patient ID' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  ZpatientId;
+  //      @UI.lineItem: [{position: 20, label: 'Bill No.', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Refund Bill No.'
+  //  @UI.fieldGroup: [{ position: 20, label: 'Bill No.' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 20 }]
+
+  ZrfndBillNo;
+
+  //  @UI.lineItem: [{position: 30, label: 'Refund No.', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Refund No'
+  @UI.fieldGroup: [{ position: 30, label: 'Refund No' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  //  RefundBill;
+  Zrefund;
+  @UI.lineItem: [{position: 40, label: 'Sl no', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Sl no'
+  @UI.fieldGroup: [{ position: 40, label: 'Sl no' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  @UI.hidden: true
+  //   @Consumption.valueHelpDefinition: [{entity: { name: 'ZHIMS_I_PHAR_DRUG_ITM', element: 'ItmNo' },
+  //  additionalBinding: [{ localElement: 'Drug', element: 'DrugBatch', usage: #FILTER_AND_RESULT  },
+  //                      { localElement: 'Batch', element: 'Batch', usage: #FILTER_AND_RESULT  },
+  //                      { localElement: 'ExpDate', element: 'ExpDt', usage: #FILTER_AND_RESULT  }]}]  invocationGrouping: #CHANGE_SET, inline: true,
+  ItemNo;
+
+  @UI.lineItem: [{position: 50, label: 'Drug', importance: #HIGH  },
+  { type: #FOR_ACTION, dataAction: 'returnprocess_item', label: 'Post', invocationGrouping: #CHANGE_SET, inline: true, emphasized: true }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Drug'
+  @UI.fieldGroup: [{ position: 50, label: 'Drug' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 50 },{ type: #FOR_ACTION, dataAction: 'returnprocess_item', label: 'Post',invocationGrouping: #CHANGE_SET, inline: true, emphasized: true }]
+  DRUGDES;
+  @UI.lineItem: [{position: 60, label: 'Batch', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Batch'
+  @UI.fieldGroup: [{ position: 60, label: 'Batch' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 60 }]
+  Batch;
+  @UI.lineItem: [{position: 65, label: 'Exp. Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 65 }]
+  @EndUserText.label: 'Exp. Date'
+  @UI.fieldGroup: [{ position: 65, label: 'Exp. Date' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 65 }]
+  ExpDate;
+  @UI.lineItem: [{position: 70, label: 'Rate', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Rate'
+  @UI.fieldGroup: [{ position: 70, label: 'Rate' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 70 }]
+  Zrate;
+  @UI.lineItem: [{position: 80, label: 'Maximum Rfnd Qty', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Maximum Rfnd Qty'
+  @UI.fieldGroup: [{ position: 80, label: 'Maximum Rfnd Qty' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 80 }]
+  MaxRfndQty;
+  @UI.lineItem: [{position: 90, label: 'Refund Qty', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 90 }]
+  @EndUserText.label: 'Refund Qty'
+  @UI.fieldGroup: [{ position: 90, label: 'Refund Qty' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 90 }]
+  RfndQty;
+  @UI.lineItem: [{position: 91, label: 'Already Refunded Qty', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 91 }]
+  @EndUserText.label: 'Already Refunded Qty'
+  @UI.fieldGroup: [{ position: 91, label: 'Already Refunded Qty' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 91 }]
+  alrdy_rfnd_qty;
+  @UI.lineItem: [{position: 100, label: 'Discount(%)', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Discount(%)'
+  @UI.fieldGroup: [{ position: 100, label: 'Discount(%)' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 100 }]
+  Disc;
+  @UI.lineItem: [{position: 400, label: 'Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 400 }]
+  @EndUserText.label: 'Amount'
+  @UI.fieldGroup: [{ position: 400, label: 'Amount' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 400 }]
+  Amount;
+  @UI.lineItem: [{position: 410, label: 'Status', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 410 }]
+  @EndUserText.label: 'Status'
+  @UI.fieldGroup: [{ position: 410, label: 'Status' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 410 }]
+  refundststus;
+    @UI.lineItem: [{position: 411, label: 'HR', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 411 }]
+  @EndUserText.label: 'HR'
+  @UI.fieldGroup: [{ position: 411, label: 'HR' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 411 }]
+  hiderefund;
+  //    Cuky;
+  @UI.lineItem: [{position: 500, label: 'Local Last Changed By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 500 }]
+  @EndUserText.label: 'Local Last Changed By'
+  @UI.fieldGroup: [{ position: 500, label: 'Local Last Changed By' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 500 }]
+  @UI.hidden: true
+  Zlcllastchanged;
+  @UI.lineItem: [{position: 600, label: 'Last Changed By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 600 }]
+  @EndUserText.label: 'Last Changed By'
+  @UI.fieldGroup: [{ position: 600, label: 'Last Changed By' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 600 }]
+  @UI.hidden: true
+  Zlastchanged;
+
+  /* Associations */
+  //    _phar_rfnd_hdr;
+
+}

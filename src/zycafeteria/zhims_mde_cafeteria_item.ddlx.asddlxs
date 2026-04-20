@@ -1,0 +1,76 @@
+@Metadata.layer: #CORE
+annotate entity ZHIMS_C_CAFETERIA_ITEM with
+{
+  @UI.facet: [{
+    id:'ItemInfo',
+    purpose: #STANDARD,
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Cupon Items',
+    targetQualifier: 'itemGrp'
+    },
+    {
+    purpose: #STANDARD,
+    position: 25,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'LOG Information',
+    targetQualifier: 'LogInfo'
+    }]
+  @UI: { lineItem: [{ position: 10 }],
+  identification: [{ position: 10 }],
+  selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 10, label: 'System Time', qualifier: 'itemGrp', importance: #HIGH }] }
+  Systime;
+  @UI: { lineItem: [{ position: 20 }],
+  identification: [{ position: 20 }],
+  selectionField: [{ position: 20 }],
+  fieldGroup: [{ position: 20, label: 'Product Name', qualifier: 'itemGrp', importance: #HIGH }] }
+  @EndUserText.label: 'Product Name'
+  Productname;
+  @UI: { lineItem: [{ position: 30 }],
+  identification: [{ position: 30 }],
+  selectionField: [{ position: 30 }],
+  fieldGroup: [{ position: 30, label: 'Qty', qualifier: 'itemGrp' , importance: #HIGH}] }
+  @EndUserText.label: 'Qty'
+  Qty;
+  @UI: { lineItem: [{ position: 40 }],
+  identification: [{ position: 40 }],
+  selectionField: [{ position: 40 }],
+  fieldGroup: [{ position: 40, label: 'Rate', qualifier: 'itemGrp', importance: #HIGH }] }
+  @EndUserText.label: 'Rate'
+  Rate;
+  @UI: { lineItem: [{ position: 50 }],
+  identification: [{ position: 50 }],
+  selectionField: [{ position: 50 }],
+  fieldGroup: [{ position: 50, label: 'Disc %', qualifier: 'itemGrp', importance: #HIGH }] }
+  Disc;
+  @UI: { lineItem: [{ position: 60 }],
+  identification: [{ position: 60 }],
+  selectionField: [{ position: 60 }],
+  fieldGroup: [{ position: 60, label: 'Total Price', qualifier: 'itemGrp', importance: #HIGH }] }
+  @EndUserText.label: 'Total Price'
+  Price;
+  @UI: { lineItem: [{ position: 110 }],
+  identification: [{ position: 110 }],
+  selectionField: [{ position: 110 }],
+  fieldGroup: [{ position: 110, label: 'Created By', qualifier: 'LogInfo' }] }
+  Zcreatedby;
+  @UI: { lineItem: [{ position: 120 }],
+  identification: [{ position: 120 }],
+  selectionField: [{ position: 120 }],
+  fieldGroup: [{ position: 120, label: 'Created At', qualifier: 'LogInfo' }] }
+  Zcreatedat;
+  @UI: { lineItem: [{ position: 130 }],
+  identification: [{ position: 130 }],
+  selectionField: [{ position: 130 }],
+  fieldGroup: [{ position: 130, label: 'Changed By', qualifier: 'LogInfo' }] }
+  Zchangedby;
+  @UI: { lineItem: [{ position: 100 }],
+  identification: [{ position: 100 }],
+  selectionField: [{ position: 100 }],
+  fieldGroup: [{ position: 100, label: 'Last Changed on', qualifier: 'LogInfo' }] }
+  Zlastchanged;
+  /* Associations */
+
+
+}

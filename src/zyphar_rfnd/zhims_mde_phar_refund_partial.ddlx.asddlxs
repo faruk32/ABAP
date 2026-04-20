@@ -1,0 +1,109 @@
+@Metadata.layer: #CORE
+annotate entity ZHIMS_C_PHAR_REFUND_PARTIAL with
+{
+
+  @UI.facet: [
+   {
+                  id: 'ItemInfo1',
+                  purpose: #STANDARD,
+                  position: 10,
+                  targetQualifier: 'ITEM_INFO',
+                  type: #FIELDGROUP_REFERENCE,
+                  label: 'Date wise Refund Details'
+                  }
+                  ]
+  @EndUserText.label: 'Sl no'
+  @UI.identification: [{ position: 5 }]
+  Itemno;
+  @EndUserText.label: 'Patient ID'
+  @UI.identification: [{ position: 10 }]
+  Zpatientid;
+  @EndUserText.label: 'Refund Bill No.'
+  @UI.identification: [{ position: 20 }]
+
+  Zrfndbillno;
+  @EndUserText.label: 'Refund No'
+  @UI.fieldGroup: [{ position: 30, label: 'Refund No' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  Zrefund;
+  @UI.lineItem: [{position: 40, label: 'Refund Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Refund Date'
+  @UI.fieldGroup: [{ position: 40, label: 'Refund Date' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  Refunddate;
+
+  @UI.lineItem: [{position: 50, label: 'Drug', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Drug'
+  @UI.fieldGroup: [{ position: 50, label: 'Drug' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 50 }]
+  Drugdes;
+  @UI.lineItem: [{position: 60, label: 'Batch', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Batch'
+  @UI.fieldGroup: [{ position: 60, label: 'Batch' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 60 }]
+  Batch;
+  @UI.lineItem: [{position: 65, label: 'Exp. Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 65 }]
+  @EndUserText.label: 'Exp. Date'
+  @UI.fieldGroup: [{ position: 65, label: 'Exp. Date' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 65 }]
+  Expdate;
+  @UI.lineItem: [{position: 70, label: 'Rate', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Rate'
+  @UI.fieldGroup: [{ position: 70, label: 'Rate' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 70 }]
+  Zrate;
+
+  @UI.lineItem: [{position: 90, label: 'Refund Qty', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 90 }]
+  @EndUserText.label: 'Refund Qty'
+  @UI.fieldGroup: [{ position: 90, label: 'Refund Qty' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 90 }]
+  Rfndqty;
+
+  @UI.lineItem: [{position: 100, label: 'Discount(%)', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Discount(%)'
+  @UI.fieldGroup: [{ position: 100, label: 'Discount(%)' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 100 }]
+  Disc;
+  @UI.lineItem: [{position: 400, label: 'Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 400 }]
+  @EndUserText.label: 'Amount'
+  @UI.fieldGroup: [{ position: 400, label: 'Amount' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 400 }]
+  Amount;
+  @UI.lineItem: [{position: 410, label: 'Status', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 410 }]
+  @EndUserText.label: 'Status'
+  @UI.fieldGroup: [{ position: 410, label: 'Status' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 410 }]
+  Refundststus;
+  @UI.lineItem: [{position: 411, label: 'HR', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 411 }]
+  @EndUserText.label: 'HR'
+  @UI.fieldGroup: [{ position: 411, label: 'HR' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 411 }]
+  Hiderefund;
+  //    Cuky;
+  @UI.lineItem: [{position: 500, label: 'Local Last Changed By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 500 }]
+  @EndUserText.label: 'Local Last Changed By'
+  @UI.fieldGroup: [{ position: 500, label: 'Local Last Changed By' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 500 }]
+  @UI.hidden: true
+  Zlcllastchanged;
+  @UI.lineItem: [{position: 600, label: 'Last Changed By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 600 }]
+  @EndUserText.label: 'Last Changed By'
+  @UI.fieldGroup: [{ position: 600, label: 'Last Changed By' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 600 }]
+  @UI.hidden: true
+  Zlastchanged;
+
+
+}

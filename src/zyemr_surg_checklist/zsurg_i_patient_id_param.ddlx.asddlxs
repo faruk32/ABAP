@@ -1,0 +1,8 @@
+@Metadata.layer: #CORE
+annotate entity ZSURG_I_PATIENT_ID_PARAM with
+{
+  @UI.identification: [
+    { position: 10, label: 'Patient ID' }
+  ]
+  zpatient_id;
+}

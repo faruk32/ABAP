@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Daily Nursing'
+define service ZDLY_NURSING_SRV {
+  expose ZDLY_C_NURSING as DailyNursing;
+}

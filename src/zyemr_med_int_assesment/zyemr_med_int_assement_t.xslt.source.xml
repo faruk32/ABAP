@@ -1,0 +1,308 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <page1>
+        <patname>
+          <tt:value ref=".ROOT.PATNAME"/>
+        </patname>
+        <age>
+          <tt:value ref=".ROOT.AGE"/>
+        </age>
+        <sex>
+          <tt:value ref=".ROOT.SEX"/>
+        </sex>
+        <addrs>
+          <tt:value ref=".ROOT.ADDRS"/>
+        </addrs>
+        <uhid>
+          <tt:value ref=".ROOT.UHID"/>
+        </uhid>
+        <brby>
+          <tt:value ref=".ROOT.BRBY"/>
+        </brby>
+        <relation>
+          <tt:value ref=".ROOT.RELATION"/>
+        </relation>
+        <phone>
+          <tt:value ref=".ROOT.PHONE"/>
+        </phone>
+        <doctor>
+          <tt:value ref=".ROOT.DOCTOR"/>
+        </doctor>
+        <admdoc1>
+          <tt:value ref=".ROOT.ADMDOC1"/>
+        </admdoc1>
+        <admdoc2>
+          <tt:value ref=".ROOT.ADMDOC2"/>
+        </admdoc2>
+        <admdoc3>
+          <tt:value ref=".ROOT.ADMDOC3"/>
+        </admdoc3>
+        <admdoc4>
+          <tt:value ref=".ROOT.ADMDOC4"/>
+        </admdoc4>
+        <Table1>
+          <Row11>
+            <chiefttext>
+              <tt:value ref=".ROOT.CHIEFTTEXT"/>
+            </chiefttext>
+          </Row11>
+          <Row12>
+            <chiefvalue>
+              <tt:value ref=".ROOT.CHIEFVALUE"/>
+            </chiefvalue>
+          </Row12>
+          <Row13>
+            <preltext>
+              <tt:value ref=".ROOT.PRELTEXT"/>
+            </preltext>
+          </Row13>
+          <Row14>
+            <prevalue>
+              <tt:value ref=".ROOT.PREVALUE"/>
+            </prevalue>
+          </Row14>
+          <Row15>
+            <pasttext>
+              <tt:value ref=".ROOT.PASTTEXT"/>
+            </pasttext>
+          </Row15>
+          <Row16>
+            <pastvalue>
+              <tt:value ref=".ROOT.PASTVALUE"/>
+            </pastvalue>
+          </Row16>
+          <Row17>
+            <familytext>
+              <tt:value ref=".ROOT.FAMILYTEXT"/>
+            </familytext>
+          </Row17>
+          <Row18>
+            <familyvalue>
+              <tt:value ref=".ROOT.FAMILYVALUE"/>
+            </familyvalue>
+          </Row18>
+          <Row19>
+            <alergytext>
+              <tt:value ref=".ROOT.ALERGYTEXT"/>
+            </alergytext>
+          </Row19>
+          <Row110>
+            <alergyvalue>
+              <tt:value ref=".ROOT.ALERGYVALUE"/>
+            </alergyvalue>
+          </Row110>
+          <Row111>
+            <obgtext>
+              <tt:value ref=".ROOT.OBGTEXT"/>
+            </obgtext>
+          </Row111>
+          <Row112>
+            <obgvalue>
+              <tt:value ref=".ROOT.OBGVALUE"/>
+            </obgvalue>
+          </Row112>
+        </Table1>
+      </page1>
+      <page2>
+        <Table2>
+        <HeaderRow21/>
+        <HeaderRow22/>
+        <HeaderRow23/>
+          <tt:loop ref=".ROOT.ROW21">
+            <Row21>
+              <slno>
+                <tt:value ref="SLNO"/>
+              </slno>
+              <premed>
+                <tt:value ref="PREMED"/>
+              </premed>
+              <predose>
+                <tt:value ref="PREDOSE"/>
+              </predose>
+              <preroute>
+                <tt:value ref="PREROUTE"/>
+              </preroute>
+              <prefrq>
+                <tt:value ref="PREFRQ"/>
+              </prefrq>
+              <predate>
+                <tt:value ref="PREDATE"/>
+              </predate>
+              <pretime>
+                <tt:value ref="PRETIME"/>
+              </pretime>
+              <preaddm>
+                <tt:value ref="PREADDM"/>
+              </preaddm>
+              <precon>
+                <tt:value ref="PRECON"/>
+              </precon>
+            </Row21>
+          </tt:loop>
+        </Table2>
+        <pulse>
+          <tt:value ref=".ROOT.PULSE"/>
+        </pulse>
+        <temp>
+          <tt:value ref=".ROOT.TEMP"/>
+        </temp>
+        <rr>
+          <tt:value ref=".ROOT.RR"/>
+        </rr>
+        <bp>
+          <tt:value ref=".ROOT.BP"/>
+        </bp>
+        <orf>
+          <tt:value ref=".ROOT.ORF"/>
+        </orf>
+        <spo2>
+          <tt:value ref=".ROOT.SPO2"/>
+        </spo2>
+        <cbg>
+          <tt:value ref=".ROOT.CBG"/>
+        </cbg>
+        <lmp>
+          <tt:value ref=".ROOT.LMP"/>
+        </lmp>
+        <painscore>
+          <tt:value ref=".ROOT.PAINSCORE"/>
+        </painscore>
+        <Table3>
+          <Row31>
+            <cardsys>
+              <tt:value ref=".ROOT.CARDSYS"/>
+            </cardsys>
+          </Row31>
+          <Row32>
+            <repsys>
+              <tt:value ref=".ROOT.REPSYS"/>
+            </repsys>
+          </Row32>
+          <Row33>
+            <airways>
+              <tt:value ref=".ROOT.AIRWAYS"/>
+            </airways>
+          </Row33>
+          <Row34>
+            <abdomn>
+              <tt:value ref=".ROOT.ABDOMN"/>
+            </abdomn>
+          </Row34>
+          <Row35>
+            <cns>
+              <tt:value ref=".ROOT.CNS"/>
+            </cns>
+          </Row35>
+          <Row36>
+            <gcs>
+              <tt:value ref=".ROOT.GCS"/>
+            </gcs>
+          </Row36>
+          <Row37>
+            <pupils>
+              <tt:value ref=".ROOT.PUPILS"/>
+            </pupils>
+          </Row37>
+        </Table3>
+        <pfdiago>
+          <tt:value ref=".ROOT.PFDIAGO"/>
+        </pfdiago>
+        <lastfood>
+          <tt:value ref=".ROOT.LASTFOOD"/>
+        </lastfood>
+        <Table4>
+          <Row41>
+            <invecg>
+              <tt:value ref=".ROOT.INVECG"/>
+            </invecg>
+          </Row41>
+          <Row42>
+            <invelec>
+              <tt:value ref=".ROOT.INVELEC"/>
+            </invelec>
+          </Row42>
+          <Row43>
+            <invcbg>
+              <tt:value ref=".ROOT.INVCBG"/>
+            </invcbg>
+          </Row43>
+          <Row44>
+            <invblg>
+              <tt:value ref=".ROOT.INVBLG"/>
+            </invblg>
+          </Row44>
+          <Row45>
+            <invhcg>
+              <tt:value ref=".ROOT.INVHCG"/>
+            </invhcg>
+          </Row45>
+          <Row46>
+            <invchst>
+              <tt:value ref=".ROOT.INVCHST"/>
+            </invchst>
+          </Row46>
+          <Row47>
+            <invtrop>
+              <tt:value ref=".ROOT.INVTROP"/>
+            </invtrop>
+          </Row47>
+          <Row48>
+            <invcbc>
+              <tt:value ref=".ROOT.INVCBC"/>
+            </invcbc>
+          </Row48>
+          <Row49>
+            <invoth>
+              <tt:value ref=".ROOT.INVOTH"/>
+            </invoth>
+          </Row49>
+        </Table4>
+      </page2>
+      <page3>
+        <Table5>
+         <tt:loop ref=".ROOT.ROW51">
+          <Row51>
+            <postslno>
+              <tt:value ref="POSTSLNO"/>
+            </postslno>
+            <postmed>
+              <tt:value ref="POSTMED"/>
+            </postmed>
+            <postdose>
+              <tt:value ref="POSTDOSE"/>
+            </postdose>
+            <postroute>
+              <tt:value ref="POSTROUTE"/>
+            </postroute>
+            <postfrq>
+              <tt:value ref="POSTFRQ"/>
+            </postfrq>
+            <postdate>
+              <tt:value ref="POSTDATE"/>
+            </postdate>
+            <posttime>
+              <tt:value ref="POSTTIME"/>
+            </posttime>
+            <postdoc>
+              <tt:value ref="POSTDOC"/>
+            </postdoc>
+          </Row51>
+          </tt:loop>
+          <Row52>
+            <disposition>
+              <tt:value ref=".ROOT.DISPOSITION"/>
+            </disposition>
+          </Row52>
+        </Table5>
+      </page3>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

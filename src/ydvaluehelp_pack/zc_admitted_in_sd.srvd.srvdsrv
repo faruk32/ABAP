@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZADMITTED_IN'
+define service ZC_ADMITTED_IN_SD {
+  expose ZC_ADMITTED_IN;
+}

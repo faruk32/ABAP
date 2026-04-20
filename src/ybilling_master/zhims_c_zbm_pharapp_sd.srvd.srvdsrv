@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZBM_PHARAPP'
+define service ZHIMS_C_ZBM_PHARAPP_SD {
+  expose ZHIMS_C_ZBM_PHARAPP;
+}

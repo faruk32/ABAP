@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_API_CONFIG'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_API_CONFIG'
+  }
+}
+define service ZUI_API_CONFIG_O4 provider contracts odata_v4_ui {
+  expose ZC_API_CONFIG;
+}

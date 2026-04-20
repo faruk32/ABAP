@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Post Surgical",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Post Surgical"
+  },
+  "ui5AppDetails": {
+    "appId": "postsurgical.postsurgical"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_22DAD5C7A5439D306A89D345A005697A5BD5C112_TM",
+    "semanticObject": "zpost_surgical",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_22DAD5C7A5439D306A89D345A005697A5BD5C112_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Post Surgical"
+      }
+    }
+  ]
+}

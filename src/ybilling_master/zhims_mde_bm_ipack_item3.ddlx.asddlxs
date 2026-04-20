@@ -1,0 +1,41 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Bill Sub Head Detail',
+    typeNamePlural: 'Bill Sub Head Details'
+ }
+annotate entity ZHIMS_C_BM_IPACK_ITEM3
+    with 
+{
+  @UI.facet: [{
+  id:'BillInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Bill Sub Head Detail' ,
+  targetQualifier: 'itemGroup'
+   }]
+
+//    Ipdpack;
+//    @UI.lineItem: [{ position: 10, label: 'Sl No', importance: #HIGH }] //List Report
+//    @UI.selectionField: [{ position: 10 }]
+//    @UI.fieldGroup: [{ position: 10, label: 'Sl No', qualifier: 'itemGroup' }]  //Object Pag
+//    Itemno;
+    
+    @UI.lineItem: [{ position: 20, label: 'Bill Sub Head', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 20 }]
+    @UI.fieldGroup: [{ position: 20, label: 'Bill Sub Head', qualifier: 'itemGroup' }]  //Object Pag
+    Billshd;
+    
+    @UI.lineItem: [{ position: 30, label: 'Sub Limit', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 30 }]
+    @UI.fieldGroup: [{ position: 30, label: 'Sub Limit', qualifier: 'itemGroup' }]  //Object Pag
+    Sublimit;
+//    Zcreatedby;
+//    Zcreatedat;
+//    Zchngdby;
+//    Zlcllastchanged;
+//    Zlastchanged;
+    /* Associations */
+//    _parent;
+    
+}

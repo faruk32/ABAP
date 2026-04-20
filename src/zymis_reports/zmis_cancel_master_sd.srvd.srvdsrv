@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_CANCEL_MASTER'
+define service ZMIS_CANCEL_MASTER_SD {
+  expose ZMIS_CANCEL_MASTER;
+}

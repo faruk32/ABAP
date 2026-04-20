@@ -1,0 +1,8 @@
+@EndUserText.label: 'SD for BM IPD Package Application'
+define service ZHIMS_C_BM_IPACK_SD {
+  expose ZHIMS_C_BM_IPACK_HD;
+  expose ZHIMS_C_BM_IPACK_ITEM1;
+  expose ZHIMS_C_BM_IPACK_ITEM2;
+  expose ZHIMS_C_BM_IPACK_ITEM3;
+  expose ZHIMS_C_BM_IPACK_ITEM4;
+}

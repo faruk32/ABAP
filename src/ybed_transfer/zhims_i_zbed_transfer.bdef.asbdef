@@ -1,0 +1,47 @@
+managed implementation in class zbp_hims_i_zbed_transfer unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZHIMS_I_ZBED_TRANSFER //alias <alias_name>
+persistent table zbed_transfer
+draft table zbed_trnsfr_drft
+lock master
+total etag Zlastchanged
+authorization master ( instance )
+etag master Zlcllastchanged
+{
+  create;
+  update;
+  delete;
+  field ( readonly )  ItmNo, Zcreatedby, Zcreatedat, Zchngdby, Zlcllastchanged, Zlastchanged;
+  field ( mandatory ) AdmId;
+
+  mapping for zbed_transfer
+    {
+      AdmId           = adm_id;
+      PatientId       = patient_id;
+      ItmNo           = itm_no;
+      FullName        = full_name;
+      AdmDate         = adm_date;
+      AdmTime         = adm_time;
+      AssgnedBedid    = assgned_bedid;
+      AssgnedBedType  = assgned_bed_type;
+      AssgnedFrmDt    = assgned_frm_dt;
+      AssgnedFrmTm    = assgned_frm_tm;
+      TrnsfrdBedid    = trnsfrd_bedid;
+      TrnsfrdBedType  = trnsfrd_bed_type;
+      TrnsfrdOnDt     = trnsfrd_on_dt;
+      TrnsfrdOnTm     = trnsfrd_on_tm;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare;
+}

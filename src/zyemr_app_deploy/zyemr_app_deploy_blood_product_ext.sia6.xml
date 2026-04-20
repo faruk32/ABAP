@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_SIA6" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <SIA6>
+    <MAIN_OBJECT>
+     <NAME>ZYEMR_APP_DEPLOY_BLOOD_PRODUCT_EXT</NAME>
+     <TYPE>SIA6</TYPE>
+     <DESCRIPTION>Aap Deployement for Blood Product</DESCRIPTION>
+     <RESPONSIBLE>CB9980000050</RESPONSIBLE>
+     <MASTER_LANGUAGE>EN</MASTER_LANGUAGE>
+     <MASTER_SYSTEM>KBZ</MASTER_SYSTEM>
+     <PACKAGE_REF>
+      <PACKAGE_NAME>ZYEMR_APP_DEPLOY</PACKAGE_NAME>
+     </PACKAGE_REF>
+     <ABAP_LANGU_VERSION>5</ABAP_LANGU_VERSION>
+    </MAIN_OBJECT>
+    <APP_ID>ZYEMR_APP_DEPLOY_BLOOD_PRODUCT_EXT</APP_ID>
+    <APP_TYPE>EXT</APP_TYPE>
+    <ABAP_LANGUAGE_VERSION>5</ABAP_LANGUAGE_VERSION>
+    <UI_APP_ID>ZBLOOOD_PRODUCT_UI5R</UI_APP_ID>
+    <SERVICE>
+     <item>
+      <REL_NAME>ZYBLOOD_PRODUCT_O4</REL_NAME>
+      <REL_TYPE>G4BA</REL_TYPE>
+      <APP_ID>ZYEMR_APP_DEPLOY_BLOOD_PRODUCT_EXT</APP_ID>
+      <SRVC_NAME>CAAB1992D6060DFA1B4464C4F7B0C9</SRVC_NAME>
+      <SRVC_TYPE>HT</SRVC_TYPE>
+      <UIAD_SRC>ZBLOOOD_PRODUCT_UI5R</UIAD_SRC>
+      <TEXT>Service Binding Odata V4 for Blood Product</TEXT>
+      <TYPE_TEXT>OData V4</TYPE_TEXT>
+     </item>
+    </SERVICE>
+    <PUBLISH_STATUS>p</PUBLISH_STATUS>
+   </SIA6>
+  </asx:values>
+ </asx:abap>
+</abapGit>

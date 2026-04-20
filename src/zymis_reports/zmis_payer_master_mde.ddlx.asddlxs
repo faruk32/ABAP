@@ -1,0 +1,37 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'MIS Payer Master',
+typeNamePlural: 'MIS Payer Master'
+
+}
+annotate entity ZMIS_PAYER_MASTER with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'MIS Payer Master'
+  },
+        {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'MIS Payer Master',
+  targetQualifier: 'hdrGroup'
+
+  }]
+  @UI.lineItem: [{ position: 1, label: 'Payer Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Payer Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Payer Name'
+  CustomerName;
+  @UI.lineItem: [{ position: 10, label: 'Payer Category', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Payer Category', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Payer Category'
+  CustomerAccountGroup;
+
+}

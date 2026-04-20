@@ -1,0 +1,66 @@
+@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Basic View of Incident Investigation'
+@Metadata.ignorePropagatedAnnotations: true
+@ObjectModel.usageType:{
+    serviceQuality: #X,
+    sizeCategory: #S,
+    dataClass: #MIXED
+}
+define root view entity ZINCIDENT_I_INVEST
+  as select from zincident_invest
+{
+  key zuid                as Zuid,
+      name                as Name,
+      zdate               as Zdate,
+      ztime               as Ztime,
+      no_harm             as NoHarm,
+      nearmiss            as Nearmiss,
+      adverse             as Adverse,
+      sentinel            as Sentinel,
+      clinical            as Clinical,
+      security            as Security,
+      personal            as Personal,
+      radiation           as Radiation,
+      violence            as Violence,
+      medication          as Medication,
+      vehicle             as Vehicle,
+      equipment           as Equipment,
+      fire                as Fire,
+      dietary             as Dietary,
+      other_incident      as OtherIncident,
+      specify             as Specify,
+      needle              as Needle,
+      design              as Design,
+      inadequate_super    as InadequateSuper,
+      environment         as Environment,
+      inadequate_lack     as InadequateLack,
+      failure             as Failure,
+      lack_appropriate    as LackAppropriate,
+      improper            as Improper,
+      lack_exp            as LackExp,
+      inadequate_function as InadequateFunction,
+      personal_factor     as PersonalFactor,
+      inadequate_main     as InadequateMain,
+      poor                as Poor,
+      inadequate_safety   as InadequateSafety,
+      poor_lack           as PoorLack,
+      inadequate_space    as InadequateSpace,
+      unforeseeable       as Unforeseeable,
+      other_envi          as OtherEnvi,
+      other_specify       as OtherSpecify,
+      ospecify            as Ospecify,
+      root_cause          as RootCause,
+      corrective          as Corrective,
+      name1               as Name1,
+      desig1              as Desig1,
+      name2               as Name2,
+      desig2              as Desig2,
+      name3               as Name3,
+      desig3              as Desig3,
+      attachment          as Attachment,
+      mimetype            as Mimetype,
+      filename            as Filename,
+      zlcllastchanged     as Zlcllastchanged,
+      zlastchanged        as Zlastchanged
+}

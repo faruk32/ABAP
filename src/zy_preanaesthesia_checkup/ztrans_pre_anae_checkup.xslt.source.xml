@@ -1,0 +1,455 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <Patientinfo>
+        <Pname>
+          <tt:value ref="ROOT.PNAME"/>
+        </Pname>
+        <age>
+          <tt:value ref="ROOT.AGE"/>
+        </age>
+        <sex>
+          <tt:value ref="ROOT.SEX"/>
+        </sex>
+        <uhid>
+          <tt:value ref="ROOT.UHID"/>
+        </uhid>
+        <mdate>
+          <tt:value ref="ROOT.MDATE"/>
+        </mdate>
+        <mtime>
+          <tt:value ref="ROOT.MTIME"/>
+        </mtime>
+        <diagnosis>
+          <tt:value ref="ROOT.DIAGNOSIS"/>
+        </diagnosis>
+        <prop_operation>
+          <tt:value ref="ROOT.PROP_OPERATION"/>
+        </prop_operation>
+        <bp_crt>
+          <tt:value ref="ROOT.BPCRT"/>
+        </bp_crt>
+        <hr>
+          <tt:value ref="ROOT.HR"/>
+        </hr>
+        <weight_val>
+          <tt:value ref="ROOT.WEIGHT"/>
+        </weight_val>
+        <cb1>
+          <tt:value ref="ROOT.CB1"/>
+        </cb1>
+        <cb2>
+          <tt:value ref="ROOT.CB2"/>
+        </cb2>
+        <cb3>
+          <tt:value ref="ROOT.CB3"/>
+        </cb3>
+        <cb4>
+          <tt:value ref="ROOT.CB4"/>
+        </cb4>
+        <cb5>
+          <tt:value ref="ROOT.CB5"/>
+        </cb5>
+      </Patientinfo>
+      <Lab_wrap>
+        <labdata_flow>
+          <wrap1>
+            <hgb>
+              <tt:value ref="ROOT.HGB"/>
+            </hgb>
+          </wrap1>
+          <wrap1>
+            <glucose>
+              <tt:value ref="ROOT.GLUCOSE"/>
+            </glucose>
+          </wrap1>
+          <wrap1>
+            <protein>
+              <tt:value ref="ROOT.PROTEIN"/>
+            </protein>
+          </wrap1>
+          <wrap1>
+            <hiv>
+              <tt:value ref="ROOT.HIV"/>
+            </hiv>
+          </wrap1>
+          <wrap1>
+            <xray>
+              <tt:value ref="ROOT.XRAY"/>
+            </xray>
+          </wrap1>
+          <wrap1>
+            <pcv>
+              <tt:value ref="ROOT.PCV"/>
+            </pcv>
+          </wrap1>
+          <wrap1>
+            <urea>
+              <tt:value ref="ROOT.UREA"/>
+            </urea>
+          </wrap1>
+          <wrap1>
+            <alb>
+              <tt:value ref="ROOT.ALB"/>
+            </alb>
+          </wrap1>
+          <wrap1>
+            <hbs>
+              <tt:value ref="ROOT.HBS"/>
+            </hbs>
+          </wrap1>
+          <wrap1>
+            <ecg>
+              <tt:value ref="ROOT.ECG"/>
+            </ecg>
+          </wrap1>
+          <wrap1>
+            <wbc>
+              <tt:value ref="ROOT.WBC"/>
+            </wbc>
+          </wrap1>
+          <wrap1>
+            <creat>
+              <tt:value ref="ROOT.CREAT"/>
+            </creat>
+          </wrap1>
+          <wrap1>
+            <total_bill>
+              <tt:value ref="ROOT.TOTAL_BILL"/>
+            </total_bill>
+          </wrap1>
+          <wrap1>
+            <hcv>
+              <tt:value ref="ROOT.HCV"/>
+            </hcv>
+          </wrap1>
+          <wrap1>
+            <echo>
+              <tt:value ref="ROOT.ECHO"/>
+            </echo>
+          </wrap1>
+          <wrap1>
+            <plate>
+              <tt:value ref="ROOT.PLATE"/>
+            </plate>
+          </wrap1>
+          <wrap1>
+            <na>
+              <tt:value ref="ROOT.NA"/>
+            </na>
+          </wrap1>
+          <wrap1>
+            <dir_bill>
+              <tt:value ref="ROOT.DIR_BILL"/>
+            </dir_bill>
+          </wrap1>
+          <wrap1>
+            <blood_group>
+              <tt:value ref="ROOT.BLOOD_GROUP"/>
+            </blood_group>
+          </wrap1>
+          <wrap1>
+            <stress>
+              <tt:value ref="ROOT.STRESS"/>
+            </stress>
+          </wrap1>
+          <wrap1>
+            <pt>
+              <tt:value ref="ROOT.PT"/>
+            </pt>
+          </wrap1>
+          <wrap1>
+            <k>
+              <tt:value ref="ROOT.K"/>
+            </k>
+          </wrap1>
+          <wrap1>
+            <ldh>
+              <tt:value ref="ROOT.LDH"/>
+            </ldh>
+          </wrap1>
+          <wrap1>
+            <t3>
+              <tt:value ref="ROOT.T3"/>
+            </t3>
+          </wrap1>
+          <wrap1>
+            <other>
+              <tt:value ref="ROOT.OTHER"/>
+            </other>
+          </wrap1>
+          <wrap1>
+            <ptt>
+              <tt:value ref="ROOT.PTT"/>
+            </ptt>
+          </wrap1>
+          <wrap1>
+            <ca>
+              <tt:value ref="ROOT.CA"/>
+            </ca>
+          </wrap1>
+          <wrap1>
+            <alk>
+              <tt:value ref="ROOT.ALK"/>
+            </alk>
+          </wrap1>
+          <wrap1>
+            <t4>
+              <tt:value ref="ROOT.T4"/>
+            </t4>
+          </wrap1>
+          <wrap1>
+            <inr>
+              <tt:value ref="ROOT.INR"/>
+            </inr>
+          </wrap1>
+          <wrap1>
+            <mg>
+              <tt:value ref="ROOT.MG"/>
+            </mg>
+          </wrap1>
+          <wrap1>
+            <amylase>
+              <tt:value ref="ROOT.AMYLASE"/>
+            </amylase>
+          </wrap1>
+          <wrap1>
+            <tsh>
+              <tt:value ref="ROOT.TSH"/>
+            </tsh>
+          </wrap1>
+          <wrap1>
+            <cl>
+              <tt:value ref="ROOT.CL"/>
+            </cl>
+          </wrap1>
+          <wrap1>
+            <sgot>
+              <tt:value ref="ROOT.SGOT"/>
+            </sgot>
+          </wrap1>
+          <wrap1>
+            <allergies>
+              <tt:value ref="ROOT.ALLERGIES"/>
+            </allergies>
+          </wrap1>
+        </labdata_flow>
+      </Lab_wrap>
+      <medical_wrap>
+        <med_history_flow>
+          <wrap1>
+            <cvs>
+              <tt:value ref="ROOT.CVS"/>
+            </cvs>
+          </wrap1>
+          <wrap1>
+            <resp>
+              <tt:value ref="ROOT.RESP"/>
+            </resp>
+          </wrap1>
+          <wrap1>
+            <diabetes>
+              <tt:value ref="ROOT.DIABETES"/>
+            </diabetes>
+          </wrap1>
+          <wrap1>
+            <cns>
+              <tt:value ref="ROOT.CNS"/>
+            </cns>
+          </wrap1>
+          <wrap1>
+            <renal>
+              <tt:value ref="ROOT.RENAL"/>
+            </renal>
+          </wrap1>
+          <wrap1>
+            <hepatic>
+              <tt:value ref="ROOT.HEPATIC"/>
+            </hepatic>
+          </wrap1>
+          <wrap1>
+            <physcial_activity>
+              <tt:value ref="ROOT.PHYSICAL_ACTIVITY"/>
+            </physcial_activity>
+          </wrap1>
+          <wrap1>
+            <med_others>
+              <tt:value ref="ROOT.MED_OTHERS"/>
+            </med_others>
+          </wrap1>
+          <wrap1>
+            <anae_past>
+              <tt:value ref="ROOT.ANAE_PAST"/>
+            </anae_past>
+          </wrap1>
+        </med_history_flow>
+      </medical_wrap>
+      <Physical_wrap>
+        <phyexam_flow>
+          <wrap1>
+            <airway>
+              <tt:value ref="ROOT.AIRWAY"/>
+            </airway>
+          </wrap1>
+          <wrap1>
+            <mp_cb1>
+              <tt:value ref="ROOT.MP_CB1"/>
+            </mp_cb1>
+            <mp_cb2>
+              <tt:value ref="ROOT.MP_CB2"/>
+            </mp_cb2>
+            <mp_cb3>
+              <tt:value ref="ROOT.MP_CB3"/>
+            </mp_cb3>
+            <mp_cb4>
+              <tt:value ref="ROOT.MP_CB4"/>
+            </mp_cb4>
+          </wrap1>
+          <wrap1>
+            <mouth_opening>
+              <tt:value ref="ROOT.MOUTH_OPENING"/>
+            </mouth_opening>
+          </wrap1>
+          <wrap1>
+            <mento>
+              <tt:value ref="ROOT.MENTO"/>
+            </mento>
+          </wrap1>
+          <wrap1>
+            <neck>
+              <tt:value ref="ROOT.NECK"/>
+            </neck>
+          </wrap1>
+          <wrap1>
+            <teeth>
+              <tt:value ref="ROOT.TEETH"/>
+            </teeth>
+          </wrap1>
+          <wrap1>
+            <lungs>
+              <tt:value ref="ROOT.LUNGS"/>
+            </lungs>
+          </wrap1>
+          <wrap1>
+            <heart>
+              <tt:value ref="ROOT.HEART"/>
+            </heart>
+          </wrap1>
+          <wrap1>
+            <phy_cns>
+              <tt:value ref="ROOT.PHY_CNS"/>
+            </phy_cns>
+          </wrap1>
+          <wrap1>
+            <preg_yes_cb>
+              <tt:value ref="ROOT.PREG_YES_CB"/>
+            </preg_yes_cb>
+            <preg_no_cb>
+              <tt:value ref="ROOT.PREG_NO_CB"/>
+            </preg_no_cb>
+            <preg_na_cb>
+              <tt:value ref="ROOT.PREG_NA_CB"/>
+            </preg_na_cb>
+          </wrap1>
+          <wrap1>
+            <venous>
+              <tt:value ref="ROOT.VENOUS"/>
+            </venous>
+          </wrap1>
+          <wrap1>
+            <spine>
+              <tt:value ref="ROOT.SPINE"/>
+            </spine>
+          </wrap1>
+        </phyexam_flow>
+      </Physical_wrap>
+      <blank/>
+      <anaesthasiea_wrap>
+        <wrap1>
+          <mac_cb>
+            <tt:value ref="ROOT.MAC_CB"/>
+          </mac_cb>
+          <regional_cb>
+            <tt:value ref="ROOT.REGIONAL_CB"/>
+          </regional_cb>
+          <ga_ett_cb>
+            <tt:value ref="ROOT.GA_ETT_CB"/>
+          </ga_ett_cb>
+          <lma_cb>
+            <tt:value ref="ROOT.LMA_CB"/>
+          </lma_cb>
+        </wrap1>
+        <blank/>
+        <wrap1>
+          <peri_yes_cb>
+            <tt:value ref="ROOT.PERI_YES_CB"/>
+          </peri_yes_cb>
+          <peri_no_cb>
+            <tt:value ref="ROOT.PERI_NO_CB"/>
+          </peri_no_cb>
+        </wrap1>
+      </anaesthasiea_wrap>
+      <blank/>
+      <table_wrap>
+        <Table1>
+          <tt:loop ref="ROOT.ROW1">
+            <Row1>
+              <medication>
+                <tt:value ref="MEDICATION"/>
+              </medication>
+              <dosage>
+                <tt:value ref="DOSAGE"/>
+              </dosage>
+            </Row1>
+          </tt:loop>
+        </Table1>
+      </table_wrap>
+      <blank/>
+      <operation_wrap>
+        <wrap1>
+          <dvt>
+            <tt:value ref="ROOT.DVT"/>
+          </dvt>
+        </wrap1>
+        <wrap1>
+          <standard_cb>
+            <tt:value ref="ROOT.STANDARD_CB"/>
+          </standard_cb>
+          <high_risk_cb>
+            <tt:value ref="ROOT.HIGH_RISK_CB"/>
+          </high_risk_cb>
+        </wrap1>
+        <wrap1>
+          <discuss_cb>
+            <tt:value ref="ROOT.DISCUSS_CB"/>
+          </discuss_cb>
+        </wrap1>
+        <wrap1>
+          <other_instr>
+            <tt:value ref="ROOT.OTHER_INSTR"/>
+          </other_instr>
+        </wrap1>
+      </operation_wrap>
+      <signature_wrap>
+        <wrap1>
+          <msign>
+            <tt:value ref="ROOT.MSIGN"/>
+          </msign>
+        </wrap1>
+        <wrap1>
+          <sign_name>
+            <tt:value ref="ROOT.SIGN_NAME"/>
+          </sign_name>
+        </wrap1>
+      </signature_wrap>
+    </form1>
+
+
+  </tt:template>
+
+</tt:transform>

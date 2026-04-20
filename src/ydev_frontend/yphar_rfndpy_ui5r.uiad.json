@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Pharmacy Refund Payout",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pharmacy Refund Payout"
+  },
+  "ui5AppDetails": {
+    "appId": "pharrhndpy"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_40F0A645F7939A33E9BF20C9271DAD382F3D875F_TM",
+    "semanticObject": "yphar_rfndpy",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_40F0A645F7939A33E9BF20C9271DAD382F3D875F_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pharmacy Refund Payout"
+      }
+    }
+  ]
+}

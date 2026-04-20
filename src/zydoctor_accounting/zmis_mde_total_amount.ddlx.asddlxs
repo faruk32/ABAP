@@ -1,0 +1,74 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Doctor Fees',
+    typeNamePlural: 'Doctor Fees',
+    description:{
+        label: 'Doctor Fees',
+        type: #STANDARD
+    }
+ }
+annotate entity ZMIS_TOTAL_AMOUNT with
+{
+  @UI.facet: [{
+
+                        id: 'DATE_INFO',          // Tab for Doctor Fees Information
+                        purpose: #STANDARD,
+                        type:#COLLECTION,
+                        position: 10,
+                        label: 'Date Range'
+                        },
+                        {
+                        id: 'DateInfo',
+                        purpose: #STANDARD,
+                        parentId: 'DATE_INFO',
+                        position: 10,
+                        targetQualifier: 'docinfo',
+                        type: #FIELDGROUP_REFERENCE,
+                        label: 'Date Range'
+                        }]
+
+  @UI.lineItem: [{ importance: #HIGH, position: 20, label: 'Doctor Name' }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Doctor Name'
+  @UI.fieldGroup: [{ position: 20, label: 'Doctor Name' , qualifier: 'docinfo'}]
+  @UI.identification: [{ position: 20 }]
+  doctorname;
+  @UI.lineItem: [{ importance: #HIGH, position: 1, label: 'From Date' }]
+  @UI.selectionField: [{ position: 1 }]
+  @EndUserText.label: 'From Date'
+  @UI.fieldGroup: [{ position: 1, label: 'From Date' , qualifier: 'docinfo'}]
+  @UI.identification: [{ position: 1 }]
+  fromdate;
+  @UI.lineItem: [{ importance: #HIGH, position: 10, label: 'To Date' }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'To Date'
+  @UI.fieldGroup: [{ position: 10, label: 'To Date' , qualifier: 'docinfo'}]
+  @UI.identification: [{ position: 10 }]
+  todate;
+  @UI.lineItem: [{ importance: #HIGH, position: 100, label: 'Doctor Rate' }]
+  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Doctor Rate'
+  @UI.fieldGroup: [{ position: 100, label: 'Doctor Rate' , qualifier: 'docinfo'}]
+  @UI.identification: [{ position: 100 }]
+  Totalbillcharge;
+  @UI.lineItem: [{ importance: #HIGH, position: 190, label: 'Gross Amount' }]
+  @UI.selectionField: [{ position: 190 }]
+  @EndUserText.label: 'Gross Amount'
+  @UI.fieldGroup: [{ position: 190, label: 'Gross Amount' , qualifier: 'docinfo'}]
+  @UI.identification: [{ position: 190 }]
+  TotalGross;
+  @UI.lineItem: [{ importance: #HIGH, position: 200, label: 'TDs' }]
+  @UI.selectionField: [{ position: 200 }]
+  @EndUserText.label: 'TDs'
+  @UI.fieldGroup: [{ position: 200, label: 'TDs' , qualifier: 'docinfo'}]
+  @UI.identification: [{ position: 200 }]
+  TotalTds;
+  @UI.lineItem: [{ importance: #HIGH, position: 210, label: 'Net Amount' }]
+  @UI.selectionField: [{ position: 210 }]
+  @EndUserText.label: 'Net Amount'
+  @UI.fieldGroup: [{ position: 210, label: 'Net Amount' , qualifier: 'docinfo'}]
+  @UI.identification: [{ position: 210 }]
+  TotalNet;
+
+
+}

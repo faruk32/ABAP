@@ -1,0 +1,31 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Insurance Company Table', 
+    typeNamePlural: 'Insurance Company Tables' 
+//    title: {
+//      type: #STANDARD, 
+//      label: 'Insurance Company table', 
+//      value: 'Inscom'
+//    }
+  }
+}
+annotate entity ZC_INS_COM
+    with 
+{
+@UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'ZC_INS_COM', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Insurance Company table', 
+    position: 1 
+  } ]
+    Inscom;
+    
+}

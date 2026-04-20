@@ -1,0 +1,129 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'OPD Booking',
+    typeNamePlural: 'OPD Details',
+    title: { value: 'concatenated_name' }
+ }
+//For Single Table
+@UI.selectionVariant: [{  qualifier:    'ALL', text: 'Total OPD Patients Booked' },
+                       {  qualifier:    'CON', text: 'Consulted', filter: 'status EQ CONSULTED' },
+                       {  qualifier:    'QUE', text: 'Queue', filter: 'status EQ QUEUE'}]
+
+@UI.presentationVariant: [
+{
+    qualifier: 'PV_ALL',
+    text: 'OPD Booking',
+    maxItems: 30,
+    sortOrder: [{
+        by: 'OpdId',
+        direction: #ASC
+    }],
+    visualizations: [{
+        type: #AS_LINEITEM
+    }]
+//    selectionFieldsQualifier: 'ALL'
+},
+{
+    qualifier: 'PV_CON',
+    text: 'Consulted',
+    maxItems: 30,
+    sortOrder: [{
+        by: 'OpdId',
+        direction: #ASC
+    }],
+    visualizations: [{
+        type: #AS_LINEITEM
+    }]
+//    selectionFieldsQualifier: 'CON'
+},
+{
+    qualifier: 'PV_QUE',
+    text: 'Queue',
+    maxItems: 30,
+    sortOrder: [{
+        by: 'OpdId',
+        direction: #ASC
+    }],
+    visualizations: [{
+        type: #AS_LINEITEM
+    }]
+//    selectionFieldsQualifier: 'QUE'
+}]
+
+@UI.selectionPresentationVariant: [{
+    qualifier: 'SPV_ALL',
+    text: 'Total OPD Patients Booked',
+    selectionVariantQualifier: 'ALL',
+    presentationVariantQualifier: 'PV_ALL'
+},
+{
+    qualifier: 'SPV_CON',
+    text: 'OPD Patients Consulted',
+    selectionVariantQualifier: 'CON',
+    presentationVariantQualifier: 'PV_CON'
+},
+{
+    qualifier: 'SPV_QUE',
+    text: 'OPD Patients Waiting in Queue',
+    selectionVariantQualifier: 'QUE',
+    presentationVariantQualifier: 'PV_QUE'
+}
+]
+annotate entity ZDOC_C_OPD_DETAILS with
+{
+  @UI.facet: [{
+       id: 'patient_Id',
+       purpose: #STANDARD,
+       type:#COLLECTION,
+
+       label: 'Patient Information',
+       position: 10
+       },
+       {
+       id: 'BasicData',
+       purpose: #STANDARD,
+       parentId: 'patient_Id',
+       position: 10,
+       targetQualifier: 'BasicGroup',
+       type: #FIELDGROUP_REFERENCE,
+       label: 'Basic Data'
+       }]
+
+  @UI: { lineItem: [{ position: 10, label: 'OPD Bill Number' ,importance: #HIGH}],
+    identification: [{ position: 10 }],
+    //selectionField: [ { position: 10 } ],
+    fieldGroup: [{ position: 10, label: 'OPD Bill', qualifier: 'BasicGroup' }] }
+  OpdId;
+
+  @UI: { lineItem: [{ position: 20, label: 'Patient Id' ,importance: #HIGH}],
+         identification: [{ position: 20 }],
+         //selectionField: [{ position: 20 }],
+        fieldGroup: [{ position: 20, label: 'Patient Id', qualifier: 'BasicGroup' }] }
+  PatientId;
+
+  @UI: { lineItem: [{ position: 30, label: 'Patient Name' ,importance: #HIGH}],
+  identification: [{ position: 30 }],
+  fieldGroup: [{ position: 30, label: 'Patient Name', qualifier: 'BasicGroup' }] }
+  concatenated_name;
+
+  @UI: { lineItem: [{ position: 40, label: 'Age' ,importance: #HIGH}],
+  identification: [{ position: 40 }],
+  fieldGroup: [{ position: 40, label: 'Age', qualifier: 'BasicGroup' }] }
+  Age;
+
+  @UI: { lineItem: [{ position: 50, label: 'Booking Category' ,importance: #HIGH}],
+  identification: [{ position: 50 }],
+  fieldGroup: [{ position: 50, label: 'Booking Category', qualifier: 'BasicGroup' }] }
+  book_cat;
+
+  @UI: { lineItem: [{ position: 60, label: 'Payer Name' ,importance: #HIGH}],
+  identification: [{ position: 60 }],
+  fieldGroup: [{ position: 60, label: 'Payer Name', qualifier: 'BasicGroup' }] }
+  CustomerName;
+
+  @UI.fieldGroup: [{ position: 70, label: 'Status', qualifier: 'BasicGroup' }]
+  @UI.identification: [{ position: 10 }]
+  status;
+
+
+}

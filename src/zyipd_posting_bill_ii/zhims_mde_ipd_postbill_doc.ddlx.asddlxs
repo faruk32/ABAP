@@ -1,0 +1,110 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'DOCTOR',
+    typeNamePlural: 'DOCTOR'
+ }
+annotate entity ZHIMS_C_IPD_POSTBILL_DOC
+    with 
+{
+   @UI.facet: [{
+    id:'DocInfo',
+    purpose: #STANDARD,
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'DOCTOR' ,
+    targetQualifier: 'itemGroup'
+     }]
+ @UI: { lineItem: [{ position: 12, label: 'Doctor Id', importance: #HIGH }],
+       identification: [{ position: 12 }],
+       selectionField: [{ position: 12 }],
+       fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier: 'itemGroup' }] }
+  doc_visit_id;
+
+//  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_DOCTORS', element: 'DoctorName' },
+//  additionalBinding: [{ localElement: 'doc_visit_id' , element: 'DoctorId' , usage: #RESULT },
+//                      { localElement: 'docreg' , element: 'DoctorReg' , usage: #RESULT },
+//                      { localElement: 'doctype' , element: 'DoctorType' , usage: #RESULT }]}]
+//  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+
+  @UI: { lineItem: [{ position: 10, label: 'Hospital Doctor', importance: #HIGH }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'Hospital Doctor', qualifier: 'itemGroup' }] }
+  doc_name;
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 5, label: 'V date', importance: #HIGH }],
+         identification: [{ position: 5 }],
+         selectionField: [{ position: 5 }],
+         fieldGroup: [{ position: 5, label: 'V Date', qualifier: 'itemGroup' }] }
+  vdate;
+
+  //  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_DOCTORS', element: 'DoctorId' }}]
+  //  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+
+
+  @UI: { lineItem: [{ position: 11, cssDefault.width: '20rem', label: 'Doctor Registration No', importance: #HIGH }],
+       identification: [{ position: 11 }],
+       selectionField: [{ position: 11 }],
+       fieldGroup: [{ position: 11, label: 'Doctor Registration No', qualifier: 'itemGroup' }] }
+  docreg;
+
+  @UI: { lineItem: [{ position: 13, cssDefault.width: '5rem', label: 'Doctor Type', importance: #HIGH }],
+         identification: [{ position: 13 }],
+         selectionField: [{ position: 13 }],
+         fieldGroup: [{ position: 13, label: 'Doctor Type', qualifier: 'itemGroup' }] }
+  doctype;
+  @UI: { lineItem: [{ position: 5, cssDefault.width: '7rem',  label: 'Visit Date', importance: #HIGH }],
+         identification: [{ position: 5 }],
+         selectionField: [{ position: 5 }],
+         fieldGroup: [{ position: 5, label: 'Doctor visit Date', qualifier: 'itemGroup' }] }
+  sdate;
+  @UI: {
+           lineItem: [{ position: 20, cssDefault.width: '5rem', label: 'Time', importance: #HIGH }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Visit Time', qualifier: 'itemGroup' }] }
+  vtime;
+  //  @UI: {
+  //         lineItem: [{ position: 20, label: 'Time', importance: #LOW }],
+  //         identification: [{ position: 25 }],
+  //         selectionField: [{ position: 25 }],
+  //         fieldGroup: [{ position: 25, label: 'Time', qualifier: 'itemGroup' }] }
+  //  stime;
+  @UI: {
+         lineItem: [{ position: 30,cssDefault.width: '15rem', label: 'Charge', importance: #HIGH }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Charge', qualifier: 'itemGroup' }] }
+  charge;
+  @UI: {
+  //         lineItem: [{ position: 40, label: 'Approved', importance: #LOW }],
+//         identification: [{ position: 40 }],
+//         selectionField: [{ position: 40 }],
+         fieldGroup: [{ position: 80, label: 'Approved', qualifier: 'itemGroup' }] }
+  appvd;
+  @UI: {
+  //         lineItem: [{ position: 50, label: 'Not Approved', importance: #LOW }],
+         identification: [{ position: 50 }],
+         selectionField: [{ position: 50 }],
+         fieldGroup: [{ position: 50, label: 'Not Approved', qualifier: 'itemGroup' }] }
+  nappvd;
+  @UI: {
+        lineItem: [{ position: 55, label: 'Status', importance: #HIGH }],
+        identification: [{ position: 55 }],
+        selectionField: [{ position: 55 }],
+        fieldGroup: [{ position: 55, label: 'Status', qualifier: 'itemGroup' }] }
+  cancle;
+  @UI: {
+  //         lineItem: [{ position: 50, label: 'Not Approved', importance: #LOW }],
+         identification: [{ position: 60 }],
+         selectionField: [{ position: 60 }],
+         fieldGroup: [{ position: 60, label: 'Cancle reason', qualifier: 'itemGroup' }] }
+  cancel_rsn;
+  @UI: {
+  //         lineItem: [{ position: 50, label: 'Not Approved', importance: #LOW }],
+  //         identification: [{ position: 50 }],
+  //         selectionField: [{ position: 50 }],
+         fieldGroup: [{ position: 70, label: 'Remarks', qualifier: 'itemGroup' }] }
+  calremarks;
+    
+}

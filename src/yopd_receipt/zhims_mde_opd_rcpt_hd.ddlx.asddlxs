@@ -1,0 +1,87 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{ 
+typeName: 'OPD Receipt',
+typeNamePlural: 'OPD Receipts'
+}
+annotate entity ZHIMS_C_OPD_RCPT_HD
+    with 
+{
+
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'OPD Receipt'
+   },
+         {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'OPD Receipt',
+  targetQualifier: 'hdrGroup'
+
+   },
+         {
+  id:'ItemInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #LINEITEM_REFERENCE,
+//  label: 'Table',
+//  hidden: true
+  
+  targetElement: '_child'
+
+   }]
+   
+    @UI.lineItem: [{ position: 10, label: 'Receipt No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Receipt No', qualifier: 'hdrGroup' }]  //Object Page
+    Receiptno;
+     @UI.lineItem: [{ position: 20, label: 'UHID', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'UHID', qualifier: 'hdrGroup' }]  //Object Page
+    patientid;
+      @UI.lineItem: [{ position: 11, label: 'Bill No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 11 }]
+  @UI.identification: [{ label: 'Bill No' }]
+  @UI.fieldGroup: [{ position: 11, label: 'Bill NO', qualifier: 'hdrGroup' }]  //Object Page
+   @EndUserText.label: 'OPD BILL' 
+    Billno;
+     @UI.lineItem: [{ position: 30, label: 'Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Date', qualifier: 'hdrGroup' }]  //Object Page
+    Paydate;
+     @UI.lineItem: [{ position: 40, label: 'Time', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Time', qualifier: 'hdrGroup' }]  //Object Page
+    Paytime;
+   
+     @UI.lineItem: [{ position: 60, label: 'Due', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Due', qualifier: 'hdrGroup' }]  //Object Page
+    Dueamount;
+     @UI.lineItem: [{ position: 61, label: 'Bill Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 61}]
+  @UI.fieldGroup: [{ position: 61, label: 'Bill Amount', qualifier: 'hdrGroup' }]  //Object Page
+    Billamount;
+     @UI.lineItem: [{ position: 70, label: 'Receipt Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Receipt Amount', qualifier: 'hdrGroup' }]  //Object Page
+    Receamount;
+//    Cuky;
+ @UI.lineItem: [{ position: 80, label: 'Reason', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Reason', qualifier: 'hdrGroup' }]  //Object Page
+    Reason;
+ @UI.lineItem: [{ position: 90, label: 'Local Last Changed', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Local Last Changed', qualifier: 'hdrGroup' }]  //Object Page
+    Llastchanged;
+  @UI.lineItem: [{ position: 100, label: 'Last changed', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Last changed', qualifier: 'hdrGroup' }]  //Object Page
+    Zlastchanged;
+    
+}

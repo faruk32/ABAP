@@ -1,0 +1,22 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Mineral Water', 
+    typeNamePlural: 'Mineral Water' 
+      }
+}
+annotate entity ZC_WATER
+    with 
+{
+    @UI.facet: [ {
+    id: 'ZC_WATER', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Mineral Water', 
+    position: 1 
+  } ]
+   @UI.identification: [ { position: 10 } ]
+   @UI.lineItem: [ { position: 10, label: 'Mineral Water' } ]
+    Water;
+    
+}

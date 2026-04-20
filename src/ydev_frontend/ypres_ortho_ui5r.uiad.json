@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Orthopedic",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Orthopedic"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresorthopedic.docpresorthopedic"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_7C0CF07940D6FBACAEA39FC7BADD492B384704B0_TM",
+    "semanticObject": "ypres_orthopedic",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_7C0CF07940D6FBACAEA39FC7BADD492B384704B0_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Orthopedic"
+      }
+    }
+  ]
+}

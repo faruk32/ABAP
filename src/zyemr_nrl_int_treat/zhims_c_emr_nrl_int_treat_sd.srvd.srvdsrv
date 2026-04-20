@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination Normal EMR INT Treat'
+define service ZHIMS_C_EMR_NRL_INT_TREAT_SD {
+  expose ZHIMS_C_EMR_NRL_INT_TREAT;
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_OPD_ALLTYPE_BILL'
+define service ZMIS_OPD_ALLTYPE_BILL_SD {
+  expose ZMIS_OPD_ALLTYPE_BILL;
+}

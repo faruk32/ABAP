@@ -1,0 +1,123 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'MIS Report IPD fbill(Split 1)',
+typeNamePlural: 'MIS Report IPD fbill(Split 1)'
+
+}
+annotate entity ZMIS_FBILL_LIST with
+{
+  @UI.facet: [{
+    id:'HdrInfo',
+    purpose: #STANDARD,
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Fbill List Split-1' ,
+    targetQualifier: 'GenGroup'
+     }]
+
+  @UI: { lineItem: [{ position: 10 }],
+    selectionField: [{ position: 10 }],
+    fieldGroup: [{ position: 10, label: 'Patient ID', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Patient ID'
+  patient_id;
+  @UI: { lineItem: [{ position: 11 }],
+       selectionField: [{ position: 11 }],
+       fieldGroup: [{ position: 11, label: 'Episode Id', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Episode Id'
+  adm_id;
+  @UI: { lineItem: [{ position: 12 }],
+       selectionField: [{ position: 12 }],
+       fieldGroup: [{ position: 12, label: 'IPD Bill No', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'IPD Bill No'
+  ipd_bill;
+  @UI: { lineItem: [{ position: 15 }],
+     identification: [{ position: 15 }],
+     selectionField: [{ position: 15 }],
+     fieldGroup: [{ position: 15, label: 'Patient Name', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Patient Name'
+  full_name;
+  @UI: { lineItem: [{ position: 16 }],
+     identification: [{ position: 16 }],
+     selectionField: [{ position: 16 }],
+     fieldGroup: [{ position: 16, label: 'Date of Admission', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Date of Admission'
+  adm_date;
+  @UI: { lineItem: [{ position: 20 }],
+     identification: [{ position: 20 }],
+     selectionField: [{ position: 20 }],
+     fieldGroup: [{ position: 20, label: 'Date of Discharge', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Date of Discharge'
+  Disdate;
+  @UI: { lineItem: [{ position: 30 }],
+     identification: [{ position: 30 }],
+     selectionField: [{ position: 30 }],
+     fieldGroup: [{ position: 30, label: 'Payer', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Payer'
+  payeruhid;
+  @UI: { lineItem: [{ position: 40 }],
+     identification: [{ position: 40 }],
+     selectionField: [{ position: 40 }],
+     fieldGroup: [{ position: 40, label: 'Payer Category', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Payer Category'
+  payer;
+  @UI: { lineItem: [{ position: 42 }],
+     identification: [{ position: 42 }],
+     selectionField: [{ position: 42 }],
+     fieldGroup: [{ position: 42, label: 'Day-Care', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Day-Care'
+  daycare;
+  @UI: { lineItem: [{ position: 45 }],
+     identification: [{ position: 45 }],
+     selectionField: [{ position: 45 }],
+     fieldGroup: [{ position: 45, label: 'Insurance', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Insurance'
+  ins_com;
+  @UI: { lineItem: [{ position: 46 }],
+     identification: [{ position: 46 }],
+     selectionField: [{ position: 46 }],
+     fieldGroup: [{ position: 46, label: 'TPA Ref No.', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'TPA Ref No.'
+  tparefno;
+  @UI: { lineItem: [{ position: 50 }],
+     identification: [{ position: 50 }],
+     selectionField: [{ position: 50 }],
+     fieldGroup: [{ position: 50, label: 'Rate Type', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Rate Type'
+  chgbl_bed_typ;
+  @UI: { lineItem: [{ position: 60 }],
+     identification: [{ position: 60 }],
+     selectionField: [{ position: 60 }],
+     fieldGroup: [{ position: 60, label: 'Discharge Type', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Discharge Type'
+  Zdischargedesc;
+  @UI: { lineItem: [{ position: 70 }],
+     identification: [{ position: 70 }],
+     selectionField: [{ position: 70 }],
+     fieldGroup: [{ position: 70, label: 'Office Code', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Office Code'
+  ofc_code;
+  @UI: { lineItem: [{ position: 80 }],
+     identification: [{ position: 80 }],
+     selectionField: [{ position: 80 }],
+     fieldGroup: [{ position: 80, label: 'Office Area', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Office Area'
+  area;
+  @UI: { lineItem: [{ position: 90 }],
+     identification: [{ position: 90 }],
+     selectionField: [{ position: 90 }],
+     fieldGroup: [{ position: 90, label: 'DDO Designation', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'DDO Designation'
+  desig;
+  @UI: { lineItem: [{ position: 100 }],
+     identification: [{ position: 100 }],
+     selectionField: [{ position: 100 }],
+     fieldGroup: [{ position: 100, label: 'Office Address', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Office Address'
+  yadd;
+  /* Associations */
+  //    _disch;
+  //    _fbill;
+  //    _offcode;
+
+}

@@ -1,0 +1,88 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'OPD Service',
+    typeNamePlural: 'OPD Services'
+    }
+annotate entity ZHIMS_C_REFUND_SERVICE_MIS with
+{
+  @UI.facet: [{
+  id:'SerInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Services',
+  targetQualifier: 'itemGrp'
+  }]
+
+  //   patient_id;
+  @UI: { lineItem: [{ position: 10, label: 'Payer' }],
+      identification: [{ position: 10 }],
+      selectionField: [{ position: 10 }],
+      fieldGroup: [{ position: 10, label: 'Payer', qualifier: 'itemGrp' }] }
+  payer;
+  @UI: { lineItem: [{ position: 15, label: 'Serial No' }],
+      identification: [{ position: 15 }],
+      selectionField: [{ position: 15 }],
+      fieldGroup: [{ position: 15, label: 'Serial No', qualifier: 'itemGrp' }] }
+  slno;
+  @UI: { lineItem: [{ position: 20, label: 'Service Package' }],
+      identification: [{ position: 20 }],
+      selectionField: [{ position: 20 }],
+      fieldGroup: [{ position: 20, label: 'Service Package', qualifier: 'itemGrp' }] }
+  ser_pack;
+  @UI: { lineItem: [{ position: 30, label: 'Booking For Date' }],
+      identification: [{ position: 30 }],
+      selectionField: [{ position: 30 }],
+      fieldGroup: [{ position: 30, label: 'Booking For Date', qualifier: 'itemGrp' }] }
+  book_dt;
+  @UI: { lineItem: [{ position: 40, label: 'Quantity' }],
+      identification: [{ position: 40 }],
+      selectionField: [{ position: 40 }],
+      fieldGroup: [{ position: 40, label: 'Quantity', qualifier: 'itemGrp' }] }
+  //   cuky_field;
+  quanty;
+  //   quan;
+  @UI: { lineItem: [{ position: 50, label: 'Unit Charge' }],
+         identification: [{ position: 50 }],
+         selectionField: [{ position: 50 }],
+         fieldGroup: [{ position: 50, label: 'Unit Charge', qualifier: 'itemGrp' }] }
+  charge;
+  @UI: { lineItem: [{ position: 60, label: 'Disc%' }],
+      identification: [{ position: 60 }],
+      selectionField: [{ position: 60 }],
+      fieldGroup: [{ position: 60, label: 'Disc%', qualifier: 'itemGrp' }] }
+  disc;
+  @UI: { lineItem: [{ position: 70, label: 'Amount' }],
+      identification: [{ position: 70 }],
+      selectionField: [{ position: 70 }],
+      fieldGroup: [{ position: 70, label: 'Amount', qualifier: 'itemGrp' }] }
+  amount;
+  @UI: { lineItem: [{ position: 80, label: 'Dr Payment' }],
+      identification: [{ position: 80 }],
+      selectionField: [{ position: 80 }],
+      fieldGroup: [{ position: 80, label: 'Dr Payment', qualifier: 'itemGrp' }] }
+  doctor_pymt;
+  @UI: { lineItem: [{ position: 90, label: 'Total Dr Payment' }],
+      identification: [{ position: 90 }],
+      selectionField: [{ position: 90 }],
+      fieldGroup: [{ position: 90, label: 'Total Dr Payment', qualifier: 'itemGrp' }] }
+  totaldoc_pymt;
+  @UI: { lineItem: [{ position: 100, label: 'Remarks' }],
+      identification: [{ position: 100 }],
+      selectionField: [{ position: 100 }],
+      fieldGroup: [{ position: 100, label: 'Remarks', qualifier: 'itemGrp' }] }
+  remarks;
+  //     @UI: { lineItem: [{ position: 20, label: 'Booking type' }],
+  //         identification: [{ position: 20 }],
+  //         selectionField: [{ position: 20 }],
+  //         fieldGroup: [{ position: 10, label: 'Booking type', qualifier: 'itemGroup' }] }
+  //   zllastchanged;
+  //     @UI: { lineItem: [{ position: 20, label: 'Booking type' }],
+  //         identification: [{ position: 20 }],
+  //         selectionField: [{ position: 20 }],
+  //         fieldGroup: [{ position: 10, label: 'Booking type', qualifier: 'itemGroup' }] }
+  //   zlastchanged;
+  /* Associations */
+  //   _parent;
+
+}

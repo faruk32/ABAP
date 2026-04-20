@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Service Package Rate",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Service Package Rate"
+  },
+  "ui5AppDetails": {
+    "appId": "srvpkgrate"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_E589990D301BDC9B22121DB929CCA2AF6365284D_TM",
+    "semanticObject": "ysrv_pkg_rate",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_E589990D301BDC9B22121DB929CCA2AF6365284D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Service Package Rate"
+      }
+    }
+  ]
+}

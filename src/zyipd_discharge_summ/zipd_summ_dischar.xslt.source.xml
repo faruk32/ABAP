@@ -1,0 +1,146 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <topmostSubform>
+      <inp_no>
+        <tt:value ref=".ROOT.INP_NO"/>
+      </inp_no>
+      <bed_no>
+        <tt:value ref=".ROOT.BED_NO"/>
+      </bed_no>
+      <pat_name>
+        <tt:value ref=".ROOT.PAT_NAME"/>
+      </pat_name>
+      <self>
+        <tt:value ref=".ROOT.SELF"/>
+      </self>
+      <Address>
+        <tt:value ref=".ROOT.ADDRESS"/>
+      </Address>
+      <tel_no>
+        <tt:value ref=".ROOT.TEL_NO"/>
+      </tel_no>
+      <consult_name>
+        <tt:value ref=".ROOT.CONSULT_NAME"/>
+      </consult_name>
+      <mang_icu>
+        <tt:value ref=".ROOT.MANG_ICU"/>
+      </mang_icu>
+      <refe_con>
+        <tt:value ref=".ROOT.REFE_CON"/>
+      </refe_con>
+      <pat_code>
+        <tt:value ref=".ROOT.PAT_CODE"/>
+      </pat_code>
+      <Adm_date>
+        <tt:value ref=".ROOT.ADM_DATE"/>
+      </Adm_date>
+      <adm_time>
+        <tt:value ref=".ROOT.ADM_TIME"/>
+      </adm_time>
+      <sex>
+        <tt:value ref=".ROOT.SEX"/>
+      </sex>
+      <Final_dia_hdr>
+        <tt:value ref=".ROOT.FINAL_DIA_HDR"/>
+      </Final_dia_hdr>
+      <Final_dia_txt>
+        <tt:value ref=".ROOT.FINAL_DIA_TXT"/>
+      </Final_dia_txt>
+      <Clinic_hdr>
+        <tt:value ref=".ROOT.CLINIC_HDR"/>
+      </Clinic_hdr>
+      <clinic_txt>
+        <tt:value ref=".ROOT.CLINIC_TXT"/>
+      </clinic_txt>
+      <OTNote_hdr>
+        <tt:value ref=".ROOT.OTNOTE_HDR"/>
+      </OTNote_hdr>
+      <otnote_txt>
+        <tt:value ref=".ROOT.OTNOTE_TXT"/>
+      </otnote_txt>
+      <pat_con_hdr>
+        <tt:value ref=".ROOT.PAT_CON_HDR"/>
+      </pat_con_hdr>
+      <pat_con_txt>
+        <tt:value ref=".ROOT.PAT_CON_TXT"/>
+      </pat_con_txt>
+      <rest_hdr>
+        <tt:value ref=".ROOT.REST_HDR"/>
+      </rest_hdr>
+      <rest_txt>
+        <tt:value ref=".ROOT.REST_TXT"/>
+      </rest_txt>
+      <diet_hdr>
+        <tt:value ref=".ROOT.DIET_HDR"/>
+      </diet_hdr>
+      <diet_txt>
+        <tt:value ref=".ROOT.DIET_TXT"/>
+      </diet_txt>
+      <fluid_hdr>
+        <tt:value ref=".ROOT.FLUID_HDR"/>
+      </fluid_hdr>
+      <fluid_txt>
+        <tt:value ref=".ROOT.FLUID_TXT"/>
+      </fluid_txt>
+      <Others_hdr>
+        <tt:value ref=".ROOT.OTHERS_HDR"/>
+      </Others_hdr>
+      <other_txt>
+        <tt:value ref=".ROOT.OTHER_TXT"/>
+      </other_txt>
+      <medicine>
+        <HeaderRow/>
+        <tt:loop ref=".ROOT.DISCHARGE_ITEM">
+          <discharge_item>
+            <Tab>
+              <tt:value ref="TAB"/>
+            </Tab>
+            <Drugs>
+              <tt:value ref="DRUGS"/>
+            </Drugs>
+            <Dosage>
+              <tt:value ref="DOSAGE"/>
+            </Dosage>
+            <Route>
+              <tt:value ref="ROUTE"/>
+            </Route>
+            <Frequency>
+              <tt:value ref="FREQUENCY"/>
+            </Frequency>
+            <Relevenace>
+              <tt:value ref="RELEVENACE"/>
+            </Relevenace>
+            <Duration>
+              <tt:value ref="DURATION"/>
+            </Duration>
+          </discharge_item>
+        </tt:loop>
+      </medicine>
+      <Test_report>
+        <tt:value ref=".ROOT.TEST_REPORT"/>
+      </Test_report>
+      <dr_appoint1>
+        <tt:value ref=".ROOT.DR_APPOINT1"/>
+      </dr_appoint1>
+      <dr_appoint2>
+        <tt:value ref=".ROOT.DR_APPOINT2"/>
+      </dr_appoint2>
+      <Follow_up1>
+        <tt:value ref=".ROOT.FOLLOW_UP1"/>
+      </Follow_up1>
+      <follow_up2>
+        <tt:value ref=".ROOT.FOLLOW_UP2"/>
+      </follow_up2>
+      <Remarks>
+        <tt:value ref=".ROOT.REMARKS"/>
+      </Remarks>
+    </topmostSubform>
+
+  </tt:template>
+
+</tt:transform>

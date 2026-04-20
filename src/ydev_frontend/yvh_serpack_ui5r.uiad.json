@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Service Package",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Service Package"
+  },
+  "ui5AppDetails": {
+    "appId": "servicepack.zserpack"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_898E206E591F6C238F4523CA414989466A46320B_TM",
+    "semanticObject": "yvh_serpack",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_898E206E591F6C238F4523CA414989466A46320B_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Service Package"
+      }
+    }
+  ]
+}

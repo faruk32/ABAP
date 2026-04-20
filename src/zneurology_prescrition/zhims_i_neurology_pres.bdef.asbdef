@@ -1,0 +1,233 @@
+managed implementation in class ZBP_HIMS_I_NEUROLOGY_PRES unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_NEUROLOGY_PRES
+persistent table zneurology_pres
+draft table znurology_pres_d
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( global, instance )
+
+{
+  field ( numbering : managed ) Zuid;
+  field ( mandatory : create )
+  OpdBill;
+
+  field ( mandatory : create )
+  prevdata;
+
+  field ( readonly )
+  Zcreatedby,
+  Zcreatedat,
+  Zchngdby,
+  Zlcllastchanged,
+  Zlastchanged,
+  Zuid,
+  Payername,
+  Patientname,
+  Patientid,
+  Gender,
+  Age,
+  AgeUnit,
+  Opddate,
+  Doctorname,
+  PhyHr,
+  PhyBp,
+  PhyResp,
+  PhySpo2,
+  PhyHeight,
+  PhyWeight,
+  PhyTemp,
+  phy_note;
+
+  field ( readonly : update )
+  OpdBill;
+  //  Payername,
+  //  Patientname,
+  //  Patientid,
+  //  Gender,
+  //  Age,
+  //  AgeUnit,
+  //  Opddate,
+  //  Doctorname;
+  //  field ( mandatory ) ChiefComp, HistPrestIllness, Diagnosis, Investigation, MedAdvice, Fdate;
+  field ( features : instance )
+  respeffAB,
+  respausAB,
+  respperAB,
+  cardpulseAB,
+  cardrrrAB,
+  card_peri_AB,
+  eyeopthAB,
+  ELOS,
+  Painscore,
+  Painmanage;
+
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  association _med { create; with draft; }
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zneurology_pres
+    {
+      Zuid             = zuid;
+      OpdBill          = opd_bill;
+      prevdata         = prevdata;
+      Payerhuid        = payerhuid;
+      Patientname      = patientname;
+      Payername        = payername;
+      Gender           = gender;
+      Age              = age;
+      AgeUnit          = age_unit;
+      Patientid        = patientid;
+      Opddate          = opddate;
+      Doctorname       = doctorname;
+      Doctorid         = doctorid;
+      ChiefComp        = chief_comp;
+      HistPrestIllness = hist_prest_illness;
+      Painscreening    = painscreening;
+      Painscore        = painscore;
+      Painmanage       = painmanage;
+      zdate            = zdate;
+      ztime            = ztime;
+      MedHist          = med_hist;
+      FamHist          = fam_hist;
+      SocHist          = soc_hist;
+      CurrMed          = curr_med;
+      PhyHr            = phy_hr;
+      PhyBp            = phy_bp;
+      PhyResp          = phy_resp;
+      PhySpo2          = phy_spo2;
+      PhyHeight        = phy_height;
+      PhyWeight        = phy_weight;
+      PhyTemp          = phy_temp;
+      phy_note         = phy_note;
+      nutrition        = nutrition;
+      development      = development;
+      prognosis        = prognosis;
+      Appearance       = appearance;
+      RespEff          = resp_eff;
+      RespEffAb        = resp_eff_ab;
+      RespAus          = resp_aus;
+      RespAusAb        = resp_aus_ab;
+      RespPer          = resp_per;
+      RespPerAb        = resp_per_ab;
+      CardPulse        = card_pulse;
+      CardPulseAb      = card_pulse_ab;
+      CardRrr          = card_rrr;
+      CardRrrAb        = card_rrr_ab;
+      card_peri        = card_peri;
+      card_peri_ab     = card_peri_ab;
+      EyeOpth          = eye_opth;
+      EyeOpthAb        = eye_opth_ab;
+      OtherFind        = other_find;
+      NeexHand         = neex_hand;
+      NeexMental       = neex_mental;
+      NeexGcs          = neex_gcs;
+      NeexEo           = neex_eo;
+      NeexBvr          = neex_bvr;
+      NeexBmr          = neex_bmr;
+      NeexHead         = neex_head;
+      NeexSpeech       = neex_speech;
+      NeexCraText      = neex_cra_text;
+      NeexCraValue     = neex_cra_value;
+      NeexMotor        = neex_motor;
+      NeexInvmov       = neex_invmov;
+      neex_sensor      = neex_sensor;
+      NeexRefdBicep    = neex_refd_bicep;
+      NeexRefdSupina   = neex_refd_supina;
+      NeexRefdTricep   = neex_refd_tricep;
+      NeexRefdKnee     = neex_refd_knee;
+      NeexRefdAnkle    = neex_refd_ankle;
+      NeexRefdClouns   = neex_refd_clouns;
+      NeexRefsPlant    = neex_refs_plant;
+      NeexRefsAbdom    = neex_refs_abdom;
+      NeexRefpath      = neex_refpath;
+      NeexCoord        = neex_coord;
+      NeexSpine        = neex_spine;
+      NeexGait         = neex_gait;
+      NeexPerAns       = neex_per_ans;
+      NeexMeniIrr      = neex_meni_irr;
+      MusGait          = mus_gait;
+      MusStrength      = mus_strength;
+      MusTone          = mus_tone;
+      Diagnosis        = diagnosis;
+      Investigation    = investigation;
+      MedAdvice        = med_advice;
+      Hospitalization  = hospitalization;
+      Elos             = elos;
+      Remarks          = remarks;
+      Allergy          = allergy;
+      Others           = others;
+      Fdate            = fdate;
+      Attachment       = attachment;
+      Mimetype         = mimetype;
+      Filename         = filename;
+      Zcreatedby       = zcreatedby;
+      Zcreatedat       = zcreatedat;
+      Zchngdby         = zchngdby;
+      Zlcllastchanged  = zlcllastchanged;
+      Zlastchanged     = zlastchanged;
+    }
+  action ( features : instance ) PRINT;
+  determination setpredefined_data on modify { create; }
+  determination SYSTEM_DATETIME on save { create; }
+  determination fetchdata on modify { field prevdata; create; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+
+  side effects
+  {
+    action PRINT affects field Attachment, $self;
+    field respeff affects field respeffab, $self;
+    field respaus affects field respausab, $self;
+    field respper affects field respperab, $self;
+    field cardpulse affects field cardpulseab, $self;
+    field cardrrr affects field cardrrrab, $self;
+    field card_peri affects field card_peri_ab, $self;
+    field eyeopth affects field eyeopthab, $self;
+    field Painscreening affects field Painscore, field Painmanage, $self;
+    field Hospitalization affects field elos, $self;
+  }
+}
+define behavior for zhims_i_zopd_neur_med //alias <alias_name>
+persistent table zneur_pres_med
+draft table zneur_pres_meddt
+lock dependent by _presc
+authorization dependent by _presc
+early numbering
+//etag master <field_name>
+{
+
+  update;
+  delete;
+  field ( readonly ) Opdbill, Slno, ZUID;
+  field ( mandatory ) Medcinname;
+  mapping for zneur_pres_med
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      prevdata        = prevdata;
+      Medcinname      = medcinname;
+      Productstatus   = productstatus;
+      Route           = route;
+      Dosage          = dosage;
+      Value           = value;
+      Duration        = duration;
+      Zwhen           = zwhen;
+      Note            = note;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _presc { with draft; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+
+}

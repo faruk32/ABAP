@@ -1,0 +1,41 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Package Detail',
+    typeNamePlural: 'Package Details'
+ }
+annotate entity ZHIMS_C_BM_IPACK_ITEM2
+    with 
+{
+ @UI.facet: [{
+  id:'PackInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Package Detail' ,
+  targetQualifier: 'itemGroup'
+   }]
+   
+//    Ipdpack;
+//    @UI.lineItem: [{ position: 10, label: 'Sl No', importance: #HIGH }] //List Report
+//    @UI.selectionField: [{ position: 10 }]
+//    @UI.fieldGroup: [{ position: 10, label: 'Sl No', qualifier: 'itemGroup' }]  //Object Pag
+//    Itemno;
+    
+    @UI.lineItem: [{ position: 20, label: 'Bill Head', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 20 }]
+    @UI.fieldGroup: [{ position: 20, label: 'Bill Head', qualifier: 'itemGroup' }]  //Object Pag
+    Billhd;
+    
+    @UI.lineItem: [{ position: 30, label: 'Limits(Rs)', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 30 }]
+    @UI.fieldGroup: [{ position: 30, label: 'Limits(Rs)', qualifier: 'itemGroup' }]  //Object Pag
+    Limits;
+//    Zcreatedby;
+//    Zcreatedat;
+//    Zchngdby;
+//    Zlcllastchanged;
+//    Zlastchanged;
+    /* Associations */
+//    _parent;
+    
+}

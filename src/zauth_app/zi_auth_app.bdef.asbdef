@@ -1,0 +1,39 @@
+managed implementation in class zbp_i_auth_app unique;
+strict ( 2 );
+with draft;
+define behavior for ZI_AUTH_APP //alias <alias_name>
+persistent table zauth_admin_tab
+draft table zauth_admin_dt
+lock master
+total etag zlastchanged
+authorization master ( global, instance )
+etag master zlcllastchanged
+{
+  field ( mandatory : create, readonly : update ) Userid, Appname;
+  field ( readonly ) Username;
+  create;
+  update;
+  delete;
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  mapping for zauth_admin_tab
+    {
+      userid          = userid;
+      appname         = appname;
+      apptext         = apptext;
+      username        = username;
+      createflag      = createflag;
+      updateflag      = updateflag;
+      readflag        = readflag;
+      cancelflag      = cancelflag;
+      deleteflag      = deleteflag;
+      discountflag    = discountflag;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  determination det_username on modify { create; }
+
+}

@@ -1,0 +1,175 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+<tt:root name="ROOT"/>
+
+<tt:template>
+
+<form1>
+  <Frm_dt>
+    <tt:value ref=".ROOT.FRM_DT"/>
+  </Frm_dt>
+  <Frm_time>
+    <tt:value ref=".ROOT.FRM_TIME"/>
+  </Frm_time>
+  <To_dt>
+    <tt:value ref=".ROOT.TO_DT"/>
+  </To_dt>
+  <To_time>
+    <tt:value ref=".ROOT.TO_TIME"/>
+  </To_time>
+  <Rcvd_by>
+    <tt:value ref=".ROOT.RCVD_BY"/>
+  </Rcvd_by>
+
+  <!-- Table_OPD_Rcpt -->
+  <Table_OPD_Rcpt>
+    <HeaderRow>
+      <Rcpt_ID_txt>Receipt ID</Rcpt_ID_txt>
+      <Rcpt_dt_txt>Receipt Date</Rcpt_dt_txt>
+      <Bill_no_txt>Bill No</Bill_no_txt>
+      <Pat_name_txt>Patient Name</Pat_name_txt>
+      <Bill_dt_txt>Bill Date</Bill_dt_txt>
+      <Type_txt>Type</Type_txt>
+      <Mode_txt>Mode</Mode_txt>
+      <Doc_no_txt>Document No</Doc_no_txt>
+      <Rcpt_amt_txt>Receipt Amount</Rcpt_amt_txt>
+      <Hosp_amt_txt>Hospital Amount</Hosp_amt_txt>
+      <Login_id_txt>Login ID</Login_id_txt>
+    </HeaderRow>
+    <tt:loop ref=".ROOT.TABLE_OPD_RCPT">
+      <Row1>
+        <Rcpt_id>
+          <tt:value ref="RCPT_ID"/>
+        </Rcpt_id>
+        <Rcpt_dt>
+          <tt:value ref="RCPT_DT"/>
+        </Rcpt_dt>
+        <Bill_no>
+          <tt:value ref="BILL_NO"/>
+        </Bill_no>
+        <Pat_name>
+          <tt:value ref="PAT_NAME"/>
+        </Pat_name>
+        <Bill_dt>
+          <tt:value ref="BILL_DT"/>
+        </Bill_dt>
+        <Type>
+          <tt:value ref="TYPE"/>
+        </Type>
+        <Mode>
+          <tt:value ref="MODE"/>
+        </Mode>
+        <Doc_no>
+          <tt:value ref="DOC_NO"/>
+        </Doc_no>
+        <Rcpt_amt>
+          <tt:value ref="RCPT_AMT"/>
+        </Rcpt_amt>
+        <Hosp_amt>
+          <tt:value ref="HOSP_AMT"/>
+        </Hosp_amt>
+        <Login_id>
+          <tt:value ref="LOGIN_ID"/>
+        </Login_id>
+      </Row1>
+    </tt:loop>
+    <FooterRow>
+      <Tot_rcpt>
+        <tt:value ref=".ROOT.TOT_RCPT"/>
+      </Tot_rcpt>
+      <Tot_hosp>
+        <tt:value ref=".ROOT.TOT_HOSP"/>
+      </Tot_hosp>
+    </FooterRow>
+  </Table_OPD_Rcpt>
+
+  <!-- Table_OPD_Pay_Cat -->
+  <Table_OPD_Pay_Cat>
+    <HeaderRow/>
+    <tt:loop ref=".ROOT.TABLE_OPD_PAY_CAT">
+      <Row1>
+        <Pay_mode>
+          <tt:value ref="PAY_MODE"/>
+        </Pay_mode>
+        <Pay_mode_amt>
+          <tt:value ref="PAY_MODE_AMT"/>
+        </Pay_mode_amt>
+      </Row1>
+    </tt:loop>
+    <FooterRow>
+      <Tot_pay_mode_amt>
+        <tt:value ref=".ROOT.TOT_PAY_MODE_AMT"/>
+      </Tot_pay_mode_amt>
+    </FooterRow>
+  </Table_OPD_Pay_Cat>
+
+  <!-- Table_OPD_Rfnd -->
+  <Table_OPD_Rfnd>
+    <HeaderRow>
+      <Rfnd_no_txt>Refund No</Rfnd_no_txt>
+      <Rfnd_dt_txt>Refund Date</Rfnd_dt_txt>
+      <Bill_no_txt>Bill No</Bill_no_txt>
+      <Pat_name_txt>Patient Name</Pat_name_txt>
+      <Bill_dt_txt>Bill Date</Bill_dt_txt>
+      <Type_txt>Type</Type_txt>
+      <Mode_txt>Mode</Mode_txt>
+      <Rfnd_amt_txt>Refund Amount</Rfnd_amt_txt>
+      <Hosp_amt_txt>Hospital Amount</Hosp_amt_txt>
+      <Dr_amt_txt>Doctor Amount</Dr_amt_txt>
+      <Login_id_txt>Login ID</Login_id_txt>
+    </HeaderRow>
+    <tt:loop ref=".ROOT.TABLE_OPD_RFND">
+      <Row1>
+        <Rfnd_no>
+          <tt:value ref="RFND_NO"/>
+        </Rfnd_no>
+        <Rfnd_dt>
+          <tt:value ref="RFND_DT"/>
+        </Rfnd_dt>
+        <Bill_no>
+          <tt:value ref="BILL_NO"/>
+        </Bill_no>
+        <Pat_name>
+          <tt:value ref="PAT_NAME"/>
+        </Pat_name>
+        <Bill_dt>
+          <tt:value ref="BILL_DT"/>
+        </Bill_dt>
+        <Type>
+          <tt:value ref="TYPE"/>
+        </Type>
+        <Mode>
+          <tt:value ref="MODE"/>
+        </Mode>
+        <Rfnd_amt>
+          <tt:value ref="RFND_AMT"/>
+        </Rfnd_amt>
+        <Hosp_amt>
+          <tt:value ref="HOSP_AMT"/>
+        </Hosp_amt>
+        <Dr_amt>
+          <tt:value ref="DR_AMT"/>
+        </Dr_amt>
+        <Login_id>
+          <tt:value ref="LOGIN_ID"/>
+        </Login_id>
+      </Row1>
+    </tt:loop>
+    <FooterRow>
+      <Tot_rfnd_amt>
+        <tt:value ref=".ROOT.TOT_RFND_AMT"/>
+      </Tot_rfnd_amt>
+      <tot_hosp_amt>
+        <tt:value ref=".ROOT.TOT_HOSP_AMT"/>
+      </tot_hosp_amt>
+      <Tot_dr_amt>
+        <tt:value ref=".ROOT.TOT_DR_AMT"/>
+      </Tot_dr_amt>
+    </FooterRow>
+  </Table_OPD_Rfnd>
+</form1>
+
+</tt:template>
+
+</tt:transform>

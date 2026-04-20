@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Pharmacy Approval",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pharmacy Approval"
+  },
+  "ui5AppDetails": {
+    "appId": "pharmacyapprv"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_EC99769A900EDD81B22D8A9BEA0DD74871BDAB75_TM",
+    "semanticObject": "ypharmacy_apprv",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_EC99769A900EDD81B22D8A9BEA0DD74871BDAB75_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pharmacy Approval"
+      }
+    }
+  ]
+}

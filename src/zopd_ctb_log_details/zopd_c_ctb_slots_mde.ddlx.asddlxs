@@ -1,0 +1,84 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Item',
+    typeNamePlural: 'Items',
+    description:{
+    label: 'Clinic Tele booking slots log',
+    type: #STANDARD
+    }
+}
+annotate entity ZOPD_C_CTB_SLOT_LOG_DETAILS with
+{
+  @UI.facet: [{
+    id:'ItemInfo',
+    purpose: #STANDARD,
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Clinic Tele booking slots',
+    targetQualifier: 'itemGroup'
+    }]
+  //  Logid;
+  //  Doctorid;
+  @UI: { lineItem: [{ position: 10, label: 'Tele booking ID', importance: #HIGH }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'Tele booking ID', qualifier: 'itemGroup' }] }
+
+  Slno;
+
+  //  Bookdate;
+  @UI: { lineItem: [{ position: 15, label: 'Slot', importance: #HIGH }],
+  identification: [{ position: 15 }],
+    //         selectionField: [{ position: 15 }],
+  fieldGroup: [{ position: 15, label: 'Slot', qualifier: 'itemGroup' }] }
+  @EndUserText.label: 'Slot'
+  Slot;
+  @UI: { lineItem: [{ position: 20, label: 'Telebooking Id', importance: #HIGH }],
+  identification: [{ position: 20 }],
+  //  selectionField: [{ position: 20 }],
+  fieldGroup: [{ position: 20, label: 'Telebooking Id', qualifier: 'itemGroup' }] }
+  Telebookingid;
+  @UI: { lineItem: [{ position: 25, label: 'Patient ID ', importance: #HIGH }],
+    identification: [{ position: 25 }],
+  //    selectionField: [{ position: 16 }],
+    fieldGroup: [{ position: 25, label: 'Patient ID ', qualifier: 'itemGroup' }] }
+  Patientid;
+  @UI: { lineItem: [{ position: 30, label: 'Patient ', importance: #HIGH }],
+      identification: [{ position: 30 }],
+  //      selectionField: [{ position: 20 }],
+      fieldGroup: [{ position: 30, label: 'Patient ', qualifier: 'itemGroup' }] }
+
+  Patient;
+  //  Gender;
+  @UI: { lineItem: [{ position: 35, label: 'Payer', importance: #HIGH }],
+  identification: [{ position: 35 }],
+  selectionField: [{ position: 35 }],
+  fieldGroup: [{ position: 35, label: 'Payer', qualifier: 'itemGroup' }] }
+  Payername;
+  //  Payeruhid;
+  //  Payercat;
+  @UI: { lineItem: [{ position: 40, label: 'Mobile No', importance: #HIGH }],
+    identification: [{ position: 40 }],
+  //    selectionField: [{ position: 40 }],
+    fieldGroup: [{ position: 40, label: 'Mobile No', qualifier: 'itemGroup' }] }
+  Mob;
+  @UI: { lineItem: [{ position: 45, label: 'Changing Operation'}],
+     identification: [{ position: 45 }],
+     fieldGroup: [{ position: 45, label: 'Changing Operation', qualifier: 'itemGroup' }] }
+  ChangingOperation;
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 50, label: 'Last Chnaged '}],
+    identification: [{ position: 50 }],
+    fieldGroup: [{ position: 50, label: 'Changing Operation', qualifier: 'itemGroup' }] }
+  Zlastchanged;
+  @UI: { lineItem: [{ position: 50, label: 'Changed By'}],
+    identification: [{ position: 50 }],
+    fieldGroup: [{ position: 50, label: 'Changed By', qualifier: 'itemGroup' }] }
+  Zchangedby;
+  @UI: { lineItem: [{ position: 55, label: 'Changed At'}],
+    identification: [{ position: 55  }],
+    fieldGroup: [{ position: 55, label: 'Changed At', qualifier: 'itemGroup' }] }
+  Zchangeat;
+
+
+}

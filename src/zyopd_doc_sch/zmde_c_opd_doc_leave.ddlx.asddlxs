@@ -1,0 +1,48 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Leave Scheduling Table',
+    typeNamePlural: 'Leave Scheduling Table'
+ }
+ annotate entity ZHIMS_C_OPD_DOC_LEAVE
+    with 
+{
+     @UI.facet: [{
+  id:'LeaveInfo',
+  purpose: #STANDARD,
+  position: 30,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Leave Scheduling Table' ,
+  targetQualifier: 'LeaveGroup'
+   }]
+       @UI.lineItem: [{ position: 10, label: 'Department', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 10 }]
+    @UI.fieldGroup: [{ position: 10, label: 'Department', qualifier: 'LeaveGroup' }]  //Object Page
+    Dept;
+    
+    @UI.lineItem: [{ position: 20, label: 'Doctor Name', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 20 }]
+    @UI.fieldGroup: [{ position: 20, label: 'Doctor Name', qualifier: 'LeaveGroup' }]  //Object Page
+    Docname;
+    
+    @UI.lineItem: [{ position: 5, label: 'SL No', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 5 }]
+    @UI.fieldGroup: [{ position: 5, label: 'Sl No', qualifier: 'LeaveGroup' }]  //Object Page
+    Slno;
+    
+     @UI.lineItem: [{ position: 30, label: 'From Date', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 30 }]
+    @UI.fieldGroup: [{ position: 30, label: 'From Date', qualifier: 'LeaveGroup' }]  //Object Page
+    Fromdt;
+    
+    @UI.lineItem: [{ position: 40, label: 'To Date', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 40 }]
+    @UI.fieldGroup: [{ position: 40, label: 'To Date', qualifier: 'LeaveGroup' }]  //Object Page
+    Todt;
+    
+    @UI.lineItem: [{ position: 50, label: 'Remarks', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 50 }]
+    @UI.fieldGroup: [{ position: 50, label: 'Remarks', qualifier: 'LeaveGroup' }]  //Object Page
+    @UI.multiLineText: true
+    Remarks;
+    
+}

@@ -1,0 +1,25 @@
+projection;
+strict ( 2 );
+use draft;
+define behavior for ZHIMS_C_OPD_RDEL_HDR //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+   use action Resume;
+  use action Activate;
+  use action Edit;
+  use action Discard;
+  use action Prepare;
+
+  use association _service ;
+}
+
+
+define behavior for ZHIMS_C_OPD_RDEL_SERVICE //alias <alias_name>
+{
+  use update;
+
+
+  use association _parent{with draft;}
+}

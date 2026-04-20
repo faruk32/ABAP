@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination for Booking Category'
+define service ZC_BOOKING_CATE_SD {
+  expose ZC_BOOKING_CATE;
+}

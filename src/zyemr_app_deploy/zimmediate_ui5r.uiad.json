@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Immediate Pre Anaesthetic",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Immediate Pre Anaesthetic"
+  },
+  "ui5AppDetails": {
+    "appId": "immediate.immediate"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_3920F9C35472B9E23653F989CD8A1F859A306619_TM",
+    "semanticObject": "zimmediate",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_3920F9C35472B9E23653F989CD8A1F859A306619_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Immediate Pre Anaesthetic"
+      }
+    }
+  ]
+}

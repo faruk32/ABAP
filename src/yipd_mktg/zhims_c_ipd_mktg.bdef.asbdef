@@ -1,0 +1,15 @@
+managed implementation in class zbp_hims_c_ipd_mktg unique;
+strict ( 2 );
+
+define behavior for ZHIMS_C_IPD_MKTG //alias <alias_name>
+persistent table zipd_mktg
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+
+  field(mandatory) patient_id, adm_typ;
+}

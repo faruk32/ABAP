@@ -1,0 +1,22 @@
+projection;
+strict ( 2 );
+extensible;
+use draft;
+use side effects;
+define behavior for ZHIMS_C_YIPD_PHAR_CON
+extensible
+use etag
+{
+  //  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use action sending;
+
+}

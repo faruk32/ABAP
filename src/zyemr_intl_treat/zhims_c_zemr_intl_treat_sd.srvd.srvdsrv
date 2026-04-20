@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZEMR_INTL_TREAT'
+define service ZHIMS_C_ZEMR_INTL_TREAT_SD {
+  expose ZHIMS_C_ZEMR_INTL_TREAT;
+}

@@ -1,0 +1,9 @@
+@EndUserText.label: 'Service Definition: Pharmacy Bill'
+define service Zhims_c_phar_bill_SD {
+  expose ZHIMS_C_PHAR_BILL;
+  expose ZHIMS_C_PHAR_DRUG_ITM;
+  expose ZHIMS_C_IPD_PHAR_DRUG;
+  expose zvh_phar_drugopd;
+  expose zvh_phar_drugipd;
+  expose ZVH_MOLECULE_GRP;
+}

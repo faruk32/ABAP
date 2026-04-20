@@ -1,0 +1,141 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo:{ 
+typeName: 'OPD NURSING STATION',
+typeNamePlural: 'OPD NURSING STATION'
+}
+annotate entity ZHIMS_C_ZOPD_NURSING_STATION
+    with 
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'OPD NURSING STATION'
+   },
+         {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'OPD NURSING STATION',
+  targetQualifier: 'hdrGroup'
+
+   }
+ //  {
+//                      id: 'LOG_INFO',          // Tab for Log Information
+//                      purpose: #STANDARD,
+//                      type:#COLLECTION,
+//                      position: 70,
+//                      label: 'LOG Information'
+//                      },
+//                      {
+//                      id: 'LOGINFO',
+//                      purpose: #STANDARD,
+//                      parentId: 'LOG_INFO',
+//                      position: 70,
+//                      targetQualifier: 'LOG_INFO',
+//                      type: #FIELDGROUP_REFERENCE,
+//                      label: 'LOG Information'
+//                      }
+  ]
+  @UI.lineItem: [{ position: 10, label: 'OPD Bill NO', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'OPD Bill NO', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'OPD Bill'
+    Opdbill;
+  @UI.lineItem: [{ position: 20, label: 'Patient Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Patient Name', qualifier: 'hdrGroup' }]  //Object Page
+    Patientname;
+//  @UI.lineItem: [{ position: 30, label: 'Gender', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Gender', qualifier: 'hdrGroup' }]  //Object Page
+    Gender;
+  @UI.lineItem: [{ position: 40, label: 'Patient ID', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Patient ID', qualifier: 'hdrGroup' }]  //Object Page
+    Patientid;
+  @UI.lineItem: [{ position: 50, label: 'OPD Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'OPD Date', qualifier: 'hdrGroup' }]  //Object Page
+    Opddate;
+  @UI.lineItem: [{ position: 60, label: 'Doctor Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Doctor Name', qualifier: 'hdrGroup' }]  //Object Page
+    Doctorname;
+//  @UI.lineItem: [{ position: 70, label: 'Body Temperature', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Body Temperature(°C)', qualifier: 'hdrGroup' }]  //Object Page
+    Bodytemp;
+//  @UI.lineItem: [{ position: 80, label: 'Blood Pressure', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Blood Pressure (mm Hg)', qualifier: 'hdrGroup' }]  //Object Page
+    Bodypres;
+//  @UI.lineItem: [{ position: 90, label: 'Respiratory Rate', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Respiratory Rate (/minute)', qualifier: 'hdrGroup' }]  //Object Page
+    Resprate;
+//  @UI.lineItem: [{ position: 100, label: 'Height', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Height(cm)', qualifier: 'hdrGroup' }]  //Object Page
+    Height;
+//    @UI.lineItem: [{ position: 110, label: 'Weight', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Weight (Kg)', qualifier: 'hdrGroup' }]  //Object Page
+    Weight;
+//    @UI.lineItem: [{ position: 120, label: 'SpO2', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 120 }]
+  @UI.fieldGroup: [{ position: 120, label: 'SpO2 (%)', qualifier: 'hdrGroup' }]  //Object Page
+    Spo2;
+//    @UI.lineItem: [{ position: 130, label: 'Pulse / Heart Rate', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 130 }]
+  @UI.fieldGroup: [{ position: 130, label: 'Pulse / Heart Rate  (BPM)', qualifier: 'hdrGroup' }]  //Object Page
+    Pulse;
+//    @UI.lineItem: [{ position: 140, label: 'Capilary Blood Glucose', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 140 }]
+  @UI.fieldGroup: [{ position: 140, label: 'Capilary Blood Glucose', qualifier: 'hdrGroup' }]  //Object Page
+    Capbldgluco;
+//    @UI.lineItem: [{ position: 150, label: 'BMI', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 150 }]
+  @UI.fieldGroup: [{ position: 150, label: 'BMI', qualifier: 'hdrGroup' }]  //Object Page
+    Bmi;
+//    @UI.lineItem: [{ position: 160, label: 'Head Circumfrence', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 160 }]
+  @UI.fieldGroup: [{ position: 160, label: 'Head Circumfrence', qualifier: 'hdrGroup' }]  //Object Page
+    Headcircum;
+//  @UI.lineItem: [{ position: 170, label: 'Body Surface Area', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 170 }]
+  @UI.fieldGroup: [{ position: 170, label: 'Body Surface Area', qualifier: 'hdrGroup' }]  //Object Page
+    Bodysur;
+//      @UI.lineItem: [{ position: 180, label: 'Pain Score', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 180 }]
+  @UI.fieldGroup: [{ position: 180, label: 'Pain Score', qualifier: 'hdrGroup' }]  //Object Page
+    Painscore;
+    @UI.lineItem: [{ position: 181, label: 'Note', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 181 }]
+  @UI.fieldGroup: [{ position: 181, label: 'Note', qualifier: 'hdrGroup' }]
+  Emrnote;
+//      @UI.lineItem: [{ position: 190, label: 'Created By', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 190 }]
+  @UI.fieldGroup: [{ position: 190, label: 'Created By', qualifier: 'LOG_INFO' }]  //Object Page
+    Zcreatedby;
+//      @UI.lineItem: [{ position: 200, label: 'Created At', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 200 }]
+  @UI.fieldGroup: [{ position: 200, label: 'Created At', qualifier: 'LOG_INFO' }]  //Object Page
+    Zcreatedat;
+//      @UI.lineItem: [{ position: 210, label: 'Changed By', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 210 }]
+  @UI.fieldGroup: [{ position: 210, label: 'Changed By', qualifier: 'LOG_INFO' }]  //Object Page
+    Zchngdby;
+//      @UI.lineItem: [{ position: 220, label: 'Local Last Changed', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 220 }]
+  @UI.fieldGroup: [{ position: 220, label: 'Local Last Changed', qualifier: 'LOG_INFO' }]  //Object Page
+    Zlcllastchanged;
+//      @UI.lineItem: [{ position: 230, label: 'Last Changed', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 230 }]
+  @UI.fieldGroup: [{ position: 230, label: 'Last Changed', qualifier: 'LOG_INFO' }]  //Object Page
+    Zlastchanged;
+    
+}

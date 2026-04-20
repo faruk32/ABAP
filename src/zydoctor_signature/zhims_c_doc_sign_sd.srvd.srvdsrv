@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZHIMS_C_DOC_SIGN'
+define service ZHIMS_C_DOC_SIGN_SD {
+  expose ZHIMS_C_DOC_SIGN;
+}

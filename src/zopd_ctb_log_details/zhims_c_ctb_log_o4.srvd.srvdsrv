@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Def for ZOPD_CTB_LOG_DETAILS'
+define service ZHIMS_C_CTB_LOG_O4 {
+  expose ZOPD_C_CTB_LOG_DETAILS;
+  expose ZOPD_C_CTB_SLOT_LOG_DETAILS;
+}

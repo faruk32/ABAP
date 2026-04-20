@@ -1,0 +1,28 @@
+managed implementation in class zbp_i_fbill_head unique;
+strict ( 2 );
+
+define behavior for ZI_FBILL_HEAD //alias <alias_name>
+persistent table zfinalbillhead
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly:update ) Mtart, Billhead, Subbillhead;
+  association _child{create;}
+}
+define behavior for zi_billhead_discount //alias <alias_name>
+persistent table zbillhead_disc
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+{
+
+  update;
+  delete;
+  field ( readonly ) Mtart, Billhead, Subbillhead;
+  field ( readonly:update ) Payer, Payeruhid;
+  association _parent;
+}

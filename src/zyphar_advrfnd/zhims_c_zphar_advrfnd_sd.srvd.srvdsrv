@@ -1,0 +1,4 @@
+@EndUserText.label: 'Srv Def: Pharmacy Advanced Refund'
+define service ZHIMS_C_ZPHAR_ADVRFND_SD {
+  expose ZHIMS_C_ZPHAR_ADVRFND;
+}

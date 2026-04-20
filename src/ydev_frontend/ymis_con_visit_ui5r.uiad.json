@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS IPD Consultation Visit",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS IPD Consultation Visit"
+  },
+  "ui5AppDetails": {
+    "appId": "misipdconvisit"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_7013BBAF97410A9359C0E84EDB0BC4CD75A7CE99_TM",
+    "semanticObject": "ymis_con_visit",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_7013BBAF97410A9359C0E84EDB0BC4CD75A7CE99_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS IPD Consultation Visit"
+      }
+    }
+  ]
+}

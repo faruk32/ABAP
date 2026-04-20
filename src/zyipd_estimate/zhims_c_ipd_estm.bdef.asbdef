@@ -1,0 +1,15 @@
+managed implementation in class zbp_hims_c_ipd_estm unique;
+strict ( 2 );
+
+define behavior for ZHIMS_C_IPD_ESTM //alias <alias_name>
+persistent table zipd_estimate
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+
+  mapping for zipd_estimate corresponding;
+}

@@ -1,0 +1,117 @@
+@Metadata.layer: #CORE
+annotate entity ZMIS_PHARMACY_SALE with
+{
+  @UI.facet: [{
+              id: 'patient_Id',          // Tab for General Information
+              purpose: #STANDARD,
+              type:#COLLECTION,
+              position: 10,
+              label: 'General Information'
+              },
+              {
+              id: 'GenData',
+              purpose: #STANDARD,
+              parentId: 'patient_Id',
+              position: 10,
+              targetQualifier: 'GenGroup',
+              type: #FIELDGROUP_REFERENCE,
+              label: 'General Information'
+              }
+       ]
+  @UI: { lineItem: [{ position: 1 }],
+        selectionField: [{ position: 1 }],
+        fieldGroup: [{ position: 1, label: 'Location' }] }
+  @EndUserText.label: 'Location'
+  Location;
+
+  @UI: { lineItem: [{ position: 10 }],
+        selectionField: [{ position: 10 }],
+        fieldGroup: [{ position: 10, label: 'Patient Name' }] }
+  @EndUserText.label: 'Patient Name'
+  Patname;
+
+  @UI: { lineItem: [{ position: 20 }],
+    selectionField: [{ position: 20 }],
+    fieldGroup: [{ position: 20, label: 'Payer Name' }] }
+  @EndUserText.label: 'Payer Name'
+  payername;
+
+  @UI: { lineItem: [{ position: 30 }],
+      selectionField: [{ position: 30 }],
+      fieldGroup: [{ position: 30, label: 'Bill No' }] }
+  @EndUserText.label: 'Bill No'
+  ZpharBillNo;
+
+  @UI: { lineItem: [{ position: 40 }],
+      selectionField: [{ position: 40 }],
+      fieldGroup: [{ position: 40, label: 'Patient Id' }] }
+  @EndUserText.label: 'Patient Id'
+  ZpatientId;
+
+  @UI: { lineItem: [{ position: 50 }],
+//      selectionField: [{ position: 50 }],
+      fieldGroup: [{ position: 50, label: 'Bed Number' }] }
+  @EndUserText.label: 'Bed Number'
+  Bednumber;
+
+  @UI: { lineItem: [{ position: 60 }],
+      selectionField: [{ position: 60 }],
+      fieldGroup: [{ position: 60, label: 'Doc. No.' }] }
+  @EndUserText.label: 'Doc. No.'
+  Docno;
+
+  @UI: { lineItem: [{ position: 70 }],
+      selectionField: [{ position: 70 }],
+      fieldGroup: [{ position: 70, label: 'Date' }] }
+  @EndUserText.label: 'Date'
+  BillDate;
+
+  @UI: { lineItem: [{ position: 80 }],
+//      selectionField: [{ position: 80 }]
+      fieldGroup: [{ position: 80, label: 'Material' }]
+       }
+  @EndUserText.label: 'Material'
+  DrugBatch;
+
+  @UI: { lineItem: [{ position: 90}],
+//      selectionField: [{ position: 90 }],
+      fieldGroup: [{ position: 90, label: 'MRP' }] }
+  @EndUserText.label: 'MRP'
+  Zrate;
+
+  @UI: { lineItem: [{ position: 100 }],
+//      selectionField: [{ position: 100 }],
+      fieldGroup: [{ position: 100, label: 'Quantity' }] }
+  @EndUserText.label: 'Quantity'
+  Zqty;
+
+  @UI: { lineItem: [{ position: 120 }],
+//      selectionField: [{ position: 120 }],
+      fieldGroup: [{ position: 120, label: 'Product Name' }] }
+  @EndUserText.label: 'Product Name'
+  DrugDes;
+
+  @UI: { lineItem: [{ position: 121 }],
+//      selectionField: [{ position: 121 }],
+      fieldGroup: [{ position: 121, label: 'Padded Qty' }] }
+  @EndUserText.label: 'Padded Qty'
+  paddedqty;
+
+  @UI: { lineItem: [{ position: 130 }],
+//      selectionField: [{ position: 130 }],
+      fieldGroup: [{ position: 130, label: 'Plant' }] }
+  @EndUserText.label: 'Plant'
+  PLANT;
+
+  @UI: { lineItem: [{ position: 140 }],
+//      selectionField: [{ position: 140 }],
+      fieldGroup: [{ position: 140, label: 'Sales Org.' }] }
+  @EndUserText.label: 'Sales Org.'
+  Salesorg;
+   @UI: { lineItem: [{ position: 150 }],
+      selectionField: [{ position: 150 }],
+      fieldGroup: [{ position: 150, label: 'Customer Status' }] }
+  @EndUserText.label: 'Customer Status'
+  customerstatus;
+
+}

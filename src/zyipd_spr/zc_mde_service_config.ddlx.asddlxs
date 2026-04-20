@@ -1,0 +1,77 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Service Config',
+    typeNamePlural: 'Service Configurations',
+    title: { value: 'Material' },
+    description: { value: 'ServiceType' }
+  }
+}
+annotate view ZC_SERVICE_CONFIG with
+{
+  @UI.facet: [
+    {
+      id: 'General',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'General Information',
+      position: 10
+    }
+  ]
+
+  // ------------------------------------------------------
+  // FIELD: Material
+  // ------------------------------------------------------
+  @UI: {
+    lineItem:       [ { position: 10, label: 'Material', importance: #HIGH } ],
+    selectionField: [ { position: 10 } ],
+    identification: [ { position: 10, label: 'Material' } ]
+  }
+  Material;
+
+  @UI: {
+    lineItem:       [ { position: 20, label: 'Description', importance: #HIGH } ],
+    selectionField: [ { position: 20 } ],
+    identification: [ { position: 20, label: 'Description' } ]
+  }
+  MaterialDescription;
+
+  @UI: {
+    lineItem:       [ { position: 30, label: 'Material Group', importance: #HIGH } ],
+    selectionField: [ { position: 30 } ],
+    identification: [ { position: 30, label: 'Material Group' } ]
+  }
+  MaterialGroup;
+
+  // ------------------------------------------------------
+  // FIELD: Service Type
+  // ------------------------------------------------------
+  @UI: {
+    lineItem:       [ { position: 40, label: 'Service Type (E/I)', importance: #HIGH } ],
+    selectionField: [ { position: 40 } ],
+    identification: [ { position: 40, label: 'Service Type' } ]
+  }
+  ServiceType;
+
+  @UI: {
+    lineItem:       [ { position: 50, label: 'Service Type Description', importance: #HIGH } ],
+    selectionField: [ { position: 50 } ],
+    identification: [ { position: 50, label: 'Service Type Description' } ]
+  }
+  ServiceTypeDescription;
+
+  // ------------------------------------------------------
+  // BUTTONS (Linked to Static Actions)
+  // ------------------------------------------------------
+  // Note: We attach these buttons to a field (usually the last modified)
+  // so they appear in the table toolbar.
+  @UI: {
+  lineItem:  [{ position: 30, label: 'Last Changed At', importance: #HIGH }],
+  selectionField: [ { position: 30 } ],
+    identification: [ { position: 30, label: 'Last Changed At' } ]
+  //    { type: #FOR_ACTION, dataAction: 'uploadExcel', label: 'Upload Excel' },
+  //    { type: #FOR_ACTION, dataAction: 'downloadTemplate', label: 'Download Template' }
+  //  @UI.hidden: true
+  }
+  LastChangedAt;
+}

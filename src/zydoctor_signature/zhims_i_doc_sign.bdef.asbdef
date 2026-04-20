@@ -1,0 +1,22 @@
+managed implementation in class zbp_hims_i_doc_sign unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_DOC_SIGN //alias <alias_name>
+persistent table zdoctor_sign
+draft table zdoctor_signdt
+lock master
+total etag zlastchanged
+authorization master ( instance )
+etag master zlcllastchanged
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly : update ) doctorid;
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+}

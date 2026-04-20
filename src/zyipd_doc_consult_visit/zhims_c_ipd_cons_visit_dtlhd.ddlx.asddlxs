@@ -1,0 +1,210 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'adm_id'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'full_name'
+annotate view ZHIMS_C_IPD_CONS_VISIT_DTLHD with
+{
+  @UI.facet: [ {
+    label: 'IPD Consultation Visit Details',
+    id: 'GeneralInfo',
+    purpose: #STANDARD,
+    position: 10 ,
+    type: #COLLECTION
+  },
+  {     id:'HeaderInfo',
+   purpose: #STANDARD,
+   parentId: 'GeneralInfo',
+   position: 20,
+   type: #FIELDGROUP_REFERENCE,
+   label: 'IPD Consultation Visit Details',
+   targetQualifier: 'hdrGroup'
+    },
+  {
+    label: ' Items',
+    id: 'Items',
+    purpose: #STANDARD,
+    position: 11 ,
+    type: #LINEITEM_REFERENCE,
+    targetElement: '_condtl'
+  } ]
+  @UI.identification: [ {
+    position: 10
+  },{ type: #FOR_ACTION, dataAction: 'DoctorVisitDtel', label: 'Visit' }
+   ,{ type: #FOR_ACTION, dataAction: 'PrintDetailVisit', label: 'Print' } ]
+  @UI.lineItem: [ {
+    position: 10
+  },{ type: #FOR_ACTION, dataAction: 'AddPatient', label: 'ADD' }  ]
+  @UI.selectionField: [ {
+    position: 10
+  } ]
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup', position: 10 }]
+  @EndUserText.label: 'Patient ID'
+  patient_id;
+
+  @UI.identification: [ {
+    position: 20
+  } ]
+  @UI.lineItem: [ {
+    position: 20
+  } ]
+  @UI.selectionField: [ {
+    position: 20
+  } ]
+  @EndUserText.label: 'Admission ID'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup',position: 20 }]
+  adm_id;
+
+  @UI.identification: [ {
+    position: 30 ,
+    label: 'zdob'
+  } ]
+  @EndUserText.label: 'Date of Birth'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup' , position: 30 }]
+  zdob;
+
+  @UI.identification: [ {
+    position: 40
+  } ]
+
+  @EndUserText.label: 'Age'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup', position: 40 }]
+  zage;
+
+  @UI.identification: [ {
+    position: 50
+  } ]
+
+  @EndUserText.label: 'Age Unit'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup', position: 50 }]
+  zage_unit;
+
+  @UI.identification: [ {
+    position: 60
+  } ]
+  @EndUserText.label: 'Blood Group'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup', position: 60 }]
+  zblood_grp;
+
+  @UI.identification: [ {
+    position: 70
+  } ]
+  @EndUserText.label: 'Gender'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup', position: 70 }]
+  zgender;
+
+  @EndUserText.label: 'Full Name'
+  @UI.identification: [ {
+    position: 80 ,
+    label: 'Full Name'
+  } ]
+  @UI.lineItem: [ {
+    position: 80 ,
+    label: 'Full Name'
+  } ]
+  @UI.selectionField: [ {
+    position: 80
+  } ]
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup', position: 80 }]
+  full_name;
+
+  @UI.identification: [ {
+    position: 90
+  } ]
+  @UI.lineItem: [ {
+    position: 90
+  } ]
+  @UI.selectionField: [ {
+    position: 90
+  } ]
+  @EndUserText.label: 'Admission Date'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup', position: 90 }]
+  adm_date;
+
+  @UI.identification: [ {
+    position: 100
+  } ]
+  @UI.lineItem: [ {
+    position: 100
+  } ]
+  @UI.selectionField: [ {
+    position: 100
+  } ]
+  @EndUserText.label: 'Admission Time'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup' , position: 100 }]
+  adm_time;
+
+  @UI.identification: [ {
+    position: 110
+  } ]
+  @UI.lineItem: [ {
+    position: 110
+  } ]
+  @UI.selectionField: [ {
+    position: 110
+  } ]
+  @EndUserText.label: 'Under Doctor 1'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup', position: 110 }]
+  adm_under;
+
+  @UI.identification: [ {
+    position: 120
+  } ]
+  @UI.lineItem: [ {
+    position: 120
+  } ]
+  @UI.selectionField: [ {
+    position: 120
+  } ]
+  @EndUserText.label: 'Under Doctor 2'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup', position: 120 }]
+  adm_under2;
+
+  @UI.identification: [ {
+    position: 130
+  } ]
+  @UI.lineItem: [ {
+    position: 130
+  } ]
+  @UI.selectionField: [ {
+    position: 130
+  } ]
+  @EndUserText.label: 'Under Doctor 3'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup', position: 130 }]
+  adm_under3;
+
+  @UI.identification: [ {
+    position: 140
+  } ]
+  @EndUserText.label: 'Admission Bed Id'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup' , position: 140 }]
+  alloc_bed;
+
+  @UI.identification: [ {
+    position: 150
+  } ]
+  @EndUserText.label: 'Food Habit'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup', position: 150 }]
+  food;
+  @UI.identification: [ {
+  position: 160
+  } ]
+  @EndUserText.label: 'Payer Name'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup', position: 160 }]
+  payeruhid;
+  @UI.identification: [ {
+    position: 170
+  } ]
+  @UI.lineItem: [ {
+    position: 170
+  } ]
+  @UI.selectionField: [ {
+    position: 170
+  } ]
+  @EndUserText.label: 'Doctor Consultation Visit Details'
+  @UI.fieldGroup: [{ qualifier: 'hdrGroup', position: 170 }]
+  con_attachment;
+
+
+
+}

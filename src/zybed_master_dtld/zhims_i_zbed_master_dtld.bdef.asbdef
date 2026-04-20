@@ -1,0 +1,44 @@
+managed implementation in class zbp_hims_i_zbed_master_dtld unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZBED_MASTER_DTLD //alias <alias_name>
+persistent table zbed_master_dtld with additional save
+draft table zbed_master_drft
+lock master
+total etag Zlastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( mandatory ) Bedid;
+  //  field ( readonly ) Bedid,
+  field ( readonly ) Zcreatedby, Zcreatedat, Zchngdby, Zlastchanged, Zlcllastchanged;
+  field ( mandatory ) Availability;
+  mapping for zbed_master_dtld
+    {
+      Bedid           = bedid;
+      BedType         = bed_type;
+      Location        = location;
+      Floor           = floor;
+      WardNo          = ward_no;
+      WardDesc        = ward_desc;
+      Availability    = availability;
+      Dummystatus     = dummystatus;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlastchanged    = zlastchanged;
+      Zlcllastchanged = zlcllastchanged;
+    }
+
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { validation mandatory_field; }
+// Added By Avik
+  field ( features : instance ) Floor, WardNo, WardDesc, Dummystatus;
+  validation mandatory_field on save { create; update; }
+}

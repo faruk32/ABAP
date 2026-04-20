@@ -1,0 +1,35 @@
+managed implementation in class zbp_api_i_pharconf unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZAPI_I_PHARCONF alias apiConfiguration
+persistent table zapi_pharconf
+draft table zapi_pharconf_d
+lock master total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  field ( numbering : managed ) Zuid;
+  field ( readonly : update ) Zuid;
+
+  mapping for zapi_pharconf
+    {
+      Zuid            = zuid;
+      Type            = type;
+      Drugbatch       = drugbatch;
+      Drugdes         = drugdes;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+}

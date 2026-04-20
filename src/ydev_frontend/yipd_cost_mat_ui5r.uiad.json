@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Cost of Material",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Cost of Material"
+  },
+  "ui5AppDetails": {
+    "appId": "ipdcosimpmat"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_AC52B18A30232B7654EE1AC268A2357F5232DB28_TM",
+    "semanticObject": "YIPD_COST_MAT",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_AC52B18A30232B7654EE1AC268A2357F5232DB28_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Cost of Material"
+      }
+    }
+  ]
+}

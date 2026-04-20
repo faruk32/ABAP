@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Authorization App",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Authorization App"
+  },
+  "ui5AppDetails": {
+    "appId": "yauthapp.yauthapp"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1DF90E90C2EC8A58CD0AC72F09D8FD0C99C00305_TM",
+    "semanticObject": "yauth_app",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1DF90E90C2EC8A58CD0AC72F09D8FD0C99C00305_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Authorization App"
+      }
+    }
+  ]
+}

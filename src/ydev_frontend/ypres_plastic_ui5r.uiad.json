@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Plastic Surgery",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Plastic Surgery"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresplasticsurg.docpresplasticsurg"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0AC324FBEC8A1B0DEB8C86DC3A68C648C794C9DD_TM",
+    "semanticObject": "ypres_plastic",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0AC324FBEC8A1B0DEB8C86DC3A68C648C794C9DD_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Plastic Surgery"
+      }
+    }
+  ]
+}

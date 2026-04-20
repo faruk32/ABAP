@@ -1,0 +1,23 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Applicable', 
+    typeNamePlural: 'Applicable' 
+      }
+}
+annotate entity ZC_ZAPPLICABILITY
+    with 
+{
+  @UI.facet: [ {
+    id: 'ZC_ZAPPLICABILITY', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Applicability', 
+    position: 1 
+  } ]
+   @UI.identification: [ { position: 1 , label: 'Applicability'}  ]
+ @UI.lineItem: [ { position: 1, label: 'Applicability' } ]
+
+    Applicable;
+    
+}

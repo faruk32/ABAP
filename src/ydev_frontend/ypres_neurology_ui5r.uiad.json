@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Neurology",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Neurology"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresneurology.docpresneurology"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_5012708BBC8BB83BA099D00A27006417C7E8069E_TM",
+    "semanticObject": "ypres_neurology",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_5012708BBC8BB83BA099D00A27006417C7E8069E_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Neurology"
+      }
+    }
+  ]
+}

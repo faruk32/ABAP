@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Pharmacy Advance Refund",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pharmacy Advance Refund"
+  },
+  "ui5AppDetails": {
+    "appId": "pharadvrefund"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0D22793C1FEC16AB05B6362FFD14F5784EC26857_TM",
+    "semanticObject": "yphar_advrfnd",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0D22793C1FEC16AB05B6362FFD14F5784EC26857_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pharmacy Advance Refund"
+      }
+    }
+  ]
+}

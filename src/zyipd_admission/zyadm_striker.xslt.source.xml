@@ -1,0 +1,41 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+      <PNAME_TXT>
+        <tt:value ref="ROOT.PNAME_TXT"/>
+      </PNAME_TXT>
+      <PAT_FULL_NAME>
+        <tt:value ref="ROOT.PAT_FULL_NAME"/>
+      </PAT_FULL_NAME>
+      <UHID_TXT>
+        <tt:value ref="ROOT.UHID_TXT"/>
+      </UHID_TXT>
+      <UHID>
+        <tt:value ref="ROOT.UHID"/>
+      </UHID>
+      <DATE_TXT>
+        <tt:value ref="ROOT.DATE_TXT"/>
+      </DATE_TXT>
+      <DATE>
+        <tt:value ref="ROOT.DATE"/>
+      </DATE>
+      <AGE_TXT>
+        <tt:value ref="ROOT.AGE_TXT"/>
+      </AGE_TXT>
+      <AGE>
+        <tt:value ref="ROOT.AGE"/>
+      </AGE>
+      <SEX_TXT>
+        <tt:value ref="ROOT.SEX_TXT"/>
+      </SEX_TXT>
+      <SEX>
+        <tt:value ref="ROOT.SEX"/>
+      </SEX>
+    </form1>
+  </tt:template>
+
+</tt:transform>

@@ -1,0 +1,22 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Rate', 
+    typeNamePlural: 'Rate' 
+      }
+ }
+annotate entity ZC_RATE
+    with 
+{
+   @UI.facet: [ {
+    id: 'zi_rate', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Rate Table', 
+    position: 1 
+  } ]
+   @UI.identification: [ { position: 10 } ]
+   @UI.lineItem: [ { position: 10, label: 'Rate' } ]
+    Rate;
+    
+}

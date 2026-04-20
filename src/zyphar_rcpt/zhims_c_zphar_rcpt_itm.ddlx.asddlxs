@@ -1,0 +1,120 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+typeName: 'Pharmacy Receipt Item',
+typeNamePlural: 'Pharmacy Items'
+ }
+annotate entity ZHIMS_C_ZPHAR_RCPT_ITM with
+{
+  @UI.facet: [{
+  id:'ITEMINFO',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Pharmacy Receipt Items',
+  targetQualifier: 'ITEMGRP'
+   }]
+
+  @UI.lineItem: [{position: 10, label: 'Patient ID', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Patient ID'
+  @UI.fieldGroup: [{ position: 10, label: 'Patient ID' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 10 }]
+  ZpatientId;
+  @UI.lineItem: [{position: 20, label: 'Bill no', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Bill no'
+  @UI.fieldGroup: [{ position: 20, label: 'Bill no' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 20 }]
+  BillNo;
+      @UI.lineItem: [{position: 1, label: 'Sl No', importance: #HIGH  }]
+    @UI.selectionField: [{ position: 1 }]
+    @EndUserText.label: 'Sl No'
+    @UI.fieldGroup: [{ position: 1, label: 'Sl No' , qualifier: 'ITEM_INFO'}]
+    @UI.identification: [{ position: 1 }]
+      ItemNo;
+  @UI.lineItem: [{position: 30, label: 'Payment Mode', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Payment Mode'
+  @UI.fieldGroup: [{ position: 30, label: 'Payment Mode' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 30 }]
+  ZpaymntMode;
+  @UI.lineItem: [{position: 40, label: 'Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Amount'
+  @UI.fieldGroup: [{ position: 40, label: 'Amount' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 40 }]
+  Zamt;
+  @UI.lineItem: [{position: 50, label: 'Marchent Bank', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Marchent Bank'
+  @UI.fieldGroup: [{ position: 50, label: 'Marchent Bank' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 50 }]
+  ZmerchantBank;
+  @UI.lineItem: [{position: 60, label: 'Trace No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Trace No'
+  @UI.fieldGroup: [{ position: 60, label: 'Trace No' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 60 }]
+  TraceNo;
+  @UI.lineItem: [{position: 70, label: 'Approval Code', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Approval Code'
+  @UI.fieldGroup: [{ position: 70, label: 'Approval Code' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 70 }]
+  ApprvlCode;
+  @UI.lineItem: [{position: 80, label: 'Ecs No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Ecs No'
+  @UI.fieldGroup: [{ position: 80, label: 'Ecs No' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 80 }]
+  EcsNo;
+  @UI.lineItem: [{position: 90, label: 'Cheque No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 90 }]
+  @EndUserText.label: 'Cheque No'
+  @UI.fieldGroup: [{ position: 90, label: 'Cheque No' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 90 }]
+  ChequeDdNo;
+  @UI.lineItem: [{position: 100, label: 'Document No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Document No'
+  @UI.fieldGroup: [{ position: 100, label: 'Document No' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 10 }]
+  ZdocNo;
+  @UI.lineItem: [{position: 110, label: 'Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 110 }]
+  @EndUserText.label: 'Date'
+  @UI.fieldGroup: [{ position: 110, label: 'Date' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 110 }]
+  Zdate;
+  @UI.lineItem: [{position: 120, label: 'Bank', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 120 }]
+  @EndUserText.label: 'Bank'
+  @UI.fieldGroup: [{ position: 120, label: 'Bank' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 120 }]
+  Zbank;
+  @UI.lineItem: [{position: 130, label: 'Local Last Changed By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 130 }]
+  @EndUserText.label: 'Local Last Changed By'
+  @UI.fieldGroup: [{ position: 130, label: 'Local Last Changed By' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 130 }]
+  Zlcllastchanged;
+  @UI.lineItem: [{position: 140, label: 'Last Changed By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 140 }]
+  @EndUserText.label: 'Last Changed By'
+  @UI.fieldGroup: [{ position: 140, label: 'Last Changed By' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 140 }]
+  Zlastchanged;
+    @UI.lineItem: [{position: 130, label: 'Created By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 130 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ position: 130, label: 'Created By' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 130 }]
+  Zcreatedby;
+  @UI.lineItem: [{position: 140, label: 'Changed By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 140 }]
+  @EndUserText.label: 'Changed By'
+  @UI.fieldGroup: [{ position: 140, label: 'Changed By' , qualifier: 'ITEMGRP'}]
+  @UI.identification: [{ position: 140 }]
+  Zchngdby;
+
+}

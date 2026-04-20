@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Communication Arrangements Details",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Communication Arrangements Details"
+  },
+  "ui5AppDetails": {
+    "appId": "zusercomarr"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_60B0480AED65457D88B06A4F89682CAD3E66D763_TM",
+    "semanticObject": "yuse_com_arr",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_60B0480AED65457D88B06A4F89682CAD3E66D763_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Communication Arrangements Details"
+      }
+    }
+  ]
+}

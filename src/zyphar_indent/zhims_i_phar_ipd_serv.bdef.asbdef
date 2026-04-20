@@ -1,0 +1,25 @@
+managed implementation in class zbp_hims_i_phar_ipd_serv unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_PHAR_IPD_SERV //alias <alias_name>
+persistent table zphar_ipd_serv
+draft table zphar_ipd_servdt
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+//etag master <field_name>
+early numbering
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( mandatory : create ) Molecule, Matnr;
+  field ( readonly : update ) Molecule, Matnr;
+  field ( readonly ) Itemno;
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+}

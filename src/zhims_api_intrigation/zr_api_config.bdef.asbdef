@@ -1,0 +1,46 @@
+managed implementation in class ZBP_R_API_CONFIG unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_API_CONFIG alias ZrApiConfig
+persistent table ZAPI_CONFIG
+extensible
+draft table ZAPI_CONFIG_D
+etag master Locallastchanged
+lock master total etag Lastchanged
+authorization master( global )
+{
+  field ( mandatory : create )
+   Name;
+
+  field ( readonly )
+   Locallastchanged,
+   Lastchanged,
+   Createdby,
+   Changedby;
+
+  field ( readonly : update )
+   Name;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZAPI_CONFIG corresponding extensible
+  {
+    Name = NAME;
+    Value = VALUE;
+    Locallastchanged = LOCALLASTCHANGED;
+    Lastchanged = LASTCHANGED;
+    Createdby = CREATEDBY;
+    Changedby = CHANGEDBY;
+  }
+
+}

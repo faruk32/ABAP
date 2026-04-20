@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service definition for Epidural Record'
+define service ZYEPIDURAL_UI4 {
+  expose ZYEPIDURAL_C_RCD   as Rcd;
+  expose ZYEPIDURAL_C_TABLE as Record;
+}

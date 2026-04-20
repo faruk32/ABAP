@@ -1,0 +1,88 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+with managed instance filter;
+define behavior for ZHIMS_C_IPD_POSTINGBILL_HDR //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Resume;
+  use action Activate;
+  use action Edit;
+  use action Discard;
+  use action Prepare;
+  use action print_posting_bill;
+
+  use association _BED { create; with draft; }
+  use association _BILL_HEAD { with draft; }
+  use association _SPR { create; with draft; }
+  use association _DOC { create; with draft; }
+  use association _OT { create; with draft; }
+  use association _PHARMA { create; with draft; }
+  use association _PHARRFND { with draft; }
+  use association _EXCLUDE { create; with draft; }
+  use action gen_salesorder;
+}
+
+
+
+define behavior for ZHIMS_C_IPD_POSTINGBILL_HEAD alias billhead
+{
+    use update;
+  //  use delete;
+
+  use association _FBILL_HDR { with draft; }
+}
+
+define behavior for ZHIMS_C_PO_BH_SPR alias service
+{
+  use update;
+  use delete;
+
+  use association _FBILL_HDR { with draft; }
+}
+define behavior for ZHIMS_C_PO_BH_BED alias bed
+{
+  use update;
+  use delete;
+
+  use association _FBILL_HDR { with draft; }
+}
+define behavior for ZHIMS_C_PO_BH_DOC alias doctor
+{
+  use update;
+  use delete;
+
+  use association _FBILL_HDR { with draft; }
+}
+define behavior for ZHIMS_C_PO_BH_PHARMA alias pharmacy
+{
+  use update;
+  use delete;
+
+  use association _FBILL_HDR { with draft; }
+}
+define behavior for ZHIMS_C_PO_BH_PHARRFND alias pharrfnd
+{
+  //  use update;
+  //  use delete;
+
+  use association _FBILL_HDR { with draft; }
+}
+define behavior for ZHIMS_C_PO_BH_ot alias otsurgery
+{
+  use update;
+  use delete;
+
+  use association _FBILL_HDR { with draft; }
+}
+define behavior for ZHIMS_C_PO_EXCLUDE alias exclude
+{
+  use update;
+  use delete;
+
+  use association _FBILL_HDR { with draft; }
+}

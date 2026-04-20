@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS OPD Receipt",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS OPD Receipt"
+  },
+  "ui5AppDetails": {
+    "appId": "zymisrcptopd"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_CFE29A2D9F23AAD950E06F7CEB1D5137CA6A78DA_TM",
+    "semanticObject": "zymis_rcpt_opd",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_CFE29A2D9F23AAD950E06F7CEB1D5137CA6A78DA_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS OPD Receipt",
+        "subtitle": "MIS OPD Receipt"
+      }
+    }
+  ]
+}

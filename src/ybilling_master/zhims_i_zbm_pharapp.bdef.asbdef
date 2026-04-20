@@ -1,0 +1,41 @@
+managed implementation in class zbp_hims_i_zbm_pharapp unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZBM_PHARAPP //alias <alias_name>
+persistent table zbm_pharapp with additional save
+draft table zbm_pharapp_dt
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) Material, payercat, payer, payername;
+  mapping for zbm_pharapp
+    {
+      Material        = material;
+      Payercat        = payercat;
+      Payer           = payer;
+      Location        = location;
+      Payername       = payername;
+      Rate            = rate;
+      Approved        = approved;
+      Fromdt          = fromdt;
+      Todt            = todt;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  determination setValidDate on save { create; }
+  static action UploadExcel parameter ZMU_PATIENT_REG_ABSTRACT;
+}

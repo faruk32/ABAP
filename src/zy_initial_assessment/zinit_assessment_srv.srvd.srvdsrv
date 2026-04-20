@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service for Initial Assessment'
+define service ZINIT_ASSESSMENT_SRV {
+  expose ZINIT_C_ASSESSMENT as InitialAssessment;
+}

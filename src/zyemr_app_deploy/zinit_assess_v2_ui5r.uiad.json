@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Initial Assessment Version2",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Initial Assessment Version2"
+  },
+  "ui5AppDetails": {
+    "appId": "initassessv2.initassessv2"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_6E8A3B68464C5A4688EE6AD5E86D03ACFB34548D_TM",
+    "semanticObject": "Zinit_assess_v2",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_6E8A3B68464C5A4688EE6AD5E86D03ACFB34548D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Initial Assessment Version2"
+      }
+    }
+  ]
+}

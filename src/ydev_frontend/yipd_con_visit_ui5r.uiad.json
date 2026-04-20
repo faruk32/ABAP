@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Consultation Visit",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Consultation Visit"
+  },
+  "ui5AppDetails": {
+    "appId": "ipdconvisitdtel"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_D402C42CE9BDFBB2EFE8986D4FD16640E24D0F72_TM",
+    "semanticObject": "YIPD_CON_CISIT",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_D402C42CE9BDFBB2EFE8986D4FD16640E24D0F72_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Consultation Visit"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service defination of Doctor FEES'
+define service ZHIMS_SD_DOC_FEES_HD {
+  expose ZHIMS_C_DOC_FEES_HD;
+  expose ZHIMS_C_DOC_FEES_ITEM;
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Pharmacy Hide Refund",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pharmacy Hide Refund"
+  },
+  "ui5AppDetails": {
+    "appId": "pharhiderfnd"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_AA5159B43302E046FBB5691B9520237361722F9F_TM",
+    "semanticObject": "yphar_hiderfnd",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_AA5159B43302E046FBB5691B9520237361722F9F_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pharmacy Hide Refund"
+      }
+    }
+  ]
+}

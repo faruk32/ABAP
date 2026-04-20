@@ -1,0 +1,121 @@
+managed implementation in class zbp_hims_i_ipd_pobill_hd_packa unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_IPD_POBILL_HD_PACKAGE //alias <alias_name>
+persistent table zyipd_postbil_hd
+draft table zyipd_pobill_pdt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+//etag master <field_name>
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  mapping for zyipd_postbil_hd corresponding;
+  field ( readonly : update ) patient_id, adm_id;
+  field ( readonly ) patname, zdate, ztime, ipd_bill;
+  association _PACKAGE { create; with draft; }
+  association _dt { with draft; }
+  association _role { with draft; }
+  association _srv { with draft; }
+  association _subhdr { with draft; }
+  determination FETCH_PATIENTDATA on modify { create; }
+}
+
+define behavior for ZHIMS_I_IPD_POBILLADM_PKG_HDR //alias <alias_name>
+persistent table zipd_adm_pack_hd
+draft table zadm_pack_hd_pdt
+lock dependent by _ROOT
+authorization dependent by _ROOT
+//etag master <field_name>
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Zlastchanged;
+  field ( numbering : managed ) Zuuid;
+  field ( readonly ) zuuid, adm_id, patient_id;
+  field ( readonly : update ) admpack, noday_stay, admpack_dtl;
+  field ( mandatory ) validfrom;
+  association _ROOT { with draft; }
+  association _dt { create; with draft; }
+  association _role { create; with draft; }
+  association _srv { create; with draft; }
+  association _subhdr { create; with draft; }
+  determination sysfields_header on modify { create; field validfrom, noday_stay; }
+  validation mandatory_field on save { create; update; }
+  side effects
+  {
+    field validfrom affects field validto, field dbillfrom, field dbillto;
+    field noday_stay affects field validto, field dbillfrom, field dbillto;
+
+  }
+}
+
+define behavior for ZHIMS_I_IPD_POBILLADM_PKG_DT //alias <alias_name>
+persistent table zipd_adm_pack_dt
+draft table zadm_pack_dt_pdt
+lock dependent by _ROOT
+authorization dependent by _ROOT
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) zuuid, adm_id, patient_id, admpack, item_no;
+  association _ROOT { with draft; }
+  association _HDR { with draft; }
+}
+
+define behavior for ZHIMS_I_IPD_POBILLADM_PKG_ROLE //alias <alias_name>
+persistent table zipd_adm_role
+draft table zadm_pck_rol_pdt
+lock dependent by _root
+authorization dependent by _root
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) zuuid, adm_id, patient_id, admpack, itemno;
+  association _root { with draft; }
+  association _HDR { with draft; }
+}
+
+define behavior for ZHIMS_I_IPD_POBILLADM_PKG_SRV //alias <alias_name>
+persistent table zipd_adm_pck_srv
+draft table zadm_pck_srv_pdt
+lock dependent by _ROOT
+authorization dependent by _ROOT
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) zuuid, adm_id, patient_id, admpack, item_no;
+  association _ROOT { with draft; }
+  association _HDR { with draft; }
+  determination det_material on modify { create; field service; }
+  validation package_date on save { create; update; field pkgdate; }
+}
+
+define behavior for ZHIMS_I_IPD_POBILLADM_PKG_SUB //alias <alias_name>
+persistent table zipd_adm_bill_sh
+draft table zadm_pck_sh_pdt
+lock dependent by _root
+authorization dependent by _root
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) zuuid, adm_id, patient_id, admpack, item_no;
+  association _root { with draft; }
+  association _HDR { with draft; }
+}

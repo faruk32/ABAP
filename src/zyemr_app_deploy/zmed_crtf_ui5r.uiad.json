@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Medical Certificate",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Medical Certificate"
+  },
+  "ui5AppDetails": {
+    "appId": "medicalcertificate.medicalcertificate"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_5ABC9214A7474B992BFAAEE6CBDB22EA583EFD17_TM",
+    "semanticObject": "zmed_crtf",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_5ABC9214A7474B992BFAAEE6CBDB22EA583EFD17_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Medical Certificate"
+      }
+    }
+  ]
+}

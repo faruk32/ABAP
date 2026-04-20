@@ -1,0 +1,94 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Services',
+    typeNamePlural: 'Services',
+    description:{
+    label: 'Services',
+    type: #STANDARD
+    }
+}
+annotate entity ZHIMS_C_IPD_PKG_SRV with
+{
+  @UI.facet: [{
+  id:'SRVInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Services',
+  targetQualifier: 'SRVgroup'
+   }]
+  @UI: { 
+//  lineItem: [{ position: 2, label: 'Patient Id', importance: #HIGH }],
+//      identification: [{ position: 2 }],
+  //         selectionField: [{ position:  }],
+      fieldGroup: [{ position: 2, label: 'Patient Id', qualifier: 'SRVgroup' }] }
+  patient_id;
+  @UI: { 
+//  lineItem: [{ position: 4, label: 'Item No', importance: #HIGH }],
+//  identification: [{ position: 4 }],
+  //         selectionField: [{ position:  }],
+  fieldGroup: [{ position: 4, label: 'Item No', qualifier: 'SRVgroup' }] }
+  item_no;
+  @UI: { 
+//  lineItem: [{ position: 6, label: 'Item No', importance: #HIGH }],
+//  identification: [{ position: 4 }],
+  //         selectionField: [{ position:  }],
+  fieldGroup: [{ position: 6, label: 'Admission Id', qualifier: 'SRVgroup' }] }
+  adm_id;
+  @UI: { lineItem: [{ position: 10, label: 'Service Package', importance: #HIGH }],
+//         identification: [{ position: 10 }],
+//         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'Service Package', qualifier: 'SRVgroup' }] }
+  service;
+  @UI: { 
+//  lineItem: [{ position: 10, label: 'Service Package', importance: #HIGH }],
+//         identification: [{ position: 10 }],
+//         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 12, label: 'Material Group', qualifier: 'SRVgroup' }] }
+  matgrp;
+  @UI: { 
+//         lineItem: [{ position: 10, label: 'Service Package', importance: #HIGH }],
+//         identification: [{ position: 10 }],
+//         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 15, label: 'Material Code', qualifier: 'SRVgroup' }] }
+  matnr;
+  @UI: { 
+         lineItem: [{ position: 16, label: 'Bill Head', importance: #HIGH }],
+//         identification: [{ position: 10 }],
+//         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 16, label: 'Bill Head', qualifier: 'SRVgroup' }] }
+  billhead;
+  @UI: { 
+         lineItem: [{ position: 16, label: 'Sub Bill Head', importance: #HIGH }],
+//         identification: [{ position: 10 }],
+//         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 16, label: 'Sub Bill Head', qualifier: 'SRVgroup' }] }
+  subbillhead;
+  @UI: { lineItem: [{ position: 20, label: 'Qty', importance: #HIGH }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Qty', qualifier: 'SRVgroup' }] }
+  quanty;
+  @UI: { lineItem: [{ position: 30, label: 'Limit(Rs)', importance: #HIGH }],
+       identification: [{ position: 30 }],
+       selectionField: [{ position: 30 }],
+       fieldGroup: [{ position: 30, label: 'Limit(Rs)', qualifier: 'Billgroup' }] }
+  limit;
+  @UI: { lineItem: [{ position: 10, label: 'Date', importance: #HIGH }],
+//       identification: [{ position: 40 }],
+       selectionField: [{ position: 10 }],
+       fieldGroup: [{ position: 10, label: 'Date', qualifier: 'SRVgroup' }] }
+  pkgdate;
+  @UI: { lineItem: [{ position: 10, label: 'Local Changes on', importance: #HIGH, hidden: true }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'Local Changes on', qualifier: 'SRVgroup' }] }
+  zlcllastchanged;
+  @UI: { lineItem: [{ position: 10, label: 'Last Changes on', importance: #HIGH, hidden: true }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'Last Changes on', qualifier: 'SRVgroup' }] }
+  zlastchanged;
+
+
+}

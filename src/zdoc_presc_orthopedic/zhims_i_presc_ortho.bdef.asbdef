@@ -1,0 +1,186 @@
+managed implementation in class ZHIMS_I_BP_PRESC_ORTHO unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_PRESC_ORTHO alias ZhimsIPrescOrtho
+persistent table zpresc_ortho
+draft table zpresc_ortho_d
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( global )
+
+{
+  field ( numbering : managed ) Zuid;
+  field ( mandatory : create )
+  OpdBill;
+  field ( mandatory : create ) prevdata;
+
+  field ( readonly )
+  Zcreatedby, Zcreatedat, Zchangedby, Zlcllastchanged, Zlastchanged,
+  PhyBp, PhyTemp, PhyResp, PhyPulse, PhyHeight,
+  PhyWeight, PhySpO2, PhyCapbldgluco, PhyBmi, PhyHeadcircum, PhyBodysur, PhyPainscore, PhyNote,
+  Patientname, Payername, Gender, Age, AgeUnit, Patientid, Opddate,
+  Doctorname, Doctorid;
+
+  field ( readonly : update )
+  OpdBill;
+  //  field ( mandatory ) ChiefComp, HistPrstIll, allergy, TreatInves, PfDiagnosis, TreatMain, followdate, HosRequir;
+
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  //  draft determine action Prepare; 18.11.2025
+  draft determine action Prepare
+  {
+    validation mandatory_field_check;
+  }
+  association _med { create; with draft; }
+
+  mapping for zpresc_ortho
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Patientname     = patientname;
+      Payername       = payername;
+      Gender          = gender;
+      Age             = age;
+      AgeUnit         = age_unit;
+      Patientid       = patientid;
+      Opddate         = opddate;
+      Doctorname      = doctorname;
+      Doctorid        = doctorid;
+      InjHist         = inj_hist;
+      InjHistTxt      = inj_hist_txt;
+      ChiefComp       = chief_comp;
+      HistPrstIll     = hist_prst_ill;
+      allergy         = allergy;
+      PainScrn        = pain_scrn;
+      PainScore       = pain_score;
+      PainManage      = pain_manage;
+      PastMedHist     = past_med_hist;
+      FamilyHist      = family_hist;
+      SocialHist      = social_hist;
+      CurrMedi        = curr_medi;
+      PhyBp           = phy_bp;
+      PhyTemp         = phy_temp;
+      PhyResp         = phy_resp;
+      PhyPulse        = phy_pulse;
+      PhyHeight       = phy_height;
+      PhyWeight       = phy_weight;
+      PhySpO2         = phy_spo2;
+      PhyCapbldgluco  = phy_capbldgluco;
+      PhyBmi          = phy_bmi;
+      PhyHeadcircum   = phy_headcircum;
+      PhyBodysur      = phy_bodysur;
+      PhyPainscore    = phy_painscore;
+      PhyNote         = phy_note;
+      Nutrition       = nutrition;
+      Prognosis       = prognosis;
+      GenApper        = gen_apper;
+      SkinInsp        = skin_insp;
+      SkinHn          = skin_hn;
+      SkinTrunk       = skin_trunk;
+      SkinRue         = skin_rue;
+      SkinLue         = skin_lue;
+      SkinRle         = skin_rle;
+      SkinLle         = skin_lle;
+      SkinAbn         = skin_abn;
+      NpTest          = np_test;
+      NpTendon        = np_tendon;
+      NpSensation     = np_sensation;
+      NpOrientation   = np_orientation;
+      NpMood          = np_mood;
+      NpAbn           = np_abn;
+      LmPalp          = lm_palp;
+      LmAbn           = lm_abn;
+      GaitSta         = gait_sta;
+      GaitAbn         = gait_abn;
+      HnInsp          = hn_insp;
+      HnMove          = hn_move;
+      HnStability     = hn_stability;
+      HnMuscle        = hn_muscle;
+      SrpInsp         = srp_insp;
+      SrpMove         = srp_move;
+      SrpStability    = srp_stability;
+      SrpMuscle       = srp_muscle;
+      RueInsp         = rue_insp;
+      RueMove         = rue_move;
+      RueStability    = rue_stability;
+      RueMuscle       = rue_muscle;
+      LueInsp         = lue_insp;
+      LueMove         = lue_move;
+      LueStability    = lue_stability;
+      LueMuscle       = lue_muscle;
+      RleInsp         = rle_insp;
+      RleMove         = rle_move;
+      RleStability    = rle_stability;
+      RleMuscle       = rle_muscle;
+      LleInsp         = lle_insp;
+      LleMove         = lle_move;
+      LleStability    = lle_stability;
+      LleMuscle       = lle_muscle;
+      MusAbn          = mus_abn;
+      PfDiagnosis     = pf_diagnosis;
+      TreatInves      = treat_inves;
+      HosRequir       = hos_requir;
+      HosStay         = hos_stay;
+      TreatMain       = treat_main;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      remarks         = remarks;
+      ifother         = ifother;
+      followdate      = followdate;
+      Attachment      = attachment;
+      Mimetype        = mimetype;
+      Filename        = filename;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchangedby      = zchangedby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  //  action ( features : instance ) Print;
+  action ( features : instance ) Print result [1] $self;
+  determination setpredefined_data on modify { create; }
+  determination SYSTEM_DATETIME on save { create; }
+  validation mandatory_field_check on save { create; update; }
+  determination fetchdata on modify { field prevdata; create; }
+}
+define behavior for ZHIMS_I_OPD_ORTHOPEDIC_MED //alias <alias_name>
+persistent table zorthop_med
+draft table zorthop_meddt
+lock dependent by _presc
+authorization dependent by _presc
+early numbering
+//etag master <field_name>
+{
+
+  update;
+  delete;
+  field ( readonly ) Opdbill, Slno, ZUID;
+  mapping for zorthop_med
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      Medcinname      = medcinname;
+      Route           = route;
+      Dosage          = dosage;
+      Value           = value;
+      Duration        = duration;
+      Zwhen           = zwhen;
+      Note            = note;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _presc { with draft; }
+
+
+}

@@ -1,0 +1,116 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Item',
+    typeNamePlural: 'Items',
+    description:{
+    label: 'Doctor Scheduling Items',
+    type: #STANDARD
+    }
+}
+annotate entity zopd_c_doc_sch_i_log_details with
+{
+  @UI.facet: [{
+      id:'ItemInfo',
+      purpose: #STANDARD,
+      position: 20,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Doctor Scheduling Items',
+      targetQualifier: 'itemGroup'
+      }]
+  //  Logid;
+  @UI: { lineItem: [{ position: 10, label: 'Department', importance: #HIGH }],
+        identification: [{ position: 10 }],
+        selectionField: [{ position: 10 }],
+        fieldGroup: [{ position: 10, label: 'Department', qualifier: 'itemGroup' }] }
+
+  Dept;
+  @UI: { lineItem: [{ position: 20, label: 'Doctor Name', importance: #HIGH }],
+        identification: [{ position: 20 }],
+        selectionField: [{ position: 20 }],
+        fieldGroup: [{ position: 20, label: 'Doctor Name', qualifier: 'itemGroup' }] }
+  Docname;
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 30, label: 'Serial No', importance: #HIGH }],
+        identification: [{ position: 30 }],
+        selectionField: [{ position: 30 }],
+        fieldGroup: [{ position: 30, label: 'Serial No', qualifier: 'itemGroup' }] }
+  Slno;
+  @UI: { lineItem: [{ position: 40, label: 'Select day', importance: #HIGH }],
+        identification: [{ position: 40 }],
+        selectionField: [{ position: 40 }],
+        fieldGroup: [{ position: 40, label: 'Select day', qualifier: 'itemGroup' }] }
+  Selectday;
+  @UI: { lineItem: [{ position: 50, label: 'Room No', importance: #HIGH }],
+        identification: [{ position: 50 }],
+        selectionField: [{ position: 50 }],
+        fieldGroup: [{ position: 50, label: 'Room No', qualifier: 'itemGroup' }] }
+  Room;
+  @UI: { lineItem: [{ position: 60, label: 'Chamber', importance: #HIGH }],
+        identification: [{ position: 60 }],
+        selectionField: [{ position: 60 }],
+        fieldGroup: [{ position: 60, label: 'Chamber', qualifier: 'itemGroup' }] }
+  Chamber;
+  @UI: { lineItem: [{ position: 70, label: 'Shift', importance: #HIGH }],
+        identification: [{ position: 70 }],
+        selectionField: [{ position: 70 }],
+        fieldGroup: [{ position: 70, label: 'Shift', qualifier: 'itemGroup' }] }
+  Shift;
+  @UI: { lineItem: [{ position: 80, label: 'From Time', importance: #HIGH }],
+        identification: [{ position: 80 }],
+        selectionField: [{ position: 80 }],
+        fieldGroup: [{ position: 80, label: 'From Time', qualifier: 'itemGroup' }] }
+  Ftime;
+  @UI: { lineItem: [{ position: 90, label: 'To Time', importance: #HIGH }],
+        identification: [{ position: 90 }],
+        selectionField: [{ position: 90 }],
+        fieldGroup: [{ position: 90, label: 'To Time', qualifier: 'itemGroup' }] }
+  Totime;
+  @UI: { lineItem: [{ position: 100, label: 'Intervals' }],
+        identification: [{ position: 100 }],
+        fieldGroup: [{ position: 100, label: 'Intervals', qualifier: 'itemGroup' }] }
+  Intervals;
+  @UI: { lineItem: [{ position: 110, label: 'No Of Patient' }],
+      identification: [{ position: 110 }],
+      fieldGroup: [{ position: 110, label: 'No Of Patient', qualifier: 'itemGroup' }] }
+  Nopat;
+  @UI: { lineItem: [{ position: 120, label: 'Availability' }],
+    identification: [{ position: 120 }],
+    fieldGroup: [{ position: 120, label: 'Availability', qualifier: 'itemGroup' }] }
+  Availability;
+  @UI: { lineItem: [{ position: 110, label: 'No Of Patient' }],
+    identification: [{ position: 110 }],
+    fieldGroup: [{ position: 110, label: 'No Of Patient', qualifier: 'itemGroup' }] }
+  Zcreatedby;
+  @UI: { lineItem: [{ position: 120, label: 'Create By' }],
+    identification: [{ position: 120 }],
+    fieldGroup: [{ position: 120, label: 'Create By', qualifier: 'itemGroup' }] }
+  Zcreatedat;
+  @UI: { lineItem: [{ position: 120, label: 'Changed By' }],
+   identification: [{ position: 120 }],
+   fieldGroup: [{ position: 120, label: 'Changed By', qualifier: 'itemGroup' }] }
+  Zchangedby;
+  @UI: { lineItem: [{ position: 120, label: 'Changed At' }],
+    identification: [{ position: 120 }],
+    fieldGroup: [{ position: 120, label: 'Changed At', qualifier: 'itemGroup' }] }
+  Zchangeat;
+  @UI: { lineItem: [{ position: 75, label: 'Changing Operation', importance: #HIGH }],
+     identification: [{ position: 75 }],
+     selectionField: [{ position: 75 }],
+     fieldGroup: [{ position: 75, label: 'Changing Operation', qualifier: 'itemGroup' }] }
+  ChangingOperation;
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 140, label: 'Change By'}],
+     identification: [{ position: 140 }],
+     fieldGroup: [{ position: 140, label: 'Change By', qualifier: 'itemGroup' }] }
+  Zchngdby;
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 150, label: 'Last Changed At', importance: #LOW }] //List Report
+  @UI.identification: [{ position: 150 }]
+  @UI.fieldGroup: [{ position: 150, label: 'Last Changed At', qualifier: 'Gen_INFO' }]  //Object Page
+  Zlcllastchanged;
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 160, label: 'Created At', importance: #LOW }] //List Report
+  @UI.fieldGroup: [{ position: 160, label: 'Created At', qualifier: 'Gen_INFO' }]  //Object Page
+  Zlastchanged;
+
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Epidural Record",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Epidural Record"
+  },
+  "ui5AppDetails": {
+    "appId": "epiduralrecord.epiduralrecord"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_23C9172F446046462B938BCBCBDD0A890AF2506E_TM",
+    "semanticObject": "zepidural_rcd",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_23C9172F446046462B938BCBCBDD0A890AF2506E_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Epidural Record"
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <from1>
+    <PAGE1>
+      <PNAME>
+        <tt:value ref="ROOT.PNAME"/>
+      </PNAME>
+
+      <SLNO>
+        <tt:value ref="ROOT.SLNO"/>
+      </SLNO>
+
+      <SONOF>
+        <tt:value ref="ROOT.SONOF"/>
+      </SONOF>
+
+      <RESIDENT>
+        <tt:value ref="ROOT.RESIDENT"/>
+      </RESIDENT>
+
+      <TREATFROM>
+        <tt:value ref="ROOT.TREATFROM"/>
+      </TREATFROM>
+
+      <TREATTO>
+        <tt:value ref="ROOT.TREATTO"/>
+      </TREATTO>
+
+      <DIEDON>
+        <tt:value ref="ROOT.DIEDON"/>
+      </DIEDON>
+
+      <DIEDTIME>
+        <tt:value ref="ROOT.DIEDTIME"/>
+      </DIEDTIME>
+
+      <SEX>
+        <tt:value ref="ROOT.SEX"/>
+      </SEX>
+
+      <COMYEARS>
+        <tt:value ref="ROOT.COMYEARS"/>
+      </COMYEARS>
+
+      <LESS1YEAR>
+        <tt:value ref="ROOT.LESS1YEAR"/>
+      </LESS1YEAR>
+
+      <LESS1MONTH>
+        <tt:value ref="ROOT.LESS1MONTH"/>
+      </LESS1MONTH>
+
+      <LESS1DAY>
+        <tt:value ref="ROOT.LESS1DAY"/>
+      </LESS1DAY>
+
+      <ATEXT>
+        <tt:value ref="ROOT.ATEXT"/>
+      </ATEXT>
+
+      <BTEXT>
+        <tt:value ref="ROOT.BTEXT"/>
+      </BTEXT>
+
+      <CTEXT>
+        <tt:value ref="ROOT.CTEXT"/>
+      </CTEXT>
+
+      <INTERVAL>
+        <tt:value ref="ROOT.INTERVAL"/>
+      </INTERVAL>
+
+      <FORUSE>
+        <tt:value ref="ROOT.FORUSE"/>
+      </FORUSE>
+
+      <YES>
+        <tt:value ref="ROOT.YES"/>
+      </YES>
+
+      <NO>
+        <tt:value ref="ROOT.NO"/>
+      </NO>
+
+      <DATEVERIFI>
+        <tt:value ref="ROOT.DATEVERIFI"/>
+      </DATEVERIFI>
+
+      <PNAME2>
+        <tt:value ref="ROOT.PNAME2"/>
+      </PNAME2>
+
+      <SONOF2>
+        <tt:value ref="ROOT.SONOF2"/>
+      </SONOF2>
+
+      <RESIDENT2>
+        <tt:value ref="ROOT.RESIDENT2"/>
+      </RESIDENT2>
+
+      <TREATFROM2>
+        <tt:value ref="ROOT.TREATFROM2"/>
+      </TREATFROM2>
+
+      <TREATTO2>
+        <tt:value ref="ROOT.TREATTO2"/>
+      </TREATTO2>
+
+      <DIEDON2>
+        <tt:value ref="ROOT.DIEDON2"/>
+      </DIEDON2>
+
+      <DIEDTIME2>
+        <tt:value ref="ROOT.DIEDTIME2"/>
+      </DIEDTIME2>
+
+      <DNAME>
+        <tt:value ref="ROOT.DNAME"/>
+      </DNAME>
+
+      <DDATE>
+        <tt:value ref="ROOT.DDATE"/>
+      </DDATE>
+
+      <DTIME>
+        <tt:value ref="ROOT.DTIME"/>
+      </DTIME>
+    </PAGE1>
+   </from1>
+  </tt:template>
+</tt:transform>

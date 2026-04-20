@@ -1,0 +1,87 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'OPD Bill Service Provided',
+typeNamePlural: 'OPD Bill Service Provideds'
+
+}
+annotate entity ZMIS_OPD_SERVICE_PROVIDED with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'OPD BILL SERVICE'
+  },
+        {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'OPD BILL SERVICE',
+  targetQualifier: 'hdrGroup'
+
+  }]
+  @UI.lineItem: [{ position: 1, label: 'Bill No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Bill No', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Bill No'
+  opd_bill;
+    @UI.lineItem: [{ position: 5, label: 'Bill Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 5 }]
+  @UI.fieldGroup: [{ position: 5, label: 'Bill Date', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Bill Date'
+  billdate;
+    @UI.lineItem: [{ position: 10, label: 'Patient Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Patient Name'
+  patname;
+  @UI.lineItem: [{ position: 15, label: 'Patient Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Patient Id', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Patient Id'
+  patientid;
+    @UI.lineItem: [{ position: 20, label: 'Doctor Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Doctor Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Doctor Name'
+  doctor_name;
+    @UI.lineItem: [{ position: 25, label: 'Doctor Department', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 25 }]
+  @UI.fieldGroup: [{ position: 25, label: 'Doctor Department', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Doctor Department'
+  doctor_dept;
+    @UI.lineItem: [{ position: 30, label: 'Payer Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Payer Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Payer Name'
+  payername;
+    @UI.lineItem: [{ position: 35, label: 'Service Description', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 35 }]
+  @UI.fieldGroup: [{ position: 35, label: 'Service Description', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Service Description'
+  serdesc;
+  @UI.lineItem: [{ position: 40, label: 'Service Unit', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Service Unit', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Service Unit'
+  unit;
+  @UI.lineItem: [{ position: 45, label: 'Rate Per Unit', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 45 }]
+  @UI.fieldGroup: [{ position: 45, label: 'Rate Per Unit', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Rate Per Unit'
+  rate;
+    @UI.lineItem: [{ position: 50, label: 'Disc%', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Disc%', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Disc%'
+  Discount;
+    @UI.lineItem: [{ position: 55, label: 'Total Amount', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 55 }]
+  @UI.fieldGroup: [{ position: 55, label: 'Total Amount', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Total Amount'
+  totalamount;
+
+}

@@ -1,0 +1,90 @@
+managed implementation in class zbp_patient_i_info unique;
+strict ( 2 );
+with draft;
+define behavior for ZPATIENT_I_INFO alias PatientInfo
+persistent table zpat_info_date
+draft table zpat_info_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( mandatory : create ) PatientID, EntryDate;
+  field ( readonly : update ) PatientID, EntryDate;
+  field ( readonly ) Name, Age, Sex, UnderDr, uhid, InpNum;
+  association _DailyClinical { create; with draft; }
+
+  mapping for zpat_info_date
+    {
+      patientid        = Patient_ID;
+      entrydate        = Entry_Date;
+      InpNum           = adm_id;
+      Name             = full_name;
+      Age              = zage;
+      Sex              = zgender;
+      UHID             = uhid;
+      UnderDr          = adm_under;
+      NurseSignMorning = nurse_sign_m;
+      NurseSignEvening = nurse_sign_e;
+      NurseSignNight   = nurse_sign_n;
+      attachment       = attachment;
+      mimetype         = mimetype;
+      filename         = filename;
+      Zcreatedby       = zcreatedby;
+      Zcreatedat       = zcreatedat;
+      Zchangedby       = zchangedby;
+      Zlcllastchanged  = zlcllastchanged;
+      Zlastchanged     = zlastchanged;
+    }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}
+
+define behavior for ZDAILY_I_CLINICAL alias DailyClinical
+persistent table zdaily_clinical
+draft table zdly_clinical_dt
+lock dependent by _PatientInfo
+authorization dependent by _PatientInfo
+etag master zlcllastchanged
+{
+  update;
+  delete;
+  field ( readonly ) PatientID, EntryDate, UUID;
+  field ( numbering : managed ) UUID;
+  // field ( mandatory : create ) time;
+  field ( readonly ) time;
+  association _PatientInfo { with draft; }
+
+  mapping for zdaily_clinical
+    {
+      UUID             = zuuid;
+      PatientID        = Patient_ID;
+      EntryDate        = Entry_Date;
+      Time             = time;
+      PulseMin         = pulse_min;
+      Bp               = bp;
+      RespMin          = resp_min;
+      SPO2             = spo2;
+      FlowLt           = flow_lt;
+      TempInFahrenheit = temp_fahrenheit;
+      Zcreatedby       = zcreatedby;
+      Zcreatedat       = zcreatedat;
+      Zchangedby       = zchangedby;
+      Zlcllastchanged  = zlcllastchanged;
+      Zlastchanged     = zlastchanged;
+    }
+
+  determination set_current_time on modify { create; }
+
+}

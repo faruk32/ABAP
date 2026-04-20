@@ -1,0 +1,649 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName: 'Trauma Sheet',
+typeNamePlural: 'Trauma Sheets',
+description:{
+valueQualifier: 'LOG_INFO',
+type: #STANDARD
+}}
+annotate entity ZHIMS_C_ZEMR_TRAUMA_SHEET with
+{
+  @UI.facet: [
+                      {
+                      id: 'Gen_INFO',          // Tab for Patient Information
+                      purpose: #STANDARD,
+                      type:#COLLECTION,
+                      position: 10,
+                      label: 'Patient Information'
+                      },
+                      {
+                      id: 'GenInfo',
+                      purpose: #STANDARD, 
+                      parentId: 'Gen_INFO',
+                      position: 10,
+                      targetQualifier: 'Gen_INFO',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Patient Information'
+                      },
+                      {
+                      id: 'PRE_INFO',          // Tab for Pre-Hospital Data
+                      purpose: #STANDARD,
+                      type:#COLLECTION,
+                      position: 20,
+                      label: 'Pre-Hospital Data'
+                      },
+                      {
+                      id: 'PreInfo',
+                      purpose: #STANDARD,
+                      parentId: 'PRE_INFO',
+                      position: 20,
+                      targetQualifier: 'PRE_INFO',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Pre-Hospital Data'
+                      },
+  //                      {
+  //                      id: 'AMPLE_HIS',              //Ample History
+  //                      purpose: #STANDARD,
+  //                      type:#COLLECTION,
+  //                      position: 30,
+  //                      label: 'Ample History'
+  //                      },
+                      {
+                      id: 'AMPLEHIS',
+                      purpose: #STANDARD,
+                      position: 30,
+                      targetQualifier: 'AMPLE_HIS',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Ample History'
+                      },
+
+                      {
+                      id: 'LOG_INFO',          // Tab for Log Information
+                      purpose: #STANDARD,
+                      type:#COLLECTION,
+                      position: 70,
+                      label: 'LOG Information'
+                      },
+                      {
+                      id: 'LOGINFO',
+                      purpose: #STANDARD,
+                      parentId: 'LOG_INFO',
+                      position: 70,
+                      targetQualifier: 'LOG_INFO',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'LOG Information'
+                      },
+
+                      {
+                      id: 'INT_ARRIV',          //Initial Vitals on Arrival
+                      purpose: #STANDARD,
+                      type:#COLLECTION,
+                      position: 40,
+                      label: 'Initial Vitals on Arrival'
+                      },
+                      {
+                      id: 'INTARRIV',
+                      purpose: #STANDARD,
+                      position: 5,
+                      parentId: 'INT_ARRIV',
+                      targetQualifier: 'INT_GEN',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: ''
+                      },
+                      {
+                      id: 'AIR_C',
+                      purpose: #STANDARD,
+                      position: 10,
+                      parentId: 'INT_ARRIV',
+                      targetQualifier: 'AIR_C',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Airway And C-Spine'
+                      },
+                      {id: 'CON',
+                      purpose: #STANDARD,
+                      position: 20,
+                      parentId: 'INT_ARRIV',
+                      targetQualifier: 'CON',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Consciousness'
+                      },
+                      {id: 'GLASS',
+                      purpose: #STANDARD,
+                      position: 30,
+                      parentId: 'INT_ARRIV',
+                      type:#COLLECTION
+  //                      targetQualifier: 'GLASS',
+  //                      type: #FIELDGROUP_REFERENCE,
+//                      label: ' '
+                      },
+                      {id: 'COMA',
+                      purpose: #STANDARD,
+                      position: 30,
+                      parentId: 'GLASS',
+                      targetQualifier: 'COMA',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Glasgow Coma Scale(GCS)'
+                      },
+                      {id: 'DES',
+                      purpose: #STANDARD,
+                      position: 40,
+                      parentId: 'INT_ARRIV',
+                      targetQualifier: 'DES',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Circulation'
+                      },
+                       {
+                      id: 'PRO_DIA',          //Provisional Diagnosis
+                      purpose: #STANDARD,
+                      type:#COLLECTION,
+                      position: 50,
+                      label: 'Provisional Diagnosis'
+                      },
+                      {id: 'BLOOD',
+                      purpose: #STANDARD,
+                      position: 20,
+                      parentId: 'PRO_DIA',
+                      targetQualifier: 'BLOOD',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Blood For'
+                      },
+                      {id: 'XRAY',
+                      purpose: #STANDARD,
+                      position: 30,
+                      parentId: 'PRO_DIA',
+                      targetQualifier: 'XRAY',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Trauma Series X-Ray'
+                      },
+                      {id: 'PRO_GEN',
+                      purpose: #STANDARD,
+                      position: 40,
+                      parentId: 'PRO_DIA',
+                      targetQualifier: 'PRO_GEN',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: ''
+                      },
+                       {
+                      id: 'TREAT_PLAN',              //Treatment Plan
+                      purpose: #STANDARD,
+                      type:#COLLECTION,
+                      position: 60,
+                      label: 'Treatment Plan'
+                      },
+                      {id: 'TREAT_GEN',
+                      purpose: #STANDARD,
+                      position: 20,
+                      parentId: 'TREAT_PLAN',
+                      targetQualifier: 'TREAT_GEN',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: ''
+                      },
+                      {id: 'SPACE',
+                      purpose: #STANDARD,
+                      position: 25,
+                      parentId: 'TREAT_PLAN',
+                      targetQualifier: 'SPACE',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: ''
+                      },
+                      {id: 'RESUS',
+                      purpose: #STANDARD,
+                      position: 10,
+                      parentId: 'TREAT_PLAN',
+                      targetQualifier: 'RESUS',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Resusciation Procedures'
+                      },
+                      {id: 'DISPOSAL',
+                      purpose: #STANDARD,
+                      position: 30,
+                      parentId: 'TREAT_PLAN',
+                      targetQualifier: 'DISPOSAL',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Disposal'
+                      },
+                      {id: 'MEMBER',
+                      purpose: #STANDARD,
+                      position: 40,
+                      parentId: 'TREAT_PLAN',
+                      targetQualifier: 'MEMBER',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Members'
+                      },
+                      {id: 'TREAT_DES',
+                      purpose: #STANDARD,
+                      position: 50,
+                      parentId: 'TREAT_PLAN',
+                      targetQualifier: 'TREAT_DES',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: ''
+                      }
+                      ]
+  @UI.lineItem: [{position: 10, label: 'UHID', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'UHID'
+  @UI.fieldGroup: [{ position: 10, label: 'UHID' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 10 },{ type: #FOR_ACTION, dataAction: 'print_truma', label: 'Update Print', emphasized: true }]
+  //   @Consumption.valueHelpDefinition: [{entity: { name: 'ZHIMS_C_PATIENT_REG', element: 'customerid' },
+  //  additionalBinding: [{ localElement: 'Zfname', element: 'zfname', usage: #RESULT  },
+  //                      { localElement: 'Zmname', element: 'zmname', usage: #RESULT  },
+  //                      { localElement: 'Zlname', element: 'zlname', usage: #RESULT  },
+  //                      { localElement: 'Age', element: 'zage', usage: #RESULT  },
+  //                      { localElement: 'Gender', element: 'zgender', usage: #RESULT  }
+  ////                      { localElement: 'Zlname', element: 'zlname', usage: #RESULT  },
+  ////                      { localElement: 'Zlname', element: 'zlname', usage: #RESULT  },
+  ////                      { localElement: 'Zlname', element: 'zlname', usage: #RESULT  }
+  //                      ]}]
+  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+  Patientid;
+  @UI.lineItem: [{ position: 20, label: 'Emergency Truma Reg No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Emergency Truma Reg No', qualifier: 'Gen_INFO' }]  //Object Page
+  Emrno;
+//  @UI.lineItem: [{position: 20, label: 'Admission No', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 20 }]
+//  @EndUserText.label: 'Admission No'
+//  @UI.fieldGroup: [{ position: 20, label: 'Admission No' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 20 }]
+//  Admid;
+  //  @UI.lineItem: [{position: 30, label: 'First Name', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 30 }]
+  //  @EndUserText.label: 'First Name'
+  @UI.fieldGroup: [{ position:30, label: 'Name' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  Zfname;
+  //  @UI.lineItem: [{position: 40, label: 'Middle Name', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 40 }]
+  //  @EndUserText.label: 'Middle Name'
+  @UI.fieldGroup: [{ position: 40, label: 'Middle Name' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  Zmname;
+  //  @UI.lineItem: [{position: 50, label: 'Last Name', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 50 }]
+  //  @EndUserText.label: 'Last Name'
+  @UI.fieldGroup: [{ position: 50, label: 'Last Name' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 50 }]
+  Zlname;
+  //  @UI.lineItem: [{position: 60, label: 'Age', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 60 }]
+  //  @EndUserText.label: 'Age'
+  @UI.fieldGroup: [{ position: 60, label: 'Age' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 60 }]
+  Age;
+  //  @UI.lineItem: [{position: 70, label: 'Gender', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Gender'
+  @UI.fieldGroup: [{ position: 70, label: 'Gender' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 70 }]
+  Gender;
+  @UI.lineItem: [{position: 80, label: 'Bed Number', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Bed Number'
+  @UI.fieldGroup: [{ position: 80, label: 'Bed Number' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 80 }]
+  Bedno;
+  //  @UI.lineItem: [{position: 90, label: 'Attending Doctor', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 90 }]
+  //  @EndUserText.label: 'Attending Doctor'
+  @UI.fieldGroup: [{ position: 90, label: 'Attending Doctor' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 90 }]
+  Admdoc;
+  @UI.lineItem: [{position: 100, label: 'Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Date'
+  @UI.fieldGroup: [{ position: 100, label: 'Date' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 100 }]
+  Admdate;
+  //  @UI.lineItem: [{position: 110, label: 'Admission Time', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 110 }]
+  //  @EndUserText.label: 'Admission Time'
+  @UI.fieldGroup: [{ position: 110, label: 'Time' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 110 }]
+  Admtime;
+  //  @UI.lineItem: [{position: 120, label: 'Priority', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 120 }]
+  //  @EndUserText.label: 'Priority'
+  @UI.fieldGroup: [{ position: 120, label: 'Priority' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 120 }]
+  Priority;
+  //  @UI.lineItem: [{position: 130, label: 'Method of Arrival', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 130 }]
+  //  @EndUserText.label: 'Method of Arrival'
+  @UI.fieldGroup: [{ position: 130, label: 'Method of Arrival' , qualifier: 'PRE_INFO'}]
+  @UI.identification: [{ position: 130 }]
+  @Consumption.valueHelpDefinition: [{ entity:{
+  name: 'ZVH_METHOD_ARRIV', element: 'value_low'},
+  distinctValues: true
+  }]
+  Methodarriv;
+  //  @UI.lineItem: [{position: 140, label: 'Mechanism of Injury', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 140 }]
+  //  @EndUserText.label: 'Mechanism of Injury'
+  @UI.fieldGroup: [{ position: 140, label: 'Mechanism of Injury' , qualifier: 'PRE_INFO'}]
+  @UI.identification: [{ position: 140 }]
+  @Consumption.valueHelpDefinition: [{ entity:{
+     name: 'ZVH_MECH_INJURY', element: 'value_low'},
+     distinctValues: true
+     }]
+  Mechinjury;
+  //  @UI.lineItem: [{position: 140, label: 'Alleged Date', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 140 }]
+  //  @EndUserText.label: 'Allged Date'
+  @UI.fieldGroup: [{ position: 140, label: 'Alleged Date' , qualifier: 'PRE_INFO'}]
+  @UI.identification: [{ position: 140 }]
+  Allgdate;
+  //  @UI.lineItem: [{position: 150, label: 'Alleged Time', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 150 }]
+  //  @EndUserText.label: 'Allged Time'
+  @UI.fieldGroup: [{ position: 150, label: 'Alleged Time' , qualifier: 'PRE_INFO'}]
+  @UI.identification: [{ position: 150 }]
+  Allgtime;
+  //    @UI.lineItem: [{position: 160, label: 'Place of Incident', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 160 }]
+  //  @EndUserText.label: 'Place of Incident'
+  @UI.fieldGroup: [{ position: 160, label: 'Place of Incident' , qualifier: 'PRE_INFO'}]
+  @UI.identification: [{ position: 160 }]
+  Plcincident;
+  //    @UI.lineItem: [{position: 170, label: 'Details of Mechanism of Injury', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 170 }]
+  //  @EndUserText.label: 'Details of Mechanism of Injury'
+  @UI.fieldGroup: [{ position: 170, label: 'Details of Mechanism of Injury' , qualifier: 'PRE_INFO'}]
+  @UI.identification: [{ position: 170 }]
+  Detmechinjury;
+  //    @UI.lineItem: [{position: 180, label: 'Pre-Hospital Treatment / Other treatment received Before Arrival', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 180 }]
+  //  @EndUserText.label: 'Pre-Hospital Treatment / Other treatment received Before Arrival'
+  @UI.fieldGroup: [{ position: 180, label: 'Pre-Hospital Treatment ' , qualifier: 'PRE_INFO'}]
+  @UI.identification: [{ position: 180 }]
+  Othertreat;
+  //    @UI.lineItem: [{position: 190, label: 'Details of Mechanism of Injury', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 190 }]
+  //  @EndUserText.label: 'Details of Mechanism of Injury'
+  @UI.fieldGroup: [{ position: 190, label: 'Allergies' , qualifier: 'AMPLE_HIS'}]
+  @UI.identification: [{ position: 190 }]
+  Allergies;
+  @UI.fieldGroup: [{ position: 200, label: 'LMP' , qualifier: 'AMPLE_HIS'}]
+  @UI.identification: [{ position: 200 }]
+  Lmp;
+  @UI.fieldGroup: [{ position: 210, label: 'Last Meal' , qualifier: 'AMPLE_HIS'}]
+  @UI.identification: [{ position: 210 }]
+  Lastmeal;
+  @UI.fieldGroup: [{ position: 220, label: 'Last Tetanus' , qualifier: 'AMPLE_HIS'}]
+  @UI.identification: [{ position: 220 }]
+  Lasttetanus;
+  @UI.fieldGroup: [{ position: 230, label: 'Relevant Past Medical History' , qualifier: 'AMPLE_HIS'}]
+  @UI.identification: [{ position: 230 }]
+  Pastmedhis;
+  @UI.fieldGroup: [{ position: 240, label: 'Medications' , qualifier: 'AMPLE_HIS'}]
+  @UI.identification: [{ position: 240 }]
+  Medications;
+  @UI.fieldGroup: [{ position: 250, label: 'Pulse / HR / MIN' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 250 }]
+  Pulse;
+  @UI.fieldGroup: [{ position: 260, label: 'Blood Pressure (mmhg)' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 260 }]
+  Zbp;
+  @UI.fieldGroup: [{ position: 270, label: 'O2 SAT (%) RA' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 270 }]
+  O2satra;
+  @UI.fieldGroup: [{ position: 280, label: 'CB Glucose (mg/dl)' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 280 }]
+  Cbglucose;
+  @UI.fieldGroup: [{ position: 290, label: 'Temp (°F)' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 290 }]
+  Ztemp;
+  @UI.fieldGroup: [{ position: 300, label: 'Pain Score' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 300 }]
+  @Consumption.valueHelpDefinition: [{ entity:{
+      name: 'ZVH_PAINSCORE', element: 'value_low'},
+      distinctValues: true
+      }]
+  Painscore;
+  @UI.fieldGroup: [{ position: 310, label: 'Heart Sounds' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 310 }]
+  Heartsound;
+  @UI.fieldGroup: [{ position: 320, label: 'Right Carotid' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 320 }]
+  PlsRCarcodit;
+  @UI.fieldGroup: [{ position: 330, label: 'Left Carotid' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 330 }]
+  PlsLCarcodit;
+  @UI.fieldGroup: [{ position: 340, label: 'Right Radial' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 340 }]
+  PlsRRadial;
+  @UI.fieldGroup: [{ position: 350, label: 'Left Radial' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 350 }]
+  PlsLRadial;
+  @UI.fieldGroup: [{ position: 360, label: 'Right Femoral' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 360 }]
+  PlsRFemoral;
+  @UI.fieldGroup: [{ position: 370, label: 'Left Femoral' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 370 }]
+  PlsLFemoral;
+  @UI.fieldGroup: [{ position: 380, label: 'Right Brachial' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 380 }]
+  PlsRBracial;
+  @UI.fieldGroup: [{ position: 390, label: 'Left Brachial' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 390 }]
+  PlsLBracial;
+  @UI.fieldGroup: [{ position: 400, label: 'Right Foot' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 400 }]
+  PlsRFoot;
+  @UI.fieldGroup: [{ position: 410, label: 'Left Foot' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 410 }]
+  PlsLFoot;
+  @UI.fieldGroup: [{ position: 420, label: 'Right Pupils (Size)' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 420 }]
+  PlsRPupils;
+  @UI.fieldGroup: [{ position: 430, label: 'Left Pupils (Size)' , qualifier: 'INT_GEN'}]
+  @UI.identification: [{ position: 430 }]
+  PlsLPupils;
+  @UI.fieldGroup: [{ position: 440, label: 'Patent' , qualifier: 'AIR_C'}]
+  @UI.identification: [{ position: 440 }]
+  Airpatent;
+  @UI.fieldGroup: [{ position: 450, label: 'Airway Problem' , qualifier: 'AIR_C'}]
+  @UI.identification: [{ position: 450 }]
+  Airprob;
+  @UI.fieldGroup: [{ position: 460, label: 'Artificial Airway' , qualifier: 'AIR_C'}]
+  @UI.identification: [{ position: 460 }]
+  Artiair;
+  @UI.fieldGroup: [{ position: 470, label: 'C-Spine Collar' , qualifier: 'AIR_C'}]
+  @UI.identification: [{ position: 470 }]
+  Spinecola;
+  @UI.fieldGroup: [{ position: 480, label: 'Alert' , qualifier: 'CON'}]
+  @UI.identification: [{ position: 480 }]
+  Consalert;
+  @UI.fieldGroup: [{ position: 490, label: 'Verbal' , qualifier: 'CON'}]
+  @UI.identification: [{ position: 490 }]
+  Consverbal;
+  @UI.fieldGroup: [{ position: 500, label: 'Pain' , qualifier: 'CON'}]
+  @UI.identification: [{ position: 500 }]
+  Conspain;
+  @UI.fieldGroup: [{ position: 510, label: 'Unresponsive' , qualifier: 'CON'}]
+  @UI.identification: [{ position: 510 }]
+  Consunrespons;
+  @UI.fieldGroup: [{ position: 520, label: 'Eye Opening' , qualifier: 'COMA'}]
+  @UI.identification: [{ position: 520 }]
+  Geye;
+  @UI.fieldGroup: [{ position: 530, label: 'Best Verbal Response' , qualifier: 'COMA'}]
+  @UI.identification: [{ position: 530 }]
+  Gbstverbal;
+  @UI.fieldGroup: [{ position: 540, label: 'Best Motor Response' , qualifier: 'COMA'}]
+  @UI.identification: [{ position: 540 }]
+  Gbstmotorrspn;
+  @UI.fieldGroup: [{ position: 550, label: 'Cap Refill' , qualifier: 'DES'}]
+  @UI.identification: [{ position: 550 }]
+  Caprefill;
+  @UI.fieldGroup: [{ position: 560, label: 'Breathing' , qualifier: 'DES'}]
+  @UI.identification: [{ position: 560 }]
+  Breathing;
+  @UI.fieldGroup: [{ position: 570, label: 'External Injuries' , qualifier: 'DES'}]
+  @UI.identification: [{ position: 570 }]
+  Extinjury;
+  @UI.fieldGroup: [{ position: 580, label: 'Log Roll' , qualifier: 'DES'}]
+  @UI.identification: [{ position: 580 }]
+  Logroll;
+  @UI.fieldGroup: [{ position: 590, label: 'CBC(TC, DLC, Hb, PCV)' , qualifier: 'BLOOD'}]
+  @UI.identification: [{ position: 590 }]
+  BldCbc;
+  @UI.fieldGroup: [{ position: 600, label: 'Urea' , qualifier: 'BLOOD'}]
+  @UI.identification: [{ position: 600 }]
+
+  BldUrea;
+  @UI.fieldGroup: [{ position: 610, label: 'Creatining' , qualifier: 'BLOOD'}]
+  @UI.identification: [{ position: 610 }]
+
+  BldCretin;
+  @UI.fieldGroup: [{ position: 620, label: 'ABG' , qualifier: 'BLOOD'}]
+  @UI.identification: [{ position: 620 }]
+
+  BldAbg;
+  @UI.fieldGroup: [{ position: 630, label: 'Sodium , Potassium' , qualifier: 'BLOOD'}]
+  @UI.identification: [{ position: 630 }]
+
+  BldSopo;
+  @UI.fieldGroup: [{ position: 640, label: 'Grouping' , qualifier: 'BLOOD'}]
+  @UI.identification: [{ position: 640 }]
+
+  BldGrp;
+  @UI.fieldGroup: [{ position: 650, label: 'Clotting' , qualifier: 'BLOOD'}]
+  @UI.identification: [{ position: 650 }]
+
+  BldClot;
+  @UI.fieldGroup: [{ position: 660, label: 'Amylase' , qualifier: 'BLOOD'}]
+  @UI.identification: [{ position: 660 }]
+  BldAmy;
+  @UI.fieldGroup: [{ position: 670, label: 'Chest:AP' , qualifier: 'XRAY'}]
+  @UI.identification: [{ position: 670 }]
+  XrayChestap;
+  @UI.fieldGroup: [{ position: 680, label: 'C-Spine: AP/LAT/PEG' , qualifier: 'XRAY'}]
+  @UI.identification: [{ position: 680 }]
+  XrayCspineap;
+  @UI.fieldGroup: [{ position: 690, label: 'Pelvis: AP' , qualifier: 'XRAY'}]
+  @UI.identification: [{ position: 690 }]
+  XrayPelvisap;
+  @UI.fieldGroup: [{ position: 700, label: 'Provisional Diagnosis' , qualifier: 'PRO_GEN'}]
+  @UI.identification: [{ position: 700 }]
+  ProvDiagon;
+  @UI.fieldGroup: [{ position: 710, label: 'Other Investigations' , qualifier: 'PRO_GEN'}]
+  @UI.identification: [{ position: 710 }]
+  OtherInv;
+  @UI.fieldGroup: [{ position: 720, label: 'Iv Cannula' , qualifier: 'RESUS'}]
+  @UI.identification: [{ position: 720 }]
+  IvCannula;
+  @UI.fieldGroup: [{ position: 730, label: 'Foley(s) catheter' , qualifier: 'RESUS'}]
+  @UI.identification: [{ position: 730 }]
+  FoleyCathe;
+  @UI.fieldGroup: [{ position: 740, label: 'CV Line' , qualifier: 'RESUS'}]
+  @UI.identification: [{ position: 740 }]
+  CvLine;
+  @UI.fieldGroup: [{ position: 750, label: 'Chest Drain' , qualifier: 'RESUS'}]
+  @UI.identification: [{ position: 750 }]
+  ChestDrain;
+  @UI.fieldGroup: [{ position: 760, label: 'ET Intubation' , qualifier: 'RESUS'}]
+  @UI.identification: [{ position: 760 }]
+  EtIntrubation;
+  @UI.fieldGroup: [{ position: 770, label: 'NG Tube' , qualifier: 'RESUS'}]
+  @UI.identification: [{ position: 770 }]
+  NgTube;
+  @UI.fieldGroup: [{ position: 780, label: 'Needle Docompression' , qualifier: 'RESUS'}]
+  @UI.identification: [{ position: 780 }]
+  NedleDeco;
+  @UI.fieldGroup: [{ position: 790, label: 'Plaster' , qualifier: 'RESUS'}]
+  @UI.identification: [{ position: 790 }]
+  Plaster;
+  @UI.fieldGroup: [{ position: 800, label: 'Thoracotomy' , qualifier: 'RESUS'}]
+  @UI.identification: [{ position: 800 }]
+  Thoracotomy;
+  @UI.fieldGroup: [{ position: 810, label: 'CPR' , qualifier: 'RESUS'}]
+  @UI.identification: [{ position: 810 }]
+  Cpr;
+  @UI.fieldGroup: [{ position: 820, label: 'MLC' , qualifier: 'RESUS'}]
+  @UI.identification: [{ position: 820 }]
+  Mlc;
+  @UI.fieldGroup: [{ position: 830, label: '1' , qualifier: 'TREAT_GEN'}]
+  @UI.identification: [{ position: 830 }]
+  Name1;
+  @UI.fieldGroup: [{ position: 840, label: '2' , qualifier: 'TREAT_GEN'}]
+  @UI.identification: [{ position: 840 }]
+  Name2;
+  @UI.fieldGroup: [{ position: 850, label: '3' , qualifier: 'TREAT_GEN'}]
+  @UI.identification: [{ position: 850 }]
+  Name3;
+  @UI.fieldGroup: [{ position: 860, label: '4' , qualifier: 'TREAT_GEN'}]
+  @UI.identification: [{ position: 860 }]
+  Name4;
+  @UI.fieldGroup: [{ position: 870, label: '5' , qualifier: 'TREAT_GEN'}]
+  @UI.identification: [{ position: 870 }]
+  Name5;
+  @UI.fieldGroup: [{ position: 880, label: '6' , qualifier: 'TREAT_GEN'}]
+  @UI.identification: [{ position: 880 }]
+  Name6;
+  //    @UI.fieldGroup: [{ position: 890, label: 'Disposal' , qualifier: 'TREAT_GEN'}]
+  //  @UI.identification: [{ position: 890 }]
+  //    Disposal;
+  @UI.fieldGroup: [{ position: 891, label: 'Admit ward/CCU/ITU/ISOLATION' , qualifier: 'DISPOSAL'}]
+  @UI.identification: [{ position: 891 }]
+  Dis1;
+  @UI.fieldGroup: [{ position: 892, label: 'DISCHARGED' , qualifier: 'DISPOSAL'}]
+  @UI.identification: [{ position: 892 }]
+  Dis2;
+  @UI.fieldGroup: [{ position: 893, label: 'ED OBSERVATION' , qualifier: 'DISPOSAL'}]
+  @UI.identification: [{ position: 893 }]
+  Dis3;
+  @UI.fieldGroup: [{ position: 894, label: 'DIED' , qualifier: 'DISPOSAL'}]
+  @UI.identification: [{ position: 894 }]
+  Dis4;
+  @UI.fieldGroup: [{ position: 900, label: '1' , qualifier: 'MEMBER'}]
+  @UI.identification: [{ position: 900 }]
+  Member1;
+  @UI.fieldGroup: [{ position: 920, label: '2' , qualifier: 'MEMBER'}]
+  @UI.identification: [{ position: 920 }]
+  Member2;
+  @UI.fieldGroup: [{ position: 940, label: '3' , qualifier: 'MEMBER'}]
+  @UI.identification: [{ position: 940 }]
+  Member3;
+  @UI.fieldGroup: [{ position: 910, label: 'Time' , qualifier: 'MEMBER'}]
+  @UI.identification: [{ position: 910 }]
+  Member1time;
+  @UI.fieldGroup: [{ position: 930, label: 'Time' , qualifier: 'MEMBER'}]
+  @UI.identification: [{ position: 930 }]
+  Member2time;
+  @UI.fieldGroup: [{ position: 950, label: 'Time' , qualifier: 'MEMBER'}]
+  @UI.identification: [{ position: 950 }]
+  Member3time;
+  @UI.fieldGroup: [{ position: 960, label: 'Secondery Survey' , qualifier: 'TREAT_DES'}]
+  @UI.identification: [{ position: 960 }]
+  SeconderySurv;
+
+  @UI.lineItem: [{position: 120, label: 'Print', importance: #HIGH  }]
+  //  @UI.hidden: true
+  @EndUserText.label: 'Print'
+  @UI.fieldGroup: [{ position: 130, label: 'Print' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 130 }]
+  attachment;
+//  @UI.hidden: true
+//  @UI.fieldGroup: [{ position: 140, label: 'Print' , qualifier: 'Gen_INFO'}]
+//  mimetype;
+//  @UI.hidden: true
+//  @UI.fieldGroup: [{ position: 150, label: 'Print' , qualifier: 'Gen_INFO'}]
+//  filename;
+
+
+  @UI.fieldGroup: [{ position: 970, label: 'Created By' , qualifier: 'LOG_INFO'}]
+  @UI.identification: [{ position: 970 }]
+  Zcreatedby;
+  @UI.fieldGroup: [{ position: 980, label: 'Created At' , qualifier: 'LOG_INFO'}]
+  @UI.identification: [{ position: 980 }]
+  Zcreatedat;
+  @UI.fieldGroup: [{ position: 990, label: 'Changed By' , qualifier: 'LOG_INFO'}]
+  @UI.identification: [{ position: 990 }]
+  Zchngdby;
+  @UI.fieldGroup: [{ position: 1000, label: 'Local Last Changed' , qualifier: 'LOG_INFO'}]
+  @UI.identification: [{ position: 1000 }]
+  Zlcllastchanged;
+  @UI.fieldGroup: [{ position: 1010, label: 'Last Changed' , qualifier: 'LOG_INFO'}]
+  @UI.identification: [{ position: 1010 }]
+  Zlastchanged;
+}

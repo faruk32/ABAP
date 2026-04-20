@@ -1,0 +1,107 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'MIS Report IPD fbill(Split 3)',
+typeNamePlural: 'MIS Report IPD fbill(Split 3)'
+
+}
+annotate entity ZMIS_FBILL_LIST_III with
+{
+      @UI.facet: [{
+      id:'HdrInfo',
+      purpose: #STANDARD,
+      position: 20,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Fbill List Split-3' ,
+      targetQualifier: 'hdrGroup'
+       }]
+
+  @UI: { lineItem: [{ position: 10 }],
+    selectionField: [{ position: 10 }],
+    fieldGroup: [{ position: 10, label: 'Patient ID', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Patient ID'
+  patient_id;
+  @UI: { lineItem: [{ position: 20 }],
+    selectionField: [{ position: 20 }],
+    fieldGroup: [{ position: 20, label: 'Inp No', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Inp No'
+  adm_id;
+  @UI: { lineItem: [{ position: 30 }],
+    selectionField: [{ position: 30 }],
+    fieldGroup: [{ position: 30, label: 'Final Bill No', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Final Bill No'
+  ipd_bill;
+  @UI: { lineItem: [{ position: 34 }],
+       identification: [{ position: 34 }],
+       selectionField: [{ position: 34 }],
+       fieldGroup: [{ position: 34, label: 'Date of Discharge', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Date of Discharge'
+    Disdate;
+  @UI: { lineItem: [{ position: 35 }],
+    selectionField: [{ position: 35 }],
+    fieldGroup: [{ position: 35, label: 'Status', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Status'
+  post;
+  @UI: { lineItem: [{ position: 40 }],
+    selectionField: [{ position: 40 }],
+    fieldGroup: [{ position: 40, label: 'Patient Name', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Patient Name'
+  patientname;
+  @UI: { lineItem: [{ position: 50 }],
+    selectionField: [{ position: 50 }],
+    fieldGroup: [{ position: 50, label: 'Payer', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Payer'
+  payer;
+  @UI: { lineItem: [{ position: 60 }],
+    selectionField: [{ position: 60 }],
+    fieldGroup: [{ position: 60, label: 'Payer Category', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Payer Category'
+  payerCat;
+  @UI: { lineItem: [{ position: 70 }],
+//    selectionField: [{ position: 70 }],
+    fieldGroup: [{ position: 70, label: 'Ann.Bill Gross Amt.', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Ann.Bill Gross Amt.'
+  GrossAmt;
+  @UI: { lineItem: [{ position: 80 }],
+//    selectionField: [{ position: 80 }],
+    fieldGroup: [{ position: 80, label: 'Discount Amt', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Discount Amt'
+  DiscAmt;
+  @UI: { lineItem: [{ position: 90 }],
+//    selectionField: [{ position: 90 }],
+    fieldGroup: [{ position: 90, label: 'Ann.Bill Net Amt.', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Ann.Bill Net Amt.'
+  NetAmt;
+  @UI: { lineItem: [{ position: 100 }],
+//    selectionField: [{ position: 100 }],
+    fieldGroup: [{ position: 100, label: 'Paid Amount', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Paid Amount'
+  rcptAmt;
+  @UI: { lineItem: [{ position: 110 }],
+//    selectionField: [{ position: 110 }],
+    fieldGroup: [{ position: 110, label: 'Pharmacy Refund Amount', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Pharmacy Refund Amount'
+  pharrfndamt;
+  @UI: { lineItem: [{ position: 110 }],
+//    selectionField: [{ position: 110 }],
+    fieldGroup: [{ position: 110, label: 'Refund Amount', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Refund Amount'
+  rfndamt;
+  @UI: { lineItem: [{ position: 120 }],
+//    selectionField: [{ position: 120 }],
+    fieldGroup: [{ position: 120, label: 'Due Amount', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Due Amount'
+  DueAmt;
+  
+  @UI: { lineItem: [{ position: 130 }],
+//    selectionField: [{ position: 300 }],
+    fieldGroup: [{ position: 130, label: 'Bill Print Status', qualifier: 'hdrGroup' }] }
+  @EndUserText.label: 'Bill Print Status'
+  checkbill;
+  //    cukyfield;
+  /* Associations */
+  //    _consum;
+  //    _rcpt;
+  //    _rfnd;
+
+}

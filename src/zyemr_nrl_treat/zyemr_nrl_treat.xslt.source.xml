@@ -1,0 +1,280 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <topmostSubform>
+      <Name>
+        <tt:value ref=".ROOT.NAME"/>
+      </Name>
+      <Per_address>
+        <tt:value ref=".ROOT.PER_ADDRESS"/>
+      </Per_address>
+      <Curr_address>
+        <tt:value ref=".ROOT.CURR_ADDRESS"/>
+      </Curr_address>
+      <Attn_doc>
+        <tt:value ref=".ROOT.ATTN_DOC"/>
+      </Attn_doc>
+      <Adm_under1>
+        <tt:value ref=".ROOT.ADM_UNDER1"/>
+      </Adm_under1>
+      <Adm_under2>
+        <tt:value ref=".ROOT.ADM_UNDER2"/>
+      </Adm_under2>
+      <Adm_under3>
+        <tt:value ref=".ROOT.ADM_UNDER3"/>
+      </Adm_under3>
+      <Adm_under4>
+        <tt:value ref=".ROOT.ADM_UNDER4"/>
+      </Adm_under4>
+      <cate>
+        <tt:value ref=".ROOT.CATE"/>
+      </cate>
+      <lmp>
+        <tt:value ref=".ROOT.LMP"/>
+      </lmp>
+      <Age>
+        <tt:value ref=".ROOT.AGE"/>
+      </Age>
+      <Sex>
+        <tt:value ref=".ROOT.SEX"/>
+      </Sex>
+      <Brought_by>
+        <tt:value ref=".ROOT.BROUGHT_BY"/>
+      </Brought_by>
+      <Relation>
+        <tt:value ref=".ROOT.RELATION"/>
+      </Relation>
+      <Phone_no>
+        <tt:value ref=".ROOT.PHONE_NO"/>
+      </Phone_no>
+      <Emg_regn_no>
+        <tt:value ref=".ROOT.EMG_REGN_NO"/>
+      </Emg_regn_no>
+      <Patient_id>
+        <tt:value ref=".ROOT.PATIENT_ID"/>
+      </Patient_id>
+      <triage>
+        <tt:value ref=".ROOT.TRIAGE"/>
+      </triage>
+      <airway>
+        <tt:value ref=".ROOT.AIRWAY"/>
+      </airway>
+      <Temp>
+        <tt:value ref=".ROOT.TEMP"/>
+      </Temp>
+      <Hr>
+        <tt:value ref=".ROOT.HR"/>
+      </Hr>
+      <Rr>
+        <tt:value ref=".ROOT.RR"/>
+      </Rr>
+      <Bp>
+        <tt:value ref=".ROOT.BP"/>
+      </Bp>
+      <Spo2>
+        <tt:value ref=".ROOT.SPO2"/>
+      </Spo2>
+      <Cbg>
+        <tt:value ref=".ROOT.CBG"/>
+      </Cbg>
+      <Gcs>
+        <tt:value ref=".ROOT.GCS"/>
+      </Gcs>
+      <Allergy_Fd>
+        <tt:value ref=".ROOT.ALLERGY_FD"/>
+      </Allergy_Fd>
+      <Last_Food_Taken>
+        <tt:value ref=".ROOT.LAST_FOOD_TAKEN"/>
+      </Last_Food_Taken>
+      <Pain_Score>
+        <tt:value ref=".ROOT.PAIN_SCORE"/>
+      </Pain_Score>
+      <Blood_Thining_Agent>
+        <tt:value ref=".ROOT.BLOOD_THINING_AGENT"/>
+      </Blood_Thining_Agent>
+      <Lmp>
+        <tt:value ref=".ROOT.LMP"/>
+      </Lmp>
+      <Others>
+        <tt:value ref=".ROOT.OTHERS"/>
+      </Others>
+      <Sys_date>
+        <tt:value ref=".ROOT.SYS_DATE"/>
+      </Sys_date>
+      <Sys_time>
+        <tt:value ref=".ROOT.SYS_TIME"/>
+      </Sys_time>
+      <Ep>
+        <tt:value ref=".ROOT.EP"/>
+      </Ep>
+      <Reg_no>
+        <tt:value ref=".ROOT.REG_NO"/>
+      </Reg_no>
+      <Mob_no>
+        <tt:value ref=".ROOT.MOB_NO"/>
+      </Mob_no>
+      <Table1>
+        <!--<Row1>-->
+        <!--<chief_comp_txt>
+            <tt:value ref=".ROOT.CHIEF_COMP_TXT"/>
+          </chief_comp_txt>
+          <chief_comp_val>
+            <tt:value ref=".ROOT.CHIEF_COMP_VAL"/>
+          </chief_comp_val>
+          <pre_comp_txt>
+            <tt:value ref=".ROOT.PRE_COMP_TXT"/>
+          </pre_comp_txt>
+          <pre_comp_val>
+            <tt:value ref=".ROOT.PRE_COMP_VAL"/>
+          </pre_comp_val>
+          <past_hist_txt>
+            <tt:value ref=".ROOT.PAST_HIST_TXT"/>
+          </past_hist_txt>
+          <past_hist_val>
+            <tt:value ref=".ROOT.PAST_HIST_VAL"/>
+          </past_hist_val>
+          <med_hist_txt>
+            <tt:value ref=".ROOT.MED_HIST_TXT"/>
+          </med_hist_txt>
+          <med_hist_val>
+            <tt:value ref=".ROOT.MED_HIST_VAL"/>
+          </med_hist_val>
+          <prov_diag_txt>
+            <tt:value ref=".ROOT.PROV_DIAG_TXT"/>
+          </prov_diag_txt>
+          <prov_diag_val>
+            <tt:value ref=".ROOT.PROV_DIAG_VAL"/>
+          </prov_diag_val>
+          <invest_txt>
+            <tt:value ref=".ROOT.INVEST_TXT"/>
+          </invest_txt>
+          <invest_val>
+            <tt:value ref=".ROOT.INVEST_VAL"/>
+          </invest_val>
+          <manag_txt>
+            <tt:value ref=".ROOT.MANAG_TXT"/>
+          </manag_txt>
+          <manag_val>
+            <tt:value ref=".ROOT.MANAG_VAL"/>
+          </manag_val>
+        </Row1>-->
+        <Row1chieftext>
+          <chief_comp_txt>
+            <tt:value ref=".ROOT.CHIEF_COMP_TXT"/>
+          </chief_comp_txt>
+        </Row1chieftext>
+        <Row1chief>
+          <chief_comp_val>
+            <tt:value ref=".ROOT.CHIEF_COMP_VAL"/>
+          </chief_comp_val>
+        </Row1chief>
+        <Row2precomtxt>
+          <pre_comp_txt>
+            <tt:value ref=".ROOT.PRE_COMP_TXT"/>
+          </pre_comp_txt>
+        </Row2precomtxt>
+        <Row2precom>
+          <pre_comp_val>
+            <tt:value ref=".ROOT.PRE_COMP_VAL"/>
+          </pre_comp_val>
+        </Row2precom>
+        <Row3cnstxt>
+          <cns_txt>
+            <tt:value ref=".ROOT.CNS_TXT"/>
+          </cns_txt>
+        </Row3cnstxt>
+        <Row3cns>
+          <Cns>
+            <tt:value ref=".ROOT.CNS"/>
+          </Cns>
+        </Row3cns>
+        <Row4cvstxt>
+          <cvs_txt>
+            <tt:value ref=".ROOT.CVS_TXT"/>
+          </cvs_txt>
+        </Row4cvstxt>
+        <Row4cvs>
+          <Cvs>
+            <tt:value ref=".ROOT.CVS"/>
+          </Cvs>
+        </Row4cvs>
+        <Row5chesttxt>
+          <chest_txt>
+            <tt:value ref=".ROOT.CHEST_TXT"/>
+          </chest_txt>
+        </Row5chesttxt>
+        <Row5chest>
+          <Chest>
+            <tt:value ref=".ROOT.CHEST"/>
+          </Chest>
+        </Row5chest>
+        <Row6patxt>
+          <pa_txt>
+            <tt:value ref=".ROOT.PA_TXT"/>
+          </pa_txt>
+        </Row6patxt>
+        <Row6pa>
+          <Pa>
+            <tt:value ref=".ROOT.PA"/>
+          </Pa>
+        </Row6pa>
+        <Row7pasthistxt>
+          <past_hist_txt>
+            <tt:value ref=".ROOT.PAST_HIST_TXT"/>
+          </past_hist_txt>
+        </Row7pasthistxt>
+        <Row7pasthis>
+          <past_hist_val>
+            <tt:value ref=".ROOT.PAST_HIST_VAL"/>
+          </past_hist_val>
+        </Row7pasthis>
+        <Row8medhistxt>
+          <med_hist_txt>
+            <tt:value ref=".ROOT.MED_HIST_TXT"/>
+          </med_hist_txt>
+        </Row8medhistxt>
+        <Row8medhis>
+          <med_hist_val>
+            <tt:value ref=".ROOT.MED_HIST_VAL"/>
+          </med_hist_val>
+        </Row8medhis>
+        <Row9progtxt>
+          <prov_diag_txt>
+            <tt:value ref=".ROOT.PROV_DIAG_TXT"/>
+          </prov_diag_txt>
+        </Row9progtxt>
+        <Row9prog>
+          <prov_diag_val>
+            <tt:value ref=".ROOT.PROV_DIAG_VAL"/>
+          </prov_diag_val>
+        </Row9prog>
+        <Row10investtxt>
+          <invest_txt>
+            <tt:value ref=".ROOT.INVEST_TXT"/>
+          </invest_txt>
+        </Row10investtxt>
+        <Row10invest>
+          <invest_val>
+            <tt:value ref=".ROOT.INVEST_VAL"/>
+          </invest_val>
+        </Row10invest>
+        <Row11managtxt>
+          <manag_txt>
+            <tt:value ref=".ROOT.MANAG_TXT"/>
+          </manag_txt>
+        </Row11managtxt>
+        <Row11manag>
+          <manag_val>
+            <tt:value ref=".ROOT.MANAG_VAL"/>
+          </manag_val>
+        </Row11manag>
+      </Table1>
+    </topmostSubform>
+
+  </tt:template>
+
+</tt:transform>

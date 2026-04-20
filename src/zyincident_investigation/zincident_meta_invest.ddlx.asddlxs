@@ -1,0 +1,275 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Incident Investigation Form',
+    typeNamePlural: 'Incident Investigation Form'
+//    description :{
+//        label: 'Incident Investigation Form',
+//        type: #STANDARD
+//    }
+ }
+annotate entity ZINCIDENT_C_INVEST with
+{
+  @UI.facet: [{
+      id: 'IncidentID',
+      purpose: #STANDARD,
+      type:#COLLECTION,
+      label: 'Incident Report Received By',
+      position : 10
+      },
+      {
+      id: 'UserInfo',
+      purpose: #STANDARD,
+      parentId: 'IncidentID',
+      position: 10,
+      targetQualifier: 'UserInfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Incident Report Received By'
+      },
+      {
+      id: 'CategoryID',
+      purpose: #STANDARD,
+      type:#COLLECTION,
+      label: 'Category of Incident Risk',
+      position : 20
+      },
+      {
+      id: 'CatInfo',
+      purpose: #STANDARD,
+      parentId: 'CategoryID',
+      position: 10,
+      targetQualifier: 'CatInfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Category of Incident Risk'
+      },
+      {
+      id: 'TypeID',
+      purpose: #STANDARD,
+      type:#COLLECTION,
+      label: 'Type of Incident',
+      position : 30
+      },
+      {
+      id: 'IncidentInfo',
+      purpose: #STANDARD,
+      parentId: 'TypeID',
+      position: 10,
+      targetQualifier: 'IncidentInfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Type of Incident'
+      },
+      {
+      id: 'InvestID',
+      purpose: #STANDARD,
+      type:#COLLECTION,
+      label: 'Incident Investigation',
+      position : 40
+      },
+      {
+      id: 'InvestInfo',
+      purpose: #STANDARD,
+      parentId: 'InvestID',
+      position: 10,
+      targetQualifier: 'InvestInfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Incident Investigation'
+      },
+      {
+      id: 'RootID',
+      purpose: #STANDARD,
+      type:#COLLECTION,
+      label: 'Root cause/ Contributing Factors',
+      position : 50
+      },
+      {
+      id: 'RootInfo',
+      purpose: #STANDARD,
+      parentId: 'RootID',
+      position: 10,
+      targetQualifier: 'RootInfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Root cause/ Contributing Factors'
+      },
+      {
+      id: 'CorrectID',
+      purpose: #STANDARD,
+      type:#COLLECTION,
+      label: 'Corrective Action',
+      position : 60
+      },
+      {
+      id: 'CorrectInfo',
+      purpose: #STANDARD,
+      parentId: 'CorrectID',
+      position: 10,
+      targetQualifier: 'CorrectInfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Corrective Action'
+      },
+      {
+      id: 'MemberID',
+      purpose: #STANDARD,
+      type:#COLLECTION,
+      label: 'Investigation Members',
+      position : 70
+      },
+      {
+      id: 'MemberInfo',
+      purpose: #STANDARD,
+      parentId: 'MemberID',
+      position: 10,
+      targetQualifier: 'MemberInfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Investigation Members'
+      }]
+  @UI: { lineItem: [{ position : 10, label: 'Name', importance: #HIGH  },
+     { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+  selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 10, label: 'Name', qualifier: 'UserInfo' }],
+  identification: [{ position: 10 },
+                      { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 10, importance: #HIGH } ] }
+  Name;
+  @UI: { lineItem: [{ position : 20, label: 'Date', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, label: 'Date', qualifier: 'UserInfo' }] }
+  Zdate;
+  @UI: { lineItem: [{ position : 30, label: 'Time', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, label: 'Time', qualifier: 'UserInfo' }] }
+  Ztime;
+  @UI: { lineItem: [{ position : 40, label: 'Attachment', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, label: 'Atttachment', qualifier: 'UserInfo' }],
+  identification: [{ position: 40 }] }
+  Attachment;
+  @UI: { lineItem: [{ position : 50, label: 'No Harm', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, label: 'No Harm', qualifier: 'CatInfo' }] }
+  NoHarm;
+  @UI: { lineItem: [{ position : 60, label: 'Nearmiss', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, label: 'Nearmiss', qualifier: 'CatInfo' }] }
+  Nearmiss;
+  @UI: { lineItem: [{ position : 70, label: 'Adverse Incident', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, label: 'Adverse Incident', qualifier: 'CatInfo' }] }
+  Adverse;
+  @UI: { lineItem: [{ position : 80, label: 'Sentinel Incident', importance: #HIGH  }],
+  fieldGroup: [{ position: 80, label: 'Sentinel Incident', qualifier: 'CatInfo' }] }
+  Sentinel;
+  @UI: { lineItem: [{ position : 90, label: 'Clinical Incident', importance: #HIGH  }],
+  fieldGroup: [{ position: 90, label: 'Clinical Incident', qualifier: 'IncidentInfo' }] }
+  Clinical;
+  @UI: { lineItem: [{ position : 100, label: 'Security Incidents', importance: #HIGH  }],
+  fieldGroup: [{ position: 100, label: 'Security Incidents', qualifier: 'IncidentInfo' }] }
+  Security;
+  @UI: { lineItem: [{ position : 110, label: 'Personal Accidents & Dangerous Occur', importance: #HIGH  }],
+  fieldGroup: [{ position: 110, label: 'Personal Accidents & Dangerous Occur', qualifier: 'IncidentInfo' }] }
+  Personal;
+  @UI: { lineItem: [{ position : 120, label: 'Radiation Incidents', importance: #HIGH  }],
+  fieldGroup: [{ position: 120, label: 'Radiation Incidents', qualifier: 'IncidentInfo' }] }
+  Radiation;
+  @UI: { lineItem: [{ position : 130, label: 'Violence, Abuse & Harassment Incidents', importance: #HIGH  }],
+  fieldGroup: [{ position: 130, label: 'Violence, Abuse & Harassment Incidents', qualifier: 'IncidentInfo' }] }
+  Violence;
+  @UI: { lineItem: [{ position : 140, label: 'Medication Incidents', importance: #HIGH  }],
+  fieldGroup: [{ position: 140, label: 'Medication Incidents', qualifier: 'IncidentInfo' }] }
+  Medication;
+  @UI: { lineItem: [{ position : 150, label: 'Vehicle Incidents', importance: #HIGH  }],
+  fieldGroup: [{ position: 150, label: 'Vehicle Incidents', qualifier: 'IncidentInfo' }] }
+  Vehicle;
+  @UI: { lineItem: [{ position : 160, label: 'Equipment malfunction/Property damage', importance: #HIGH  }],
+  fieldGroup: [{ position: 160, label: 'Equipment malfunction/Property damage', qualifier: 'IncidentInfo' }] }
+  Equipment;
+  @UI: { lineItem: [{ position : 170, label: 'Fire Incidents', importance: #HIGH  }],
+  fieldGroup: [{ position: 170, label: 'Fire Incidents', qualifier: 'IncidentInfo' }] }
+  Fire;
+  @UI: { lineItem: [{ position : 180, label: 'Dietary Incident', importance: #HIGH  }],
+  fieldGroup: [{ position: 180, label: 'Dietary Incident', qualifier: 'IncidentInfo' }] }
+  Dietary;
+  @UI: { lineItem: [{ position : 190, label: 'Other Incidents', importance: #HIGH  }],
+  fieldGroup: [{ position: 190, label: 'Other Incidents', qualifier: 'IncidentInfo' }] }
+  OtherIncident;
+  @UI: { lineItem: [{ position : 200, label: 'Specify', importance: #HIGH  }],
+  fieldGroup: [{ position: 200, label: 'No Specify', qualifier: 'IncidentInfo' }] }
+  Specify;
+  @UI: { lineItem: [{ position : 210, label: 'Needle stick injury', importance: #HIGH  }],
+  fieldGroup: [{ position: 210, label: 'Needle stick injury', qualifier: 'IncidentInfo' }] }
+  Needle;
+  @UI: { lineItem: [{ position : 220, label: 'Design issues', importance: #HIGH  }],
+  fieldGroup: [{ position: 220, label: 'Design issues', qualifier: 'InvestInfo' }] }
+  Design;
+  @UI: { lineItem: [{ position : 230, label: 'Inadequate supervision', importance: #HIGH  }],
+  fieldGroup: [{ position: 230, label: 'Inadequate supervision', qualifier: 'InvestInfo' }] }
+  InadequateSuper;
+  @UI: { lineItem: [{ position : 240, label: 'Environment (eg floor/ground surface)', importance: #HIGH  }],
+  fieldGroup: [{ position: 240, label: 'Environment (eg floor/ground surface)', qualifier: 'InvestInfo' }] }
+  Environment;
+  @UI: { lineItem: [{ position : 250, label: 'Inadequate/ lack of training', importance: #HIGH  }],
+  fieldGroup: [{ position: 250, label: 'Inadequate/ lack of training', qualifier: 'InvestInfo' }] }
+  InadequateLack;
+  @UI: { lineItem: [{ position : 260, label: 'Failure to follow work procedures', importance: #HIGH  }],
+  fieldGroup: [{ position: 260, label: 'Failure to follow work procedures', qualifier: 'InvestInfo' }] }
+  Failure;
+  @UI: { lineItem: [{ position : 270, label: 'Lack of appropriate PPE', importance: #HIGH  }],
+  fieldGroup: [{ position: 270, label: 'Lack of appropriate PPE', qualifier: 'InvestInfo' }] }
+  LackAppropriate;
+  @UI: { lineItem: [{ position : 280, label: 'Improper use/storage of materials', importance: #HIGH  }],
+  fieldGroup: [{ position: 280, label: 'Improper use/storage of materials', qualifier: 'InvestInfo' }] }
+  Improper;
+  @UI: { lineItem: [{ position : 290, label: 'Lack of experience', importance: #HIGH  }],
+  fieldGroup: [{ position: 290, label: 'Lack of experience', qualifier: 'InvestInfo' }] }
+  LackExp;
+  @UI: { lineItem: [{ position : 300, label: 'Inadequate equipment functioning', importance: #HIGH  }],
+  fieldGroup: [{ position: 300, label: 'Inadequate equipment functioning', qualifier: 'InvestInfo' }] }
+  InadequateFunction;
+  @UI: { lineItem: [{ position : 310, label: 'Personal factors-stress, fatigue', importance: #HIGH  }],
+  fieldGroup: [{ position: 310, label: 'Personal factors-stress, fatigue', qualifier: 'InvestInfo' }] }
+  PersonalFactor;
+  @UI: { lineItem: [{ position : 320, label: 'Inadequate equipment maintenance', importance: #HIGH  }],
+  fieldGroup: [{ position: 320, label: 'Inadequate equipment maintenance', qualifier: 'InvestInfo' }] }
+  InadequateMain;
+  @UI: { lineItem: [{ position : 330, label: 'Poor houskeeping', importance: #HIGH  }],
+  fieldGroup: [{ position: 330, label: 'Poor houskeeping', qualifier: 'InvestInfo' }] }
+  Poor;
+  @UI: { lineItem: [{ position : 340, label: 'Inadequate safety procedures', importance: #HIGH  }],
+    fieldGroup: [{ position: 340, label: 'Inadequate safety procedures', qualifier: 'InvestInfo' }] }
+  InadequateSafety;
+  @UI: { lineItem: [{ position : 350, label: 'Poor/lack of suitable equipment', importance: #HIGH  }],
+  fieldGroup: [{ position: 350, label: 'Poor/lack of suitable equipment', qualifier: 'InvestInfo' }] }
+  PoorLack;
+  @UI: { lineItem: [{ position : 360, label: 'Inadequate space', importance: #HIGH  }],
+  fieldGroup: [{ position: 360, label: 'Inadequate space', qualifier: 'InvestInfo' }] }
+  InadequateSpace;
+  @UI: { lineItem: [{ position : 370, label: 'Unforeseeable event', importance: #HIGH  }],
+  fieldGroup: [{ position: 370, label: 'Unforeseeable event', qualifier: 'InvestInfo' }] }
+  Unforeseeable;
+  @UI: { lineItem: [{ position : 380, label: 'Other environmental conditions', importance: #HIGH  }],
+  fieldGroup: [{ position: 380, label: 'Other environmental conditions', qualifier: 'InvestInfo' }] }
+  OtherEnvi;
+  @UI: { lineItem: [{ position : 390, label: 'Other', importance: #HIGH  }],
+  fieldGroup: [{ position: 390, label: 'Other', qualifier: 'InvestInfo' }] }
+  OtherSpecify;
+  @UI: { lineItem: [{ position : 400, label: 'Other (specify)', importance: #HIGH  }],
+  fieldGroup: [{ position: 400, label: 'Other (specify)', qualifier: 'InvestInfo' }] }
+  Ospecify;
+  @UI: { lineItem: [{ position : 410, label: 'Root Cause/ Contributing Factors', importance: #HIGH  }],
+  fieldGroup: [{ position: 410, label: 'Root Cause/ Contributing Factors', qualifier: 'RootInfo' }] }
+  @UI.multiLineText: true
+  RootCause;
+  @UI: { lineItem: [{ position : 420, label: 'Corrective Action', importance: #HIGH  }],
+  fieldGroup: [{ position: 420, label: 'Corrective Action', qualifier: 'CorrectInfo' }] }
+  @UI.multiLineText: true
+  Corrective;
+  @UI: { lineItem: [{ position : 430, label: 'Name', importance: #HIGH  }],
+  fieldGroup: [{ position: 430, label: 'Name', qualifier: 'MemberInfo' }] }
+  Name1;
+  @UI: { lineItem: [{ position : 440, label: 'Designation', importance: #HIGH  }],
+  fieldGroup: [{ position: 440, label: 'Designation', qualifier: 'MemberInfo' }] }
+  Desig1;
+  @UI: { lineItem: [{ position : 450, label: 'Name', importance: #HIGH  }],
+  fieldGroup: [{ position: 450, label: 'Name', qualifier: 'MemberInfo' }] }
+  Name2;
+  @UI: { lineItem: [{ position : 460, label: 'Designation', importance: #HIGH  }],
+  fieldGroup: [{ position: 460, label: 'Designation', qualifier: 'MemberInfo' }] }
+  Desig2;
+  @UI: { lineItem: [{ position : 470, label: 'Name', importance: #HIGH  }],
+  fieldGroup: [{ position: 470, label: 'Name', qualifier: 'MemberInfo' }] }
+  Name3;
+  @UI: { lineItem: [{ position : 480, label: 'Designation', importance: #HIGH  }],
+  fieldGroup: [{ position: 480, label: 'Designation', qualifier: 'MemberInfo' }] }
+  Desig3;
+}

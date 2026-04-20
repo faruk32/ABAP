@@ -1,0 +1,77 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+define behavior for ZHIMS_C_IPD_POBILL_HD_SURGERY //alias <alias_name>
+{
+  use create;
+  use update;
+  //  use delete;
+
+  use action Resume;
+  use action Activate;
+  use action Edit;
+  use action Discard;
+  use action Prepare;
+
+  use association _surgery { create; with draft; }
+  use association _SURGDR { with draft; }
+  use association _SURGMA { with draft; }
+  use association _SURGRO { with draft; }
+  use association _SURGPR { with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_PROBILL_SURG_DTLS //alias <alias_name>
+{
+  use update;
+  use delete;
+
+
+  use association _ROOT { with draft; }
+  use association _SURGDR { create; with draft; }
+  use association _SURGMA { create; with draft; }
+  use association _SURGRO { create; with draft; }
+  use association _SURGPR { create; with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_POSTBILL_SURG_DRUG //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use action canceldrug;
+
+  use association _HDR { with draft; }
+  use association _root { with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_POSTBILL_SURG_MATE //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use action cancelot;
+
+  use association _HDR { with draft; }
+  use association _root { with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_POSTBILL_SURG_PRO //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _HDR { with draft; }
+  use association _root { with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_POSTBILL_SURG_ROLE //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use action canceldoctor;
+
+  use association _HDR { with draft; }
+  use association _root { with draft; }
+}

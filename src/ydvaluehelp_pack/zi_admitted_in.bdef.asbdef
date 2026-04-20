@@ -1,0 +1,14 @@
+managed implementation in class zbp_i_admitted_in unique;
+strict ( 2 );
+
+define behavior for ZI_ADMITTED_IN //alias <alias_name>
+persistent table zadmitted_in
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly: update ) Admittedin;
+}

@@ -1,0 +1,48 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'Doctor Master',
+typeNamePlural: 'Doctor Master'
+
+}
+annotate entity ZMIS_DOCTOR_MASTER with
+{
+  @UI.facet: [{
+   id:'HdrInfo',
+   purpose: #STANDARD,
+   position: 20,
+   type: #FIELDGROUP_REFERENCE,
+   label: 'Doctor Master' ,
+   targetQualifier: 'GenGroup'
+    }]
+
+  @UI: { lineItem: [{ position: 1 }],
+    selectionField: [{ position: 1 }],
+    fieldGroup: [{ position: 1, label: 'Doctor Code', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Doctor Code'
+  DoctorId;
+  
+  @UI: { lineItem: [{ position: 10 }],
+    selectionField: [{ position: 10 }],
+    fieldGroup: [{ position: 10, label: 'Doctor Name', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Doctor Name'
+  DoctorName;
+  
+  @UI: { lineItem: [{ position: 15 }],
+    selectionField: [{ position: 15 }],
+    fieldGroup: [{ position: 15, label: 'Doctor Department', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Doctor Department'
+  department;
+  
+  @UI: { lineItem: [{ position: 20 }],
+    selectionField: [{ position: 20 }],
+    fieldGroup: [{ position: 20, label: 'Doctor Type', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Doctor Type'
+  DoctorTypes;
+   @UI: { lineItem: [{ position: 25 }],
+    selectionField: [{ position: 25 }],
+    fieldGroup: [{ position: 25, label: 'Creation Date', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Creation Date'
+  CreationDate;
+
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Service Package Block",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Service Package Block"
+  },
+  "ui5AppDetails": {
+    "appId": "srvpkgblk"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_F26F0E4FA8A87108ADBD0DCF4C3D677FC61F3EAE_TM",
+    "semanticObject": "ysrv_pkg_block",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_F26F0E4FA8A87108ADBD0DCF4C3D677FC61F3EAE_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Service Package Block"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+@EndUserText.label: 'Service for ZOPD_RDEL'
+define service ZHIMS_C_OPD_RDEL_SD {
+  expose ZHIMS_C_OPD_RDEL_HDR;
+
+
+  expose ZHIMS_C_OPD_RDEL_SERVICE;
+}

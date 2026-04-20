@@ -1,0 +1,22 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'News Paper', 
+    typeNamePlural: 'News Paper' 
+      }
+}
+annotate entity ZC_NPAPER
+    with 
+{
+    @UI.facet: [ {
+    id: 'ZC_NPAPER', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'News Paper', 
+    position: 1 
+  } ]
+   @UI.identification: [ { position: 10 } ]
+   @UI.lineItem: [ { position: 10, label: 'News Paper' } ]
+    Npaper;
+    
+}

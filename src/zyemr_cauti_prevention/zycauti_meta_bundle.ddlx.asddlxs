@@ -1,0 +1,130 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Cauti Prevention Bundle Checklist',
+        typeNamePlural: 'Cauti Prevention Bundle Checklist',
+        title: {
+            type: #STANDARD, value: 'Patientcode'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZYCAUTI_C_BUNDLE with
+{
+  @UI.facet: [
+  {
+  id: 'Patientid',
+  purpose: #STANDARD,
+  position: 10,
+  type: #COLLECTION,
+  label: 'Patient Information'
+  },
+  {
+  id: 'Patientinfo',
+  purpose: #STANDARD,
+  parentId: 'Patientid',
+  position: 10,
+  targetQualifier: 'Patientinfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Patient Information'
+  },
+  {
+  id: 'Catheterid',
+  purpose: #STANDARD,
+  position: 20,
+  type: #COLLECTION,
+  label: 'Catheter Details'
+  },
+  {
+  id: 'Catheterinfo',
+  purpose: #STANDARD,
+  parentId: 'Catheterid',
+  position: 10,
+  targetQualifier: 'Catheterinfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Catheter Details'
+  },
+    {
+  id: 'Insertid',
+  purpose: #STANDARD,
+  position: 30,
+  type: #COLLECTION,
+  label: 'Insertion Checklist'
+  },
+  {
+  id: 'Insertinfo',
+  purpose: #STANDARD,
+  parentId: 'Insertid',
+  position: 10,
+  targetQualifier: 'Insertinfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Insertion Checklist'
+  },
+  {
+       id:'ItemInfo',
+       purpose: #STANDARD,
+       position: 40,
+       type: #LINEITEM_REFERENCE,
+       targetElement: '_Orders',
+       label: 'Maintenance Bundle'
+     } ]
+
+  @UI: { lineItem: [{ position : 10, label: 'Admission ID', importance: #HIGH  },
+  { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+  selectionField: [{ position: 10 }],
+  identification: [{ position: 10 },
+                 { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH } ],
+                   fieldGroup: [{ position: 10, qualifier: 'Patientinfo', label: 'Admission ID' }]}
+  PatientCode;
+  @UI: {lineItem: [{ position : 20, label: 'Patient ID', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Patientinfo', label: 'Patient ID' }]}
+  PatientId;
+  @UI: {lineItem: [{ position : 30, label: 'Patient Name', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'Patientinfo', label: 'Patient Name' }]}
+  PatientName;
+  @UI: {lineItem: [{ position : 40, label: 'Age', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'Patientinfo', label: 'Age' }]}
+  Age;
+  @UI: {lineItem: [{ position : 50, label: 'Sex', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, qualifier: 'Patientinfo', label: 'Sex' }]}
+  Sex;
+  @UI: {lineItem: [{ position : 60, label: 'Consultant', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, qualifier: 'Patientinfo', label: 'Consultant' }]}
+  Consultant;
+  @UI: {lineItem: [{ position : 70, label: 'Date', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Patientinfo', label: 'Date' }]}
+  Zdate;
+  @UI: {lineItem: [{ position : 70, label: 'Time', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Patientinfo', label: 'Time' }]}
+  Ztime;
+  @UI: {lineItem: [{ position : 80, label: 'Attachment', importance: #HIGH  }],
+  fieldGroup: [{ position: 80, qualifier: 'Patientinfo', label: 'Attachment' }]}
+  Attachment;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Catheterinfo', label: 'Date of Cathetersation' }]
+  DateCath;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Catheterinfo', label: 'Time of Cathetersation' }]
+  TimeCath;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Catheterinfo', label: 'Types of Catheter' }]
+  CathType;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Insertinfo', label: 'Date' }]
+  DateInsert;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Insertinfo', label: 'Shift' }]
+  ShiftInsert;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Insertinfo', label: 'No of Days' }]
+  NoDays;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Insertinfo', label: 'Indication of Catheter' }]
+  CathIndicat;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Insertinfo', label: 'Hand Washing before Insertion' }]
+  Hand;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Insertinfo', label: 'Starile article' }]
+  Article;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Insertinfo', label: 'Urethral Preparation' }]
+  Urethral;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Insertinfo', label: 'Catheter done by' }]
+  Catheter;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Insertinfo', label: 'Allow urine to drain' }]
+  AllowUrine;
+
+}

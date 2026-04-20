@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_DOMA" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DD01V>
+    <DOMNAME>ZDISCHARGE_DESC</DOMNAME>
+    <DDLANGUAGE>E</DDLANGUAGE>
+    <DATATYPE>CHAR</DATATYPE>
+    <LENG>000020</LENG>
+    <OUTPUTLEN>000020</OUTPUTLEN>
+    <VALEXI>X</VALEXI>
+    <DDTEXT>Discharge Description</DDTEXT>
+    <DOMMASTER>E</DOMMASTER>
+   </DD01V>
+   <DD07V_TAB>
+    <DD07V>
+     <DOMNAME>ZDISCHARGE_DESC</DOMNAME>
+     <VALPOS>0001</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>DISCHARGE</DOMVALUE_L>
+     <DDTEXT>Discharge</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZDISCHARGE_DESC</DOMNAME>
+     <VALPOS>0002</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>EXPIRED</DOMVALUE_L>
+     <DDTEXT>Expired</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZDISCHARGE_DESC</DOMNAME>
+     <VALPOS>0003</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>DAMA</DOMVALUE_L>
+     <DDTEXT>Dama</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZDISCHARGE_DESC</DOMNAME>
+     <VALPOS>0004</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>TRANSFER</DOMVALUE_L>
+     <DDTEXT>Transfer</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZDISCHARGE_DESC</DOMNAME>
+     <VALPOS>0005</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>ADMCANCEL</DOMVALUE_L>
+     <DDTEXT>Admission Cancelled</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZDISCHARGE_DESC</DOMNAME>
+     <VALPOS>0006</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>DISBOND</DOMVALUE_L>
+     <DDTEXT>Discharge Bond</DDTEXT>
+    </DD07V>
+   </DD07V_TAB>
+  </asx:values>
+ </asx:abap>
+</abapGit>

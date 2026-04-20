@@ -1,0 +1,84 @@
+managed implementation in class zbp_opd_i_dermatology unique;
+strict ( 2 );
+with draft;
+define behavior for ZOPD_I_DERMATOLOGY //alias <alias_name>
+persistent table zdermatology
+draft table zdermatology_dt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+//etag master <field_name>
+etag master zlcllastchanged
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) zuuid;
+  field ( readonly : update ) opd_bill;
+  field ( mandatory : create ) predata;
+//  field ( mandatory ) zchief_comp, zhist_prst_ill, zcurr_medi,
+//  zpro_dia, followdate;
+
+  field ( numbering : managed ) Zuuid;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare;
+
+  field ( features : instance ) zpain_scrn, ztreat_hosp, zpain_score, ztreat_extm_len,
+  patientname, patientid, gender, Zage, zage_unit, payername, doctorname;
+  association _med { create; with draft; }
+
+
+  side effects
+  {
+
+    field zpain_scrn affects field zpain_score, $self;
+    field ztreat_hosp affects field ztreat_extm_len, $self;
+
+
+  }
+
+  determination setpredefined_data on modify { create; }
+   determination fetchpreviousdata on modify { field predata ; create; }
+  action ( features : instance ) DERMATOLOGY;
+  mapping for zdermatology corresponding;
+
+}
+
+
+define behavior for ZOPD_I_DERMO_MED//alias <alias_name>
+persistent table zderma_med
+draft table zderma_meddt
+lock dependent by _presc
+authorization dependent by _presc
+early numbering
+//etag master <field_name>
+{
+
+  update;
+  delete;
+  field ( readonly ) Opdbill, Slno, ZUUID;
+//  field ( mandatory ) Medcinname, Route, Dosage, Value, Duration, Zwhen;
+  mapping for zderma_med
+    {
+      Zuuid           = zuuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      Medcinname      = medcinname;
+      Route           = route;
+      Dosage          = dosage;
+      Value           = value;
+      Duration        = duration;
+      Zwhen           = zwhen;
+      Note            = note;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _presc { with draft; }
+
+}

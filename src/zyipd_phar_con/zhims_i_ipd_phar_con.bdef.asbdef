@@ -1,0 +1,79 @@
+managed implementation in class ZBP_I_IPD_PHAR_CON unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZHIMS_I_IPD_PHAR_CON
+persistent table zyipd_phar_con
+extensible
+draft table zyipd_phar_con_d
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( global )
+{
+  field ( mandatory : create )
+  Admid,
+  Patientid,
+  Slno,
+  Billno;
+
+  field ( readonly )
+
+  Zchngdby,
+  Zlcllastchanged,
+  Zlastchanged,
+  Patname,
+  Material,
+  Matdes,
+  CukyField,
+  Rate,
+  UnitField,
+  Billqty,
+  Sendby,
+  Sendtime,
+  Senddate;
+  //  Recptby,
+  //  Recpttime;
+
+  field ( readonly : update )
+  Admid,
+  Patientid,
+  Slno,
+  Billno;
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare{ validation consumqty; }
+
+  mapping for zyipd_phar_con corresponding extensible
+    {
+      Admid           = admid;
+      Patientid       = patientid;
+      Billno          = billno;
+      slno            = slno;
+      Patname         = patname;
+      Material        = material;
+      Matdes          = matdes;
+      CukyField       = cuky_field;
+      Rate            = rate;
+      UnitField       = unit_field;
+      Billqty         = billqty;
+      Consumqty       = consumqty;
+      Sendby          = sendby;
+      Sendtime        = sendtime;
+      Senddate        = senddate;
+      Sendflag        = sendflag;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  action sending;
+  validation consumqty on save { field Consumqty, Consumtype; }
+  side effects { action sending affects field Sendby , field senddate, field sendtime, field sendflag, $self; }
+
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination of Patient Medicine trail with pp'
+define service ZPATIENT_MED_TRAIL_WITH_PP_SD {
+  expose ZPATIENT_MED_TRAIL_WITH_PP;
+}

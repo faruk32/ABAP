@@ -1,0 +1,167 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Death Records',
+        typeNamePlural: 'Death Summary',
+        title: {
+            type: #STANDARD, value: 'PatientCode'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZDEATH_C_SUMM with
+{
+  @UI.facet: [{
+    purpose: #STANDARD,
+    position: 10,
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Patient Information'
+     },
+     {
+    id: 'DeathCause',
+    purpose: #STANDARD,
+    position: 20,
+    targetQualifier: 'DeathCause',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Cause of Death'
+    },
+    {
+    id: 'TerminalEvents',
+    purpose: #STANDARD,
+    position: 30,
+    targetQualifier: 'TerminalEvents',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Terminal Events'
+    },
+    {
+    id: 'AdmissionCause',
+    purpose: #STANDARD,
+    position: 40,
+    targetQualifier: 'AdmissionCause',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Cause of Admission'
+    },
+    {
+    id: 'Referral',
+    purpose: #STANDARD,
+    position: 50,
+    targetQualifier: 'Referral',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Referral'
+    },
+  //    {
+  //    id: 'Vitals',
+  //    purpose: #STANDARD,
+  //    position: 70,
+  //    targetQualifier: 'Vitals',
+  //    type: #FIELDGROUP_REFERENCE,
+  //    label: 'Vitals at the time of Admission'
+  //    },
+    {
+    id: 'CaseBrief',
+    purpose: #STANDARD,
+    position: 80,
+    targetQualifier: 'CaseBrief',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Brief H/O Case'
+    },
+    {
+    id: 'Course',
+    purpose: #STANDARD,
+    position: 90,
+    targetQualifier: 'Course',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Course in Hospital'
+    },
+    {
+    id: 'Remarks',
+    purpose: #STANDARD,
+    position: 100,
+    targetQualifier: 'Remarks',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Remarks'
+    },
+    {
+    id: 'OfficerDetails',
+    purpose: #STANDARD,
+    position: 110,
+    targetQualifier: 'OfficerDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Officers Involved'
+    }]
+  @UI.lineItem: [{ position: 10, label: 'Patient Name' },
+      { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.identification: [{ position: 10 },
+    { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  PatientName;
+  @UI.lineItem: [{ position: 20, label: 'Patient Code' }]
+  @UI.identification: [{ position: 20 }]
+  PatientCode;
+  @UI.lineItem: [{ position: 30, label: 'Age' }]
+  @UI.identification: [{ position: 30 }]
+  Age;
+  @UI.lineItem: [{ position: 40, label: 'Sex' }]
+  @UI.identification: [{ position: 40 }]
+  Sex;
+  @UI.lineItem: [{ position: 50, label: 'Bed No.' }]
+  @UI.identification: [{ position: 50 }]
+  BedNum;
+  @UI.identification: [{ position: 60, label: 'Address' }]
+  Address;
+  @UI.identification: [{ position: 70, label: 'Admitted On' }]
+  AdmittedOn;
+  @UI.identification: [{ position: 80, label: 'Admitted At' }]
+  AdmittedAt;
+  @UI.identification: [{ position: 90, label: 'Expired On' }]
+  ExpiredOn;
+  @UI.identification: [{ position: 100, label: 'Expired At' }]
+  ExpiredAt;
+  @UI.identification: [{ position: 110, label: 'Consultant'}]
+  Consultant;
+  @UI.identification: [{ position: 120, label: 'Referred Doctors' }]
+  RefDoctor;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'DeathCause', label: 'Description' }]
+  @UI.multiLineText: true
+  DeathCause;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'TerminalEvents', label: 'Description' }]
+  @UI.multiLineText: true
+  TerminalEvents;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'AdmissionCause', label: 'Description' }]
+  @UI.multiLineText: true
+  AdmissionCause1;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Referral', label: 'Referred Hospital/Referred from Outside' }]
+  @UI.multiLineText: true
+  Referral;
+  //  @UI.fieldGroup: [{ position: 10, qualifier: 'Vitals', label: 'Pulse' }]
+  //  Pulse;
+  //  @UI.fieldGroup: [{ position: 20, qualifier: 'Vitals', label: 'Blood Pressure' }]
+  //  BloodPressure;
+  //  @UI.fieldGroup: [{ position: 30, qualifier: 'Vitals', label: 'Temperature' }]
+  //  Temperature;
+  //  @UI.fieldGroup: [{ position: 40, qualifier: 'Vitals', label: 'Respiratory Rate' }]
+  //  RespiratoryRate;
+  //  @UI.fieldGroup: [{ position: 50, qualifier: 'Vitals', label: 'Saturation' }]
+  //  Saturation;
+  //  @UI.fieldGroup: [{ position: 60, qualifier: 'Vitals', label: 'G.C.S' }]
+  //  Gcs;
+  //  @UI.fieldGroup: [{ position: 70, qualifier: 'Vitals', label: 'Consciousness' }]
+  //  Consciousness;
+  //  @UI.fieldGroup: [{ position: 80, qualifier: 'Vitals', label: 'Others' }]
+  //  Others;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'CaseBrief', label: 'Description' }]
+  @UI.multiLineText: true
+  CaseBrief1;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Course', label: 'Description' }]
+  @UI.multiLineText: true
+  HospCourse1;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Remarks', label: 'Description' }]
+  @UI.multiLineText: true
+  Remarks;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'OfficerDetails', label: 'Full Signature of Medical Officer' }]
+  MedOffSign;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'OfficerDetails', label: 'Full Signature of Consultant' }]
+  ConsultantOffSign;
+  @UI.identification: [{ position: 130 }]
+  Attachment;
+
+}

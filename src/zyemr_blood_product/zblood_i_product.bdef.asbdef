@@ -1,0 +1,175 @@
+managed implementation in class zbp_blood_i_product unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZBLOOD_I_PRODUCT alias Blood
+persistent table zblood_product
+draft table zproduct_dt
+lock master total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( mandatory : create ) Patienid;
+  field ( readonly : update ) Patienid;
+  field ( readonly ) patiennm, age, gender, consultant,
+  zdate, ztime, nursedate, reviewdate, reviewtime, docdate, doctime, nurdate, nurtime;
+
+  mapping for zblood_product
+    {
+      patienid        = Patienid;
+      patiennm        = Patiennm;
+      age             = Age;
+      gender          = Gender;
+      consultant      = Consultant;
+      zdate           = Zdate;
+      ztime           = Ztime;
+      date2           = Date2;
+      blgrp           = Bl_Grp;
+      component       = Component;
+      amount          = Amount;
+      nmunit          = Nm_Unit;
+      blunit          = Bl_Unit;
+      cldate          = Cl_Date;
+      exdate          = Ex_Date;
+      phy1strn        = Phy_1strn;
+      phy2ndrn        = Phy_2ndrn;
+      con2strn        = Con_2strn;
+      con2ndrn        = Con_2ndrn;
+      patient1strn    = Patient_1strn;
+      patient2ndrn    = Patient_2ndrn;
+      blood1strn      = Blood_1strn;
+      blood2ndrn      = Blood_2ndrn;
+      abo1strn        = Abo_1strn;
+      abo2ndrn        = Abo_2ndrn;
+      padvise1strn    = Padvise_1strn;
+      padvise2ndrn    = Padvise_2ndrn;
+      admincheck      = Admin_Check;
+      adminln         = Admin_Ln;
+      baseline        = Baseline;
+      b5mintime       = B5min_Time;
+      b5minpulse      = B5min_Pulse;
+      b5mintem        = B5min_Tem;
+      b5minrate       = B5min_Rate;
+      b5minblood      = B5min_Blood;
+      b5minremark     = B5min_Remark;
+      b10mintime      = B10min_Time;
+      b10minpulse     = B10min_Pulse;
+      b10mintem       = B10min_Tem;
+      b10minrate      = B10min_Rate;
+      b10minblood     = B10min_Blood;
+      b10minremark    = B10min_Remark;
+      b15mintime      = B15min_Time;
+      b15minpulse     = B15min_Pulse;
+      b15mintem       = B15min_Tem;
+      b15minrate      = B15min_Rate;
+      b15minblood     = B15min_Blood;
+      b15minremark    = B15min_Remark;
+      b30mintime      = B30min_Time;
+      b30minpulse     = B30min_Pulse;
+      b30mintem       = B30min_Tem;
+      b30minrate      = B30min_Rate;
+      b30minblood     = B30min_Blood;
+      b30minremark    = B30min_Remark;
+      b45mintime      = B45min_Time;
+      b45minpulse     = B45min_Pulse;
+      b45mintem       = B45min_Tem;
+      b45minrate      = B45min_Rate;
+      b45minblood     = B45min_Blood;
+      b45minremark    = B45min_Remark;
+      b60mintime      = B60min_Time;
+      b60minpulse     = B60min_Pulse;
+      b60mintem       = B60min_Tem;
+      b60minrate      = B60min_Rate;
+      b60minblood     = B60min_Blood;
+      b60minremark    = B60min_Remark;
+      b90mintime      = B90min_Time;
+      b90minpulse     = B90min_Pulse;
+      b90mintem       = B90min_Tem;
+      b90minrate      = B90min_Rate;
+      b90minblood     = B90min_Blood;
+      b90minremark    = B90min_Remark;
+      b120mintime     = B120min_Time;
+      b120minpulse    = B120min_Pulse;
+      b120mintem      = B120min_Tem;
+      b120minrate     = B120min_Rate;
+      b120minblood    = B120min_Blood;
+      b120minremark   = B120min_Remark;
+      b180mintime     = B180min_Time;
+      b180minpulse    = B180min_Pulse;
+      b180mintem      = B180min_Tem;
+      b180minrate     = B180min_Rate;
+      b180minblood    = B180min_Blood;
+      b180minremark   = B180min_Remark;
+      b240mintime     = B240min_Time;
+      b240minpulse    = B240min_Pulse;
+      b240mintem      = B240min_Tem;
+      b240minrate     = B240min_Rate;
+      b240minblood    = B240min_Blood;
+      b240minremark   = B240min_Remark;
+      reactoccur      = React_Occur;
+      comoccur        = Com_Occur;
+      obsoccur        = Obs_Occur;
+      action          = Action;
+      transdate       = Trans_Date;
+      transtime       = Trans_Time;
+      posttime        = Post_Time;
+      postpulse       = Post_Pulse;
+      posttem         = Post_Tem;
+      postrate        = Post_Rate;
+      postblood       = Post_Blood;
+      posttotal       = Post_Total;
+      nurse1          = Nurse1;
+      nurse2          = Nurse2;
+      nursedate       = Nurse_Date;
+      reviewnm        = Review_Nm;
+      reviewdate      = Review_Date;
+      reviewtime      = Review_Time;
+      none            = None;
+      hempain         = Hem_Pain;
+      hemfacial       = Hem_Facial;
+      hempulse        = Hem_Pulse;
+      hemtem          = Hem_Tem;
+      hembp           = Hem_Bp;
+      hemurine        = Hem_Urine;
+      allerrash       = Aller_Rash;
+      allerfacial     = Aller_Facial;
+      allerrise       = Aller_Rise;
+      febrileraise    = Febrile_Raise;
+      bacrigor        = Bac_Rigor;
+      bacchest        = Bac_Chest;
+      bacpyrexia      = Bac_Pyrexia;
+      bachypo         = Bac_Hypo;
+      bacgen          = Bac_Gen;
+      circulatdysp    = Circulat_Dysp;
+      circulartachy   = Circular_Tachy;
+      circularhyper   = Circular_Hyper;
+      docsig          = Doc_Sig;
+      docdate         = Doc_Date;
+      doctime         = Doc_Time;
+      nursig          = Nur_Sig;
+      nurdate         = Nur_Date;
+      nurtime         = Nur_Time;
+      attachment      = Attachment;
+      mimetype        = Mimetype;
+      filename        = Filename;
+      zcreatedby      = Zcreatedby;
+      zcreatedat      = Zcreatedat;
+      zchangedby      = Zchangedby;
+      zlcllastchanged = Zlcllastchanged;
+      zlastchanged    = Zlastchanged;
+    }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}

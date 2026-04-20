@@ -1,0 +1,166 @@
+@Metadata.layer: #CORE
+//@UI.headerInfo:{
+//    typeName: 'Clinic Booking',
+//    typeNamePlural: 'Clinic Bookings'
+//    }
+annotate view ZHIMS_C_CLINIC_BOOK with
+{
+  @UI.facet: [{
+  id:'ClinicInfo',
+  purpose: #STANDARD,
+  position: 30,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Clinic Booking',
+  targetQualifier: 'itemGroup'
+   }]
+
+  //  @UI: { lineItem: [{ position: 10 }],
+  //         identification: [{ position: 10 }],
+  //         selectionField: [{ position: 10 }]}
+  //    patient_id;
+  //  @UI: { lineItem: [{ position: 10, label: 'OPD Bill' }
+  ////   { dataAction: 'Create5booking', type: #FOR_ACTION, label: 'Create Multi Booking'  }
+  //   ],
+  //         identification: [{ position: 10 }],
+  //         selectionField: [{ position: 10 }],
+  //         fieldGroup: [{ position: 10, label: 'OPD Bill', qualifier: 'itemGroup' }] }
+  //  opd_id;
+//  @UI: { lineItem: [{ position: 15, label: 'Serial no' },{ type: #FOR_ACTION, dataAction: 'refund', label: 'Refund' }],
+//        identification: [{ position: 15 },{ type: #FOR_ACTION, dataAction: 'refund', label: 'Refund', emphasized: true }],
+//        selectionField: [{ position: 15 }],
+//        fieldGroup: [{ position: 15, label: 'Serial no', qualifier: 'itemGroup' }] }
+//  slno;
+  @UI: { 
+ lineItem: [{ position: 20, label: 'Booking type', importance: #HIGH },{ type: #FOR_ACTION, dataAction: 'refundClinic', label: 'Refund' }],              
+         identification: [{ position: 20 }                          ,{ type: #FOR_ACTION, dataAction: 'refundClinic', label: 'Refund', emphasized: true }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Booking type', qualifier: 'itemGroup' }] }
+  booking_type;
+  @UI: { 
+  lineItem: [{ position: 30, label: 'Booking Category', importance: #HIGH  },{ type: #FOR_ACTION, dataAction: 'cancelclinic', label: 'Cancel Booking' }],
+         identification: [{ position: 30 },{ type: #FOR_ACTION, dataAction: 'cancelclinic', label: 'Cancel Booking' }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Booking Category', qualifier: 'itemGroup' }]}
+  book_cat;
+  @UI: { 
+  lineItem: [{ position: 31, label: 'Clinic Type', importance: #HIGH  }],
+         identification: [{ position: 31 }],
+         selectionField: [{ position: 31 }],
+         fieldGroup: [{ position: 31, label: 'Clinic Type', qualifier: 'itemGroup' }]}
+  clinic_type;
+  @UI: { 
+  lineItem: [{ position: 40, label: 'Booking date', importance: #HIGH  }],
+         identification: [{ position: 40 }],
+         selectionField: [{ position: 40 }],
+         fieldGroup: [{ position: 40, label: 'Booking date', qualifier: 'itemGroup' }]}
+  book_date;
+  @UI: { lineItem: [{ position: 41, label: 'Booking Day' }],
+//         identification: [{ position: 41 }],
+//         selectionField: [{ position: 41 }],
+         fieldGroup: [{ position: 41, label: 'Booking Day', qualifier: 'itemGroup' }]}
+  week_days;
+  @UI: { 
+  lineItem: [{ position: 50, label: 'Specialization' , importance: #HIGH }],
+         identification: [{ position: 50 }],
+         selectionField: [{ position: 50 }],
+         fieldGroup: [{ position: 50, label: 'Specialization', qualifier: 'itemGroup' }]}
+  spec;
+           @UI.fieldGroup: [{ position: 50, label: 'Doctor id', qualifier: 'itemGroup' }]
+  doctorid;
+  @UI: { lineItem: [{ position: 55, label: 'Doctor Name', importance: #HIGH  }],
+         identification: [{ position: 55 }],
+         selectionField: [{ position: 55 }],
+         fieldGroup: [{ position: 55, label: 'Doctor Name', qualifier: 'itemGroup' }]}
+  docname;
+//  @UI: { lineItem: [{ position: 60, label: 'Clinic type' }],
+//         identification: [{ position: 60 }],
+//         selectionField: [{ position: 60 }],
+//         hidden:  true }
+//  clinic_type;
+
+  @UI: { lineItem: [{ position: 71, label: 'Slot',  importance: #HIGH  }],
+        identification: [{ position: 71 }],
+        selectionField: [{ position: 71 }],
+        fieldGroup: [{ position: 71, label: 'Slot', qualifier: 'itemGroup' }]}
+  doctor_slot;
+
+  @UI: { lineItem: [{ position: 21, label: 'Telebooking Id', importance: #HIGH  }],
+         identification: [{ position: 21 }],
+         fieldGroup: [{ position: 21, label: 'Telebooking Id', qualifier: 'itemGroup' }]}
+  tele_book_id;
+  //  @UI: { lineItem: [{ position: 90, label: 'Currency code' }],
+  //         identification: [{ position: 90 }],
+  //         fieldGroup: [{ position: 90, label: 'Currency code', qualifier: 'itemGroup' }]}
+  //  cuky_field;
+  @UI: { lineItem: [{ position: 130, label: 'Amount', importance: #HIGH  }],
+         identification: [{ position: 130 }],
+         fieldGroup: [{ position: 130, label: 'Amount', qualifier: 'itemGroup' }]}
+  amount;
+  //  @UI: { lineItem: [{ position: 110, label: 'Charge' }],
+  //         identification: [{ position: 110 }],
+  //         fieldGroup: [{ position: 110, label: 'Charge', qualifier: 'itemGroup' }]}
+  //  charge;
+  @UI: { 
+//  lineItem: [{ position: 120, label: 'Discount(%)' }],
+//         identification: [{ position: 120 }],
+         fieldGroup: [{ position: 120, label: 'Discount(%)', qualifier: 'itemGroup' }]}
+  disc;
+  @UI: {
+// lineItem: [{ position: 110, label: 'Doctor Fees' }],
+//         identification: [{ position: 110 }],
+         fieldGroup: [{ position: 110, label: 'Doctor Fees', qualifier: 'itemGroup' }]}
+  doctor_pymt;
+  @UI: { 
+//  lineItem: [{ position: 140, label: 'Remarks' }],
+//         identification: [{ position: 140 }],
+         fieldGroup: [{ position: 140, label: 'Remarks', qualifier: 'itemGroup' }]}
+  remarks;
+    @UI: { 
+  lineItem: [{ position: 141, label: 'Cancel Reason' }],
+         identification: [{ position: 141 }],
+         fieldGroup: [{ position: 141, label: 'Cancel Reason', qualifier: 'itemGroup' }]}
+  cancel_rsn;
+  @UI: { 
+  lineItem: [{ position: 145, label: 'Status' , importance: #HIGH }],
+         identification: [{ position: 145 }],
+         selectionField: [{ position: 145 }],
+         fieldGroup: [{ position: 145, label: 'Status', qualifier: 'itemGroup' }]}
+  refundstatus;
+      @UI: { 
+  lineItem: [{ position: 146, label: 'Refund Time' , importance: #HIGH }],
+         identification: [{ position: 146 }],
+         selectionField: [{ position: 146 }],
+         fieldGroup: [{ position: 146, label: 'Refund Time', qualifier: 'itemGroup' }]}
+  refundtime;
+    @UI: { 
+  lineItem: [{ position: 146, label: 'Refund Date' , importance: #HIGH }],
+         identification: [{ position: 146 }],
+         selectionField: [{ position: 146 }],
+         fieldGroup: [{ position: 146, label: 'Refund Date', qualifier: 'itemGroup' }]}
+  refunddate;
+    @UI: { 
+  lineItem: [{ position: 147, label: 'Refund by' , importance: #HIGH }],
+         identification: [{ position: 147 }],
+         selectionField: [{ position: 147 }],
+         fieldGroup: [{ position: 147, label: 'Refund by', qualifier: 'itemGroup' }]}
+  refundedby;
+     @UI: { 
+  lineItem: [{ position: 142, label: ' Cancel By' , importance: #HIGH }],
+         identification: [{ position: 146 }],
+         selectionField: [{ position: 146 }],
+         fieldGroup: [{ position: 146, label: 'Cancel by', qualifier: 'itemGroup' }]}
+  cancelby;
+    @UI: { 
+  lineItem: [{ position: 143, label: 'Cancel date' , importance: #HIGH }],
+         identification: [{ position: 147 }],
+         selectionField: [{ position: 147 }],
+         fieldGroup: [{ position: 147, label: 'Cancel date', qualifier: 'itemGroup' }]}
+  canceldate;
+ @UI :{  lineItem: [{ position: 145, label: 'Cancel Time' , importance: #HIGH }],
+         identification: [{ position: 148 }],
+         selectionField: [{ position: 148 }],
+         fieldGroup: [{ position: 148, label: 'Cancel Time', qualifier: 'itemGroup' }]}
+  canceltime;
+
+
+}

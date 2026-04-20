@@ -1,0 +1,183 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Operation Note',
+        typeNamePlural: 'Operation Notes',
+        title: {
+            type: #STANDARD, value: 'AdmId'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZC_OPERATION_NOTE with
+{
+  @UI.facet: [
+     {
+    id: 'PatientDetails',
+    purpose: #STANDARD,
+    position: 10,
+    targetQualifier: 'PatientDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Patient Details'
+    },
+    {
+    id: 'SurgeryDetails',
+    purpose: #STANDARD,
+    position: 20,
+    targetQualifier: 'SurgeryDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Surgery Details'
+    },
+    {
+    id: 'PostDiagnosis',
+    purpose: #STANDARD,
+    position: 30,
+    targetQualifier: 'PostDiagnosis',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Post Operative Diagnosis'
+    },
+    {
+    id: 'PreComplications',
+    purpose: #STANDARD,
+    position: 40,
+    targetQualifier: 'PreComplications',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Pre Operative Complications'
+    },
+    {
+    id: 'OperationNotes',
+    purpose: #STANDARD,
+    position: 50,
+    targetQualifier: 'OperationNotes',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Operation Notes'
+    },
+    {
+    id: 'Findings',
+    purpose: #STANDARD,
+    position: 60,
+    targetQualifier: 'Findings',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Findings'
+    },
+    {
+    id: 'ProcedureNotes',
+    purpose: #STANDARD,
+    position: 70,
+    targetQualifier: 'ProcedureNotes',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Procedure Notes'
+    },
+    {
+    id: 'SpecimenDetails',
+    purpose: #STANDARD,
+    position: 80,
+    targetQualifier: 'SpecimenDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Specimen Details'
+    },
+    {
+    id: 'DrainLinesCatheters',
+    purpose: #STANDARD,
+    position: 90,
+    targetQualifier: 'DrainLinesCatheters',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Drain/Special Lines/Catheters '
+    },
+    {
+    id: 'BloodDetails',
+    purpose: #STANDARD,
+    position: 100,
+    targetQualifier: 'BloodDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Blood Details'
+    },
+    {
+    id: 'SurgeonDetails',
+    purpose: #STANDARD,
+    position: 110,
+    targetQualifier: 'SurgeonDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Surgeon Details'
+    }]
+  @UI.identification: [{ type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.lineItem: [{ position: 10, label: 'Patient Code' },
+   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PatientDetails', label: 'PatientCode' }]
+  AdmId;
+  @UI.lineItem: [{ position: 20, label: 'Patient Name' }]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PatientDetails', label: 'Patient Name' }]
+  PatientName;
+  @UI.lineItem: [{ position: 30, label: 'Age' }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'PatientDetails', label: 'Age' }]
+  Age;
+  @UI.lineItem: [{ position: 40, label: 'Sex' }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientDetails', label: 'Sex' }]
+  Sex;
+  @UI.lineItem: [{ position: 50, label: 'Name of Consultant' }]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'PatientDetails', label: 'Name of Consultant' }]
+  Consultant;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'SurgeryDetails', label: 'Surgeon' }]
+  Surgeon;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'SurgeryDetails', label: 'Asst. Surgeon' }]
+  AsstSurgeon;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'SurgeryDetails', label: 'Anaesthetist' }]
+  Anaesthetist;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'SurgeryDetails', label: 'OT Nurse' }]
+  OtNurse;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'SurgeryDetails', label: 'Technician' }]
+  Technician;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'SurgeryDetails', label: 'Pre-Operative Diagnosis' }]
+  PreDiagnosis;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'SurgeryDetails', label: 'Surgical Procedure' }]
+  @UI.multiLineText: true
+  SurgicalProcedure;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'SurgeryDetails', label: 'Incision Time' }]
+  IncisionTime;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'SurgeryDetails', label: 'Site' }]
+  Site;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'SurgeryDetails', label: 'Weight' }]
+  Weight;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'SurgeryDetails', label: 'Date' }]
+  @UI.lineItem: [{ position: 60, label: 'Date' }]
+  EntryDate;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'SurgeryDetails', label: 'End Time' }]
+  EndTime;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PostDiagnosis', label: 'Description' }]
+  @UI.multiLineText: true
+  PostDiagnosis;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PreComplications', label: 'Description' }]
+  @UI.multiLineText: true
+  PeriComplications;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'OperationNotes', label: 'Description' }]
+  @UI.multiLineText: true
+  OperationNotes;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Findings', label: 'Description' }]
+  @UI.multiLineText: true
+  Findings;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ProcedureNotes', label: 'Description' }]
+  @UI.multiLineText: true
+  ProcedureNotes;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'SpecimenDetails', label: 'Description' }]
+  @UI.multiLineText: true
+  SurgicalSpecimene;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'DrainLinesCatheters', label: 'Drain' }]
+  Drain;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'DrainLinesCatheters', label: 'Special Lines' }]
+  SpecialLines;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'DrainLinesCatheters', label: 'Catheters' }]
+  Catheters;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'BloodDetails', label: 'Amount of Blood Loss' }]
+  AmtBloodLoss;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'BloodDetails', label: 'Blood Transfused (in ML)' }]
+  BloodTransfused;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'SurgeonDetails', label: 'Name' }]
+  SurgeonName;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'SurgeonDetails', label: 'Signature' }]
+  SurgeonSign;
+  /**   SysDates;
+     SysTime; **/
+  @UI.lineItem: [{ position: 70, label: 'Attachment' }]
+  @UI.fieldGroup: [{ position: 70, qualifier: 'PatientDetails', label: 'Attachment' }]
+  Attachment;
+}

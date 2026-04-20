@@ -1,0 +1,74 @@
+managed implementation in class zbp_mis_i_opd_pdf_hdr unique;
+strict ( 2 );
+
+define behavior for ZMIS_I_OPD_PDF_HDR //alias <alias_name>
+persistent table zmis_opd_pdf_hd //with additional save
+lock master
+authorization master ( instance )
+etag master Zlcllastchanged
+{
+  create;
+  update;
+  delete;
+  //  field ( readonly ) OpdBill;
+  field ( mandatory ) MisFrmDate, MisToDate;
+  //  field ( readonly ) OpdBill, Zuser, CrTmstmp, Rcptno, Rcptdate, MisFrmTime, MisToTime, TotAmt, Cuky,
+//  Attachment, Filename, Mimetype, Zcreatedby, Zcreatedat, Zchngdby, Zlcllastchanged, Zlastchanged;
+  // determination to populate data based on date range
+  //  determination populate_data on modify { field OpdBill, MisFrmDate, MisToDate, Zuser, CrTmstmp; }
+  //  Rcptno, Rcptdate, MisFrmTime, MisToTime, TotAmt, Cuky, Attachment, Filename, Mimetype, Zcreatedby, Zcreatedat, Zchngdby, Zlcllastchanged, Zlastchanged; }
+  association _rcpt_item { create; }
+  association _rfnd_item { create; }
+    determination populate_header_and_items on save { create; field MisFrmDate, MisToDate; }
+    action populate_data result [1] $self;
+  action print_pdf;
+  side effects { action print_pdf affects field ( Attachment, Filename, Mimetype ); }
+  validation validate_date_range on save { field MisFrmDate, MisToDate; }
+  mapping for zmis_opd_pdf_hd
+    {
+      OpdBill         = opd_bill;
+      Rcptdate        = rcptdate;
+      MisFrmDate      = mis_frm_date;
+      MisToDate       = mis_to_date;
+      CrTmstmp        = cr_tmstmp;
+      Attachment      = attachment;
+      Cuky            = cuky;
+      Filename        = filename;
+      Mimetype        = mimetype;
+      MisFrmTime      = mis_frm_time;
+      MisToTime       = mis_to_time;
+      Rcptno          = rcptno;
+      TotAmt          = tot_amt;
+      Zchngdby        = zchngdby;
+      Zcreatedat      = zcreatedat;
+      Zcreatedby      = zcreatedby;
+      Zlastchanged    = zlastchanged;
+      Zlcllastchanged = zlcllastchanged;
+      Zuser           = zuser;
+//      system_user = zuser;
+    }
+}
+
+define behavior for ZMIS_I_OPD_PDF_RCPT_ITM //alias <alias_name>
+persistent table zmis_op_rcpt_itm
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) opd_bill, slno, payer, payeruhid;
+  association _parent;
+}
+
+define behavior for ZMIS_I_OPD_PDF_RFND_ITM //alias <alias_name>
+persistent table zmis_op_rfnd_itm
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) opdbill, RFNDNO, payer, payeruhid;
+  association _parent;
+}

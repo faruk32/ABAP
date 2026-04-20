@@ -1,0 +1,4 @@
+@EndUserText.label: 'ZSD_AUTH_APP'
+define service ZSD_AUTH_APP {
+  expose ZC_AUTH_APP;
+}

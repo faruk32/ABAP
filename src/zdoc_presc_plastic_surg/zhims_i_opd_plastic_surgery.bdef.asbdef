@@ -1,0 +1,106 @@
+managed implementation in class zbp_hims_i_opd_plastic_surgery unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_OPD_PLASTIC_SURGERY //alias <alias_name>
+persistent table zpresc_plastic
+draft table zpre_plastic_dt
+lock master
+total etag zlastchanged
+authorization master ( instance, global )
+etag master zlcllastchanged
+{
+  mapping for zpresc_plastic corresponding;
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  field ( numbering : managed ) zuid;
+  field ( readonly ) zuid;
+  field ( readonly : update ) opd_bill;
+  field ( mandatory : create ) Fetchm;
+//  field ( mandatory ) chief_comp, allergy, curr_medi, prov_final_dia,
+//  treat_inves, followdate;
+  field ( readonly )
+  //  phy_bp, phy_temp, phy_resp, phy_height, phy_weight, phy_pulse, phy_rhythm
+  patientname,
+  gender, patientid, opddate, doctorname, doctorid, age, age_unit, payername, attachment, mimetype, filename,
+  zcreatedby, zcreatedat, zchangedby, zlcllastchanged, zlastchanged;
+
+  field ( features : instance ) pain_score, pain_manage, acciedent_injur, ear_app_norm_ab, ear_good_def_ab, ear_phary_eryth_ab, neu_cns_ab,
+  neu_sen_defi_ab, neu_dtr_ab, nec_ten_mess_ab, nec_thry_nod_ab, gas_abdo_ab, gas_hernias_ab, gas_heme_occ_ab,
+  eye_pink_corn_ab, eye_perr_ab, eye_fun_av_ab, resp_norm_ab, resp_ausc_ab, resp_perc_ab, musc_ten_mess_ab,
+  musc_thry_nod_ab, skin_rash_ab, skin_tur_temp_ab, hos_stay, infrom_oth;
+  association _med { create ( features : instance ); with draft; }
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  action ( features : instance ) Print;
+  determination setpredefined_data on modify { create; }
+  determination fetchPreviousData on modify { field Fetchm; create; }
+  determination SYSTEM_DATETIME on save { create; }
+  validation mandatory_field_check on save { create; update; }
+  side effects
+  { field pain_scrn affects field pain_score, field pain_manage, $self;
+    field work_injur affects field acciedent_injur, $self;
+    field hos_requir affects field hos_stay, $self;
+    field ear_app_norm affects field ear_app_norm_ab, $self;
+    field ear_good_def affects field ear_good_def_ab, $self;
+    field ear_phary_eryth affects field ear_phary_eryth_ab, $self;
+    field neu_cns affects field neu_cns_ab, $self;
+    field neu_sen_defi affects field neu_sen_defi_ab, $self;
+    field neu_dtr affects field neu_dtr_ab, $self;
+    field nec_ten_mess affects field nec_ten_mess_ab, $self;
+    field nec_thry_nod affects field nec_thry_nod_ab, $self;
+    field gas_abdo affects field gas_abdo_ab, $self;
+    field gas_hernias affects field gas_hernias_ab, $self;
+    field gas_heme_occ affects field gas_heme_occ_ab, $self;
+    field eye_pink_corn affects field eye_pink_corn_ab, $self;
+    field eye_perr affects field eye_perr_ab, $self;
+    field eye_fun_av affects field eye_fun_av_ab, $self;
+    field resp_norm affects field resp_norm_ab, $self;
+    field resp_ausc affects field resp_ausc_ab, $self;
+    field resp_perc affects field resp_perc_ab, $self;
+    field musc_ten_mess affects field musc_ten_mess_ab, $self;
+    field musc_thry_nod affects field musc_thry_nod_ab, $self;
+    field skin_rash affects field skin_rash_ab, $self;
+    field skin_tur_temp affects field skin_tur_temp_ab, $self;
+    field infromant affects field infrom_oth, $self;
+    action Print affects field attachment, $self;
+  }
+
+}
+define behavior for ZHIMS_I_OPD_PLASTIC_SURG_MED //alias <alias_name>
+persistent table zplastic_med
+draft table zplastic_meddt
+lock dependent by _presc
+authorization dependent by _presc
+early numbering
+//etag master <field_name>
+{
+  //  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Opdbill, Slno, ZUID;
+  mapping for zplastic_med
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      Medcinname      = medcinname;
+      productstatus   = productstatus;
+      Route           = route;
+      Dosage          = dosage;
+      Value           = value;
+      Duration        = duration;
+      Zwhen           = zwhen;
+      Note            = note;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _presc { with draft; }
+
+}

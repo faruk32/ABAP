@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Pharmacy Sales Move",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pharmacy Sales Move"
+  },
+  "ui5AppDetails": {
+    "appId": "ymispharsalesmove"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_8CE65E49D4A3237A7D3A05EA42542EB5B8AAC013_TM",
+    "semanticObject": "ymis_ph_sa_move",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_8CE65E49D4A3237A7D3A05EA42542EB5B8AAC013_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pharmacy Sales Move"
+      }
+    }
+  ]
+}

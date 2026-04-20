@@ -1,0 +1,1059 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Daily Nursing Assessment & Care Plan',
+        typeNamePlural: 'Daily Nursing Assessments',
+        title: {
+            type: #STANDARD, value: 'Patientid'
+        },
+        description.targetElement: 'Patientname'
+    }
+    }
+annotate entity ZDLY_C_NURSING with
+{
+  @UI.facet: [{
+    purpose: #STANDARD,
+    position: 10,
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Patient Information'
+     },
+     {
+    id: 'EmotionalState',
+    purpose: #STANDARD,
+    position: 20,
+    targetQualifier: 'EmotionalState',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Emotional State'
+    },
+        {
+    id: 'CentralNervous',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Central Nervous System',
+    position : 30
+    },
+        {
+    id: 'LevelConscious',
+    purpose: #STANDARD,
+    parentId: 'CentralNervous',
+    position: 10,
+    targetQualifier: 'LevelConscious',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Level Consciousness'
+    },
+        {
+    id: 'Orientation',
+    purpose: #STANDARD,
+    parentId: 'CentralNervous',
+    position: 20,
+    targetQualifier: 'Orientation',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Orientation to place, time & person'
+    },
+        {
+    id: 'Speech',
+    purpose: #STANDARD,
+    parentId: 'CentralNervous',
+    position: 30,
+    targetQualifier: 'Speech',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Speech'
+    },
+        {
+    id: 'LimbMovement',
+    purpose: #STANDARD,
+    parentId: 'CentralNervous',
+    position: 40,
+    targetQualifier: 'LimbMovement',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Limb Movement'
+    },
+            {
+    id: 'Respiratory',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Respiratory System',
+    position : 40
+    },
+            {
+    id: 'ChestMovement',
+    purpose: #STANDARD,
+    parentId: 'Respiratory',
+    position: 10,
+    targetQualifier: 'ChestMovement',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Chest Movement'
+    },
+            {
+    id: 'RespiratoryPattern',
+    purpose: #STANDARD,
+    parentId: 'Respiratory',
+    position: 20,
+    targetQualifier: 'RespiratoryPattern',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Respiratory Pattern'
+    },
+            {
+    id: 'Cough',
+    purpose: #STANDARD,
+    parentId: 'Respiratory',
+    position: 30,
+    targetQualifier: 'Cough',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Cough'
+    },
+            {
+    id: 'Oxygen',
+    purpose: #STANDARD,
+    parentId: 'Respiratory',
+    position: 40,
+    targetQualifier: 'Oxygen',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Oxygen on Flow (L/Min)'
+    },
+            {
+    id: 'ChestDrains',
+    purpose: #STANDARD,
+    parentId: 'Respiratory',
+    position: 50,
+    targetQualifier: 'ChestDrains',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Chest Drains'
+    },
+    {
+    id: 'Cardiovascular',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Cardiovascular System',
+    position : 50
+    },
+        {
+    id: 'Level',
+    purpose: #STANDARD,
+    parentId: 'Cardiovascular',
+    position: 10,
+    targetQualifier: 'Level',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'B.P. Level'
+    },
+        {
+    id: 'BP',
+    purpose: #STANDARD,
+    parentId: 'Cardiovascular',
+    position: 20,
+    targetQualifier: 'BP',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'BP'
+    },
+        {
+    id: 'Pulses',
+    purpose: #STANDARD,
+    parentId: 'Cardiovascular',
+    position: 30,
+    targetQualifier: 'Pulses',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Pulses'
+    },
+        {
+    id: 'Pacemaker',
+    purpose: #STANDARD,
+    parentId: 'Cardiovascular',
+    position: 40,
+    targetQualifier: 'Pacemaker',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Pacemaker'
+    },
+       {
+    id: 'Gastro',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Gastro Intestinal System',
+    position : 60
+    },
+        {
+    id: 'Mouth',
+    purpose: #STANDARD,
+    parentId: 'Gastro',
+    position: 10,
+    targetQualifier: 'Mouth',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Mouth'
+    },
+        {
+    id: 'Teeth',
+    purpose: #STANDARD,
+    parentId: 'Gastro',
+    position: 20,
+    targetQualifier: 'Teeth',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Teeth'
+    },
+        {
+    id: 'Tongue',
+    purpose: #STANDARD,
+    parentId: 'Gastro',
+    position: 30,
+    targetQualifier: 'Tongue',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Tongue'
+    },
+        {
+    id: 'OralUlcers',
+    purpose: #STANDARD,
+    parentId: 'Gastro',
+    position: 40,
+    targetQualifier: 'OralUlcers',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Oral Ulcers'
+    },
+        {
+    id: 'Abdominal',
+    purpose: #STANDARD,
+    parentId: 'Gastro',
+    position: 50,
+    targetQualifier: 'Abdominal',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Abdominal Distension'
+    },
+       {
+    id: 'Nausea',
+    purpose: #STANDARD,
+    parentId: 'Gastro',
+    position: 60,
+    targetQualifier: 'Nausea',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Nausea'
+    },
+        {
+    id: 'Vomitting',
+    purpose: #STANDARD,
+    parentId: 'Gastro',
+    position: 70,
+    targetQualifier: 'Vomitting',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Vomitting'
+    },
+     {
+    id: 'NBM',
+    purpose: #STANDARD,
+    parentId: 'Gastro',
+    position: 80,
+    targetQualifier: 'NBM',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'NBM/NPM'
+    },
+       {
+    id: 'NutritionRoute',
+    purpose: #STANDARD,
+    parentId: 'Gastro',
+    position: 90,
+    targetQualifier: 'NutritionRoute',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Nutrition Route'
+    },
+       {
+    id: 'Bowel',
+    purpose: #STANDARD,
+    parentId: 'Gastro',
+    position: 100,
+    targetQualifier: 'Bowel',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Bowel Opened'
+    },
+       {
+    id: 'Constipation',
+    purpose: #STANDARD,
+    parentId: 'Gastro',
+    position: 110,
+    targetQualifier: 'Constipation',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Constipation'
+    },
+       {
+    id: 'Diarrhoea',
+    purpose: #STANDARD,
+    parentId: 'Gastro',
+    position: 120,
+    targetQualifier: 'Diarrhoea',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Diarrhoea'
+    },
+       {
+    id: 'Melena',
+    purpose: #STANDARD,
+    parentId: 'Gastro',
+    position: 130,
+    targetQualifier: 'Melena',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Melena'
+    },
+       {
+    id: 'Genitourinary',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Genitourinary System',
+    position : 70
+    },
+        {
+    id: 'Voids',
+    purpose: #STANDARD,
+    parentId: 'Genitourinary',
+    position: 10,
+    targetQualifier: 'Voids',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Voids freely/Catheter'
+    },
+        {
+    id: 'UrineColour',
+    purpose: #STANDARD,
+    parentId: 'Genitourinary',
+    position: 20,
+    targetQualifier: 'UrineColour',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Urine Colour'
+    },
+        {
+    id: 'UrineSediments',
+    purpose: #STANDARD,
+    parentId: 'Genitourinary',
+    position: 30,
+    targetQualifier: 'UrineSediments',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Urine Sediments'
+    },
+        {
+    id: 'Hematuria',
+    purpose: #STANDARD,
+    parentId: 'Genitourinary',
+    position: 40,
+    targetQualifier: 'Hematuria',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Hematuria'
+    },
+        {
+    id: 'Genitorete',
+    purpose: #STANDARD,
+    parentId: 'Genitourinary',
+    position: 50,
+    targetQualifier: 'Genitorete',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'LUTS'
+    },
+       {
+    id: 'Integumentary',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Integumentary System',
+    position : 80
+    },
+        {
+    id: 'Skin',
+    purpose: #STANDARD,
+    parentId: 'Integumentary',
+    position: 10,
+    targetQualifier: 'Skin',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Skin'
+    },
+        {
+    id: 'Cyanosis',
+    purpose: #STANDARD,
+    parentId: 'Integumentary',
+    position: 20,
+    targetQualifier: 'Cyanosis',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Cyanosis'
+    },
+        {
+    id: 'Oedema',
+    purpose: #STANDARD,
+    parentId: 'Integumentary',
+    position: 30,
+    targetQualifier: 'Oedema',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Oedema Site'
+    },
+        {
+    id: 'Icterus',
+    purpose: #STANDARD,
+    parentId: 'Integumentary',
+    position: 40,
+    targetQualifier: 'Icterus',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Icterus (Skin/Eye)'
+    },
+     {
+    id: 'Temperature',
+    purpose: #STANDARD,
+    position: 90,
+    targetQualifier: 'Temperature',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Temperature'
+    },
+     {
+    id: 'EyesNose',
+    purpose: #STANDARD,
+    position: 100,
+    targetQualifier: 'EyesNose',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Eyes/Nose'
+    },
+     {
+    id: 'Sleep',
+    purpose: #STANDARD,
+    position: 110,
+    targetQualifier: 'Sleep',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Sleep'
+    },
+     {
+    id: 'FallRisk',
+    purpose: #STANDARD,
+    position: 120,
+    targetQualifier: 'FallRisk',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Fall Risk Assessment'
+    },
+      {
+    id: 'CentralLines',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Central Lines',
+    position : 130
+    },
+     {
+    id: 'CentralLinesM',
+    purpose: #STANDARD,
+    parentId: 'CentralLines',
+    position: 10,
+    targetQualifier: 'CentralLinesM',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Morning'
+    },
+     {
+    id: 'CentralLinesE',
+    purpose: #STANDARD,
+    parentId: 'CentralLines',
+    position: 20,
+    targetQualifier: 'CentralLinesE',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Evening'
+    },
+     {
+    id: 'CentralLinesN',
+    purpose: #STANDARD,
+    parentId: 'CentralLines',
+    position: 30,
+    targetQualifier: 'CentralLinesN',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Night'
+    },
+      {
+    id: 'PeripheralLines',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Peripheral Lines',
+    position : 140
+    },
+     {
+    id: 'PeripheralLinesM',
+    purpose: #STANDARD,
+    parentId: 'PeripheralLines',
+    position: 10,
+    targetQualifier: 'PeripheralLinesM',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Morning'
+    },
+     {
+    id: 'PeripheralLinesE',
+    purpose: #STANDARD,
+    parentId: 'PeripheralLines',
+    position: 20,
+    targetQualifier: 'PeripheralLinesE',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Evening'
+    },
+     {
+    id: 'PeripheralLinesN',
+    purpose: #STANDARD,
+    parentId: 'PeripheralLines',
+    position: 30,
+    targetQualifier: 'PeripheralLinesN',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Night'
+    },
+      {
+    id: 'ArterialLines',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Arterial Lines',
+    position : 150
+    },
+     {
+    id: 'ArterialLinesM',
+    purpose: #STANDARD,
+    parentId: 'ArterialLines',
+    position: 10,
+    targetQualifier: 'ArterialLinesM',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Morning'
+    },
+     {
+    id: 'ArterialLinesE',
+    purpose: #STANDARD,
+    parentId: 'ArterialLines',
+    position: 20,
+    targetQualifier: 'ArterialLinesE',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Evening'
+    },
+     {
+    id: 'ArterialLinesN',
+    purpose: #STANDARD,
+    parentId: 'ArterialLines',
+    position: 30,
+    targetQualifier: 'ArterialLinesN',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Night'
+    },
+      {
+    id: 'OtherLines',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Any Other Lines',
+    position : 160
+    },
+     {
+    id: 'OtherLinesM',
+    purpose: #STANDARD,
+    parentId: 'OtherLines',
+    position: 10,
+    targetQualifier: 'OtherLinesM',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Morning'
+    },
+     {
+    id: 'OtherLinesE',
+    purpose: #STANDARD,
+    parentId: 'OtherLines',
+    position: 20,
+    targetQualifier: 'OtherLinesE',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Evening'
+    },
+     {
+    id: 'OtherLinesN',
+    purpose: #STANDARD,
+    parentId: 'OtherLines',
+    position: 30,
+    targetQualifier: 'OtherLinesN',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Night'
+    },
+      {
+    id: 'Others',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Others',
+    position : 170
+    },
+      {
+    id: 'IncisionalWound',
+    purpose: #STANDARD,
+    parentId: 'Others',
+    position: 5,
+    targetQualifier: 'IncisionalWound',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Incisional Wound'
+    },
+     {
+    id: 'Healthy',
+    purpose: #STANDARD,
+    parentId: 'Others',
+    position: 10,
+    targetQualifier: 'Healthy',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Healthy'
+    },
+     {
+    id: 'Oozing',
+    purpose: #STANDARD,
+    parentId: 'Others',
+    position: 20,
+    targetQualifier: 'Oozing',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Oozing (If any)'
+    },
+     {
+    id: 'Dressing',
+    purpose: #STANDARD,
+    parentId: 'Others',
+    position: 30,
+    targetQualifier: 'Dressing',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Dressing'
+    },
+     {
+    id: 'Bleeding',
+    purpose: #STANDARD,
+    parentId: 'Others',
+    position: 40,
+    targetQualifier: 'Bleeding',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'P/V Bleeding'
+    },
+     {
+    id: 'VaginalDischarge',
+    purpose: #STANDARD,
+    parentId: 'Others',
+    position: 50,
+    targetQualifier: 'VaginalDischarge',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Vaginal Discharge'
+    },
+     {
+    id: 'FundalHeight',
+    purpose: #STANDARD,
+    parentId: 'Others',
+    position: 60,
+    targetQualifier: 'FundalHeight',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Fundal Height (Weeks)'
+    },
+     {
+    id: 'FetalMovement',
+    purpose: #STANDARD,
+    parentId: 'Others',
+    position: 70,
+    targetQualifier: 'FetalMovement',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Fetal Movement'
+    },
+     {
+    id: 'FHS',
+    purpose: #STANDARD,
+    parentId: 'Others',
+    position: 80,
+    targetQualifier: 'FHS',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'FHS'
+    },
+     {
+    id: 'Dribbling',
+    purpose: #STANDARD,
+    parentId: 'Others',
+    position: 90,
+    targetQualifier: 'Dribbling',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Dribbling'
+    },
+     {
+    id: 'AbdominalPain',
+    purpose: #STANDARD,
+    parentId: 'Others',
+    position: 100,
+    targetQualifier: 'AbdominalPain',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Abdominal Pain'
+    },
+     {
+    id: 'Contraction',
+    purpose: #STANDARD,
+    parentId: 'Others',
+    position: 110,
+    targetQualifier: 'Contraction',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Contraction'
+    }
+    ]
+  @UI.lineItem: [{ position: 10, label: 'Patient No.' },
+  { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.identification: [{ position: 10 },
+  { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  Patientid;
+  @UI.lineItem: [{ position: 20, label: 'Name' }]
+  @UI.identification: [{ position: 20 }]
+  Patientname;
+  @UI.lineItem: [{ position: 30, label: 'Age' }]
+  @UI.identification: [{ position: 30 }]
+  Age;
+  @UI.lineItem: [{ position: 40, label: 'Gender' }]
+  @UI.identification: [{ position: 40 }]
+  Gender;
+  @UI.lineItem: [{ position: 50, label: 'Entry Date' }]
+  @UI.identification: [{ position: 50 }]
+  EntryDate;
+  @UI.lineItem: [{ position: 60, label: 'Entry Time' }]
+  @UI.identification: [{ position: 60 }]
+  EntryTime;
+  @UI.identification: [{ position: 60 }]
+  Attachment;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'EmotionalState', label: 'Morning' }]
+  EmStateM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'EmotionalState', label: 'Evening' }]
+  EmStateE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'EmotionalState', label: 'Night' }]
+  EmStateN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'LevelConscious', label: 'Morning' }]
+  LevelM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'LevelConscious', label: 'Evening' }]
+  LevelE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'LevelConscious', label: 'Night' }]
+  LevelN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Orientation', label: 'Morning' }]
+  OrientM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Orientation', label: 'Evening' }]
+  OrientE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Orientation', label: 'Night' }]
+  OrientN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Speech', label: 'Morning' }]
+  SpeechM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Speech', label: 'Evening' }]
+  SpeechE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Speech', label: 'Night' }]
+  SpeechN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'LimbMovement', label: 'Morning' }]
+  LimbM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'LimbMovement', label: 'Evening' }]
+  LimbE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'LimbMovement', label: 'Night' }]
+  LimbN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ChestMovement', label: 'Morning' }]
+  ChestM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'ChestMovement', label: 'Evening' }]
+  ChestE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'ChestMovement', label: 'Night' }]
+  ChestN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'RespiratoryPattern', label: 'Morning' }]
+  RespiratoryM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'RespiratoryPattern', label: 'Evening' }]
+  RespiratoryE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'RespiratoryPattern', label: 'Night' }]
+  RespiratoryN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Cough', label: 'Morning' }]
+  CoughM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Cough', label: 'Evening' }]
+  CoughE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Cough', label: 'Night' }]
+  CoughN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Oxygen', label: 'Morning' }]
+  OxygenM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Oxygen', label: 'Evening' }]
+  OxygenE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Oxygen', label: 'Night' }]
+  OxygenN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ChestDrains', label: 'Morning' }]
+  ChestdrainM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'ChestDrains', label: 'Evening' }]
+  ChestdrainE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'ChestDrains', label: 'Night' }]
+  ChestdrainN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Level', label: 'Morning' }]
+  CardioM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Level', label: 'Evening' }]
+  CardioE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Level', label: 'Night' }]
+  CardioN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'BP', label: 'Morning' }]
+  BpM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'BP', label: 'Evening' }]
+  BpE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'BP', label: 'Night' }]
+  BpN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Pulses', label: 'Morning' }]
+  PulseM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Pulses', label: 'Evening' }]
+  PulseE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Pulses', label: 'Night' }]
+  PulseN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Pacemaker', label: 'Morning' }]
+  PacemekerM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Pacemaker', label: 'Evening' }]
+  PacemekerE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Pacemaker', label: 'Night' }]
+  PacemekerN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Mouth', label: 'Morning' }]
+  MouthM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Mouth', label: 'Evening' }]
+  MouthE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Mouth', label: 'Night' }]
+  MouthN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Teeth', label: 'Morning' }]
+  TeethM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Teeth', label: 'Evening' }]
+  TeethE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Teeth', label: 'Night' }]
+  TeethN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Tongue', label: 'Morning' }]
+  TongueM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Tongue', label: 'Evening' }]
+  TongueE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Tongue', label: 'Night' }]
+  TongueN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'OralUlcers', label: 'Morning' }]
+  OralM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'OralUlcers', label: 'Evening' }]
+  OralE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'OralUlcers', label: 'Night' }]
+  OralN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Abdominal', label: 'Morning' }]
+  AbdomonalM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Abdominal', label: 'Evening' }]
+  AbdomonalE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Abdominal', label: 'Night' }]
+  AbdomonalN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Nausea', label: 'Morning' }]
+  NauseaM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Nausea', label: 'Evening' }]
+  NauseaE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Nausea', label: 'Night' }]
+  NauseaN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Vomitting', label: 'Morning' }]
+  VomitingM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Vomitting', label: 'Evening' }]
+  VomitingE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Vomitting', label: 'Night' }]
+  VomitingN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'NBM', label: 'Morning' }]
+  NbmM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'NBM', label: 'Evening' }]
+  NbmE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'NBM', label: 'Night' }]
+  NbmN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'NutritionRoute', label: 'Morning' }]
+  NutritionM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'NutritionRoute', label: 'Evening' }]
+  NutritionE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'NutritionRoute', label: 'Night' }]
+  NutritionN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Bowel', label: 'Morning' }]
+  BowelM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Bowel', label: 'Evening' }]
+  BowelE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Bowel', label: 'Night' }]
+  BowelN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Constipation', label: 'Morning' }]
+  ConstiM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Constipation', label: 'Evening' }]
+  ConstiE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Constipation', label: 'Night' }]
+  ConstiN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Diarrhoea', label: 'Morning' }]
+  DiarrhM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Diarrhoea', label: 'Evening' }]
+  DiarrhE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Diarrhoea', label: 'Night' }]
+  DiarrhN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Melena', label: 'Morning' }]
+  MelenaM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Melena', label: 'Evening' }]
+  MelenaE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Melena', label: 'Night' }]
+  MelenaN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Voids', label: 'Morning' }]
+  GenitourM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Voids', label: 'Evening' }]
+  GenitourE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Voids', label: 'Night' }]
+  GenitourN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'UrineColour', label: 'Morning' }]
+  UrcolM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'UrineColour', label: 'Evening' }]
+  UrcolE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'UrineColour', label: 'Night' }]
+  UrcolN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'UrineSediments', label: 'Morning' }]
+  SedimentM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'UrineSediments', label: 'Evening' }]
+  SedimentE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'UrineSediments', label: 'Night' }]
+  SedimentN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Hematuria', label: 'Morning' }]
+  HematM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Hematuria', label: 'Evening' }]
+  HematE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Hematuria', label: 'Night' }]
+  HematN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Genitorete', label: 'Morning' }]
+  GenitoreteM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Genitorete', label: 'Evening' }]
+  GenitoreteE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Genitorete', label: 'Night' }]
+  GenitoreteN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Skin', label: 'Morning' }]
+  IntegumentaryM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Skin', label: 'Evening' }]
+  IntegumentaryE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Skin', label: 'Night' }]
+  IntegumentaryN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Cyanosis', label: 'Morning' }]
+  CyanosisM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Cyanosis', label: 'Evening' }]
+  CyanosisE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Cyanosis', label: 'Night' }]
+  CyanosisN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Oedema', label: 'Morning' }]
+  OedemaM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Oedema', label: 'Evening' }]
+  OedemaE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Oedema', label: 'Night' }]
+  OedemaN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Icterus', label: 'Morning' }]
+  IcterusM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Icterus', label: 'Evening' }]
+  IcterusE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Icterus', label: 'Night' }]
+  IcterusN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Temperature', label: 'Morning' }]
+  TemperatureM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Temperature', label: 'Evening' }]
+  TemperatureE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Temperature', label: 'Night' }]
+  TemperatureN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'EyesNose', label: 'Morning' }]
+  EyesNoseM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'EyesNose', label: 'Evening' }]
+  EyesNoseE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'EyesNose', label: 'Night' }]
+  EyesNoseN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Sleep', label: 'Morning' }]
+  SleepM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Sleep', label: 'Evening' }]
+  SleepE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Sleep', label: 'Night' }]
+  SleepN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'FallRisk', label: 'Morning' }]
+  FallRiskM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'FallRisk', label: 'Evening' }]
+  FallRiskE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'FallRisk', label: 'Night' }]
+  FallRiskN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'CentralLinesM', label: 'Site' }]
+  CentralSiteM;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'CentralLinesE', label: 'Site' }]
+  CentralSiteE;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'CentralLinesN', label: 'Site' }]
+  CentralSiteN;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'CentralLinesM', label: 'Condition' }]
+  CentralCondM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'CentralLinesE', label: 'Condition' }]
+  CentralCondE;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'CentralLinesN', label: 'Condition' }]
+  CentralCondN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PeripheralLinesM', label: 'Site' }]
+  PeripheralSiteM;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PeripheralLinesE', label: 'Site' }]
+  PeripheralSiteE;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PeripheralLinesN', label: 'Site' }]
+  PeripheralSiteN;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PeripheralLinesM', label: 'Condition' }]
+  PeripheralCondM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PeripheralLinesE', label: 'Condition' }]
+  PeripheralCondE;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PeripheralLinesN', label: 'Condition' }]
+  PeripheralCondN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ArterialLinesM', label: 'Site' }]
+  ArterialSiteM;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ArterialLinesE', label: 'Site' }]
+  ArterialSiteE;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ArterialLinesN', label: 'Site' }]
+  ArterialSiteN;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'ArterialLinesM', label: 'Condition' }]
+  ArterialCondM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'ArterialLinesE', label: 'Condition' }]
+  ArterialCondE;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'ArterialLinesN', label: 'Condition' }]
+  ArterialCondN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'OtherLinesM', label: 'Site' }]
+  AnyOtherSiteM;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'OtherLinesE', label: 'Site' }]
+  AnyOtherSiteE;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'OtherLinesN', label: 'Site' }]
+  AnyOtherSiteN;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'OtherLinesM', label: 'Condition' }]
+  AnyOtherCondM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'OtherLinesE', label: 'Condition' }]
+  AnyOtherCondE;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'OtherLinesN', label: 'Condition' }]
+  AnyOtherCondN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'IncisionalWound', label: 'Morning' }]
+  IncisionalM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'IncisionalWound', label: 'Evening' }]
+  IncisionalE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'IncisionalWound', label: 'Night' }]
+  IncisionalN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Healthy', label: 'Morning' }]
+  HealthyM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Healthy', label: 'Evening' }]
+  HealthyE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Healthy', label: 'Night' }]
+  HealthyN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Oozing', label: 'Morning' }]
+  OozingM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Oozing', label: 'Evening' }]
+  OozingE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Oozing', label: 'Night' }]
+  OozingN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Dressing', label: 'Morning' }]
+  DressingM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Dressing', label: 'Evening' }]
+  DressingE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Dressing', label: 'Night' }]
+  DressingN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Bleeding', label: 'Morning' }]
+  BleedingM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Bleeding', label: 'Evening' }]
+  BleedingE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Bleeding', label: 'Night' }]
+  BleedingN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'VaginalDischarge', label: 'Morning' }]
+  VagDischargeM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'VaginalDischarge', label: 'Evening' }]
+  VagDischargeE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'VaginalDischarge', label: 'Night' }]
+  VagDischargeN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'FundalHeight', label: 'Morning' }]
+  HeightM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'FundalHeight', label: 'Evening' }]
+  HeightE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'FundalHeight', label: 'Night' }]
+  HeightN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'FetalMovement', label: 'Morning' }]
+  FetalMovM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'FetalMovement', label: 'Evening' }]
+  FetalMovE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'FetalMovement', label: 'Night' }]
+  FetalMovN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'FHS', label: 'Morning' }]
+  FhsM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'FHS', label: 'Evening' }]
+  FhsE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'FHS', label: 'Night' }]
+  FhsN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Dribbling', label: 'Morning' }]
+  DribblingM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Dribbling', label: 'Evening' }]
+  DribblingE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Dribbling', label: 'Night' }]
+  DribblingN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'AbdominalPain', label: 'Morning' }]
+  AbPainM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'AbdominalPain', label: 'Evening' }]
+  AbPainE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'AbdominalPain', label: 'Night' }]
+  AbPainN;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Contraction', label: 'Morning' }]
+  ContractionM;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Contraction', label: 'Evening' }]
+  ContractionE;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Contraction', label: 'Night' }]
+  ContractionN;
+  /**   Mimetype;
+     Filename;
+     Zcreatedby;
+     Zcreatedat;
+     Zchangedby;
+     Zlcllastchanged;
+     Zlastchanged; **/
+
+}

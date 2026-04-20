@@ -1,0 +1,14 @@
+managed implementation in class zbp_i_payer_ser_rate unique;
+strict ( 2 );
+
+define behavior for ZI_PAYER_SER_RATE //alias <alias_name>
+persistent table zpayer_ser_rate
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+//  field ( readonly ) Matcode;
+}

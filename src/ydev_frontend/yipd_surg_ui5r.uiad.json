@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Surgery",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Surgery"
+  },
+  "ui5AppDetails": {
+    "appId": "zipdsurg.zipdsurg"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0FD1B1D137EEEAB7F8CA2CCEF18C2F7F84CE281E_TM",
+    "semanticObject": "yipd_surg",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0FD1B1D137EEEAB7F8CA2CCEF18C2F7F84CE281E_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Surgery"
+      }
+    }
+  ]
+}

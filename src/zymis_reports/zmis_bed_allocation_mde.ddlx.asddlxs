@@ -1,0 +1,127 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'MIS Report Bed Allocation',
+typeNamePlural: 'MIS Report Bed Allocations'
+
+}
+annotate entity ZMIS_BED_ALLOCATION with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  position: 10,
+  label: 'Bed Allocation'
+  }, 
+       {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Bed Allocation',
+  targetQualifier: 'hdrGroup'
+
+  }]
+  
+  @UI.lineItem: [{ position: 1, label: 'Location', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Location', qualifier: 'hdrGroup' }]
+  zloc_detl;
+
+  @UI.lineItem: [{ position: 5, label: 'Bed No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 5 }]
+  @UI.fieldGroup: [{ position: 5, label: 'Bed No', qualifier: 'hdrGroup' }]  //Object Page
+  alloc_bed;
+  
+  @UI.lineItem: [{ position: 10, label: 'Admission Doc No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Admission Doc No', qualifier: 'hdrGroup' }]  //Object Page
+  adm_id;
+  
+  @UI.lineItem: [{ position: 11, label: 'Admission Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 11 }]
+  @UI.fieldGroup: [{ position: 11, label: 'Admission Date', qualifier: 'hdrGroup' }]  //Object Page
+  adm_date;
+  
+  @UI.lineItem: [{ position: 15, label: 'Patient Code', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Patient Code', qualifier: 'hdrGroup' }]  //Object Page
+  patient_id;
+  
+  @UI.lineItem: [{ position: 16, label: 'Patient Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 16 }]
+  @UI.fieldGroup: [{ position: 16, label: 'Patient Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Patient Name'
+  full_name;
+  
+  @UI.lineItem: [{ position: 20, label: 'Admission Status', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Admission Status', qualifier: 'hdrGroup' }]  //Object Page
+  adm_status;
+  
+  @UI.lineItem: [{ position: 25, label: 'Key Persion1 Name', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 25 }]
+  @UI.fieldGroup: [{ position: 25, label: 'Key Persion1 Name', qualifier: 'hdrGroup' }]  //Object Page
+  concatenated_kpname;
+  
+  @UI.lineItem: [{ position: 30, label: 'Key Persion1 Contact No', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Key Persion1 Contact No', qualifier: 'hdrGroup' }]  //Object Page
+  kp_phone;
+  
+  @UI.lineItem: [{ position: 40, label: 'Key Persion2 Name', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Key Persion2 Name', qualifier: 'hdrGroup' }]  //Object Page
+  concatenated_kp2name;
+  
+  @UI.lineItem: [{ position: 50, label: 'Key Persion2 Contact No', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Key Persion2 Contact No', qualifier: 'hdrGroup' }]  //Object Page
+  kp2_phone;
+  
+  @UI.lineItem: [{ position: 60, label: 'Payer Category', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Payer Category', qualifier: 'hdrGroup' }]  //Object Page
+  payer;
+  
+  @UI.lineItem: [{ position: 65, label: 'Payer', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 65 }]
+  @UI.fieldGroup: [{ position: 65, label: 'Payer', qualifier: 'hdrGroup' }]  //Object Page
+  payeruhid;
+  
+  @UI.lineItem: [{ position: 70, label: 'Address', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Address', qualifier: 'hdrGroup' }]  //Object Page
+  concatenated_add;
+  
+  @UI.lineItem: [{ position: 75, label: 'City', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 75 }]
+  @UI.fieldGroup: [{ position: 75, label: 'City', qualifier: 'hdrGroup' }]  //Object Page
+  zcity;
+  
+  @UI.lineItem: [{ position: 80, label: 'Under Doctor', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Under Doctor', qualifier: 'hdrGroup' }]  //Object Page
+  concatenated_doctor;
+  
+  @UI.lineItem: [{ position: 82, label: 'Package Name', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 84 }]
+  @UI.fieldGroup: [{ position: 82, label: 'Package Name', qualifier: 'hdrGroup' }]  //Object Page
+  admpack;
+  
+  @UI.lineItem: [{ position: 84, label: 'Package Amount', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 84 }]
+  @UI.fieldGroup: [{ position: 84, label: 'Package Amount', qualifier: 'hdrGroup' }]  //Object Page 
+  packamount;
+  
+  @UI.lineItem: [{ position: 90, label: 'TPA Corporate', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'TPA Corporate', qualifier: 'hdrGroup' }]  //Object Page
+  tpa;
+  /* Associations */
+  //    _dtbed;
+  //    _pbill;
+
+}

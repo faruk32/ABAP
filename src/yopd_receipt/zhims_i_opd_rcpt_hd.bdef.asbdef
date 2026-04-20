@@ -1,0 +1,81 @@
+managed implementation in class zbp_hims_i_opd_rcpt_hd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_OPD_RCPT_HD //alias <alias_name>
+persistent table zopd_rcpt_hd
+draft table zopd_rcpt_hd_dt
+lock master
+total etag llastchanged
+authorization master ( instance )
+etag master zlastchanged
+//etag master <field_name>
+early numbering
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Receiptno,Llastchanged, Zlastchanged, Dueamount, Receamount;
+  field ( readonly : update ) patientid, Billno;
+
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare {
+//  determination sys_fields ;
+   }
+  mapping for zopd_rcpt_hd
+    {
+      receiptno    = receiptno;
+      patientid    = patientid;
+      paydate      = paydate;
+      paytime      = paytime;
+      Billno       = billno;
+      Billamount   = billamount;
+      dueamount    = dueamount;
+      receamount   = receamount;
+      cuky         = cuky;
+      reason       = reason;
+      llastchanged = llastchanged;
+      zlastchanged = zlastchanged;
+    }
+  association _child { create; with draft; }
+  determination sys_fields on modify { create;  }
+  internal action recaldue;
+
+}
+
+define behavior for ZHIMS_I_OPD_RCPT_ITEM //alias <alias_name>
+persistent table zopd_rcpt_item
+draft table zopd_rcpt_itm_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Receiptno, patientid, Slno, Billno, Llastchanged, Zlastchanged;
+  mapping for zopd_rcpt_item
+    {
+      Receiptno    = receiptno;
+      patientid    = patientid;
+      Billno       = billno;
+      Slno         = slno;
+      Paymentmode  = paymentmode;
+      Opdamount    = opdamount;
+      Marchantbank = marchantbank;
+      Traceno      = traceno;
+      Approvalcode = approvalcode;
+      Ecsno        = ecsno;
+      Chequeno     = chequeno;
+      Documentsno  = documentsno;
+      Opddate      = opddate;
+      Bank         = bank;
+      Cuky         = cuky;
+      Llastchanged = llastchanged;
+      Zlastchanged = zlastchanged;
+    }
+  association _parent { with draft; }
+  determination calculateNetAmt on modify { create; field Opdamount; }
+}

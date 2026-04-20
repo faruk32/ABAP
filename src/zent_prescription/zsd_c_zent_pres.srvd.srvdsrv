@@ -1,0 +1,11 @@
+@EndUserText.label: 'Service Defination For ZHIMS_C_ZENT_PRES'
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZHIMS_C_ZDENTAL_PRES'
+  }
+}
+define service Zsd_c_zent_pres
+  provider contracts odata_v4_ui {
+  expose zhims_c_zent_pres;
+  expose zhims_c_presc_ent_med;
+}

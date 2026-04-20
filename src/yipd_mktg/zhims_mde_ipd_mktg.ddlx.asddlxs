@@ -1,0 +1,40 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'IPD Admission Marketing',
+    typeNamePlural: 'IPD Admission Marketing',
+    description:{
+        label: 'Manage IPD Admission Marketing',
+        type: #STANDARD
+    }
+ }
+annotate view ZHIMS_C_IPD_MKTG
+    with 
+{
+  @UI.facet: [{
+              id: 'patient_Id',
+              purpose: #STANDARD,
+              type:#COLLECTION,
+              label: 'General Information'
+              },
+              {
+              id: 'GenData',
+              purpose: #STANDARD,
+              parentId: 'patient_Id',
+              position: 10,
+              targetQualifier: 'GenGroup',
+              type: #FIELDGROUP_REFERENCE,
+              label: 'General Information'
+              }
+              ]
+  @UI: { lineItem: [{ position: 10, label: 'UHID' }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'GenGroup' }] }
+    patient_id;
+  @UI: { lineItem: [{ position: 20, label: 'Admission Type' }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Admission Type', qualifier: 'GenGroup' }] }
+    adm_typ;
+    
+}

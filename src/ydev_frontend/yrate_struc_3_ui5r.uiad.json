@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Rate Structure",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Rate Structure"
+  },
+  "ui5AppDetails": {
+    "appId": "ypayerwiserate.ypayerwiserate"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_6B0A939A845F71FA2DE377F5B33E22F2EFA93C56_TM",
+    "semanticObject": "zpayer_wise_rate",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_6B0A939A845F71FA2DE377F5B33E22F2EFA93C56_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Rate Structure"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for Surgery Drug'
+define service ZMIS_SURGERY_DRUG_SD {
+  expose ZMIS_SURGERY_DRUG;
+}

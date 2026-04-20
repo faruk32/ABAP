@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZHIMS_I_CAFE_MENU'
+@MappingRole: true
+define role ZHIMS_I_CAFE_MENU {
+  grant select on ZHIMS_I_CAFE_MENU
+  where TRUE;
+}

@@ -1,0 +1,7 @@
+@EndUserText.label: 'SD for ZBM_PAYRASTR'
+define service ZHIMS_C_ZBM_PAYRASTR_SD {
+  expose ZHIMS_C_ZBM_PAYRASTR;
+  expose ZHIMS_C_ZBM_PAYRASTR_BH;
+  expose ZHIMS_C_ZBM_PAYRASTR_BSH;
+  expose ZHIMS_C_ZBM_PAYRASTR_SD;
+}

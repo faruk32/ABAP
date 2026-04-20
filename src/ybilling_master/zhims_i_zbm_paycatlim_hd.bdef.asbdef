@@ -1,0 +1,69 @@
+managed implementation in class zbp_hims_i_zbm_paycatlim_hd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZBM_PAYCATLIM_HD //alias <alias_name>
+persistent table zbm_paycatlim_hd
+draft table zbm_paycatlim_dt
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Zlastchanged, Fromdt, Todt;
+  field (readonly : update) Payer, Payercat;
+  association _child { create ; with draft;}
+   mapping for zbm_paycatlim_hd
+{
+     Payercat        =   payercat;
+     Payer           =   payer;
+     Admittedin      =   admittedin;
+     Fromdt          =   fromdt;
+     Todt            =   todt;
+     Zcreatedby      =   zcreatedby;
+     Zcreatedat      =   zcreatedat;
+     Zchngdby        =   zchngdby;
+     Zlcllastchanged =   zlcllastchanged;
+     Zlastchanged    =   zlastchanged;
+
+   }
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  determination setValidDate on save { create;}
+}
+
+define behavior for ZHIMS_I_ZBM_PAYCATLIM_I //alias <alias_name>
+persistent table zbm_paycatlim_i
+draft table zbm_paycatli_idt
+lock dependent by _parent
+authorization dependent by _parent
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Payercat, Payer, Itemno;
+  association _parent { with draft; }
+  mapping for zbm_paycatlim_i {
+
+    Payercat            =    payercat;
+    Payer               =    payer;
+    Itemno              =    itemno;
+    Billhead            =    billhead;
+    Zday                =    zday;
+    Limit               =    limit;
+    Zcreatedby          =    zcreatedby;
+    Zcreatedat          =    zcreatedat;
+    Zchngdby            =    zchngdby  ;
+    Zlcllastchanged     =    zlcllastchanged;
+    Zlastchanged        =    zlastchanged;
+
+
+  }
+}

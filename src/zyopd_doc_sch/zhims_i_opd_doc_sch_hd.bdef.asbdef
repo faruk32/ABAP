@@ -1,0 +1,105 @@
+managed implementation in class zbp_hims_i_opd_doc_sch_hd unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZHIMS_I_OPD_DOC_SCH_HD //alias <alias_name>
+persistent table zopd_doc_sche with additional save
+draft table zopd_doc_schdt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+//etag master <field_name>
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Zchngdby, Zcreatedat, Zcreatedby, Zlastchanged, Zlcllastchanged;
+  field ( readonly : update ) Dept, Docname, Location;
+  mapping for zopd_doc_sche
+    {
+      Dept            = dept;
+      Docid           = docid;
+      Docname         = docname;
+      Location        = location;
+      Zchngdby        = zchngdby;
+      Zcreatedat      = zcreatedat;
+      Zcreatedby      = zcreatedby;
+      Zlastchanged    = zlastchanged;
+      Zlcllastchanged = zlcllastchanged;
+    }
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance ) Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  association _child { create; with draft; }
+  association _leave { create; with draft; }
+  static action UploadExcel parameter ZMU_PATIENT_REG_ABSTRACT;
+}
+
+define behavior for ZHIMS_I_OPD_DOC_SCH_ITEM //alias <alias_name>
+persistent table zopd_doc_sche_i with additional save
+draft table zopd_doc_sch_idt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Dept, Docname, slno, Location;
+  field ( readonly : update ) Selectday;
+  field ( mandatory : create ) Selectday;
+  mapping for zopd_doc_sche_i
+    {
+      Dept            = dept;
+      Docname         = docname;
+      Slno            = slno;
+      Selectday       = selectday;
+      Location        = location;
+      Room            = room;
+      Chamber         = chamber;
+      Shift           = shift;
+      Ftime           = ftime;
+      Totime          = totime;
+      Intervals       = intervals;
+      Nopat           = nopat;
+      Availability    = availability;
+      Zcreatedby      = zcreatedby;
+      Zchngdby        = zchngdby;
+      Zcreatedat      = zcreatedat;
+      Zlastchanged    = zlastchanged;
+      Zlcllastchanged = zlcllastchanged;
+    }
+  association _parent { with draft; }
+  determination createslot on save { create; }
+
+}
+
+define behavior for zhims_i_opd_doc_leave //alias <alias_name>
+persistent table zdoc_sch_leave with additional save
+draft table zdoc_sch_leavedt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+//early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Dept, Docname, Location;
+  field ( readonly : update ) Slno;
+  mapping for zdoc_sch_leave
+    {
+      Dept     = dept;
+      Docname  = docname;
+      Slno     = slno;
+      Location = location;
+      Fromdt   = fromdt;
+      Todt     = todt;
+      Remarks  = remarks;
+    }
+  association _parent { with draft; }
+  determination leaveassign on save { create; }
+  determination deleteslot on save { create; }
+}

@@ -1,0 +1,59 @@
+@Metadata.layer: #CORE
+annotate entity ZHIMS_C_ZPHAR_HIDERFND_I
+    with 
+{
+  @UI.facet: [
+     {
+                    id: 'ItemInfo',
+                    purpose: #STANDARD,
+                    position: 10,
+                    targetQualifier: 'ITEM_INFO',
+                    type: #FIELDGROUP_REFERENCE,
+                    label: 'Payer Category Bill Head Limit'
+                    }
+                    ]
+   @UI.lineItem: [{position: 1, label: 'Sl No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 1 }]
+  @EndUserText.label: 'Sl No'
+  @UI.fieldGroup: [{ position: 1, label: 'Sl No' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 1 }]
+  ZitemNo;                 
+  @UI.lineItem: [{position: 10, label: 'Hide Refund No.', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Hide Refund No.'
+  @UI.fieldGroup: [{ position: 10, label: 'Hide Refund No.' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  ZhideRefundNo;
+
+  @UI.lineItem: [{position: 20, label: 'Patient ID', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Patient ID'
+  @UI.fieldGroup: [{ position: 20, label: 'Patient ID' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 20 }]
+  ZpatientId;
+
+//    ZitemNo;
+  @UI.lineItem: [{position: 25, label: 'Refund', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 25 }]
+  @EndUserText.label: 'Refund'
+  @UI.fieldGroup: [{ position: 25, label: 'Refund' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 25 }]
+    Refund;
+    
+  @UI.lineItem: [{position: 30, label: 'Last Changed', importance: #MEDIUM  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Last Changed'
+  @UI.fieldGroup: [{ position: 30, label: 'Last Changed' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  Zlcllastchanged;
+
+  @UI.lineItem: [{position: 40, label: 'Last Changed', importance: #MEDIUM }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Last Changed'
+  @UI.fieldGroup: [{ position: 40, label: 'Last Changed' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  Zlastchanged;
+    /* Associations */
+//    _zphar_hiderfnd;
+    
+}

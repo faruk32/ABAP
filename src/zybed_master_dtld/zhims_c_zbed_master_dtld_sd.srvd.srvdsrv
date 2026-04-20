@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition: BED Master Detailed'
+define service ZHIMS_C_ZBED_MASTER_DTLD_SD {
+  expose ZHIMS_C_ZBED_MASTER_DTLD;
+}

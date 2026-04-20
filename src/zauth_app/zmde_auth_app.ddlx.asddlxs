@@ -1,0 +1,68 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Admin Authorization',
+    typeNamePlural: 'Admin Authorization',
+    description:{
+        label: 'Manage App Authorization',
+        type: #STANDARD
+    }
+ }
+annotate entity ZC_AUTH_APP with
+{
+  @UI.facet: [{
+            id: 'auth_Id',          // Tab for General Information
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 10,
+            label: 'General Information'
+            },
+            {
+            id: 'GenData',
+            purpose: #STANDARD,
+            parentId: 'auth_Id',
+            position: 10,
+            targetQualifier: 'GenGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Authorization'
+            }]
+  @UI: { lineItem: [{ position: 10, label: 'User Id' }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'User Id', qualifier: 'GenGroup' }] }
+  Userid;
+  @UI: { lineItem: [{ position: 20, label: 'App Name'  }],
+       selectionField: [{ position: 20 }],
+       fieldGroup: [{ position: 20, label: 'App Name', qualifier: 'GenGroup' }] }
+  Appname;
+  //  @UI: { lineItem: [{ position: 25, label: 'App Text'  }],
+  //       selectionField: [{ position: 25 }],
+  //       fieldGroup: [{ position: 25, label: 'App Text', qualifier: 'GenGroup' }] }
+  //  Apptext;
+
+  @UI: { lineItem: [{ position: 30, label: 'Create' }],
+  //       selectionField: [{ position: 10 }],
+       fieldGroup: [{ position: 30, label: 'Create', qualifier: 'GenGroup' }] }
+  Createflag;
+  @UI: { lineItem: [{ position: 40, label: 'Update'}],
+  //       selectionField: [{ position: 10 }],
+       fieldGroup: [{ position: 40, label: 'Update', qualifier: 'GenGroup' }] }
+  Updateflag;
+
+  @UI: { lineItem: [{ position: 50 , label: 'Delete'}],
+  //       selectionField: [{ position: 10 }],
+       fieldGroup: [{ position: 50, label: 'Delete', qualifier: 'GenGroup' }] }
+  Deleteflag;
+
+  @UI: { lineItem: [{ position: 55 , label: 'Cancel'}],
+  //       selectionField: [{ position: 10 }],
+       fieldGroup: [{ position: 55, label: 'Cancel', qualifier: 'GenGroup' }] }
+  Cancelflag;
+  //    @UI: { lineItem: [{ position: 57 , label: 'Discount'}],
+  //       selectionField: [{ position: 10 }],
+  @UI.fieldGroup: [{ position: 57, label: 'Discount', qualifier: 'GenGroup' }]
+  discountflag;
+  @UI: { lineItem: [{ position: 60, label: 'Post' }],
+  //       selectionField: [{ position: 10 }],
+     fieldGroup: [{ position: 60, label: 'Post', qualifier: 'GenGroup' }] }
+  Readflag;
+
+}

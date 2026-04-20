@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_DOMA" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DD01V>
+    <DOMNAME>ZDM_PERSON_INVOLVE</DOMNAME>
+    <DDLANGUAGE>E</DDLANGUAGE>
+    <DATATYPE>CHAR</DATATYPE>
+    <LENG>000015</LENG>
+    <OUTPUTLEN>000015</OUTPUTLEN>
+    <VALEXI>X</VALEXI>
+    <DDTEXT>Domain for person involved</DDTEXT>
+    <DOMMASTER>E</DOMMASTER>
+   </DD01V>
+   <DD07V_TAB>
+    <DD07V>
+     <DOMNAME>ZDM_PERSON_INVOLVE</DOMNAME>
+     <VALPOS>0001</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>STAFF</DOMVALUE_L>
+     <DDTEXT>Staff</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZDM_PERSON_INVOLVE</DOMNAME>
+     <VALPOS>0002</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>INPATIENT</DOMVALUE_L>
+     <DDTEXT>Inpatient</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZDM_PERSON_INVOLVE</DOMNAME>
+     <VALPOS>0003</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>OUTPATIENT</DOMVALUE_L>
+     <DDTEXT>Outpatient</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZDM_PERSON_INVOLVE</DOMNAME>
+     <VALPOS>0004</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>VISITORS</DOMVALUE_L>
+     <DDTEXT>Visitors</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZDM_PERSON_INVOLVE</DOMNAME>
+     <VALPOS>0005</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>OUTSOURCED</DOMVALUE_L>
+     <DDTEXT>Outsourced</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZDM_PERSON_INVOLVE</DOMNAME>
+     <VALPOS>0006</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>OTHERS</DOMVALUE_L>
+     <DDTEXT>Others</DDTEXT>
+    </DD07V>
+   </DD07V_TAB>
+  </asx:values>
+ </asx:abap>
+</abapGit>

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "General Clinic & Internal Medicine",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "General Clinic & Internal Medicine"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresgenmed.docpresgenmed"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_EFAD7D65C5B00A6FA77642B73E0CE73CA7299249_TM",
+    "semanticObject": "ypres_genmed",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_EFAD7D65C5B00A6FA77642B73E0CE73CA7299249_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "General Clinic & Internal Medicine"
+      }
+    }
+  ]
+}

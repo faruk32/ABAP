@@ -1,0 +1,152 @@
+managed implementation in class zbp_i_pre_anaesthesia unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_PRE_ANAESTHESIA alias main
+persistent table zpre_anaethesia
+draft table zpre_anaeth_df
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( readonly ) Zuuid,PatientName,Uhid,age,sex;
+  field ( numbering : managed ) Zuuid;
+  field ( readonly : update ) AdmId;
+  field ( mandatory : create ) AdmId;
+  association _drugs { create; with draft; }
+
+  mapping for zpre_anaethesia
+    {
+      Zuuid           = zuuid;
+      AdmId           = adm_id;
+      PatientName     = patient_name;
+      age             = age;
+      sex             = sex;
+      uhid            = uhid;
+      entrydate       = entrydate;
+      entrytime       = entrytime;
+      Diagnosis       = diagnosis;
+      PropOperation   = prop_operation;
+      BpCrt           = bp_crt;
+      hr              = hr;
+      weight          = weight;
+      PhyStat         = phy_stat;
+      hgb             = hgb;
+      glucose         = glucose;
+      protein         = protein;
+      hiv             = hiv;
+      xray            = xray;
+      pcv             = pcv;
+      urea            = urea;
+      alb             = alb;
+      hbsag           = hbs_ag;
+      ecg             = ecg;
+      wbc             = wbc;
+      creat           = creat;
+      totalbill       = total_bill;
+      hcv             = hcv;
+      echo            = echo;
+      plate           = plate;
+      na              = na;
+      dirbill         = dir_bill;
+      bloodgroup      = blood_group;
+      stress          = stress;
+      pt              = pt;
+      k               = k;
+      ldh             = ldh;
+      t3              = t3;
+      other           = other;
+      ptt             = ptt;
+      ca              = ca;
+      alkphos         = alk_phos;
+      t4              = t4;
+      inr             = inr;
+      mg              = mg;
+      amylase         = amylase;
+      tsh             = tsh;
+      cl              = cl;
+      sgot            = sgot;
+      allergies       = allergies;
+      cvs             = cvs;
+      resp            = resp;
+      diabetes        = diabetes;
+      medcns          = med_cns;
+      renal           = renal;
+      hepatic         = hepatic;
+      phyactivity     = phy_activity;
+      medothers       = med_others;
+      pastanaesthetic = past_anaesthetic;
+      airway          = airway;
+      mp              = mp;
+      mouthopening    = mouth_opening;
+      mentohyoid      = mentohyoid;
+      neck            = neck;
+      teeth           = teeth;
+      lungs           = lungs;
+      heart           = heart;
+      phyexamcns      = phyexam_cns;
+      pregnant        = pregnant;
+      venous          = venous;
+      spineexam       = spine_exam;
+      anaestheticplan = anaesthetic_plan;
+      periop          = peri_op;
+      dvt             = dvt;
+      informedconsent = informed_consent;
+      postop          = post_op;
+      otherinstr      = other_instr;
+      signature       = signature;
+      name            = name;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}
+
+define behavior for ZI_PRE_ANAE_DRUGS alias drugs
+persistent table zpre_anae_drugs
+draft table zpre_drugs_df
+lock dependent by _main
+authorization dependent by _main
+etag master Zlcllastchanged
+{
+  update;
+  delete;
+  field ( readonly ) Zuuid, AdmId, RNum;
+  field ( numbering : managed ) rnum;
+  field ( mandatory : create ) Medication;
+  association _main { with draft; }
+
+  mapping for zpre_anae_drugs
+    {
+      zuuid           = zuuid;
+      AdmId           = adm_id;
+      Rnum            = rnum;
+      medication      = medication;
+      dosage          = dosage;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+}

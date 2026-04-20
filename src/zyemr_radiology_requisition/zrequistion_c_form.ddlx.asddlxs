@@ -1,0 +1,138 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Requistion Form',
+        typeNamePlural: 'Requistion Forms - Radiology Department',
+        title: {
+            type: #STANDARD, value: 'PatientCode'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZREQUISTION_C_FORM with
+{
+  @UI.facet: [{
+    purpose: #STANDARD,
+    position: 10,
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Patient Information'
+     },
+     {
+    id: 'ClinicalHistory',
+    purpose: #STANDARD,
+    position: 20,
+    targetQualifier: 'ClinicalHistory',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Clinical History'
+    },
+     {
+    id: 'USG',
+    purpose: #STANDARD,
+    position: 30,
+    targetQualifier: 'USG',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'USG'
+    },
+     {
+    id: 'XRAY',
+    purpose: #STANDARD,
+    position: 40,
+    targetQualifier: 'XRAY',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Imaging / X-Ray'
+    },
+     {
+    id: 'Doppler',
+    purpose: #STANDARD,
+    position: 50,
+    targetQualifier: 'Doppler',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Doppler'
+    },
+    {
+    id: 'General',
+    purpose: #STANDARD,
+    position: 60,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Medical Officer',
+    targetQualifier: 'General'
+     },
+     {
+    id: 'Remarks',
+    purpose: #STANDARD,
+    position: 70,
+    targetQualifier: 'Remarks',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Radiologist Remarks'
+    } ]
+  @UI.lineItem: [{ position: 10, label: 'Patient Name' },
+    { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.identification: [{ position: 10 },
+    { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  PatientName;
+  @UI.lineItem: [{ position: 20, label: 'Patient Code' }]
+  @UI.identification: [{ position: 20 }]
+  PatientCode;
+  @UI.lineItem: [{ position: 30, label: 'Age' }]
+  @UI.identification: [{ position: 30 }]
+  Age;
+  @UI.lineItem: [{ position: 40, label: 'Sex' }]
+  @UI.identification: [{ position: 40 }]
+  Sex;
+  @UI.lineItem: [{ position: 50, label: 'Bed No.' }]
+  @UI.identification: [{ position: 50 }]
+  BedNum;
+  @UI.lineItem: [{ position: 60, label: 'Consultant' }]
+  @UI.identification: [{ position: 60 }]
+  Consultant;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ClinicalHistory' }]
+  @UI.multiLineText: true
+  ClinicalHistory;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'USG' }]
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_IMAGING_TYPE', element: 'text' }, distinctValues: true}]
+  UsgWholeAbd;
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_IMAGING_TYPE', element: 'text' }, distinctValues: true}]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'USG' }]
+  UsgUpperAbd;
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_IMAGING_TYPE', element: 'text' }, distinctValues: true}]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'USG' }]
+  UsgLowerAbd;
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_IMAGING_TYPE', element: 'text' }, distinctValues: true}]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'USG' }]
+  UsgKub;
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_IMAGING_TYPE', element: 'text' }, distinctValues: true}]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'USG' }]
+  UsgPelvis;
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_IMAGING_TYPE', element: 'text' }, distinctValues: true}]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'USG' }]
+  UsgPregnancy;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'USG' }]
+  @UI.multiLineText: true
+  OtherComment;
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_IMAGING_TYPE', element: 'text' }, distinctValues: true}]
+  @UI.fieldGroup: [{ position: 80, qualifier: 'USG' }]
+  OtherType;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'XRAY' }]
+  @UI.multiLineText: true
+  XrayComment;
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_IMAGING_TYPE', element: 'text' }, distinctValues: true}]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'XRAY' }]
+  XrayType;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Doppler' }]
+  @UI.multiLineText: true
+  DopplerComment;
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_IMAGING_TYPE', element: 'text' }, distinctValues: true}]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Doppler' }]
+  DopplerType;
+  @UI.lineItem: [{ position: 70, label: 'Date' }]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'General'  }]
+  EntryDate;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'General'  }]
+  SignDetail;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Remarks' }]
+  @UI.multiLineText: true
+  RadiologistComment;
+  @UI.identification: [{ position: 70  }]
+  Attachment;
+
+}

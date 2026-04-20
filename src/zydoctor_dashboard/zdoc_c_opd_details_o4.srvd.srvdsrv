@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Def for ZDOC_C_OPD_DETAILS_O4'
+define service ZDOC_C_OPD_DETAILS_O4 {
+  expose ZDOC_C_OPD_DETAILS;
+  expose ZDOC_C_IPD_ADM     as IPD_Det;
+}

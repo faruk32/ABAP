@@ -1,0 +1,928 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo:{
+    typeName: 'ENT Prescription',
+    typeNamePlural: 'ENT Prescription',
+    description:{
+        label:'ENT Prescription',
+        type: #STANDARD
+        }
+ }
+
+annotate entity zhims_c_zent_pres with
+{
+  @UI.facet: [{
+  id:'Patient_Id',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'BASIC DATA',
+  position: 10
+  },
+      {
+        id: 'BasicData',
+        purpose: #STANDARD,
+        parentId: 'Patient_Id',
+        position: 10,
+        targetQualifier: 'BasicGroup',
+        type: #FIELDGROUP_REFERENCE,
+        label: 'BASIC DATA'
+        },
+  { id: 'History',
+   purpose: #STANDARD,
+   type:#COLLECTION,
+   label: 'HISTORY',
+   position: 20
+   },
+        {
+        id: 'Historydef',
+        purpose: #STANDARD,
+        parentId: 'History',
+        position: 20,
+        targetQualifier: 'Historydef',
+        type: #FIELDGROUP_REFERENCE,
+        label: 'HISTORY'
+        },
+  { id: 'PAIN',
+  purpose: #STANDARD,
+  type:#COLLECTION,
+  label: 'PAIN SCREENING',
+  position: 30
+  },
+          {
+           id: 'PAINdef',
+           purpose: #STANDARD,
+           parentId: 'PAIN',
+           position: 30,
+           targetQualifier: 'PAINdef',
+           type: #FIELDGROUP_REFERENCE,
+           label: 'PAIN SCREENING'
+           },
+    { id: 'PastMed',
+  purpose: #STANDARD,
+  type:#COLLECTION,
+  label: 'PAST MEDICAL , FAMILY AND SOCIAL HISTORY',
+  position: 40
+  },
+        {
+        id: 'PastMedDef',
+        purpose: #STANDARD,
+        parentId: 'PastMed',
+        position: 40,
+        targetQualifier: 'PastMedDef',
+        type: #FIELDGROUP_REFERENCE,
+        label: 'PAST MEDICAL , FAMILY AND SOCIAL HISTORY'
+        },
+  { id: 'CurrMed',
+  purpose: #STANDARD,
+  type:#COLLECTION,
+  label: 'CURRENT MEDICATIONS',
+  position: 50
+  },
+        {
+        id: 'CurrMedDef',
+        purpose: #STANDARD,
+        parentId: 'CurrMed',
+        position: 50,
+        targetQualifier: 'CurrMedDef',
+        type: #FIELDGROUP_REFERENCE,
+        label: 'CURRENT MEDICATIONS'
+        },
+     { id: 'PhyExam',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'PHYSICAL EXAMINATION',
+    position: 60
+    },
+           {
+                id: 'PhyExamVit',
+                purpose: #STANDARD,
+                parentId: 'PhyExam',
+                position: 10,
+                targetQualifier: 'PhyExamVit',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'VITAL SIGNS'
+                },
+           {
+                id: 'HeadFaceI',
+                purpose: #STANDARD,
+                parentId: 'PhyExam',
+                position: 20,
+                targetQualifier: 'HeadFaceI',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'HEAD & FACE'
+                },
+           {
+                id: 'EarI',
+                purpose: #STANDARD,
+                parentId: 'PhyExam',
+                position: 30,
+                targetQualifier: 'EarI',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'EAR'
+                },
+
+           {
+                id: 'LarynxI',
+                purpose: #STANDARD,
+                parentId: 'PhyExam',
+                position: 40,
+                targetQualifier: 'LarynxI',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'LARYNX'
+                },
+            {
+                id: 'NoseI',
+                purpose: #STANDARD,
+                parentId: 'PhyExam',
+                position: 50,
+                targetQualifier: 'NoseI',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'NOSE'
+                },
+           {
+                id: 'OralCMouth',
+                purpose: #STANDARD,
+                parentId: 'PhyExam',
+                position: 60,
+                targetQualifier: 'OralCMouth',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'ORAL CAVITY & MOUTH'
+                },
+     { id: 'ENTExam',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'ENT EXAMINATION',
+    position: 70
+    },
+           {
+                id: 'EarExamI',
+                purpose: #STANDARD,
+                parentId: 'ENTExam',
+                position: 10,
+                targetQualifier: 'EarExamI',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'EAR EXAMINATION'
+                },
+          {
+                id: 'NoseExamI',
+                purpose: #STANDARD,
+                parentId: 'ENTExam',
+                position: 20,
+                targetQualifier: 'NoseExamI',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'NOSE EXAMINATION'
+                },
+          {
+                id: 'MTExamI',
+                purpose: #STANDARD,
+                parentId: 'ENTExam',
+                position: 30,
+                targetQualifier: 'MTExamI',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'MOUTH & THROAT EXAMINATION'
+                },
+           {
+                id: 'NeckExamI',
+                purpose: #STANDARD,
+                parentId: 'ENTExam',
+                position: 40,
+                targetQualifier: 'NeckExamI',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'NECK EXAMINATION'
+                },
+
+     { id: 'Diagnosis',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'DIAGNOSIS',
+    position: 80
+    },
+           {
+                id: 'DiaI',
+                purpose: #STANDARD,
+                parentId: 'Diagnosis',
+                position: 80,
+                targetQualifier: 'DiaI',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'DIFFERENTIAL DIAGNOSIS OR DIAGNOSIS'
+                },
+     { id: 'MangPlan',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'MANAGEMENT PLAN',
+    position: 90
+    },
+           {
+                id: 'MangPlanI',
+                purpose: #STANDARD,
+                parentId: 'MangPlan',
+                position: 90,
+                targetQualifier: 'MangPlanI',
+                type: #FIELDGROUP_REFERENCE,
+                label: ''
+                },
+
+           {
+            id:'MedInfo',
+            purpose: #STANDARD,
+            position: 100,
+            parentId: 'MangPlan',
+            type: #LINEITEM_REFERENCE,
+
+            targetElement: '_med'
+
+             },
+    {
+  id: 'REMARK',          // Tab for Log Information
+  purpose: #STANDARD,
+  type:#COLLECTION,
+  position: 130,
+  label: '.'
+  },
+        {
+        id: 'Remarks',
+        purpose: #STANDARD,
+        parentId: 'REMARK',
+        position: 130,
+        targetQualifier: 'Remarks',
+        type: #FIELDGROUP_REFERENCE
+  //        label: 'LOG Information'
+        } ,
+  {
+  id: 'LOG_INFO',          // Tab for Log Information
+  purpose: #STANDARD,
+  type:#COLLECTION,
+  position: 140,
+  label: 'LOG INFORMATION'
+  },
+
+        {
+        id: 'LOGINFO',
+        purpose: #STANDARD,
+        parentId: 'LOG_INFO',
+        position: 140,
+        targetQualifier: 'LOGINFO',
+        type: #FIELDGROUP_REFERENCE,
+        label: 'LOG INFORMATION'
+        } ]
+
+  @UI: {  lineItem:  [ { position: 5, label: 'OPD Bill NO'} ,{ type: #FOR_ACTION, dataAction: 'PRINT', label: 'Print' }],
+        selectionField: [ { position: 5 } ],
+        identification: [{ position: 5 , label: 'OPD Bill NO'} ,{ type: #FOR_ACTION, dataAction: 'PRINT', label: 'Print' }],
+        fieldGroup: [{ position: 5 , label: 'OPD Bill NO',qualifier: 'BasicGroup'}]}
+  @EndUserText.label: 'OPD Bill'
+  OpdBill;
+  
+   @EndUserText.label: 'Previous Data'  
+  predata;
+
+  @UI: {  lineItem:       [ { position: 6 ,label: 'Patient Id'} ],
+        identification: [{ position: 6 }],
+        fieldGroup: [ { position: 6,label: 'Patient Id', qualifier: 'BasicGroup' } ],
+        selectionField: [ { position: 6 } ] }
+  Patientid;
+
+  @UI: {  lineItem:       [ { position: 7 ,label: 'Patient Name' } ],
+      identification: [{ position:7 }],
+      fieldGroup: [ { position: 7, label: 'Patient Name', qualifier: 'BasicGroup' } ],
+      selectionField: [ { position: 7 } ] }
+  Patientname;
+
+  @UI: {  lineItem:     [  {  position: 8, label: 'Doctor' } ],
+       identification: [{ position: 8 }],
+       fieldGroup: [ { position: 8, label: ' Doctor', qualifier: 'BasicGroup' } ] }
+  Doctorname;
+
+
+  //  @UI: {  lineItem:     [  {  position: 10, label: 'Visit Date' } ],
+  //             identification: [{ position: 10 }],
+  //             fieldGroup: [ { position: 10, label: 'Visit Date', qualifier: 'BasicGroup' } ] }
+  //    vdate;
+
+  @UI: {  lineItem:     [  {  position: 11, label: 'Prescription' } ],
+      identification: [{ position: 11 }],
+      fieldGroup: [ { position: 11, label: 'Prescription', qualifier: 'BasicGroup' } ] }
+  Attachment;
+
+  @UI: {  lineItem:     [  {  position: 12, label: 'Billing Date' } ],
+        identification: [{ position: 12 }],
+        fieldGroup: [ { position: 12, label: 'Billing Date' , qualifier: 'BasicGroup'} ] }
+  Opddate;
+
+  @UI: {  lineItem:     [  {  position: 13, label: 'Age'  } ],
+        identification: [{ position: 13 }],
+        fieldGroup: [ { position: 13, label: 'Age' , qualifier: 'BasicGroup'} ] }
+  Age;
+
+  @UI: {  lineItem:     [  {  position: 14, label: 'Age unit' } ],
+         identification: [{ position: 14 }],
+          fieldGroup: [ { position: 14, label: 'Age Unit', qualifier: 'BasicGroup' } ] }
+  AgeUnit;
+
+  @UI: {  lineItem:     [  {  position: 15, label: 'Gender' } ],
+          identification: [{ position: 15 }],
+          fieldGroup: [ { position: 15, label: 'Gender', qualifier: 'BasicGroup' } ] }
+  Gender;
+
+  @UI: {  lineItem:     [  {  position: 16, label: 'Payer' } ],
+          identification: [{ position: 16 }],
+          fieldGroup: [ { position: 16, label: 'Payer', qualifier: 'BasicGroup' } ] }
+  Payername;
+
+  @UI: {  lineItem:     [  {  position: 17, label: 'Chief complaint' } ],
+        identification: [{ position: 17 }],
+         fieldGroup: [ { position: 17, label: 'Chief complaint' , qualifier: 'Historydef'} ] }
+  @UI.multiLineText: true
+  ChiefComp;
+
+  @UI: {  lineItem:     [  {  position: 18, label: 'History of Present Illness' } ],
+         identification: [{ position: 18 }],
+           fieldGroup: [ { position: 18, label: 'History of Present Illness', qualifier: 'Historydef' } ]}
+  @UI.multiLineText: true
+  HistPrestIllness;
+
+  @UI: {
+          identification: [{ position: 126 }],
+            fieldGroup: [ { position: 126, label: 'Allergy Profile', qualifier: 'Historydef' } ]}
+  @UI.multiLineText: true
+  allergy;
+
+  @UI: {  lineItem:     [  {  position: 19, label: 'Pain Screening' } ],
+     identification: [{ position: 19 }],
+    fieldGroup: [ { position: 19, label: 'Pain Screening', qualifier: 'PAINdef' } ]}
+  Painscreening;
+
+  @UI: {  lineItem:     [  {  position: 20, label: 'Pain Score' } ],
+  identification: [{ position: 20 }],
+        fieldGroup: [ { position: 20, label: 'Pain Score', qualifier: 'PAINdef' } ]}
+  Painscore;
+
+  @UI: {  lineItem:     [  {  position: 21, label: 'Pain Management' } ],
+  identification: [{ position: 21 }],
+        fieldGroup: [ { position: 21, label: 'Pain Management', qualifier: 'PAINdef' } ]}
+  Painmanage;
+
+  @UI: {  lineItem:     [  {  position: 22, label: 'Past Medical / Dental History' } ],
+        identification: [{ position: 22 }],
+        fieldGroup: [ { position: 22, label: 'Past Medical / Dental History' , qualifier: 'PastMedDef'} ] }
+  @UI.multiLineText: true
+  MedHist;
+
+  @UI: {  lineItem:     [  {  position: 23, label: 'Family History' } ],
+        identification: [{ position: 23 }],
+        fieldGroup: [ { position: 23, label: 'Family History', qualifier: 'PastMedDef' } ] }
+  @UI.multiLineText: true
+  FamHist;
+
+  @UI: {  lineItem:     [  {  position: 24, label: 'Social History' } ],
+        identification: [{ position: 24 }],
+        fieldGroup: [ { position: 24, label: 'Social History', qualifier: 'PastMedDef' } ]}
+  @UI.multiLineText: true
+  SocHist;
+
+  @UI: {  lineItem:     [  {  position: 25, label: 'CURRENT MEDICATIONS' } ],
+         identification: [{ position: 25 }],
+        fieldGroup: [ { position: 25, label: 'CURRENT MEDICATIONS', qualifier: 'CurrMedDef' } ]}
+  @UI.multiLineText: true
+  CurrMed;
+
+  @UI: {  lineItem:     [  {  position: 26, label: 'BP' } ],
+         identification: [{ position: 26 }],
+        fieldGroup: [ { position: 26, label: 'BP', qualifier: 'PhyExamVit' } ]}
+  PhyBp;
+
+  @UI: {  lineItem:     [  {  position: 27, label: 'Temperature' } ],
+         identification: [{ position: 27 }],
+        fieldGroup: [ { position: 27, label: 'Temperature', qualifier: 'PhyExamVit' } ]}
+  PhyTemp;
+
+  @UI: {  lineItem:     [  {  position: 28, label: 'Respiratory rate' } ],
+         identification: [{ position: 28 }],
+        fieldGroup: [ { position: 28, label: 'Respiratory rate', qualifier: 'PhyExamVit' } ]}
+  PhyResp;
+  @UI: {  lineItem:     [  {  position: 29, label: 'Pulse' } ],
+       identification: [{ position: 29 }],
+       fieldGroup: [ { position: 29, label: 'Pulse', qualifier: 'PhyExamVit' } ]}
+  PhyHr;
+  @UI: {  lineItem:     [  {  position: 31, label: 'Weight' } ],
+          identification: [{ position: 31 }],
+         fieldGroup: [ { position: 31, label: 'Weight', qualifier: 'PhyExamVit' } ]}
+  PhyWeight;
+  @UI: {  lineItem:     [  {  position: 32, label: 'Height' } ],
+         identification: [{ position: 32 }],
+        fieldGroup: [ { position: 32, label: 'Height', qualifier: 'PhyExamVit' } ]}
+  PhyHeight;
+
+  @UI: {  lineItem:     [  {  position: 33, label: 'General Appearance' } ],
+      identification: [{ position: 33 }],
+     fieldGroup: [ { position: 33, label: 'General Appearance', qualifier: 'PhyExamVit' } ]}
+  GenApp;
+
+  @UI: {  lineItem:     [  {  position: 34, label: 'Normal appearance of head & face' } ],
+      identification: [{ position: 34 }],
+     fieldGroup: [ { position: 34, label: 'Normal appearance of head & face ', qualifier: 'HeadFaceI' } ]}
+  HfD;
+  @UI: {  lineItem:     [  {  position: 35, label: '   ' } ],
+       identification: [{ position: 35 }],
+      fieldGroup: [ { position: 35, label: '   ', qualifier: 'HeadFaceI' } ]} @UI.multiLineText: true
+  HfDt;
+  @UI: {  lineItem:     [  {  position: 36, label: 'Normal Palpation, percussion of face' } ],
+       identification: [{ position: 36 }],
+      fieldGroup: [ { position: 36, label: 'Normal Palpation, percussion of face ', qualifier: 'HeadFaceI' } ]}
+  PpF;
+  @UI: {  lineItem:     [  {  position: 37, label: '   ' } ],
+       identification: [{ position: 37 }],
+      fieldGroup: [ { position: 37, label: '   ', qualifier: 'HeadFaceI' } ]} @UI.multiLineText: true
+  PpFt;
+  @UI: {  lineItem:     [  {  position: 38, label: 'Normal salivary glands' } ],
+       identification: [{ position: 38 }],
+      fieldGroup: [ { position: 38, label: 'Normal salivary glands', qualifier: 'HeadFaceI' } ]}
+  SaGl;
+  @UI: {  lineItem:     [  {  position: 39, label: '   ' } ],
+       identification: [{ position: 39 }],
+      fieldGroup: [ { position: 39, label: '   ', qualifier: 'HeadFaceI' } ]} @UI.multiLineText: true
+  SaGlt;
+  @UI: {  lineItem:     [  {  position: 40, label: 'Normal facial strength' } ],
+       identification: [{ position: 40 }],
+      fieldGroup: [ { position: 40, label: 'Normal facial strength', qualifier: 'HeadFaceI' } ]}
+  FaSt;
+  @UI: {  lineItem:     [  {  position: 41, label: '   ' } ],
+       identification: [{ position: 41 }],
+      fieldGroup: [ { position: 41, label: '   ', qualifier: 'HeadFaceI' } ]} @UI.multiLineText: true
+  FaStt;
+  @UI: {  lineItem:     [  {  position: 42, label: 'No complaints' } ],
+       identification: [{ position: 42 }],
+      fieldGroup: [ { position: 42, label: 'No complaints', qualifier: 'EarI' } ]}
+  NoCEar;
+  @UI: {  lineItem:     [  {  position: 43, label: '   ' } ],
+       identification: [{ position: 43 }],
+      fieldGroup: [ { position: 43, label: '   ', qualifier: 'EarI' } ]} @UI.multiLineText: true
+  NoCEart;
+  @UI: {  lineItem:     [  {  position: 44, label: 'Ear Itching' } ],
+       identification: [{ position: 44 }],
+      fieldGroup: [ { position: 44, label: 'Ear Itching', qualifier: 'EarI' } ]}
+  EarItching;
+  @UI: {  lineItem:     [  {  position: 45, label: '   ' } ],
+       identification: [{ position: 45 }],
+      fieldGroup: [ { position: 45, label: '   ', qualifier: 'EarI' } ]} @UI.multiLineText: true
+  EarItchingt;
+  @UI: {  lineItem:     [  {  position: 46, label: 'Ear Block' } ],
+       identification: [{ position: 46 }],
+      fieldGroup: [ { position: 46, label: 'Ear Block', qualifier: 'EarI' } ]}
+  EarBlock;
+  @UI: {  lineItem:     [  {  position: 47, label: '   ' } ],
+       identification: [{ position: 47 }],
+      fieldGroup: [ { position: 47, label: '   ', qualifier: 'EarI' } ]} @UI.multiLineText: true
+  EarBlockt;
+  @UI: {  lineItem:     [  {  position: 48, label: 'Ear Pain' } ],
+       identification: [{ position: 48 }],
+      fieldGroup: [ { position: 48, label: 'Ear Pain', qualifier: 'EarI' } ]}
+  EarPain;
+  @UI: {  lineItem:     [  {  position: 49, label: '   ' } ],
+       identification: [{ position: 49 }],
+      fieldGroup: [ { position: 49, label: '   ', qualifier: 'EarI' } ]} @UI.multiLineText: true
+  EarPaint;
+  @UI: {  lineItem:     [  {  position: 50, label: 'Ear Discharge' } ],
+       identification: [{ position: 50 }],
+      fieldGroup: [ { position: 50, label: 'Ear Discharge', qualifier: 'EarI' } ]}
+  EarDis;
+  @UI: {  lineItem:     [  {  position: 51, label: '   ' } ],
+       identification: [{ position: 51 }],
+      fieldGroup: [ { position: 51, label: '   ', qualifier: 'EarI' } ]} @UI.multiLineText: true
+  EarDist;
+  @UI: {  lineItem:     [  {  position: 52, label: 'Hearing Impairment' } ],
+       identification: [{ position: 52 }],
+      fieldGroup: [ { position: 52, label: 'Hearing Impairment', qualifier: 'EarI' } ]}
+  HearingImp;
+  @UI: {  lineItem:     [  {  position: 53, label: '   ' } ],
+       identification: [{ position: 53 }],
+      fieldGroup: [ { position: 53, label: '   ', qualifier: 'EarI' } ]} @UI.multiLineText: true
+  HearingImpt;
+  @UI: {  lineItem:     [  {  position: 54, label: 'Tinnitus' } ],
+       identification: [{ position: 54 }],
+      fieldGroup: [ { position: 54, label: 'Tinnitus', qualifier: 'EarI' } ]}
+  Tinnitus;
+  @UI: {  lineItem:     [  {  position: 55, label: '   ' } ],
+       identification: [{ position: 55 }],
+      fieldGroup: [ { position: 55, label: '   ', qualifier: 'EarI' } ]} @UI.multiLineText: true
+  Tinnitust;
+  @UI: {  lineItem:     [  {  position: 56, label: 'Vertigo' } ],
+       identification: [{ position: 56 }],
+      fieldGroup: [ { position: 56, label: 'Vertigo', qualifier: 'EarI' } ]}
+  Vertigo;
+  @UI: {  lineItem:     [  {  position: 57, label: '   ' } ],
+       identification: [{ position: 57 }],
+      fieldGroup: [ { position: 57, label: '   ', qualifier: 'EarI' } ]} @UI.multiLineText: true
+  Vertigot;
+  @UI: {  lineItem:     [  {  position: 58, label: 'Lesions/Sores/Deformity' } ],
+       identification: [{ position: 58 }],
+      fieldGroup: [ { position: 58, label: 'Lesions/Sores/Deformity', qualifier: 'EarI' } ]}
+  Lsd;
+  @UI: {  lineItem:     [  {  position: 59, label: '   ' } ],
+       identification: [{ position: 59 }],
+      fieldGroup: [ { position: 59, label: '   ', qualifier: 'EarI' } ]} @UI.multiLineText: true
+  LsdT;
+  @UI: {  lineItem:     [  {  position: 60, label: 'No complaints' } ],
+       identification: [{ position: 60 }],
+      fieldGroup: [ { position: 60, label: 'No complaints', qualifier: 'NoseI' } ]}
+  NoCNose;
+  @UI: {  lineItem:     [  {  position: 61, label: '   ' } ],
+       identification: [{ position: 61 }],
+      fieldGroup: [ { position: 61, label: '   ', qualifier: 'NoseI' } ]} @UI.multiLineText: true
+  NoCNoset;
+  @UI: {  lineItem:     [  {  position: 62, label: 'Nose Block' } ],
+       identification: [{ position: 62 }],
+      fieldGroup: [ { position: 62, label: 'Nose Block', qualifier: 'NoseI' } ]}
+  NoseBlock;
+  @UI: {  lineItem:     [  {  position: 63, label: '   ' } ],
+       identification: [{ position: 63 }],
+      fieldGroup: [ { position: 63, label: '   ', qualifier: 'NoseI' } ]} @UI.multiLineText: true
+  NoseBlockt;
+  @UI: {  lineItem:     [  {  position: 64, label: 'Nasal Discharge' } ],
+       identification: [{ position: 64 }],
+      fieldGroup: [ { position: 64, label: 'Nasal Discharge', qualifier: 'NoseI' } ]}
+  NasalDis;
+  @UI: {  lineItem:     [  {  position: 65, label: '   ' } ],
+       identification: [{ position: 65 }],
+      fieldGroup: [ { position: 65, label: '   ', qualifier: 'NoseI' } ]} @UI.multiLineText: true
+  NasalDist;
+  @UI: {  lineItem:     [  {  position: 66, label: 'Nasal Bleed' } ],
+       identification: [{ position: 66 }],
+      fieldGroup: [ { position: 66, label: 'Nasal Bleed', qualifier: 'NoseI' } ]}
+  NasalBleed;
+  @UI: {  lineItem:     [  {  position: 67, label: '   ' } ],
+       identification: [{ position: 67 }],
+      fieldGroup: [ { position: 67, label: '   ', qualifier: 'NoseI' } ]} @UI.multiLineText: true
+  NasalBleedt;
+  @UI: {  lineItem:     [  {  position: 68, label: 'Postnasal Drip' } ],
+       identification: [{ position: 68 }],
+      fieldGroup: [ { position: 68, label: 'Postnasal Drip', qualifier: 'NoseI' } ]}
+  PnasalDrip;
+  @UI: {  lineItem:     [  {  position: 69, label: '   ' } ],
+       identification: [{ position: 69 }],
+      fieldGroup: [ { position: 69, label: '   ', qualifier: 'NoseI' } ]} @UI.multiLineText: true
+  PnasalDript;
+  @UI: {  lineItem:     [  {  position: 70, label: 'Hawking' } ],
+       identification: [{ position: 70 }],
+      fieldGroup: [ { position: 70, label: 'Hawking', qualifier: 'NoseI' } ]}
+  Hawking;
+  @UI: {  lineItem:     [  {  position: 71, label: '   ' } ],
+       identification: [{ position: 71 }],
+      fieldGroup: [ { position: 71, label: '   ', qualifier: 'NoseI' } ]} @UI.multiLineText: true
+  Hawkingt;
+  @UI: {  lineItem:     [  {  position: 72, label: 'Dryness' } ],
+       identification: [{ position: 72 }],
+      fieldGroup: [ { position: 72, label: 'Dryness', qualifier: 'NoseI' } ]}
+  Dryness;
+  @UI: {  lineItem:     [  {  position: 73, label: '   ' } ],
+       identification: [{ position: 73 }],
+      fieldGroup: [ { position: 73, label: '   ', qualifier: 'NoseI' } ]} @UI.multiLineText: true
+  Drynesst;
+  @UI: {  lineItem:     [  {  position: 74, label: 'Congestion' } ],
+       identification: [{ position: 74 }],
+      fieldGroup: [ { position: 74, label: 'Congestion', qualifier: 'NoseI' } ]}
+  Congestion;
+  @UI: {  lineItem:     [  {  position: 75, label: '   ' } ],
+       identification: [{ position: 75 }],
+      fieldGroup: [ { position: 75, label: '   ', qualifier: 'NoseI' } ]} @UI.multiLineText: true
+  Congestiont;
+  @UI: {  lineItem:     [  {  position: 76, label: 'Snoring' } ],
+       identification: [{ position: 76 }],
+      fieldGroup: [ { position: 76, label: 'Snoring', qualifier: 'NoseI' } ]}
+  Snoring;
+  @UI: {  lineItem:     [  {  position: 77, label: '   ' } ],
+       identification: [{ position: 77 }],
+      fieldGroup: [ { position: 77, label: '   ', qualifier: 'NoseI' } ]} @UI.multiLineText: true
+  Snoringt;
+  @UI: {  lineItem:     [  {  position: 78, label: 'Deformity/Deviation' } ],
+       identification: [{ position: 78 }],
+      fieldGroup: [ { position: 78, label: 'Deformity/Deviation', qualifier: 'NoseI' } ]}
+  DefDev;
+  @UI: {  lineItem:     [  {  position: 79, label: '   ' } ],
+       identification: [{ position: 79 }],
+      fieldGroup: [ { position: 79, label: '   ', qualifier: 'NoseI' } ]} @UI.multiLineText: true
+  DefDevt;
+  @UI: {  lineItem:     [  {  position: 80, label: 'Sneezing' } ],
+       identification: [{ position: 80 }],
+      fieldGroup: [ { position: 80, label: 'Sneezing', qualifier: 'NoseI' } ]}
+  Sneezing;
+  @UI: {  lineItem:     [  {  position: 81, label: '   ' } ],
+       identification: [{ position: 81 }],
+      fieldGroup: [ { position: 81, label: '   ', qualifier: 'NoseI' } ]} @UI.multiLineText: true
+  Sneezingt;
+  @UI: {  lineItem:     [  {  position: 82, label: 'Decrease/Loss Of Smell' } ],
+       identification: [{ position: 82 }],
+      fieldGroup: [ { position: 82, label: 'Decrease/Loss Of Smell', qualifier: 'NoseI' } ]}
+  LossOfSmell;
+  @UI: {  lineItem:     [  {  position: 83, label: '   ' } ],
+       identification: [{ position: 83 }],
+      fieldGroup: [ { position: 83, label: '   ', qualifier: 'NoseI' } ]} @UI.multiLineText: true
+  LossOfSmellt;
+  @UI: {  lineItem:     [  {  position: 84, label: 'No complaints' } ],
+       identification: [{ position: 84 }],
+      fieldGroup: [ { position: 84, label: 'No complaints', qualifier: 'LarynxI' } ]}
+  NoCLarynx;
+  @UI: {  lineItem:     [  {  position: 85, label: '   ' } ],
+       identification: [{ position: 85 }],
+      fieldGroup: [ { position: 85, label: '   ', qualifier: 'LarynxI' } ]} @UI.multiLineText: true
+  NoCLarynxt;
+  @UI: {  lineItem:     [  {  position: 86, label: 'Voice Change' } ],
+       identification: [{ position: 86 }],
+      fieldGroup: [ { position: 86, label: 'Voice Change', qualifier: 'LarynxI' } ]}
+  VoiceChange;
+  @UI: {  lineItem:     [  {  position: 87, label: '   ' } ],
+       identification: [{ position: 87 }],
+      fieldGroup: [ { position: 87, label: '   ', qualifier: 'LarynxI' } ]} @UI.multiLineText: true
+  VoiceChanget;
+  @UI: {  lineItem:     [  {  position: 88, label: 'Hoarseness' } ],
+       identification: [{ position: 88 }],
+      fieldGroup: [ { position: 88, label: 'Hoarseness', qualifier: 'LarynxI' } ]}
+  Hoarseness;
+  @UI: {  lineItem:     [  {  position: 89, label: '   ' } ],
+       identification: [{ position: 89 }],
+      fieldGroup: [ { position: 89, label: '   ', qualifier: 'LarynxI' } ]} @UI.multiLineText: true
+  Hoarsenesst;
+  @UI: {  lineItem:     [  {  position: 90, label: 'Burning Throat' } ],
+       identification: [{ position: 90 }],
+      fieldGroup: [ { position: 90, label: 'Burning Throat', qualifier: 'LarynxI' } ]}
+  BurningThroat;
+  @UI: {  lineItem:     [  {  position: 91, label: '   ' } ],
+       identification: [{ position: 91 }],
+      fieldGroup: [ { position: 91, label: '   ', qualifier: 'LarynxI' } ]} @UI.multiLineText: true
+  BurningThroatt;
+  @UI: {  lineItem:     [  {  position: 92, label: 'Breathing Difficulty' } ],
+       identification: [{ position: 92 }],
+      fieldGroup: [ { position: 92, label: 'Breathing Difficulty', qualifier: 'LarynxI' } ]}
+  BreathDiff;
+  @UI: {  lineItem:     [  {  position: 93, label: '   ' } ],
+       identification: [{ position: 93 }],
+      fieldGroup: [ { position: 93, label: '   ', qualifier: 'LarynxI' } ]} @UI.multiLineText: true
+  BreathDifft;
+  @UI: {  lineItem:     [  {  position: 94, label: 'Aspiration' } ],
+       identification: [{ position: 94 }],
+      fieldGroup: [ { position: 94, label: 'Aspiration', qualifier: 'LarynxI' } ]}
+  Aspiration;
+  @UI: {  lineItem:     [  {  position: 95, label: '   ' } ],
+       identification: [{ position: 95 }],
+      fieldGroup: [ { position: 95, label: '   ', qualifier: 'LarynxI' } ]} @UI.multiLineText: true
+  Aspirationt;
+  @UI: {  lineItem:     [  {  position: 96, label: 'Noisy Breathing' } ],
+       identification: [{ position: 96 }],
+      fieldGroup: [ { position: 96, label: 'Noisy Breathing', qualifier: 'LarynxI' } ]}
+  NoisyBreath;
+  @UI: {  lineItem:     [  {  position: 97, label: '   ' } ],
+       identification: [{ position: 97 }],
+      fieldGroup: [ { position: 97, label: '   ', qualifier: 'LarynxI' } ]} @UI.multiLineText: true
+  NoisyBreatht;
+  @UI: {  lineItem:     [  {  position: 98, label: 'Reflux' } ],
+       identification: [{ position: 98 }],
+      fieldGroup: [ { position: 98, label: 'Reflux', qualifier: 'LarynxI' } ]}
+  Reflux;
+  @UI: {  lineItem:     [  {  position: 99, label: '   ' } ],
+       identification: [{ position: 99 }],
+      fieldGroup: [ { position: 99, label: '   ', qualifier: 'LarynxI' } ]} @UI.multiLineText: true
+  Refluxt;
+  @UI: {  lineItem:     [  {  position: 100, label: 'No complaints' } ],
+       identification: [{ position: 100 }],
+      fieldGroup: [ { position: 100, label: 'No complaints', qualifier: 'OralCMouth' } ]}
+  NoCOral;
+  @UI: {  lineItem:     [  {  position: 101, label: '   ' } ],
+       identification: [{ position: 101 }],
+      fieldGroup: [ { position: 101, label: '   ', qualifier: 'OralCMouth' } ]}  @UI.multiLineText: true
+  NoCOralt;
+  @UI: {  lineItem:     [  {  position: 102, label: 'Dysphagia' } ],
+       identification: [{ position: 102 }],
+      fieldGroup: [ { position: 102, label: 'Dysphagia', qualifier: 'OralCMouth' } ]}
+  Dysphagia;
+  @UI: {  lineItem:     [  {  position: 103, label: '   ' } ],
+       identification: [{ position: 103 }],
+      fieldGroup: [ { position: 103, label: '   ', qualifier: 'OralCMouth' } ]}  @UI.multiLineText: true
+  Dysphagiat;
+  @UI: {  lineItem:     [  {  position: 104, label: 'Odynophagia' } ],
+       identification: [{ position: 104 }],
+      fieldGroup: [ { position: 104, label: 'Odynophagia', qualifier: 'OralCMouth' } ]}
+  Odynophagia;
+  @UI: {  lineItem:     [  {  position: 105, label: '   ' } ],
+       identification: [{ position: 105 }],
+      fieldGroup: [ { position: 105, label: '   ', qualifier: 'OralCMouth' } ]}  @UI.multiLineText: true
+  Odynophagiat;
+  @UI: {  lineItem:     [  {  position: 106, label: 'FB Sensation' } ],
+       identification: [{ position: 106 }],
+      fieldGroup: [ { position: 106, label: 'FB Sensation', qualifier: 'OralCMouth' } ]}
+  FbSensation;
+  @UI: {  lineItem:     [  {  position: 107, label: '   ' } ],
+       identification: [{ position: 107 }],
+      fieldGroup: [ { position: 107, label: '   ', qualifier: 'OralCMouth' } ]}  @UI.multiLineText: true
+  FbSensationt;
+  @UI: {  lineItem:     [  {  position: 108, label: 'Lump In The Throat' } ],
+       identification: [{ position: 108 }],
+      fieldGroup: [ { position: 108, label: 'Lump In The Throat', qualifier: 'OralCMouth' } ]}
+  LiThroat;
+  @UI: {  lineItem:     [  {  position: 109, label: '   ' } ],
+       identification: [{ position: 109 }],
+      fieldGroup: [ { position: 109, label: '   ', qualifier: 'OralCMouth' } ]}  @UI.multiLineText: true
+  LiThroatt;
+  @UI: {  lineItem:     [  {  position: 110, label: 'Halitosis' } ],
+       identification: [{ position: 110 }],
+      fieldGroup: [ { position: 110, label: 'Halitosis', qualifier: 'OralCMouth' } ]}
+  Halitosis;
+  @UI: {  lineItem:     [  {  position: 111, label: '   ' } ],
+       identification: [{ position: 111 }],
+      fieldGroup: [ { position: 111, label: '   ', qualifier: 'OralCMouth' } ]}  @UI.multiLineText: true
+  Halitosist;
+  @UI: {  lineItem:     [  {  position: 112, label: 'Trismus' } ],
+       identification: [{ position: 112 }],
+      fieldGroup: [ { position: 112, label: 'Trismus', qualifier: 'OralCMouth' } ]}
+  Trismus;
+  @UI: {  lineItem:     [  {  position: 113, label: '   ' } ],
+       identification: [{ position: 113 }],
+      fieldGroup: [ { position: 113, label: '   ', qualifier: 'OralCMouth' } ]}  @UI.multiLineText: true
+  Trismust;
+  @UI: {  lineItem:     [  {  position: 114, label: 'Speech Difficulty' } ],
+       identification: [{ position: 114 }],
+      fieldGroup: [ { position: 114, label: 'Speech Difficulty', qualifier: 'OralCMouth' } ]}
+  SpeechDiff;
+  @UI: {  lineItem:     [  {  position: 115, label: '   ' } ],
+       identification: [{ position: 115 }],
+      fieldGroup: [ { position: 115, label: '   ', qualifier: 'OralCMouth' } ]}  @UI.multiLineText: true
+  SpeechDifft;
+  @UI: {  lineItem:     [  {  position: 116, label: 'Bleeding Gums' } ],
+       identification: [{ position: 116 }],
+      fieldGroup: [ { position: 116, label: 'Bleeding Gums', qualifier: 'OralCMouth' } ]}
+  BleedGums;
+  @UI: {  lineItem:     [  {  position: 117, label: '   ' } ],
+       identification: [{ position: 117 }],
+      fieldGroup: [ { position: 117, label: '   ', qualifier: 'OralCMouth' } ]}  @UI.multiLineText: true
+  BleedGumst;
+  @UI: {  lineItem:     [  {  position: 118, label: 'Disturbance Of Taste' } ],
+       identification: [{ position: 118 }],
+      fieldGroup: [ { position: 118, label: 'Disturbance Of Taste', qualifier: 'OralCMouth' } ]}
+  DisTaste;
+  @UI: {  lineItem:     [  {  position: 119, label: '   ' } ],
+       identification: [{ position: 119 }],
+      fieldGroup: [ { position: 119, label: '   ', qualifier: 'OralCMouth' } ]}  @UI.multiLineText: true
+  DisTastet;
+  @UI: {  lineItem:     [  {  position: 120, label: 'Disturbance Of Salivation' } ],
+       identification: [{ position: 120 }],
+      fieldGroup: [ { position: 120, label: 'Disturbance Of Salivation', qualifier: 'OralCMouth' } ]}
+  DisSal;
+  @UI: {  lineItem:     [  {  position: 121, label: '   ' } ],
+       identification: [{ position: 121 }],
+      fieldGroup: [ { position: 121, label: '   ', qualifier: 'OralCMouth' } ]}  @UI.multiLineText: true
+  DisSalt;
+  @UI: {  lineItem:     [  {  position: 122, label: 'Sore throat' } ],
+       identification: [{ position: 122 }],
+      fieldGroup: [ { position: 122, label: 'Sore throat', qualifier: 'OralCMouth' } ]}
+  SoreThroat;
+  @UI: {  lineItem:     [  {  position: 123, label: '   ' } ],
+       identification: [{ position: 123 }],
+      fieldGroup: [ { position: 123, label: '   ', qualifier: 'OralCMouth' } ]}  @UI.multiLineText: true
+  SoreThroatt;
+  @UI: {  lineItem:     [  {  position: 124, label: 'External Inspection and examination of ear' } ],
+       identification: [{ position: 124 }],
+      fieldGroup: [ { position: 124, label: 'External Inspection and examination of ear', qualifier: 'EarExamI' } ]}
+
+  EexaminEar;
+  @UI: {  lineItem:     [  {  position: 125, label: 'Otoscopic examination of external auditory canal & Tympanic Membrane including Pneumo-otoscopy with notation of mobility of membranes' } ],
+       identification: [{ position: 125 }],
+      fieldGroup: [ { position: 125, label: 'Otoscopic examination of external auditory canal & Tympanic Membrane including Pneumo-otoscopy with notation of mobility of membranes', qualifier: 'EarExamI' } ]}
+
+  Otoscopic;
+  @UI: {  lineItem:     [  {  position: 126, label: 'Assessment of hearing with tuning forks and clinical speech reception thresholds (eg, whispered voice, finger rub)' } ],
+      identification: [{ position: 126 }],
+      fieldGroup: [ { position: 126, label: 'Assessment of hearing with tuning forks and clinical speech reception thresholds (eg, whispered voice, finger rub)', qualifier: 'EarExamI' } ]}
+
+  AssmtHearing;
+  @UI: {  lineItem:     [  {  position: 127, label: 'Comments or Abnormal findings of ear' } ],
+       identification: [{ position: 127 }],
+      fieldGroup: [ { position: 127, label: 'Comments or Abnormal findings of ear', qualifier: 'EarExamI' } ]}
+  @UI.multiLineText: true
+  AbFindEar;
+  @UI: {  lineItem:     [  {  position: 128, label: 'External Inspection of nose (Appearance /Scar/Lesions /Masses)' } ],
+       identification: [{ position: 128 }],
+      fieldGroup: [ { position: 128, label: 'External Inspection of nose (Appearance /Scar/Lesions /Masses)', qualifier: 'NoseExamI' } ]}
+
+  EiNose;
+  @UI: {  lineItem:     [  {  position: 129, label: 'Inspection of nasal mucosa, septum and turbinates' } ],
+       identification: [{ position: 129 }],
+      fieldGroup: [ { position: 129, label: 'Inspection of nasal mucosa, septum and turbinates', qualifier: 'NoseExamI' } ]}
+
+  InsNmst;
+  @UI: {  lineItem:     [  {  position: 130, label: 'Examination by mirror of nasopharynx including appearance of the mucosa, adenoids, posterior choanae & eustachian tubes (Use of mirror not required in children)' } ],
+       identification: [{ position: 130 }],
+      fieldGroup: [ { position: 130, label: 'Examination by mirror of nasopharynx including appearance of the mucosa, adenoids, posterior choanae & eustachian tubes (Use of mirror not required in children)', qualifier: 'NoseExamI' } ]}
+
+  ExaminMirrorn;
+  @UI: {  lineItem:     [  {  position: 131, label: 'Comments or Abnormal Findings of nose' } ],
+       identification: [{ position: 131 }],
+      fieldGroup: [ { position: 131, label: 'Comments or Abnormal Findings of nose', qualifier: 'NoseExamI' } ]}
+  @UI.multiLineText: true
+  AbFindNose;
+  @UI: {  lineItem:     [  {  position: 132, label: 'Inspection of lips, teeth and gums' } ],
+       identification: [{ position: 132 }],
+      fieldGroup: [ { position: 132, label: 'Inspection of lips, teeth and gums', qualifier: 'MTExamI' } ]}
+
+  InsLtg;
+  @UI: {  lineItem:     [  {  position: 133, label: 'Examination of oropharynx: oral mucosa, hard and soft palate, tongue, tonsils and posterior pharynx (eg, asymmetry, lesions, hydration of mucosal surfaces)' } ],
+       identification: [{ position: 133 }],
+      fieldGroup: [ { position: 133, label: 'Examination of oropharynx: oral mucosa, hard and soft palate, tongue, tonsils and posterior pharynx (eg, asymmetry, lesions, hydration of mucosal surfaces)', qualifier: 'MTExamI' } ]}
+
+  ExaminOropharynx;
+  @UI: {  lineItem:     [  {  position: 134, label: 'Comments or Abnormal Findings of mouth/throat' } ],
+          identification: [{ position: 134 }],
+         fieldGroup: [ { position: 134, label: 'Comments or Abnormal Findings of mouth/throat', qualifier: 'MTExamI' } ]}
+  @UI.multiLineText: true
+  AbFindThroat;
+  @UI: {  lineItem:     [  {  position: 135, label: 'Inspection of pharyngeal walls and pyriform sinuses (eg, pooling of saliva, asymmetry, lesions)' } ],
+         identification: [{ position: 135 }],
+        fieldGroup: [ { position: 135, label: 'Inspection of pharyngeal walls and pyriform sinuses (eg, pooling of saliva, asymmetry, lesions)', qualifier: 'MTExamI' } ]}
+
+  InspPwps;
+  @UI: {  lineItem:     [  {  position: 136, label: 'Examination by mirror of larynx including the condition of the epiglottis, false vocal cords, true vocal cords and mobility of larynx (Use of mirror not required in children)' } ],
+         identification: [{ position: 136 }],
+        fieldGroup: [ { position: 136, label: 'Examination by mirror of larynx including the condition of the epiglottis, false vocal cords, true vocal cords and mobility of larynx (Use of mirror not required in children)', qualifier: 'MTExamI' } ]}
+
+  ExaminMirrorl;
+  @UI: {  lineItem:     [  {  position: 137, label: 'Comments or Abnormal Findings' } ],
+         identification: [{ position: 137 }],
+        fieldGroup: [ { position: 137, label: 'Comments or Abnormal Findings', qualifier: 'MTExamI' } ]}
+  @UI.multiLineText: true
+
+  AbFindMouth;
+
+  @UI: {  lineItem:     [  {  position: 138, label: 'Examination of neck (eg, masses, overall appearance, symmetry, tracheal position, crepitus)' } ],
+         identification: [{ position: 138 }],
+        fieldGroup: [ { position: 138, label: 'Examination of neck (eg, masses, overall appearance, symmetry, tracheal position, crepitus)', qualifier: 'NeckExamI' } ]}
+
+  ExaminNeck;
+  @UI: {  lineItem:     [  {  position: 139, label: 'Examination of thyroid (eg, enlargement, tenderness, mass' } ],
+         identification: [{ position: 139 }],
+        fieldGroup: [ { position: 139, label: 'Examination of thyroid (eg, enlargement, tenderness, mass', qualifier: 'NeckExamI' } ]}
+
+  ExaminThyroid;
+  @UI: {  lineItem:     [  {  position: 140, label: 'Comments or Abnormal Findings of neck' } ],
+         identification: [{ position: 140 }],
+        fieldGroup: [ { position: 140, label: 'Comments or Abnormal Findings of neck', qualifier: 'NeckExamI' } ]}
+  @UI.multiLineText: true
+  AbFindNeck;
+  @UI: {  lineItem:     [  {  position: 141, label: 'DIFFERENTIAL DIAGNOSIS OR DIAGNOSIS:' } ],
+         identification: [{ position: 141 }],
+        fieldGroup: [ { position: 141, label: 'DIFFERENTIAL DIAGNOSIS OR DIAGNOSIS:', qualifier: 'DiaI' } ]}
+  @UI.multiLineText: true
+  Diagnosis;
+  @UI: {  lineItem:     [  {  position: 142, label: 'Investigation planned/Diagnostic Services' } ],
+         identification: [{ position: 142 }],
+        fieldGroup: [ { position: 142, label: 'Investigation planned/Diagnostic Services', qualifier: 'MangPlanI' } ]}
+  @UI.multiLineText: true
+  Investigation;
+  @UI: {  lineItem:     [  {  position: 143, label: 'Main Lines of tratment' } ],
+         identification: [{ position: 143 }],
+        fieldGroup: [ { position: 143, label: 'Main Lines of tratment', qualifier: 'MangPlanI' } ]}
+  @UI.multiLineText: true
+  MedAdvice;
+  @UI: {  lineItem:     [  {  position: 144, label: 'Hospitalization required' } ],
+         identification: [{ position: 144 }],
+        fieldGroup: [ { position: 144, label: 'Hospitalization required', qualifier: 'MangPlanI' } ]}
+  Hospitalization;
+  @UI: {  lineItem:     [  {  position: 145, label: 'Estimated length of stay:' } ],
+         identification: [{ position: 145 }],
+        fieldGroup: [ { position: 145, label: 'Estimated length of stay:', qualifier: 'MangPlanI' } ]}
+  @UI.multiLineText: true
+  Elos;
+  @UI: {  lineItem:     [  {  position: 146, label: 'Remarks' } ],
+           identification: [{ position: 146 }],
+           fieldGroup: [ { position: 146, label: 'Remarks' , qualifier: 'Remarks'} ]}
+  @UI.multiLineText: true
+  Remarks;
+  @UI: {  lineItem:     [  {  position: 147, label: 'If Others' } ],
+          identification: [{ position: 147 }],
+          fieldGroup: [ { position: 147, label: 'If Others' , qualifier: 'Remarks'} ]}
+  @UI.multiLineText: true
+  Others;
+  @UI: {  lineItem:     [  {  position: 148, label: 'Follow up Date' } ],
+            identification: [{ position: 148 }],
+      fieldGroup: [ { position: 148, label: 'Follow up Date' , qualifier: 'Remarks'} ]}
+  Fdate;
+  @UI: {  lineItem:     [  {  position: 149, label: 'Created By' } ],
+              identification: [{ position: 149 }],
+              fieldGroup: [ { position: 149, label: 'Created By' , qualifier: 'LOGINFO'} ]}
+  Zcreatedby;
+  @UI: {  lineItem:     [  {  position: 150, label: 'Created Date' } ],
+       identification: [{ position: 150 }],
+        fieldGroup: [ { position: 150, label: 'Created Date' , qualifier: 'LOGINFO'} ]}
+  Zcreatedat;
+  @UI: {  lineItem:     [  {  position: 151, label: 'Changed By' } ],
+       identification: [{ position: 151 }],
+        fieldGroup: [ { position: 151, label: 'Changed By' , qualifier: 'LOGINFO'} ]}
+
+  Zchngdby;
+  @UI: {  lineItem:     [  {  position: 152, label: 'Local Last changed' } ],
+        identification: [{ position: 152 }],
+        fieldGroup: [ { position: 152, label: 'Local Last changed' , qualifier: 'LOGINFO'} ]}
+  Zlcllastchanged;
+  @UI: {  lineItem:     [  {  position: 153, label: 'Last changed ' } ],
+       identification: [{ position: 153 }],
+        fieldGroup: [ { position: 153, label: 'Last changed' , qualifier: 'LOGINFO'} ]}
+  Zlastchanged;
+
+}

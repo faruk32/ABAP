@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service for ZOPD_CS'
+define service ZHIMS_C_OPD_CS_SD {
+  expose ZHIMS_C_OPD_CS;
+  expose ZHIMS_C_OPD_CS_ITM;
+}

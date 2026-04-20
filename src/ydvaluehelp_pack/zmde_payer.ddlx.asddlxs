@@ -1,0 +1,47 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Office Code Table',
+    typeNamePlural: 'Office Code Table'
+      }
+}
+annotate entity ZC_PAYER with
+{
+  @UI.facet: [ {
+    id: 'ZC_PAYER',
+    purpose: #STANDARD,
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Office Code Table',
+    position: 1
+  } ]
+  //    Payer;
+  @UI.identification: [ { position: 20 } ]
+  @UI.lineItem: [ { position: 20, label: 'Office Code' } ]
+  @EndUserText.label: 'Office Code'
+  offcode;
+  @UI.identification: [ { position: 30 } ]
+  @UI.lineItem: [ { position: 30, label: 'Plant' } ]
+  @EndUserText.label: 'Plant'
+  plant;
+  @UI.identification: [ { position: 40 } ]
+  @UI.lineItem: [ { position: 40, label: 'Area' } ]
+  @EndUserText.label: 'Area'
+  area;
+  @UI.identification: [ { position: 50 } ]
+  @UI.lineItem: [ { position: 50, label: 'DDO_DESIGNATION' } ]
+  @EndUserText.label: 'DDO_DESIGNATION'
+  desig;
+  @UI.identification: [ { position: 60 } ]
+  @UI.lineItem: [ { position: 60, label: 'Address' } ]
+  @EndUserText.label: 'Address'
+  yadd;
+  @UI.identification: [ { position: 70 } ]
+  @UI.lineItem: [ { position: 70, label: 'Local Last Changed' } ]
+  @EndUserText.label: 'Local Last Changed'
+  zlcllastchanged;
+  @UI.identification: [ { position: 80 } ]
+  @UI.lineItem: [ { position: 80, label: 'Last Changed' } ]
+  @EndUserText.label: 'Last Changed'
+  zlastchanged;
+
+}

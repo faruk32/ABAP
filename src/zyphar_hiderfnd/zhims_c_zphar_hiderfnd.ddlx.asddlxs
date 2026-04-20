@@ -1,0 +1,87 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Pharmacy Hide Refund',
+    typeNamePlural: 'Pharmacy Hide Refund',
+    description:{
+        label: 'Manage Pharmacy Hide Refund',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_zphar_hiderfnd with
+{
+  @UI.facet: [
+                  {
+                  id: 'Gen_INFO',          // Tab for General Information
+                  purpose: #STANDARD,
+                  type:#COLLECTION,
+                  label: 'General Information'
+                  },
+                  {
+                  id: 'GenInfo',
+                  purpose: #STANDARD,
+                  parentId: 'Gen_INFO',
+                  position: 10,
+                  targetQualifier: 'Gen_INFO',
+                  type: #FIELDGROUP_REFERENCE,
+                  label: 'General Information'
+                  },
+//                  {
+//                  id: 'RFND_INFO',          // Tab for Refund Information
+//                  purpose: #STANDARD,
+//                  type:#COLLECTION,
+//                  label: 'Refund Information'
+//                  },
+//                  {
+//                  id: 'RfndInfo',
+//                  purpose: #STANDARD,
+//                  parentId: 'RFND_INFO',
+//                  position: 20,
+//                  targetQualifier: 'RFND_INFO',
+//                  type: #FIELDGROUP_REFERENCE,
+//                  
+//                  label: 'Refund Information'
+//                  },
+                      {
+                 id: 'ItemInfo',    // for Item Details
+                 purpose: #STANDARD,
+                 type: #LINEITEM_REFERENCE,
+                 position: 20,
+                 targetElement: '_zphar_hiderfnd_i',
+                 label: 'Hide Refund Item'
+                 }
+
+                  ]
+
+  @UI.lineItem: [{position: 10, label: 'Hide Refund No.', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Hide Refund No.'
+  @UI.fieldGroup: [{ position: 10, label: 'Hide Refund No.' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  ZhideRefundNo;
+
+  @UI.lineItem: [{position: 20, label: 'Patient ID', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Patient ID'
+  @UI.fieldGroup: [{ position: 20, label: 'Patient ID' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 20 }]
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZHIMS_I_PATIENT_REG', element: 'customerid' } }]
+  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+  ZpatientId;
+
+  @UI.lineItem: [{position: 30, label: 'Last Changed', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Last Changed'
+  @UI.fieldGroup: [{ position: 30, label: 'Last Changed' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  Zlcllastchanged;
+
+  @UI.lineItem: [{position: 40, label: 'Last Changed', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Last Changed'
+  @UI.fieldGroup: [{ position: 40, label: 'Last Changed' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  Zlastchanged;
+  /* Associations */
+  //    _zphar_hiderfnd_I;
+
+}

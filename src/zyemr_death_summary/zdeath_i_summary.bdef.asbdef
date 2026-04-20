@@ -1,0 +1,76 @@
+managed implementation in class zbp_death_i_summary unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZDEATH_I_SUMMARY alias DeathSummary
+persistent table zdeath_summary
+draft table zdeath_sumry_dt
+lock master total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+{
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) PatientName, Age, Sex, BedNum, Address, AdmittedOn, AdmittedAt;
+  field ( readonly : update ) PatientCode;
+  field ( mandatory : create ) Patientcode;
+
+  mapping for zdeath_summary
+    {
+      PatientCode       = patient_code;
+      PatientName       = patient_name;
+      Age               = age;
+      Sex               = sex;
+      BedNum            = bed_num;
+      Address           = address;
+      AdmittedOn        = admitted_on;
+      AdmittedAt        = admitted_at;
+      ExpiredOn         = expired_on;
+      ExpiredAt         = expired_at;
+      Consultant        = consultant;
+      RefDoctor         = ref_doctor;
+      DeathCause        = death_cause;
+      TerminalEvents    = terminal_events;
+      AdmissionCause    = admission_cause;
+      Referral          = referral;
+      Pulse             = pulse;
+      BloodPressure     = blood_pressure;
+      Temperature       = temperature;
+      RespiratoryRate   = respiratory_rate;
+      Saturation        = saturation;
+      Gcs               = gcs;
+      Consciousness     = consciousness;
+      Others            = others;
+      CaseBrief         = case_brief;
+      HospCourse        = hosp_course;
+      Remarks           = remarks;
+      MedOffSign        = med_off_sign;
+      MedOffDate        = med_off_date;
+      MedOffTime        = med_off_time;
+      ConsultantOffSign = consultant_off_sign;
+      ConsultantDate    = consultant_date;
+      ConsultantTime    = consultant_time;
+      Attachment        = attachment;
+      Mimetype          = mimetype;
+      Filename          = filename;
+      Zcreatedby        = zcreatedby;
+      Zcreatedat        = zcreatedat;
+      Zchangedby        = zchangedby;
+      Zlcllastchanged   = zlcllastchanged;
+      Zlastchanged      = zlastchanged;
+    }
+
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+
+}

@@ -1,0 +1,286 @@
+managed implementation in class zbp_hims_i_phar_bill unique;
+
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_PHAR_BILL //alias <alias_name>
+persistent table zpharmacy_bill with additional save
+draft table zphar_bill_draft
+lock master
+total etag Zlastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+early numbering
+//late numbering
+{
+
+  create ( precheck );
+  update ( features : instance );
+  delete;
+
+  field ( readonly ) ZpharBillNo, AdmId, so, MedMovDoc, Stlocation, ZcreatedBy, ZcreatedAt, ZchangedBy, Zlcllastchanged, Zlastchanged, indentno,
+  ZregPatientId, ZipdPatientId, ZextCust, ZgrossAmt, ZnetAmt, ZdiscAmt, zdueamt, Zdate, Payername, Bedid, Packagedets, Customer_status,
+  indentcond, indentfloor, indentstatus, zcancel_amt, ZeffTime;
+  field ( readonly : update ) ZpatientId, ZcustStatus;
+  field ( mandatory : create ) ZpatientId;
+
+  field ( features : instance ) zbasedon, ZmanualBillNo, ZeffDate, ZopdPatientId, ZhospDr, ZrefDr, PatName, mobile, address, pincode;
+  field ( mandatory ) ZbasedOn;
+  action ( features : instance ) dynamicUI result [1] $self;
+  mapping for zpharmacy_bill
+    {
+      ZpatientId      = zpatient_id;
+      AdmId           = adm_id;
+      ZpharBillNo     = zphar_bill_no;
+      Stlocation      = stlocation;
+      ZprvBillNo      = zprv_bill_no;
+      CukyField       = cuky_field;
+      PatName         = pat_name;
+      mobile          = mobile;
+      address         = address;
+      pincode         = pincode;
+      so              = so;
+      Bedid           = bedid;
+      Payername       = payername;
+      Packagedets     = packagedets;
+      MedMovDoc       = med_mov_doc;
+      Zdate           = zdate;
+      ZeffDate        = zeff_date;
+      ZeffTime        = zeff_time;
+      ZprvBillDesc    = zprv_bill_desc;
+      ZcustStatus     = zcust_status;
+      indentno        = indentno;
+      indentfloor     = indentfloor;
+      indentcond      = indentcond;
+      indentstatus    = indentstatus;
+      Customer_status = customer_status;
+      ZipdPatientId   = zipd_patient_id;
+      ZopdPatientId   = zopd_patient_id;
+      ZregPatientId   = zreg_patient_id;
+      ZextCust        = zext_cust;
+      ZrefDr          = zref_dr;
+      ZhospDr         = zhosp_dr;
+      ZbillSetlmnt    = zbill_setlmnt;
+      ZbasedOn        = zbased_on;
+      ZmanualBillNo   = zmanual_bill_no;
+      ZgrossAmt       = zgross_amt;
+      ZdiscAmt        = zdisc_amt;
+      ZnetAmt         = znet_amt;
+      zdueamt         = zdue_amt;
+      ZrcptAmt        = zrcpt_amt;
+      zcancel_amt     = zcancel_amt;
+      zreturn_amt     = zreturn_amt;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      ZcreatedBy      = zcreatedby;
+      ZcreatedAt      = zcreatedat;
+      ZchangedBy      = zchngdby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+      medrequired     = medrequired;
+    }
+
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { validation mandatory_field_check; }
+
+  association _drugItem { with draft; create ( features : instance ); }
+  association _drugItemIPD { with draft; create ( features : instance ); }
+
+  internal action recalcNetAmt;
+  internal action recancelnetAmt;
+  internal action returnnetAmt;
+  action Print result [1] $self;
+  action ( features : instance ) submitinvoice;
+  determination set_date_time on modify { create; }
+  determination bill_settlement on modify { create; field ZcustStatus; }
+  determination ipd_phar_billhead on save { create; field ZnetAmt; }
+  determination latest_id on modify { create; }
+  determination opd_payername on modify { field ZcustStatus; }
+  determination setbed on modify { create; field ZeffDate; }
+  determination POSTING on save { create; }
+  determination gen_bill_no on save { create; }
+  //  determination api_integration on modify { update; }
+  determination api_integration on save { create; update; }
+
+  validation stockdeduct on save { field so, MedMovDoc; create; }
+  validation empty_netamount on save { create; update; }
+  validation mandatory_field_check on save { create; update; }
+
+  side effects
+  {
+    field ZcustStatus affects field ZipdPatientId, field ZopdPatientId, field ZregPatientId, field ZextCust,
+        field ZmanualBillNo, field ZbasedOn, field ZbillSetlmnt, entity _drugItem, entity _drugItemIPD, $self;
+    field CukyField affects $self;
+    action submitinvoice affects field so, field MedMovDoc, field indentcond, $self;
+    field ZopdPatientId affects field Payername;
+    field ZeffDate affects field Bedid;
+    field ZnetAmt affects permissions ( action submitinvoice ), $self;
+    action Print affects field attachment, $self;
+
+  }
+
+}
+
+
+
+define behavior for ZHIMS_I_PHAR_drug_itm //alias <alias_name>
+persistent table zphr_drug_itm with additional save
+draft table zphr_drug_draft
+//lock master total etag Zlastchanged
+lock dependent by _pharBill
+//authorization dependent by _pharBill
+
+etag master Zlastchanged
+early numbering
+authorization master ( global )
+{
+  update ( features : instance );
+  delete ( features : instance );
+
+  field ( readonly ) ZpatientId, ZPHARBILLNO, AdmId, itmno, zdiscamt, znetamt, zcreatedby, zcreatedat, Stlocation,
+  ZchangedBy, zchngdat, zlcllastchanged, zlastchanged, Candt, Cancelby, cancel_rsn,
+  canceltime, returned, returnby, returntime, return_rsn;
+  field ( features : instance ) DrugBatch, Drugdes, Batch, ExpDt, Zrate, ZdiscPer;
+
+  mapping for zphr_drug_itm
+    {
+      zpatientid      = zpatient_id;
+      ZpharBillNo     = zphar_bill_no;
+      AdmId           = adm_id;
+      itmno           = itm_no;
+      Stlocation      = stlocation;
+      //      MaterialGroup   = matkl;
+      drugbatch       = drug_batch;
+      Drugdes         = drug_des;
+      batch           = batch;
+      expdt           = exp_dt;
+      cukyfield       = cuky_field;
+      quanfield       = quan_field;
+      zrate           = zrate;
+      zqty            = zqty;
+      //indent_qty      = indent_qty;
+      ZdiscPer        = zdisc_per;
+      zdiscamt        = zdisc_amt;
+      znetamt         = znet_amt;
+      cancel_rsn      = cancel_rsn;
+      remarks         = remarks;
+      cancel          = cancel;
+      Candt           = candt;
+      Cancelby        = cancelby;
+      canceltime      = canceltime;
+      returned        = returned;
+      returnby        = returnby;
+      return_rsn      = return_rsn;
+      returntime      = returntime;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      ZchangedBy      = zchngdby;
+      zchngdat        = zchngdat;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  association _pharBill { with draft; }
+  //  determination amtcalc1 on modify { field zqty; field ZdiscPer; field zrate;}
+  //    action(features : instance) refund result [1] $self;
+  //  determination createbillhead on save { create; }
+  determination setstlocation on modify { create; }
+  determination NetAmtChild on modify { field Zrate, Zqty, ZdiscPer, CukyField, Drugdes; }
+  determination calculateNetAmt on modify { create; delete; field ZnetAmt, ZdiscAmt, CukyField; }
+  determination Phar_BILL_Print on save { create; update; field ZnetAmt; }
+  validation quantity on save { field Zqty; field DrugBatch; create; update; }
+
+  determination checkdrugqty on modify { field Drugdes, zqty; }
+  action ( features : instance ) cancelopd parameter ZCANCEL_POPUP_ABSTRACT result [1] $self;
+  action ( features : instance ) returnopd parameter ZRETURN_POPUP_ABSTRACT;
+  side effects
+  {
+    field Zrate affects field ZnetAmt, field ZdiscAmt, field _pharBill.ZnetAmt, field _pharBill.ZgrossAmt, field _pharBill.ZdiscAmt, field _pharBill.zdueamt, field _pharBill.ZeffDate;
+    $self affects field _pharBill.ZnetAmt, field _pharBill.ZgrossAmt, field _pharBill.ZdiscAmt, field _pharBill.zdueamt, field _pharBill.ZeffDate;
+    field zqty affects field ZnetAmt, field ZdiscAmt, field _pharBill.ZnetAmt, field _pharBill.ZgrossAmt, field _pharBill.ZdiscAmt, field _pharBill.zdueamt, field _pharBill.ZeffDate;
+    field ZdiscPer affects field ZnetAmt, field ZdiscAmt, field _pharBill.ZnetAmt, field _pharBill.ZgrossAmt, field _pharBill.ZdiscAmt, field _pharBill.zdueamt, field _pharBill.ZeffDate;
+    field Drugdes affects field ZnetAmt, field ZdiscAmt, field Batch, field ExpDt, field Zrate,
+        field _pharBill.ZnetAmt, field _pharBill.ZgrossAmt, field _pharBill.ZdiscAmt, field _pharBill.zdueamt, field _pharBill.ZeffDate, $self;
+    //    field MaterialGroup affects field Drugdes, $self;
+    field ZnetAmt affects field _pharBill.ZnetAmt;
+    action cancelopd affects field _pharBill.ZnetAmt, field _pharBill.ZgrossAmt, field _pharBill.ZdiscAmt, field _pharBill.zdueamt, field _pharBill.zcancel_amt, field _pharBill.ZeffDate, $self;
+    action returnopd affects field _pharBill.ZnetAmt, field _pharBill.ZgrossAmt, field _pharBill.ZdiscAmt, field _pharBill.zdueamt, field _pharBill.zreturn_amt, field _pharBill.ZeffDate, $self;
+
+  }
+
+
+
+}
+define behavior for ZHIMS_I_IPD_PHAR_DRUG //alias <alias_name>
+persistent table zphr_drug_itm with additional save
+draft table zphr_drug_ipdt
+lock dependent by _pharBill
+etag master Zlastchanged
+early numbering
+authorization master ( global )
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) ZpatientId, ZPHARBILLNO, AdmId, itmno, zdiscamt, znetamt, zcreatedby, zcreatedat, Stlocation,
+  ZchangedBy, zchngdat, zlcllastchanged, zlastchanged, Candt, Cancelby, Indent_qty;
+  field ( features : instance ) moleculedes, DrugBatch, Drugdes, Batch, ExpDt, Zrate, ZdiscPer;
+  mapping for zphr_drug_itm
+    {
+      zpatientid      = zpatient_id;
+      ZpharBillNo     = zphar_bill_no;
+      AdmId           = adm_id;
+      itmno           = itm_no;
+      Stlocation      = stlocation;
+      moleculedes     = matkl;
+      drugbatch       = drug_batch;
+      Drugdes         = drug_des;
+      batch           = batch;
+      expdt           = exp_dt;
+      cukyfield       = cuky_field;
+      quanfield       = quan_field;
+      zrate           = zrate;
+      zqty            = zqty;
+      indent_qty      = indent_qty;
+      ZdiscPer        = zdisc_per;
+      zdiscamt        = zdisc_amt;
+      znetamt         = znet_amt;
+      cancel          = cancel;
+      cancel_rsn      = cancel_rsn;
+      remarks         = remarks;
+      Candt           = candt;
+      Cancelby        = cancelby;
+      canceltime      = canceltime;
+      zsprflag        = zsprflag;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      ZchangedBy      = zchngdby;
+      zchngdat        = zchngdat;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  association _pharBill { with draft; }
+  determination setstlocation on modify { create; }
+  determination createbillhead on save { create; }
+  determination NetAmtChild on modify { field Zqty, CukyField, Drugdes; }
+  determination calculateNetAmt on modify { create; delete; field ZnetAmt, ZdiscAmt, CukyField; }
+  determination checkdrugqty on modify { field Drugdes, zqty; }
+  determination Phar_BILL_Print on save { create; update; field ZnetAmt; }
+  validation quantity on save { field Zqty; field DrugBatch; create; update; }
+
+  action ( features : instance ) cancelipd parameter ZCANCEL_POPUP_ABSTRACT result [1] $self;
+  side effects
+  {
+    field Zrate affects field ZnetAmt, field ZdiscAmt, field _pharBill.ZnetAmt, field _pharBill.ZgrossAmt, field _pharBill.ZdiscAmt, field _pharBill.zdueamt, field _pharBill.ZeffDate;
+    $self affects field _pharBill.ZnetAmt, field _pharBill.ZgrossAmt, field _pharBill.ZdiscAmt, field _pharBill.zdueamt, field _pharBill.ZeffDate;
+    field zqty affects field ZnetAmt, field ZdiscAmt, field _pharBill.ZnetAmt, field _pharBill.ZgrossAmt, field _pharBill.ZdiscAmt, field _pharBill.zdueamt, field _pharBill.ZeffDate;
+    field ZdiscPer affects field ZnetAmt, field ZdiscAmt, field _pharBill.ZnetAmt, field _pharBill.ZgrossAmt, field _pharBill.ZdiscAmt, field _pharBill.zdueamt, field _pharBill.ZeffDate;
+    field Drugdes affects field ZnetAmt, field ZdiscAmt, field Batch, field ExpDt, field Zrate,
+        field _pharBill.ZnetAmt, field _pharBill.ZgrossAmt, field _pharBill.ZdiscAmt, field _pharBill.zdueamt, field _pharBill.ZeffDate, $self;
+    field moleculedes affects field Drugdes, $self;
+    field ZnetAmt affects field _pharBill.ZnetAmt;
+    action cancelipd affects field _pharBill.ZnetAmt, field _pharBill.ZgrossAmt, field _pharBill.ZdiscAmt, field _pharBill.zdueamt, field _pharBill.zcancel_amt, field _pharBill.ZeffDate, $self;
+  }
+
+}

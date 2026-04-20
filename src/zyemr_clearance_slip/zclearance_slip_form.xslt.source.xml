@@ -1,0 +1,131 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+  <tt:template>
+    <form1>
+
+      <ENTRYDATE>
+        <tt:value ref="ROOT.DATE"/>
+      </ENTRYDATE>
+      <ENTRYTIME>
+        <tt:value ref="ROOT.TIME"/>
+      </ENTRYTIME>
+      <NAME>
+        <tt:value ref="ROOT.NAME"/>
+      </NAME>
+      <BED>
+        <tt:value ref="ROOT.BED"/>
+      </BED>
+      <UHID>
+        <tt:value ref="ROOT.UHID"/>
+      </UHID>
+      <UNDERDR>
+        <tt:value ref="ROOT.UNDERDR"/>
+      </UNDERDR>
+       <Payer>
+        <tt:value ref="ROOT.PAYER"/>
+      </Payer>
+       <Discharge>
+        <tt:value ref="ROOT.DISCHARGE"/>
+      </Discharge>
+
+      <Patho_info>
+        <Table1>
+          <Row1>
+            <PATHSIG>
+              <tt:value ref="ROOT.PATHSIG"/>
+            </PATHSIG>
+            <PATHDATE>
+              <tt:value ref="ROOT.PATHDATE"/>
+            </PATHDATE>
+            <PATHTIME>
+              <tt:value ref="ROOT.PATHTIME"/>
+            </PATHTIME>
+          </Row1>
+        </Table1>
+      </Patho_info>
+
+      <Radio_info>
+        <Table1>
+          <Row1>
+            <RADIOSIG>
+              <tt:value ref="ROOT.RADIOSIG"/>
+            </RADIOSIG>
+            <RADIODATE>
+              <tt:value ref="ROOT.RADIODATE"/>
+            </RADIODATE>
+            <RADIOTIME>
+              <tt:value ref="ROOT.RADIOTIME"/>
+            </RADIOTIME>
+          </Row1>
+        </Table1>
+      </Radio_info>
+
+      <Cardio_info>
+        <Table1>
+          <Row1>
+            <CADIOSIG>
+              <tt:value ref="ROOT.CADIOSIG"/>
+            </CADIOSIG>
+            <CADIODATE>
+              <tt:value ref="ROOT.CADIODATE"/>
+            </CADIODATE>
+            <CADIOTIME>
+              <tt:value ref="ROOT.CADIOTIME"/>
+            </CADIOTIME>
+          </Row1>
+        </Table1>
+      </Cardio_info>
+
+      <Pharma_info>
+        <Table1>
+          <Row1>
+            <PHARSIG>
+              <tt:value ref="ROOT.PHARSIG"/>
+            </PHARSIG>
+            <PHARDATE>
+              <tt:value ref="ROOT.PHARDATE"/>
+            </PHARDATE>
+            <PHARTIME>
+              <tt:value ref="ROOT.PHARTIME"/>
+            </PHARTIME>
+          </Row1>
+        </Table1>
+      </Pharma_info>
+
+      <Others_info>
+        <Table1>
+          <Row1>
+            <OTHERSIG>
+              <tt:value ref="ROOT.OTHERSIG"/>
+            </OTHERSIG>
+            <OTHERDATE>
+              <tt:value ref="ROOT.OTHERDATE"/>
+            </OTHERDATE>
+            <OTHERTIME>
+              <tt:value ref="ROOT.OTHERTIME"/>
+            </OTHERTIME>
+          </Row1>
+        </Table1>
+      </Others_info>
+
+      <Billing_Info>
+        <Table1>
+          <Row1>
+            <Billing_Sign>
+              <tt:value ref="ROOT.BILLINGSIG"/>
+            </Billing_Sign>
+            <Billing_Date>
+              <tt:value ref="ROOT.BILLINGDATE"/>
+            </Billing_Date>
+            <Billing_Time>
+              <tt:value ref="ROOT.BILLINGTIME"/>
+            </Billing_Time>
+          </Row1>
+        </Table1>
+      </Billing_Info>
+
+    </form1>
+  </tt:template>
+</tt:transform>

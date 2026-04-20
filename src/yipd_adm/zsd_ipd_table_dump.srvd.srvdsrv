@@ -1,0 +1,4 @@
+@EndUserText.label: 'IPD Table Dump'
+define service ZSD_IPD_TABLE_DUMP {
+  expose ZI_IPD_TABLE_DUMP;
+}

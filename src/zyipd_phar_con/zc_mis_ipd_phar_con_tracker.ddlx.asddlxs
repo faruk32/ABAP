@@ -1,0 +1,337 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'Admid'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'Admid'
+annotate view ZC_MIS_IPD_PHAR_CON_TRACKER with
+{
+  @UI.facet: [ {
+    label: 'General Information', 
+    id: 'GeneralInfo', 
+    purpose: #STANDARD, 
+    position: 10 , 
+    type: #IDENTIFICATION_REFERENCE
+  } ]
+  @UI.identification: [ {
+    position: 10 
+  } ]
+  @UI.lineItem: [ {
+    position: 10 
+  } ]
+  @UI.selectionField: [ {
+    position: 10 
+  } ]
+  @EndUserText.label: 'Admission id'
+  Admid;
+  
+  @UI.identification: [ {
+    position: 20 
+  } ]
+  @UI.lineItem: [ {
+    position: 20 
+  } ]
+  @UI.selectionField: [ {
+    position: 20 
+  } ]
+  @EndUserText.label: 'Patient id'
+  Patientid;
+  
+  @UI.identification: [ {
+    position: 30 
+  } ]
+  @UI.lineItem: [ {
+    position: 30 
+  } ]
+  @UI.selectionField: [ {
+    position: 30 
+  } ]
+  @EndUserText.label: 'Bill No'
+  Billno;
+  
+  
+  @UI.identification: [ {
+    position: 50 
+  } ]
+  @UI.lineItem: [ {
+    position: 50 
+  } ]
+  @UI.selectionField: [ {
+    position: 50 
+  } ]
+  @EndUserText.label: 'Bill Date'
+  Billdate;
+  
+  @EndUserText.label: 'Patient Name'
+  @UI.identification: [ {
+    position: 60 , 
+    label: 'Patient Name'
+  } ]
+  @UI.lineItem: [ {
+    position: 60 , 
+    label: 'Patient Name'
+  } ]
+  @UI.selectionField: [ {
+    position: 60 
+  } ]
+  
+  Patname;
+  
+  @UI.identification: [ {
+    position: 80 
+  } ]
+  @UI.lineItem: [ {
+    position: 80 
+  } ]
+  @UI.selectionField: [ {
+    position: 80 
+  } ]
+  @EndUserText.label: 'Material Description'
+  Matdes;
+  
+  @UI.identification: [ {
+    position: 90 
+  } ]
+  @UI.lineItem: [ {
+    position: 90 
+  } ]
+  @UI.selectionField: [ {
+    position: 90 
+  } ]
+  @EndUserText.label: 'Rate'
+  Rate;
+  
+  @UI.identification: [ {
+    position: 100 
+  } ]
+  @UI.lineItem: [ {
+    position: 100 
+  } ]
+  @UI.selectionField: [ {
+    position: 100 
+  } ]
+  @EndUserText.label: 'Bill item Quantity'
+  Billqty;
+  
+  @EndUserText.label: 'Send Quantity'
+  @UI.identification: [ {
+    position: 110 , 
+    label: 'Send Quantity'
+  } ]
+  @UI.lineItem: [ {
+    position: 110 , 
+    label: 'Send Quantity'
+  } ]
+  @UI.selectionField: [ {
+    position: 110 
+  } ]
+  Consumqty;
+  
+ @EndUserText.label: 'Send type'
+   @UI.identification: [ {
+    position: 120 
+  } ]
+  @UI.lineItem: [ {
+    position: 120 
+  } ]
+  @UI.selectionField: [ {
+    position: 120 
+  } ]
+  Consumtype;
+  @EndUserText.label: 'Send By' 
+  @UI.identification: [ {
+    position: 130 
+  } ]
+  @UI.lineItem: [ {
+    position: 130 
+  } ]
+  @UI.selectionField: [ {
+    position: 130 
+  } ]
+  Sendby;
+ @EndUserText.label: 'Send Date'  
+  @UI.identification: [ {
+    position: 140 
+  } ]
+  @UI.lineItem: [ {
+    position: 140 
+  } ]
+  @UI.selectionField: [ {
+    position: 140 
+  } ]
+  Senddate;
+   @EndUserText.label: 'Send Time'
+  @UI.identification: [ {
+    position: 150 
+  } ]
+  @UI.lineItem: [ {
+    position: 150 
+  } ]
+  @UI.selectionField: [ {
+    position: 150 
+  } ]
+  Sendtime;
+  
+  @UI.identification: [ {
+    position: 170 
+  } ]
+  @UI.lineItem: [ {
+    position: 170 
+  } ]
+  @UI.selectionField: [ {
+    position: 170 
+  } ]
+   @EndUserText.label: 'Received By'
+  Recptby;
+  
+  @UI.identification: [ {
+    position: 180 
+  } ]
+  @UI.lineItem: [ {
+    position: 180 
+  } ]
+  @UI.selectionField: [ {
+    position: 180 
+  } ]
+   @EndUserText.label: 'Received Date'
+  Recptdate;
+  
+  @UI.identification: [ {
+    position: 190 
+  } ]
+  @UI.lineItem: [ {
+    position: 190 
+  } ]
+  @UI.selectionField: [ {
+    position: 190 
+  } ]
+   @EndUserText.label: 'Received Time'
+  Recpttime;
+  
+  @EndUserText.label: 'Received Quantity'
+  @UI.identification: [ {
+    position: 200 , 
+    label: 'Received Quantity'
+  } ]
+  @UI.lineItem: [ {
+    position: 200 , 
+    label: 'Received Quantity'
+  } ]
+  @UI.selectionField: [ {
+    position: 200 
+  } ]
+  Recvconsumqty;
+  
+  @UI.identification: [ {
+    position: 210 
+  } ]
+  @UI.lineItem: [ {
+    position: 210 
+  } ]
+  @UI.selectionField: [ {
+    position: 210 
+  } ]
+   @EndUserText.label: 'Received Type'
+  Recvconsumtype;
+  
+  @EndUserText.label: 'Notes'
+  @UI.identification: [ {
+    position: 220 , 
+    label: 'Notes'
+  } ]
+  @UI.lineItem: [ {
+    position: 220 , 
+    label: 'Notes'
+  } ]
+  @UI.selectionField: [ {
+    position: 220 
+  } ]
+  Notes;
+  
+//  @UI.identification: [ {
+//    position: 230 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 230 
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 230 
+//  } ]
+//  Zcreatedby;
+//  
+//  @UI.identification: [ {
+//    position: 240 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 240 
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 240 
+//  } ]
+//  Zcreatedat;
+//  
+//  @UI.identification: [ {
+//    position: 250 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 250 
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 250 
+//  } ]
+//  Zchngdby;
+//  
+//  @UI.identification: [ {
+//    position: 260 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 260 
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 260 
+//  } ]
+//  Zlcllastchanged;
+//  
+//  @UI.identification: [ {
+//    position: 270 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 270 
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 270 
+//  } ]
+//  Zlastchanged;
+//  
+//  @UI.identification: [ {
+//    position: 280 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 280 
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 280 
+//  } ]
+//  Zrcptchngdby;
+//  
+//  @UI.identification: [ {
+//    position: 290 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 290 
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 290 
+//  } ]
+//  Zrcptlcllastchanged;
+//  
+//  @UI.identification: [ {
+//    position: 300 
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 300 
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 300 
+//  } ]
+//  Zrcptlastchanged;
+}

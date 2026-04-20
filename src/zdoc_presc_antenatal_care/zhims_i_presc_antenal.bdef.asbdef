@@ -1,0 +1,213 @@
+managed implementation in class ZHIMS_BP_PRESC_ANTENAL unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_PRESC_ANTENAL alias ZhimsIPrescAntenal
+persistent table zpresc_antenatal
+draft table zpresc_antntal_d
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( global, instance )
+
+{
+  field ( numbering : managed ) Zuid;
+  field ( readonly ) Zuid;
+  field ( mandatory : create ) OpdBill;
+  field ( readonly )
+  Zcreatedby, Zcreatedat, Zchangedby, Zlcllastchanged, Zlastchanged,
+  PhyBp, PhyTemp, PhyResp, PhyPulse, PhyRhythm, PhyCharacter, PhyHeight,
+  PhyWeight, PhyBmi, PainScore, PainScrn,Phynote, PainManage,
+  Patientname, Payername, Gender, Age, AgeUnit, Patientid, Opddate,
+  Doctorname, Doctorid,Zdate,Ztime;
+  field ( readonly : update ) OpdBill;
+  field ( mandatory : create ) predata;
+//  field ( mandatory ) ChiefComp,HistPrstIll, CurrMedi, PfDiagnosis, TreatInves, Followdt;
+
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare { }
+
+
+  association _anitem { create; with draft; }
+  association _antenal { create; with draft; }
+
+
+  mapping for zpresc_antenatal
+    {
+      Zuid             = zuid;
+      OpdBill          = opd_bill;
+      predata          = predata;
+      Patientname      = patientname;
+      Payername        = payername;
+      Gender           = gender;
+      Age              = age;
+      AgeUnit          = age_unit;
+      Patientid        = patientid;
+      Opddate          = opddate;
+      Doctorname       = doctorname;
+      Doctorid         = doctorid;
+      ChiefComp        = chief_comp;
+      HistPrstIll      = hist_prst_ill;
+      Allergy          = allergy;
+      MarriedYears     = married_years;
+      Consanguinity    = consanguinity;
+      MensturalHist    = menstural_hist;
+      MensturalReg     = menstural_reg;
+      ObstetricHist    = obstetric_hist;
+      Lmp              = lmp;
+      Edd              = edd;
+      FinalEdd         = final_edd;
+      Hypothyroidism   = hypothyroidism;
+      Hyperthyroidism  = hyperthyroidism;
+      Hypertension     = hypertension;
+      Diabetes         = diabetes;
+      Pet              = pet;
+      Anaemia          = anaemia;
+      RhIncom          = rh_incom;
+      PreLscs          = pre_lscs;
+      GestationalHyper = gestational_hyper;
+      Boh              = boh;
+      Obesity          = obesity;
+      TwinsMl          = twins_ml;
+      FertilityTrt     = fertility_trt;
+      PtlLabour        = ptl_labour;
+      Oth              = oth;
+      PainScrn         = pain_scrn;
+      PainScore        = pain_score;
+      PainManage       = pain_manage;
+      PastMedHist      = past_med_hist;
+      FamilyHist       = family_hist;
+      SocialHist       = social_hist;
+      CurrMedi         = curr_medi;
+      PhyBp            = phy_bp;
+      PhyTemp          = phy_temp;
+      PhyResp          = phy_resp;
+      PhyPulse         = phy_pulse;
+      PhyRhythm        = phy_rhythm;
+      PhyCharacter     = phy_character;
+      PhyHeight        = phy_height;
+      PhyWeight        = phy_weight;
+      PhyBmi           = phy_bmi;
+      Phynote          = phynote;
+      GenApper         = gen_apper;
+      Nutition         = nutition;
+      Progonosis       = prognosis;
+      AbdMass          = abd_mass;
+      AbdHernia        = abd_hernia;
+      AbdOrgano        = abd_organo;
+      AbdScar          = abd_scar;
+      AbdOth           = abd_oth;
+      Breast           = breast;
+      ExtGen           = ext_gen;
+      UrethralMeatus   = urethral_meatus;
+      Urethra          = urethra;
+      PreVaginal       = pre_vaginal;
+      Bladder          = bladder;
+      Uterus           = uterus;
+      Presentation     = presentation;
+      AdnTenderness    = adn_tenderness;
+      AdnMass          = adn_mass;
+      Anus             = anus;
+      DigiRectal       = digi_rectal;
+      PfDiagnosis      = pf_diagnosis;
+      TreatInves       = treat_inves;
+      HosRequir        = hos_requir;
+      HosStay          = hos_stay;
+      TreatMain        = treat_main;
+      Remarks          = Remarks;
+      Followdt         = Followdt;
+      Zdate            = zdate;
+      Ztime            = ztime;
+      Attachment       = attachment;
+      Mimetype         = mimetype;
+      Filename         = filename;
+      Zcreatedby       = zcreatedby;
+      Zcreatedat       = zcreatedat;
+      Zchangedby       = zchangedby;
+      Zlcllastchanged  = zlcllastchanged;
+      Zlastchanged     = zlastchanged;
+    }
+
+
+  action ( features : instance ) Print result [1] $self;
+  determination setpredefined_data on modify { create; }
+  determination fetchdata on modify { field predata; create; }
+  determination SYSTEM_DATETIME on save { create; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+}
+
+define behavior for ZHIMS_I_PRESC_ANTENAL_I //alias <alias_name>
+persistent table zpresc_antenal_i
+draft table zpresc_antenal_d
+lock dependent by _anitem
+authorization dependent by _anitem
+//etag master <field_name>
+early numbering
+{
+  mapping for zpresc_antenal_i
+    {
+      zuid            = zuid;
+      OpdBill         = opd_bill;
+      itemno          = itemno;
+      predata         = predata;
+      Zdate           = zdate;
+      Week            = week;
+      Place           = place;
+      Method          = method;
+      Weight          = weight;
+      Gernder         = gernder;
+      Complication    = complication;
+      Feeding         = feeding;
+      Outcome         = outcome;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  update;
+  delete;
+  field ( readonly ) OpdBill, Zuid, itemno, zlcllastchanged, zlastchanged;
+  association _anitem { with draft; }
+
+}
+
+define behavior for zhims_i_presc_antenal_m
+persistent table zpresc_anten_med
+draft table zpresc_ant_med_d
+lock dependent by _antenal
+authorization dependent by _antenal
+early numbering
+//etag master <field_name>
+{
+
+  update;
+  delete;
+  field ( readonly ) Opdbill, Slno, ZUID;
+  field ( mandatory ) Medcinname;
+
+  mapping for zpresc_anten_med
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      predata         = predata;
+      Medcinname      = medcinname;
+      Route           = route;
+      Dosage          = dosage;
+      Value           = value;
+      Duration        = duration;
+      Zwhen           = zwhen;
+      Note            = note;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _antenal { with draft; }
+  validation mandatory_check on save { create; update;}
+
+}

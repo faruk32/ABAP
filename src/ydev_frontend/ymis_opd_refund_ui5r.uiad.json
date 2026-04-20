@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS OPD Refund",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS OPD Refund"
+  },
+  "ui5AppDetails": {
+    "appId": "misopdrefund"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_2FB9BE50B3C3EE18997D6A04B922B6CCD2D8A643_TM",
+    "semanticObject": "ymis_opd_refund",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_2FB9BE50B3C3EE18997D6A04B922B6CCD2D8A643_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS OPD Refund"
+      }
+    }
+  ]
+}

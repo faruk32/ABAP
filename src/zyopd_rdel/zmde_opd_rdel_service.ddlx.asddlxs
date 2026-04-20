@@ -1,0 +1,40 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Investigation Suggested',
+    typeNamePlural: 'Investigations Suggested'
+    }
+annotate entity ZHIMS_C_OPD_RDEL_SERVICE
+    with 
+{
+      @UI.facet: [{
+  id:'SerInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Investigations Suggested',
+  targetQualifier: 'itemGrp'
+  }]
+ @UI: { lineItem: [{ position: 10, label: 'OPD Bill ID' }],                  
+      identification: [{ position: 10 }],                      
+      selectionField: [{ position: 10 }],
+      fieldGroup: [{ position: 10, label: 'OPD Bill ID', qualifier: 'itemGrp' }] }
+      OpdId;
+  @UI: { lineItem: [{ position: 20, label: 'Investigations' }],                  
+      identification: [{ position: 20 }],                      
+      selectionField: [{ position: 20 }],
+      fieldGroup: [{ position: 20, label: 'Investigations', qualifier: 'itemGrp' }] }
+  SerPack;
+  @UI: { lineItem: [{ position: 30, label: 'Delivered Date' }],                  
+      identification: [{ position: 30 }],                      
+      selectionField: [{ position: 30 }],
+      fieldGroup: [{ position: 30, label: 'Delivered Date', qualifier: 'itemGrp' }] }
+      Zdelivered;
+        @UI: { lineItem: [{ position: 40, label: 'Delivered Time' }],                  
+      identification: [{ position: 40 }],                      
+      selectionField: [{ position: 40 }],
+      fieldGroup: [{ position: 40, label: 'Delivered Time', qualifier: 'itemGrp' }] }
+      Zdeltime;
+  
+  
+    
+}

@@ -1,0 +1,45 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Analgesia Record',
+    description :{
+        label: 'Analgesia Record',
+        type: #STANDARD
+    }
+ }
+annotate entity ZYEPIDURAL_C_TABLE with
+{
+  @UI.facet: [
+   {
+    id: 'ItemInfo',
+    purpose: #STANDARD,
+    position: 10,
+    type: #FIELDGROUP_REFERENCE,
+    targetQualifier: 'Recordinfo',
+    label: 'Analgesia Record'
+   }]
+
+  @UI: {lineItem: [{ position : 10, label: 'Time', importance: #HIGH  }],
+fieldGroup: [{ position: 10, qualifier: 'Recordinfo', label: 'Time' }]}
+  Ztime;
+  @UI: {lineItem: [{ position : 20, label: 'Infusion Rate', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Recordinfo', label: 'Infusion Rate' }]}
+  Infusion;
+  @UI: {lineItem: [{ position : 30, label: 'Bolus', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'Recordinfo', label: 'Bolus' }]}
+  Bolus;
+  @UI: {lineItem: [{ position : 40, label: 'Level', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'Recordinfo', label: 'Level' }]}
+  LevelLr;
+  @UI: {lineItem: [{ position : 50, label: 'BP', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, qualifier: 'Recordinfo', label: 'BP' }]}
+  Bp;
+  @UI: {lineItem: [{ position : 60, label: 'Pulse', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, qualifier: 'Recordinfo', label: 'Pulse' }]}
+  Puls;
+  @UI: {lineItem: [{ position : 70, label: 'FHR', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Recordinfo', label: 'FHR' }]}
+  Fhr;
+  @UI: {lineItem: [{ position : 80, label: 'Comments', importance: #HIGH  }],
+  fieldGroup: [{ position: 80, qualifier: 'Recordinfo', label: 'Comments' }]}
+  Comm;
+}

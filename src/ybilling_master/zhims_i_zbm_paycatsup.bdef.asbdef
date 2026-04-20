@@ -1,0 +1,125 @@
+managed implementation in class zbp_hims_i_zbm_paycatsup unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZBM_PAYCATSUP //alias <alias_name>
+persistent table zbm_paycatsup
+draft table zbm_paycatsup_dt
+
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Zlastchanged;
+  field ( readonly: update ) Payercat, Payer;
+  mapping for zbm_paycatsup {
+  Payer = payer;
+  Payercat = payercat;
+  Admittedin = admittedin;
+  Fromdt = fromdt;
+  Todt = todt;
+  Zchngdby = zchngdby;
+  Zcreatedat = zcreatedat;
+  Zcreatedby = zcreatedby;
+  Zlastchanged = zlastchanged;
+  Zlcllastchanged = zlcllastchanged;
+
+  }
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  determination setValidDate on save { create; }
+  association _mgitm { create; with draft; }
+  association _ptitm { create; with draft;}
+  association _spitm { create; with draft;}
+}
+
+define behavior for ZHIMS_I_ZBM_PAYCATSUP_MG //alias <alias_name>
+persistent table zbm_paycatsup_mg
+draft table zbm_paycatsup_md
+lock dependent by _header
+authorization dependent by _header
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Payercat, Payer, Itemno;
+  mapping for zbm_paycatsup_mg
+  {
+  Payer = payer;
+  Payercat = payercat;
+  Itemno = itemno;
+  Matgroup = matgroup;
+  Limit = limit;
+  Zday = zday;
+  Zchngdby = zchngdby;
+  Zcreatedat = zcreatedat;
+  Zcreatedby = zcreatedby;
+  Zlastchanged = zlastchanged;
+  Zlcllastchanged = zlcllastchanged;
+  }
+  association _header{with draft;}
+}
+
+define behavior for ZHIMS_I_ZBM_PAYCATSUP_PT //alias <alias_name>
+persistent table zbm_paycatsup_pt
+draft table zbm_paycatsup_pd
+lock dependent by _header
+authorization dependent by _header
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Payercat, Payer, Itemno;
+    mapping for zbm_paycatsup_pt
+  {
+  Payer = payer;
+  Payercat = payercat;
+  Itemno = itemno;
+  Pattern = pattern;
+  Limit = limit;
+  Zday = zday;
+  Zchngdby = zchngdby;
+  Zcreatedat = zcreatedat;
+  Zcreatedby = zcreatedby;
+  Zlastchanged = zlastchanged;
+  Zlcllastchanged = zlcllastchanged;
+  }
+  association _header{with draft;}
+}
+
+define behavior for ZHIMS_I_ZBM_PAYCATSUP_SP //alias <alias_name>
+persistent table zbm_paycatsup_sp
+draft table zbm_paycatsup_sd
+lock dependent by _header
+authorization dependent by _header
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Payercat, Payer, Itemno;
+    mapping for zbm_paycatsup_sp
+  {
+  Payer = payer;
+  Payercat = payercat;
+  Itemno = itemno;
+  Sarvicepack = sarvicepack;
+  Limit = limit;
+  Zday = zday;
+  Zchngdby = zchngdby;
+  Zcreatedat = zcreatedat;
+  Zcreatedby = zcreatedby;
+  Zlastchanged = zlastchanged;
+  Zlcllastchanged = zlcllastchanged;
+  }
+  association _header {with draft;}
+}

@@ -1,0 +1,22 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Department', 
+    typeNamePlural: 'Department' 
+      }
+ }
+annotate entity ZC_DEPT_TY
+    with 
+{
+@UI.facet: [ {
+    id: 'zi_dept_ty', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'City Table', 
+    position: 1 
+  } ]
+   @UI.identification: [ { position: 10 } ]
+ @UI.lineItem: [ { position: 10, label: 'Department' } ]
+    Dept;
+    
+}

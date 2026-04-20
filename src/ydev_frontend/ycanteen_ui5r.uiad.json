@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Canteen",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Canteen"
+  },
+  "ui5AppDetails": {
+    "appId": "canteen.canteen"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1F3970DE8D8F29A1FEB6EA2747EBD81F2398043C_TM",
+    "semanticObject": "ycanteen",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1F3970DE8D8F29A1FEB6EA2747EBD81F2398043C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Canteen"
+      }
+    }
+  ]
+}

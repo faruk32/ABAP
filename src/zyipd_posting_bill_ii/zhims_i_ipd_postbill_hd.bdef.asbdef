@@ -1,0 +1,180 @@
+managed implementation in class zbp_hims_i_ipd_postbill_hd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_IPD_POSTBILL_HD //alias <alias_name>
+persistent table zyipd_postbil_hd with additional save
+draft table zyipd_postbi_hdt
+etag master zlcllastchanged
+lock master total etag zlastchanged
+authorization master ( global, instance )
+//etag master <field_name>
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly : update ) patient_id, adm_id;
+  field ( readonly ) patname, zdate, ztime, ipd_bill;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  association _DOC { create; with draft; }
+  association _MEDHD { create; with draft; }
+  association _MED { with draft; }
+  association _SPRHD { create ( precheck ); with draft; }
+  association _SPR { with draft; }
+
+  association _DELITEM { create; with draft; }
+  mapping for zyipd_postbil_hd corresponding;
+  determination FETCH_PATIENTDATA on modify { create; }
+}
+
+define behavior for ZHIMS_I_IPD_POSTBILL_DOC //DOCTOR
+persistent table zipd_doc_item
+draft table zipd_doc_item_dt
+lock dependent by _HDR
+authorization dependent by _HDR
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) patient_id, adm_id, vdate, itemno;
+  mapping for zipd_doc_item corresponding;
+  association _HDR { with draft; }
+  determination flags on save { create; }
+  determination sys_fields_item on modify { create; }
+  determination docfeesclassify on modify { field doc_visit_id, vtime; }
+  determination calculateNetAmt on modify { create; delete; field charge, cuky; }
+  side effects
+  {
+    field doc_name affects field charge, field cuky;
+    field vtime affects field charge;
+
+  }
+}
+
+define behavior for ZHIMS_I_IPD_POSTBILL_MED_HD //PHARMACY HEADER
+persistent table zpharmacy_bill
+draft table zphar_hd_dt
+lock dependent by _ROOT
+authorization dependent by _ROOT
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) zpatient_id, Zphar_Bill_No, Adm_Id, Stlocation, ZcreatedBy, ZcreatedAt, zchngdby, Zlcllastchanged, Zlastchanged, indentno,
+  zipd_patient_id, zreg_patient_id, zext_cust, zgross_amt, znet_amt, zdisc_amt, zdue_amt, Zdate, Payername, Bedid, Packagedets, Customer_status,
+  indentcond, indentfloor, indentstatus, zcancel_amt, zcust_status;
+  field ( mandatory ) Zbased_On;
+  mapping for zpharmacy_bill corresponding;
+  association _ROOT { with draft; }
+  association _MED { create; with draft; }
+  internal action recalcNetAmt;
+  //  internal action recancelnetAmt;
+  //  determination bill_settlement on modify { create; field Zcust_Status; }
+  determination latest_id on modify { create; }
+  determination setbed on modify { create; field Zeff_Date; }
+  determination set_date_time on modify { create; }
+  validation mandatory_field_check on save { create; update; }
+  side effects
+  {
+
+    field cuky_field affects $self;
+    field Zeff_Date affects field Bedid, field zdate;
+    field Znet_Amt affects $self;
+
+  }
+
+}
+
+define behavior for ZHIMS_I_IPD_POSTBILL_MED //PHARMACY CHILD
+persistent table zphr_drug_itm
+draft table zphr_drug_itmdt
+lock dependent by _ROOT
+authorization dependent by _ROOT
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) zpatient_id, zphar_bill_no, adm_id, itm_no, stlocation, zadd;
+  mapping for zphr_drug_itm corresponding;
+  association _ROOT { with draft; }
+  association _HDR { with draft; }
+  determination flags on save { create; }
+  determination NetAmtChild on modify { field Zrate, Zqty, Zdisc_Per, Cuky_Field, Drug_des; }
+  determination calculateNetAmt on modify { create; delete; field Znet_Amt, Zdisc_Amt, Cuky_Field; }
+  side effects
+  {
+    field Zrate affects field Znet_Amt, field Zdisc_Amt, field _HDR.znet_amt, field _HDR.zdisc_amt, field _HDR.zgross_amt;
+    field zqty affects field Znet_Amt, field Zdisc_Amt, field _HDR.znet_amt, field _HDR.zdisc_amt, field _HDR.zgross_amt;
+    field Zdisc_Per affects field Znet_Amt, field Zdisc_Amt, field _HDR.znet_amt, field _HDR.zdisc_amt, field _HDR.zgross_amt;
+    field Drug_des affects field Znet_Amt, field Zdisc_Amt, field Batch, field Exp_Dt, field Zrate;
+    field Znet_Amt affects field _HDR.znet_amt;
+  }
+}
+
+define behavior for ZHIMS_I_IPD_POSTBILL_SPR_HD //SERVICE PACK HEADER
+persistent table zipd_spr
+draft table zipd_sprhd_dt
+lock dependent by _ROOT
+authorization dependent by _ROOT
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) adm_id, sprno, name, Zlastchanged, Zsystdate, Zsysttime, patientid;
+  field ( readonly : update ) zdate;
+
+  mapping for zipd_spr corresponding;
+  association _ROOT { with draft; }
+  association _SPR { create; with draft; }
+  determination payerclassify on modify { create; field Zdate; }
+  determination SetSystemTime on modify { create; }
+}
+
+define behavior for ZHIMS_I_IPD_POSTBILL_SPR //SERVICE PACK CHILD
+persistent table zipd_spr_item
+draft table zipd_spritem_dt
+lock dependent by _ROOT
+authorization dependent by _ROOT
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) patientid, adm_id, sprno, zdate, slno, bedno, matgrp;
+  mapping for zipd_spr_item corresponding;
+  association _ROOT { with draft; }
+  association _HDR { with draft; }
+
+  validation valid_spr_amt on save { create; update; }
+
+  determination calculateTotalAmount on modify { field Charge, Zqty; }
+  determination defaultForCreate on modify { create; }
+  determination chargeclassify on modify { field Sarvpackage; }
+  determination payerclassify on modify { create; }
+  determination flags on save { create; }
+  side effects
+  {
+
+    field zqty affects field Amt;
+    field Charge affects field Amt;
+    field Sarvpackage affects field Charge, field zqty, field Amt, field Quan_Field, field matnr, field Matgrp;
+
+  }
+}
+define behavior for ZHIMS_I_IPD_POSTBILL_DEL_ITEM // DELETE ITEM
+persistent table zpost_del_item with additional save
+draft table zpost_del_it_dt
+lock dependent by _HDR
+authorization dependent by _HDR
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) adm_id, patient_id, itemno;
+  mapping for zpost_del_item corresponding;
+  association _HDR { with draft; }
+}

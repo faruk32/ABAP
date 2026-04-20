@@ -1,0 +1,87 @@
+managed implementation in class zbp_radio_i_req unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZRADIO_I_REQ alias RadiologyRequest
+persistent table zradio_req
+draft table zrad_req_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+{
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  field ( numbering : managed ) zuuid;
+  field ( mandatory : create ) AdmId;
+  field ( readonly : update ) AdmId;
+  field ( readonly ) Zuuid, Uhid, PatientName, Age, Sex, Consultant, doa;
+
+  mapping for zradio_req
+    {
+      zuuid           = zuuid;
+      admid           = adm_id;
+      Uhid            = uhid;
+      patientname     = patient_name;
+      age             = age;
+      sex             = sex;
+      consultant      = consultant;
+      doa             = doa;
+      appointment     = appointment;
+      entrydate       = entry_date;
+      entrytime       = entry_time;
+      refconsultant   = ref_consultant;
+      report          = report;
+      pregnant        = pregnant;
+      lmp             = lmp;
+      mammography     = mammography;
+      mammodescrip    = mammo_descrip;
+      xray            = xray;
+      xraydescrip     = xray_descrip;
+      usg             = usg;
+      usgdescrip      = usg_descrip;
+      ctscan          = ctscan;
+      ctscandescrip   = ctscan_descrip;
+      mri             = mri;
+      mridescrip      = mri_descrip;
+      others          = others;
+      othersdescrip   = others_descrip;
+      raddose         = rad_dose;
+      sec             = sec;
+      specinstruc     = spec_instruc;
+      corrpat         = corr_pat;
+      corrpatdescrip  = corr_pat_descrip;
+      corrside        = corr_side;
+      corrsidedescrip = corr_side_descrip;
+      corrproc        = corr_proc;
+      corrprocdescrip = corr_proc_descrip;
+      clinicindic     = clinic_indic;
+      otherexam       = other_exam;
+      refersign       = refer_sign;
+      referdate       = refer_date;
+      authorized      = authorized;
+      authdate        = auth_date;
+      operator        = operator;
+      operdate        = oper_date;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}

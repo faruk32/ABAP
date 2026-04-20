@@ -1,0 +1,27 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZYEPIDURAL_C_RCD alias rcd
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Activate;
+  use action Discard;
+  use action Edit;
+  use action Resume;
+  use action Prepare;
+  use action print_form;
+
+  use association _table { create; with draft; }
+}
+
+define behavior for ZYEPIDURAL_C_TABLE alias table
+{
+  use update;
+  use delete;
+
+  use association _main { with draft; }
+}

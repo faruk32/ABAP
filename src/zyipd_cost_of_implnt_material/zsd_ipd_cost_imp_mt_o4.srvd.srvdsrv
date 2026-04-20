@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZHIMS_C_IPD_COST_IMP_MT'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZHIMS_C_IPD_COST_IMP_MT'
+  }
+}
+define service ZSD_IPD_COST_IMP_MT_O4 provider contracts odata_v4_ui {
+  expose ZHIMS_C_IPD_COST_IMP_MT;
+}

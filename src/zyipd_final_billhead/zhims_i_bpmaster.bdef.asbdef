@@ -1,0 +1,14 @@
+managed implementation in class zbp_hims_i_bpmaster unique;
+strict ( 2 );
+
+define behavior for ZHIMS_I_BPMASTER //alias <alias_name>
+persistent table zbp_masterdata
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update) Location, Role;
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Doctor Charge",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Doctor Charge"
+  },
+  "ui5AppDetails": {
+    "appId": "misdocacccharge.misdocacccharge"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_18AC9C51BD97A22EC04B2D7363B07D1560174600_TM",
+    "semanticObject": "ydoc_acc_mis",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_18AC9C51BD97A22EC04B2D7363B07D1560174600_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Doctor Charge"
+      }
+    }
+  ]
+}

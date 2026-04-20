@@ -1,0 +1,172 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName: 'Payer Category Supression',
+typeNamePlural: 'Payer Category Supression',
+description:{
+valueQualifier: 'LOG_INFO',
+type: #STANDARD
+}
+}
+annotate entity ZHIMS_C_ZBM_PAYCATSUP
+    with 
+{
+@UI.facet: [
+                      {
+                      id: 'Gen_INFO',          // Tab for General Information
+                      purpose: #STANDARD,
+                      type:#COLLECTION,
+                      position: 10,
+                      label: 'General Information'
+                      },
+                      {
+                      id: 'GenInfo',
+                      purpose: #STANDARD,
+                      parentId: 'Gen_INFO',
+                      position: 10,
+                      targetQualifier: 'Gen_INFO',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'General Information'
+                      },
+                      {
+                      id: 'VP_INFO',          // Tab for Validity Period Information
+                      purpose: #STANDARD,
+                      type:#COLLECTION,
+                      position: 20,
+                      label: 'Validity Period'
+                      },
+                      {
+                      id: 'VpInfo',
+                      purpose: #STANDARD,
+                      parentId: 'VP_INFO',
+                      position: 20,
+                      targetQualifier: 'VP_INFO',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Validity Period'
+                      },
+                      
+                      {
+                      id: 'LOG_INFO',          // Tab for Log Information
+                      purpose: #STANDARD,
+                      type:#COLLECTION,
+                      position: 60,
+                      label: 'LOG Information'
+                      },
+                      {
+                      id: 'LOGINFO',
+                      purpose: #STANDARD,
+                      parentId: 'LOG_INFO',
+                      position: 60,
+                      targetQualifier: 'LOG_INFO',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'LOG Information'
+                      },
+
+//                      {
+//                      id: 'MG_INFO',          // Tab for Material Group Information
+//                      purpose: #STANDARD,
+//                      type:#COLLECTION,
+//                      position: 30,
+//                      label: 'Material Group'
+//                      },
+                      {
+                      id: 'MGINFO',
+                      purpose: #STANDARD,
+                      position: 30,
+                      targetElement: '_mgitm',
+                      type: #LINEITEM_REFERENCE,
+                      label: 'Material Group'
+                      },
+                      
+//                       {
+//                      id: 'SP_INFO',          // Tab for Sarvice Package Information
+//                      purpose: #STANDARD,
+//                      type:#COLLECTION,
+//                      position: 40,
+//                      label: 'Sarvice Package'
+//                      },
+                      {
+                      id: 'SPINFO',
+                      purpose: #STANDARD,
+                      position: 40,
+                      targetElement: '_spitm',
+                      type: #LINEITEM_REFERENCE,
+                      label: 'Sarvice Package'
+                      },
+                      
+//                       {
+//                      id: 'PT_INFO',          // Tab for Patterns Information
+//                      purpose: #STANDARD,
+//                      type:#COLLECTION,
+//                      position: 50,
+//                      label: 'Patterns'
+//                      },
+                      {
+                      id: 'PTINFO',
+                      purpose: #STANDARD,
+                      position: 50,
+                      targetElement: '_ptitm',
+                      type: #LINEITEM_REFERENCE,
+                      label: 'Patterns'
+                      }
+                      ]
+ @UI.lineItem: [{position: 10, label: 'Payer', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Payer'
+  @UI.fieldGroup: [{ position: 10, label: 'Payer' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  Payer;
+
+  @UI.lineItem: [{position: 20, label: 'Payer Category', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Payer Category'
+  @UI.fieldGroup: [{ position: 20, label: 'Payer Category' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 20 }]
+  Payercat;
+
+  @UI.lineItem: [{position: 30, label: 'Admitted In', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Admitted In'
+  @UI.fieldGroup: [{ position: 30, label: 'Admitted In' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  Admittedin;
+
+  @UI.lineItem: [{position: 40, label: 'From Date' }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'From Date'
+  @UI.fieldGroup: [{ position: 40, label: 'From Date' , qualifier: 'VP_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  Fromdt;
+
+  @UI.lineItem: [{position: 50, label: 'To Date' }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'To Date'
+  @UI.fieldGroup: [{ position: 50, label: 'To Date' , qualifier: 'VP_INFO'}]
+  @UI.identification: [{ position: 50 }]
+  Todt;
+      @UI.lineItem: [{position: 60, label: 'Created By', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ position: 60, label: 'Created By' , qualifier: 'LOG_INFO'}]
+  Zcreatedby;
+
+  @UI.lineItem: [{position: 70, label: 'Created At', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Created At'
+  @UI.fieldGroup: [{ position: 70, label: 'Created At' , qualifier: 'LOG_INFO'}]
+  Zcreatedat;
+
+  @UI.lineItem: [{position: 80, label: 'Changed By', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Changed By'
+  @UI.fieldGroup: [{ position: 80, label: 'Changed By' , qualifier: 'LOG_INFO'}]
+  Zchngdby;
+
+  @UI.lineItem: [{position: 90, label: 'Changed At', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Changed At'
+  @UI.fieldGroup: [{ position: 90, label: 'Changed At' , qualifier: 'LOG_INFO'}]
+  Zlastchanged;
+  
+    
+}

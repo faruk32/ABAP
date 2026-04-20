@@ -1,0 +1,31 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'ETHNICITY', 
+    typeNamePlural: 'ETHNICITY' 
+//    title: {
+//      type: #STANDARD, 
+//      label: 'Counsellor Type table', 
+//      value: 'Cnslrty'
+//    }
+  }
+}
+annotate entity zc_ethnicity
+    with 
+{
+@UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'ZC_ETHNICITY', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Ethnicity Type table', 
+    position: 1 
+  } ]
+    Zethnicity;
+    
+}

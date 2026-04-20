@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service for ZHIMS_C_PHAR_INDENT_HDR'
+define service ZHIMS_C_PHAR_INDENT_HDR {
+  expose ZHIMS_C_PHAR_INDENT_HDR;
+  expose ZHIMS_C_PHAR_INDENT_ITM;
+}

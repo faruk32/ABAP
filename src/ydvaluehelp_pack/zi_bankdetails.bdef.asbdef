@@ -1,0 +1,21 @@
+managed implementation in class zbp_i_bankdetails unique;
+strict ( 2 );
+
+define behavior for ZI_BANKDETAILS //alias <alias_name>
+persistent table zbankdetails
+lock master
+authorization master ( global )
+
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) Bid;
+  mapping for zbankdetails
+    {
+      Bid      = bid;
+      Bname    = bname;
+      Btype    = btype;
+      location = location;
+    }
+}

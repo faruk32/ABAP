@@ -1,0 +1,58 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Referred Consultant',
+    typeNamePlural: 'Referred Consultant',
+    description:{
+        label: 'Manage Referred Consultant',
+        type: #STANDARD
+    }
+ }
+annotate view ZHIMS_C_IPD_REF_DOC
+    with 
+{
+  @UI.facet: [{
+  id:'RefData',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Referred Consultant',
+  targetQualifier: 'RefGroup'
+   }]
+//    patient_id;
+//    adm_id;
+//    discharge_id;
+//    doc_ref_id;
+  @UI: { lineItem: [{ position: 5, label: 'Doctor ID' }],
+         identification: [{ position: 5 }],
+         selectionField: [{ position: 5 }],
+         fieldGroup: [{ position: 5, label: 'Doctor ID', qualifier: 'RefGroup' }]} 
+  doc_ref_id;
+  
+  @UI: { lineItem: [{ position: 10, label: 'Doctor Name' }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'Doctor Name', qualifier: 'RefGroup' }]}
+    doc_name;
+  @UI: { lineItem: [{ position: 20, label: 'Discipline' }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Discipline', qualifier: 'RefGroup' }]}
+    dspln;
+  @UI: { lineItem: [{ position: 30, label: 'Role Play' }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Role Play', qualifier: 'RefGroup' }]}
+    role_play;
+//  @UI: { lineItem: [{ position: 40, label: 'Local Last Changes' }],
+//         identification: [{ position: 40 }],
+//         selectionField: [{ position: 40 }],
+//         fieldGroup: [{ position: 40, label: 'Local Last Changes', qualifier: 'RefGroup' }]}
+//    zlcllastchanged;
+//  @UI: { lineItem: [{ position: 50 , label: 'Last Changes on'}],
+//         identification: [{ position: 50 }],
+//         selectionField: [{ position: 50 }],
+//         fieldGroup: [{ position: 50, label: 'Last Changes on', qualifier: 'RefGroup' }]}
+//    zlastchanged;
+
+    
+}

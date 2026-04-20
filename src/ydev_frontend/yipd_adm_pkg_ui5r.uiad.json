@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Admission Package",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Admission Package"
+  },
+  "ui5AppDetails": {
+    "appId": "zipdadmpkg.zipdadmpkg"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_01127512AAE87B02A172AC11A9165A3E71CCC2D8_TM",
+    "semanticObject": "yipd_adm_pkg",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_01127512AAE87B02A172AC11A9165A3E71CCC2D8_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Admission Package"
+      }
+    }
+  ]
+}

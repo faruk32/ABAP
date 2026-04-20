@@ -1,0 +1,758 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'IPD Admission',
+    typeNamePlural: 'IPD Admission',
+    description:{
+        label: 'Manage IPD Admission',
+        type: #STANDARD
+    }
+ }
+annotate view ZHIMS_C_IPD_POSTBILL_ADMISSION with
+{
+
+  @UI.facet: [{
+            id: 'patient_Id',          // Tab for General Information
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 10,
+            label: 'General Information'
+            },
+            {
+            id: 'GenData',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 10,
+            targetQualifier: 'GenGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'General Information'
+            },
+            {
+            id: 'Adm',          // Tab for Admission
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 20,
+            label: 'Admission'
+            },
+            {
+            id: 'AdmData',
+            purpose: #STANDARD,
+            parentId: 'Adm',
+            position: 20,
+            targetQualifier: 'AdmGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Admission'
+            },
+  // Tab for Father/Spouse Details
+            {
+            id: 'Father',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 30,
+            label: 'Father/Spouse Details'
+            },
+            {
+            id: 'FatherData',
+            purpose: #STANDARD,
+            parentId: 'Father',
+            position: 10,
+            targetQualifier: 'FatherGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Father/spouse Details'
+            },
+            {
+            id: 'KeyrData',
+            purpose: #STANDARD,
+            parentId: 'Father',
+            position: 20,
+            targetQualifier: 'KeyGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'KIN1'
+            },
+            {
+            id: 'KeyprData',
+            purpose: #STANDARD,
+            parentId: 'Father',
+            position: 30,
+            targetQualifier: 'KeypGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'KIN2'
+            },
+  // Tab for Local Address
+            {
+            id: 'Local',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 40,
+            label: 'Local Address'
+            },
+            {
+            id: 'LclData',
+            purpose: #STANDARD,
+            parentId: 'Local',
+            position: 40,
+            targetQualifier: 'LocalGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Local Address'
+            },
+  // Tab for Guardian
+            {
+            id: 'Guardian',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 50,
+            label: 'Guardian'
+            },
+            {
+            id: 'GuardianData',
+            purpose: #STANDARD,
+            parentId: 'Guardian',
+            position: 10,
+            targetQualifier: 'RelationGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Relationship with Patient'
+            },
+
+            {
+            id: 'NameData',
+            purpose: #STANDARD,
+            parentId: 'Guardian',
+            position: 20,
+            targetQualifier: 'NameGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Name'
+            },
+            {
+            id: 'AddData',
+            purpose: #STANDARD,
+            parentId: 'Guardian',
+            position: 30,
+            targetQualifier: 'AddGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Address'
+            },
+  // Tab for Referring Doctor
+            {
+            id: 'Ref',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 60,
+            label: 'Referring Doctor'
+            },
+            {
+            id: 'RefData',
+            purpose: #STANDARD,
+            parentId: 'Ref',
+            position: 10,
+            targetQualifier: 'RefGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Referring Doctor'
+            },
+  // Tab for Under Admission
+            {
+            id: 'Under',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 70,
+            label: 'Under Admission'
+            },
+            {
+            id: 'UnderData',
+            purpose: #STANDARD,
+            parentId: 'Under',
+            position: 10,
+            targetQualifier: 'UnderGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Admission Under'
+            },
+  // Tab for Bed
+            {
+            id: 'Bed',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 80,
+            label: 'Bed'
+            },
+            {
+            id: 'BedData',
+            purpose: #STANDARD,
+            parentId: 'Bed',
+            position: 10,
+            targetQualifier: 'BedGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Bed'
+            },
+  // Tab for Occupation Details
+            {
+            id: 'Occup',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 90,
+            label: 'Occupation Details'
+            },
+            {
+            id: 'OccupationData',
+            purpose: #STANDARD,
+            parentId: 'Occup',
+            position: 10,
+            targetQualifier: 'OccupationGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Occupation Details'
+            },
+  // Tab for Corporate Details
+            {
+            id: 'Cor',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 100,
+            label: 'Corporate Details'
+            },
+            {
+            id: 'CorData',
+            purpose: #STANDARD,
+            parentId: 'Cor',
+            position: 10,
+            targetQualifier: 'CorGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Corporate Details'
+            },
+  // Tab for WBHS/CGHS
+            {
+            id: 'WBHS',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 110,
+            label: 'WBHS/CGHS'
+            },
+            {
+            id: 'WBHSData',
+            purpose: #STANDARD,
+            parentId: 'WBHS',
+            position: 10,
+            targetQualifier: 'WBHSGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'WBHS/CGHS'
+            },
+  // Tab for Food Habit Details
+            {
+            id: 'Food',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 120,
+            label: 'Food Habit Details'
+            },
+            {
+            id: 'FoodData',
+            purpose: #STANDARD,
+            parentId: 'Food',
+            position: 10,
+            targetQualifier: 'FoodGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Food Habit Details'
+            },
+  // Tab for Mineral Water
+            {
+            id: 'Mineral',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 130,
+            label: 'Mineral Water'
+            },
+            {
+            id: 'WaterData',
+            purpose: #STANDARD,
+            parentId: 'Mineral',
+            position: 10,
+            targetQualifier: 'WaterGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Mineral Water'
+            },
+  // Tab for News Paper Details
+            {
+            id: 'News',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 140,
+            label: 'News Paper Details'
+            },
+            {
+            id: 'NewsData',
+            purpose: #STANDARD,
+            parentId: 'News',
+            position: 10,
+            targetQualifier: 'NewsGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'News Paper Details'
+            },
+  // Tab for Billing Scheme
+            {
+            id: 'Scheme',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 150,
+            label: 'Billing Scheme'
+            },
+            {
+            id: 'SchemeData',
+            purpose: #STANDARD,
+            parentId: 'Scheme',
+            position: 10,
+            targetQualifier: 'SchemeGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Billing Scheme'
+            },
+  // Tab for Insurance Company Details
+            {
+            id: 'Ins',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 160,
+            label: 'Insurance Company Details'
+            },
+            {
+            id: 'InsData',
+            purpose: #STANDARD,
+            parentId: 'Ins',
+            position: 10,
+            targetQualifier: 'InsGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Insurance Company Details'
+            },
+  // Tab for Patient Source Details
+            {
+            id: 'Source',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 170,
+            label: 'Patient Source Details'
+            },
+            {
+            id: 'SourceData',
+            purpose: #STANDARD,
+            parentId: 'Source',
+            position: 10,
+            targetQualifier: 'SourceGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Patient Source Details'
+            },
+  // Tab for Admission Status Details
+            {
+            id: 'Status',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 180,
+            label: 'Admission Status Details'
+            },
+            {
+            id: 'StatusData',
+            purpose: #STANDARD,
+            parentId: 'Status',
+            position: 10,
+            targetQualifier: 'StatusGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Admission Status Details'
+            },
+  // Tab for Bill Settlement Type
+            {
+            id: 'Settlement',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 190,
+            label: 'Bill Settlement Type'
+            },
+            {
+            id: 'SettlementData',
+            purpose: #STANDARD,
+            parentId: 'Settlement',
+            position: 10,
+            targetQualifier: 'SettlementGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Bill Settlement Type'
+            },
+  // Tab for Card Details
+            {
+            id: 'Card',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 200,
+            label: 'Card Details'
+            },
+            {
+            id: 'CardData',
+            purpose: #STANDARD,
+            parentId: 'Card',
+            position: 10,
+            targetQualifier: 'CardGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Card Details'
+            },
+  // Tab for Counsellor/Patient Type Details
+            {
+            id: 'Counsellor',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 210,
+            label: 'Counsellor/Patient Type Details'
+            },
+            {
+            id: 'CounsellorData',
+            purpose: #STANDARD,
+            parentId: 'Counsellor',
+            position: 10,
+            targetQualifier: 'CounsellorGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Counsellor/Patient Type Details'
+            } ,
+            {
+            id: 'Change',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 220,
+            label: 'Created/Changed by'
+            },
+            {
+            id: 'ChangeData',
+            purpose: #STANDARD,
+            parentId: 'Change',
+            position: 10,
+            targetQualifier: 'ChangeGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Created/Changed by'
+            }
+                ]
+  @UI: { lineItem: [{ position: 10 }],
+         identification: [{ position: 10, type: #FOR_ACTION, dataAction: 'adm_print', label: 'Print' }],
+  //         identification: [{ position: 09, type: #FOR_ACTION, dataAction: 'print_striker', label: 'Print Striker' }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'GenGroup' }] }
+
+  patient_id;
+
+  @UI: { lineItem: [{ position: 15 }],
+       identification: [{ position: 15, type: #FOR_ACTION, dataAction: 'print_striker', label: 'Print Striker' }],
+       selectionField: [{ position: 15 }],
+       fieldGroup: [{ position: 15, label: 'Name', qualifier: 'GenGroup' }] }
+
+  full_name;
+
+  @UI: { lineItem: [{ position: 20 }],
+       identification: [{ position: 20 }],
+       selectionField: [{ position: 20 }],
+       fieldGroup: [{ position: 20, label: 'Date of Birth', qualifier: 'GenGroup' }] }
+  zdob;
+
+  @UI: { lineItem: [{ position: 25 }],
+       identification: [{ position: 25 }],
+       selectionField: [{ position: 25 }],
+       fieldGroup: [{ position: 25, label: 'Age', qualifier: 'GenGroup' }] }
+  zage_unit;
+  @UI: { lineItem: [{ position: 30 }],
+     identification: [{ position: 30 }],
+     selectionField: [{ position: 30 }],
+     fieldGroup: [{ position: 30, label: 'Blood Group', qualifier: 'GenGroup' }] }
+  zblood_grp;
+  @UI: { lineItem: [{ position: 35 }],
+     identification: [{ position: 35 }],
+     selectionField: [{ position: 35 }],
+     fieldGroup: [{ position: 35, label: 'Gender', qualifier: 'GenGroup' }] }
+  zgender;
+
+  @UI.lineItem: [{position: 36, label: 'Admission Print', importance: #HIGH}]
+  @EndUserText.label: 'Admission Print'
+  @UI.fieldGroup: [{ position: 36, label: 'Admission Print' , qualifier: 'GenGroup'}]
+  @UI.identification: [{ position: 36 }]
+  attachment;
+
+  @UI.lineItem: [{position: 37, label: 'Patient Striker', importance: #HIGH}]
+  @EndUserText.label: 'Patient Striker'
+  @UI.fieldGroup: [{ position: 37, label: 'Patient Striker' , qualifier: 'GenGroup'}]
+  @UI.identification: [{ position: 37 }]
+  striker_attachment;
+
+  @UI: { lineItem: [{ position: 20 }],
+     identification: [{ position: 20 }],
+     selectionField: [{ position: 20 }],
+     fieldGroup: [{ position: 10, label: 'Admission ID', qualifier: 'AdmGroup' }]}
+  adm_id;
+
+  @UI: { lineItem: [{ position: 20 }],
+     identification: [{ position: 20 }],
+     selectionField: [{ position: 20 }],
+     fieldGroup: [{ position: 10, label: 'Admission Date', qualifier: 'AdmGroup' }]}
+  adm_date;
+  @UI: { lineItem: [{ position: 30 }],
+     identification: [{ position: 30 }],
+     selectionField: [{ position: 30 }],
+     fieldGroup: [{ position: 20, label: 'Admission Time', qualifier: 'AdmGroup' }] }
+  adm_time;
+  @UI: { lineItem: [{ position: 40 }],
+     identification: [{ position: 40 }],
+     selectionField: [{ position: 40 }],
+     fieldGroup: [{ position: 30, label: 'Effective Date', qualifier: 'AdmGroup' }] }
+  eff_date;
+  @UI: { lineItem: [{ position: 50 }],
+     identification: [{ position: 50 }],
+     selectionField: [{ position: 50 }],
+     fieldGroup: [{ position: 40, label: 'Effective Time', qualifier: 'AdmGroup' }] }
+  eff_time;
+  @UI: { lineItem: [{ position: 60 }],
+     identification: [{ position: 60 }],
+     selectionField: [{ position: 60 }],
+     fieldGroup: [{ position: 10, label: 'Father/Spouse Name', qualifier: 'FatherGroup' }] }
+  fr_name;
+  @UI: { lineItem: [{ position: 70 }],
+     identification: [{ position: 70 }],
+     fieldGroup: [{ position: 10, label: 'First Name', qualifier: 'KeyGroup' }] }
+  kp_fname;
+  @UI: { lineItem: [{ position: 80 }],
+     identification: [{ position: 80 }],
+     fieldGroup: [{ position: 20, label: 'Middle Name', qualifier: 'KeyGroup' }] }
+  kp_mname;
+  @UI: { lineItem: [{ position: 90 }],
+     identification: [{ position: 90 }],
+     fieldGroup: [{ position: 30, label: 'Last Name', qualifier: 'KeyGroup' }] }
+  kp_lname;
+  @UI: { lineItem: [{ position: 100 }],
+     identification: [{ position: 100 }],
+     fieldGroup: [{ position: 40, label: 'Age', qualifier: 'KeyGroup' }] }
+  kp_age;
+  @UI: { lineItem: [{ position: 110 }],
+     identification: [{ position: 110 }] ,
+     fieldGroup: [{ position: 50, label: 'Phone No', qualifier: 'KeyGroup' }] }
+  kp_phone;
+  @UI: { lineItem: [{ position: 120 }],
+     identification: [{ position: 120 }],
+     fieldGroup: [{ position: 10, label: 'First Name', qualifier: 'KeypGroup' }] }
+  kp2_fname;
+  @UI: { lineItem: [{ position: 130 }],
+     identification: [{ position: 130 }],
+     fieldGroup: [{ position: 20, label: 'Middle Name', qualifier: 'KeypGroup' }] }
+  kp2_mname;
+  @UI: { lineItem: [{ position: 140 }],
+     identification: [{ position: 140 }],
+     fieldGroup: [{ position: 30, label: 'Last Name', qualifier: 'KeypGroup' }] }
+  kp2_lname;
+  @UI: { lineItem: [{ position: 150 }],
+   identification: [{ position: 150 }],
+   fieldGroup: [{ position: 40, label: 'Age', qualifier: 'KeypGroup' }] }
+  kp2_age;
+  @UI: { lineItem: [{ position: 160 }],
+   identification: [{ position: 160 }],
+   fieldGroup: [{ position: 50, label: 'Phone', qualifier: 'KeypGroup' }] }
+  kp2_phone;
+  @UI: { lineItem: [{ position: 170 }],
+   identification: [{ position: 170 }],
+   fieldGroup: [{ position: 10, label: 'Street', qualifier: 'LocalGroup' }] }
+  lcl_strt;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 20, label: 'Locality', qualifier: 'LocalGroup' }] }
+  lcl_loc;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 30, label: 'Pin', qualifier: 'LocalGroup' }] }
+  lcl_pin;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 40, label: 'Phone', qualifier: 'LocalGroup' }] }
+  lcl_phone;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 50, label: 'Mobile', qualifier: 'LocalGroup' }] }
+  lcl_mobile;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'Relationship with Patient', qualifier: 'RelationGroup' }] }
+  rel;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 20, label: 'First Name', qualifier: 'NameGroup' }] }
+  rel_fname;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 30, label: 'Middle Name', qualifier: 'NameGroup' }] }
+  rel_mname;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 40, label: 'Last Name', qualifier: 'NameGroup' }] }
+  rel_lname;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 50, label: 'Street', qualifier: 'AddGroup' }] }
+  rel_strt;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 60, label: 'Locality', qualifier: 'AddGroup' }] }
+  rel_loc;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 70, label: 'City', qualifier: 'AddGroup' }] }
+  rel_city;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 80, label: 'Pin', qualifier: 'AddGroup' }] }
+  rel_pin;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 90, label: 'Phone', qualifier: 'AddGroup' }] }
+  rel_phone;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 100, label: 'Mobile', qualifier: 'AddGroup' }] }
+  rel_mobile;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 30, label: 'External Doctor', qualifier: 'RefGroup' }] }
+  ext_ref_doc;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 30, label: 'Hospital Doctor', qualifier: 'RefGroup' }] }
+  int_ref_doc;
+  @UI: { lineItem: [{ position: 181 }],
+   identification: [{ position: 181 }],
+   fieldGroup: [{ position: 31, label: 'Hospital Doctor 1', qualifier: 'UnderGroup' }] }
+  adm_under;
+  @UI: { lineItem: [{ position: 182 }],
+   identification: [{ position: 182 }],
+   fieldGroup: [{ position: 32, label: 'Hospital Doctor 2', qualifier: 'UnderGroup' }] }
+  adm_under2;
+  @UI: { lineItem: [{ position: 183 }],
+   identification: [{ position: 183 }],
+   fieldGroup: [{ position: 33, label: 'Hospital Doctor 3', qualifier: 'UnderGroup' }] }
+  adm_under3;
+  @UI: { lineItem: [{ position: 180, label: 'Admitted Bed Id' }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'Allocated Bed', qualifier: 'BedGroup' }] }
+  alloc_bed;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 20, label: 'Chargeable Bed Type', qualifier: 'BedGroup' }] }
+  chgbl_bed_typ;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 30, label: 'Chargeable Rate Type', qualifier: 'BedGroup' }] }
+  chgbl_rate_typ;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'Occupation', qualifier: 'OccupationGroup' }] }
+  occup;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 20, label: 'Card No:', qualifier: 'CorGroup' }] }
+  card_no;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 30, label: 'Name', qualifier: 'CorGroup' }] }
+  name_on_card;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 30, label: 'Retired', qualifier: 'CorGroup' }] }
+  retired;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'Entitled To', qualifier: 'WBHSGroup' }] }
+  ent;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 20, label: 'Office/Dispensary', qualifier: 'WBHSGroup' }] }
+  office;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'Food Habit', qualifier: 'FoodGroup' }] }
+  food;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'Mineral Water', qualifier: 'WaterGroup' }] }
+  mwater;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'News Paper', qualifier: 'NewsGroup' }] }
+  news_paper;
+  //  @UI: { lineItem: [{ position: 180 }],
+  //   identification: [{ position: 180 }],
+  //   fieldGroup: [{ position: 15, label: 'Payer Name', qualifier: 'SchemeGroup' }] }
+  //  payeruhid;
+  @UI: { lineItem: [{ position: 180 }],
+  //   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'Payer', qualifier: 'SchemeGroup' }] }
+  payer;
+  @UI: { lineItem: [{ position: 180 }],
+  //   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 17, label: 'Payer Uhid', qualifier: 'SchemeGroup', hidden: true }] }
+  payerid;
+  @UI: { lineItem: [{ position: 180 }],
+  //   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 20, label: 'Payer Division', qualifier: 'SchemeGroup' }] }
+  division;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 30, label: 'TPA Corporate', qualifier: 'SchemeGroup' }] }
+  tpa;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 40, label: 'Ward Occupancy', qualifier: 'SchemeGroup' }] }
+  ward_occ;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'Insurance Company', qualifier: 'InsGroup' }] }
+  ins_com;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'Patient Source', qualifier: 'SourceGroup' }] }
+  pat_src;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'Admission Status', qualifier: 'StatusGroup' }] }
+  adm_status;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'IPD', qualifier: 'SettlementGroup' }] }
+  bill_ipd;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 20, label: 'Pharmacy', qualifier: 'SettlementGroup' }] }
+  bill_phar;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'Card Type', qualifier: 'CardGroup' }] }
+  card_type;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 20, label: 'Card No', qualifier: 'CardGroup' }] }
+  dcard_no;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 10, label: 'Counsellor Type', qualifier: 'CounsellorGroup' }] }
+  zcnslr;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 20, label: 'Patient Type', qualifier: 'CounsellorGroup' }] }
+  pat_type;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 30, label: 'Patient Impression', qualifier: 'CounsellorGroup' }] }
+  pat_impr;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 40, label: 'Office Code', qualifier: 'CounsellorGroup' }] }
+  ofc_code;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 50, label: 'UHID', qualifier: 'CounsellorGroup' }] }
+  uhid;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 60, label: 'Enquiry Id', qualifier: 'CounsellorGroup' }] }
+  inq;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 70, label: 'Patient Category', qualifier: 'CounsellorGroup' }] }
+  payer_cat;
+  @UI: { lineItem: [{ position: 190 }],
+   identification: [{ position: 190 }],
+   fieldGroup: [{ position: 10, label: 'Local Last Change', qualifier: 'ChangeGroup' }] }
+  zlcllastchanged;
+  @UI: { lineItem: [{ position: 200 }],
+   identification: [{ position: 200 }],
+   fieldGroup: [{ position: 20, label: 'Last Change', qualifier: 'ChangeGroup' }] }
+  zlastchanged;
+}

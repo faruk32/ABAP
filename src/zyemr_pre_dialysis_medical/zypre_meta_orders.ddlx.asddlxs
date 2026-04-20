@@ -1,0 +1,48 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Doctor Orders',
+    description :{
+        label: 'Doctor Orders',
+        type: #STANDARD
+    }
+ }
+annotate entity ZYPRE_C_ORDERS with
+{
+  @UI.facet: [
+     {
+      id: 'ItemInfo',
+      purpose: #STANDARD,
+      position: 10,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Doctorinfo',
+      label: 'Doctor Orders'
+     }]
+
+  @UI: {lineItem: [{ position : 10, label: 'Drug name', importance: #HIGH  }],
+  fieldGroup: [{ position: 10, qualifier: 'Doctorinfo', label: 'Drug name' }]}
+  DrugNm;
+  @UI: {lineItem: [{ position : 20, label: 'Drug Identification', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Doctorinfo', label: 'Drug Identification' }]}
+  DrugInd;
+  @UI: {lineItem: [{ position : 30, label: 'Dose', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'Doctorinfo', label: 'Dose' }]}
+  Dose;
+  @UI: {lineItem: [{ position : 40, label: 'Route', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'Doctorinfo', label: 'Route' }]}
+  Route;
+  @UI: {lineItem: [{ position : 50, label: 'Site', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, qualifier: 'Doctorinfo', label: 'Site' }]}
+  Site;
+  @UI: {lineItem: [{ position : 60, label: 'Freq', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, qualifier: 'Doctorinfo', label: 'Freq' }]}
+  Freq;
+  @UI: {lineItem: [{ position : 70, label: 'Sign', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Doctorinfo', label: 'Sign' }]}
+  Sign;
+  @UI: {lineItem: [{ position : 80, label: 'Date', importance: #HIGH  }],
+  fieldGroup: [{ position: 80, qualifier: 'Doctorinfo', label: 'Date' }]}
+  Date2;
+  @UI: {lineItem: [{ position : 90, label: 'Time Given', importance: #HIGH  }],
+  fieldGroup: [{ position: 90, qualifier: 'Doctorinfo', label: 'Time Given' }]}
+  Time2;
+}

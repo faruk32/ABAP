@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS For E-Prescriptions",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS E-Prescriptions"
+  },
+  "ui5AppDetails": {
+    "appId": "miseprescription"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_7287501D0706917C363D5EF3B85ADF3B565D88AE_TM",
+    "semanticObject": "zmis_e_prescrip",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_7287501D0706917C363D5EF3B85ADF3B565D88AE_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS E-Prescriptions"
+      }
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'OPD Bill',
+    typeNamePlural: 'OPD Bills',
+    description:{
+        label: 'Manage OPD Bill',
+        type: #STANDARD
+    }
+ }
+annotate view ZHIMS_C_OPD_BILL with
+{
+  @UI.facet: [{
+            id: 'patient_Id',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            label: 'General Information'
+            },
+            {
+            id: 'BasicData',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 10,
+            targetQualifier: 'BasicGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Basic Data'
+            },
+            {
+            id: 'DoctorData',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 20,
+            targetQualifier: 'DoctorGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Doctor'
+            },
+            {
+            id: 'EitherData',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 30,
+            targetQualifier: 'EitherGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Either'
+            },
+
+  //                     { id: 'Item',      // For Bill Settlement Bar
+  //          purpose: #STANDARD,
+  //          type:#COLLECTION,
+  //          label: 'Clinic Booking',
+  //          position: 20
+  //          },
+
+         {
+         id: 'ClinicInfo',    // for Item Details
+         purpose: #STANDARD,
+         type: #LINEITEM_REFERENCE,
+         position: 20,
+         targetElement: '_child',
+         label: 'Clinic Booking',
+         hidden: #(HideClinic)
+         },
+         {
+         id: 'SerInfo',    // for Item Details
+         purpose: #STANDARD,
+         type: #LINEITEM_REFERENCE,
+         position: 30,
+         targetElement: '_child1',
+         label: 'Service',
+         hidden: #(HideService)
+         },
+                  {
+         id: 'RcptInfo',    // for Item Details
+         purpose: #STANDARD,
+         type: #LINEITEM_REFERENCE,
+         position: 70,
+      //   parentId: 'Item',
+         targetElement: '_rcpt',
+         label: 'Receipt Information'
+
+         },
+        { id: 'Bill',      // For Bill Settlement Bar
+        purpose: #STANDARD,
+        type:#COLLECTION,
+        label: 'Bill Settlement',
+        position: 40
+        },
+        {
+        id: 'BillSettle',
+        purpose: #STANDARD,
+        parentId: 'Bill',
+        position: 40,
+        targetQualifier: 'BillGroup',
+        type: #FIELDGROUP_REFERENCE,
+        label: 'Bill Settlement'
+        }
+  //        { id: 'Other',      // For Bill Settlement Bar
+  //        purpose: #STANDARD,
+  //        type:#COLLECTION,
+  //        label: 'Other Adjustments',
+  //        position: 50
+  //        },
+  //        {
+  //        id: 'OtherAdjustment',
+  //        purpose: #STANDARD,
+  //        parentId: 'Other',
+  //        position: 50,
+  //        targetQualifier: 'OtherGroup',
+  //        type: #FIELDGROUP_REFERENCE,
+  //        label: 'Other Adjustments'
+  //        }
+            ]
+  //   @UI.lineItem: [ {type: #FOR_ACTION, dataAction: 'ActionName', label: 'ButtonLabel'} ]{ type: #FOR_ACTION, dataAction: 'submitInvoice', label: 'Post'}]
+
+  @UI: { lineItem: [{ position: 15 , label: 'UHID'},{ type: #FOR_ACTION, dataAction: 'submitInvoice', label: 'Post', emphasized: true }],
+        identification: [{ position: 15 },{ type: #FOR_ACTION, dataAction: 'submitInvoice', label: 'Standard Posting', emphasized: true },
+        { position: 15 },{ type: #FOR_ACTION, dataAction: 'PathLabAPI', label: 'POST', emphasized: true },
+                           { position: 15, type: #FOR_ACTION, dataAction: 'Print', label: 'Print' }],
+        selectionField: [{ position: 15 }],
+        fieldGroup: [{ position: 15, label: 'UHID', qualifier: 'BasicGroup' }] }
+  patient_id;
+  @UI: { lineItem: [{ position: 20, label: 'Patient Name' },{ type: #FOR_ACTION, dataAction: 'Prescription', label: 'Prescription' }],
+    identification: [{ position: 20 },{ type: #FOR_ACTION, dataAction: 'Prescription', label: 'Prescription' }],
+    selectionField: [{ position: 20 }],
+       fieldGroup: [{ position: 20, label: 'Patient Name', qualifier: 'BasicGroup' }] }
+  pat_name;
+
+  @UI.lineItem: [{position: 10, label: 'Bill No.'  },{ type: #FOR_ACTION, dataAction: 'PRINT', label: 'Print'}]
+  @UI.selectionField: [{ position: 10 }]
+  @UI: {
+  //       lineItem: [{ position: 10, label: 'OPD Bill' }],
+       identification: [{ position: 10 }],
+  //       selectionField: [{ position: 10 }],,{ type: #FOR_ACTION, dataAction: 'cancelBill', label: 'Cancel Bill', emphasized: true }
+       fieldGroup: [{ position: 10, label: 'OPD Bill', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'OPD Bill'
+  opd_bill;
+  //  @UI: { lineItem: [{ position: 20 }],
+  //     identification: [{ position: 20 }],
+  //     selectionField: [{ position: 20 }],
+  //     fieldGroup: [{ position: 20, label: 'Payer Name', qualifier: 'BasicGroup' }]}
+  //     payeruhid;
+  @UI: { lineItem: [{ position: 29 },{ type: #FOR_ACTION, dataAction: 'receipt', label: 'Receipt Print', emphasized: true }],
+    identification: [{ position: 29 },{ type: #FOR_ACTION, dataAction: 'receipt', label: 'Receipt Print', emphasized: true }],
+    selectionField: [{ position: 29 }],
+    fieldGroup: [{ position: 29, label: 'Payer Name', qualifier: 'EitherGroup' }] }
+  @EndUserText.label: 'Payer Name'
+  payername;
+  @UI: { lineItem: [{ position: 30 }],
+    identification: [{ position: 30 }],
+    selectionField: [{ position: 30 }],
+    fieldGroup: [{ position: 30, label: 'Type of Case', qualifier: 'EitherGroup' }] }
+  @EndUserText.label: 'Type of Case'
+  typeofcase;
+  //  @UI: { lineItem: [{ position: 30 }],
+  //     identification: [{ position: 30 }],
+  //     selectionField: [{ position: 30 }],
+  //     fieldGroup: [{ position: 30, label: 'Rate', qualifier: 'EitherGroup' }] }
+  //     @EndUserText.label: 'Rate'
+  //  payer;
+  @UI: { lineItem: [{ position: 40 }],
+     identification: [{ position: 40 }],
+     selectionField: [{ position: 40 }],
+     fieldGroup: [{ position: 40, label: 'Reference No', qualifier: 'EitherGroup' }] }
+  @EndUserText.label: 'Reference No'
+  ref;
+  @UI: { lineItem: [{ position: 40 }],
+    identification: [{ position: 40 }],
+    selectionField: [{ position: 40 }],
+    fieldGroup: [{ position: 40, label: 'OPD BILL NO', qualifier: 'EitherGroup' }] }
+  @EndUserText.label: 'OPD BILL NO'
+  @UI.hidden: true
+  opd_bill_no;
+  @UI: { lineItem: [{ position: 41 }],
+   identification: [{ position: 41 }],
+   selectionField: [{ position: 41 }],
+   fieldGroup: [{ position: 41, label: 'Refund Date', qualifier: 'EitherGroup' }] }
+  @EndUserText.label: 'Refund Date'
+  refunddate;
+  @UI: { lineItem: [{ position: 50 }],
+     identification: [{ position: 50 }],
+     selectionField: [{ position: 50 }],
+     fieldGroup: [{ position: 50, label: 'Validity Date', qualifier: 'EitherGroup' }] }
+  vdate;
+  @UI: { lineItem: [{ position: 50 }],
+     identification: [{ position: 50 }],
+     selectionField: [{ position: 50 }],
+     fieldGroup: [{ position: 50, label: 'System Date', qualifier: 'EitherGroup' }] }
+  @EndUserText.label: 'Bill Date'
+  zdate;
+  @UI: { lineItem: [{ position: 50 }],
+     identification: [{ position: 50 }],
+     selectionField: [{ position: 50 }],
+     fieldGroup: [{ position: 50, label: 'System Time', qualifier: 'EitherGroup' }] }
+  @EndUserText.label: 'Bill Time'
+  ztime;
+  @UI: { lineItem: [{ position: 45 }],
+     identification: [{ position: 45 }],
+  //     selectionField: [{ position: 45 }],
+     fieldGroup: [{ position: 51, label: 'Print', qualifier: 'EitherGroup' }] }
+
+  attachment;
+
+  @UI: { lineItem: [{ position: 47 }],
+     identification: [{ position: 47 }],
+  //     selectionField: [{ position: 45 }],
+     fieldGroup: [{ position: 51, label: 'Prescription', qualifier: 'EitherGroup' }] }
+
+  pres_attachment;
+  @UI: { lineItem: [{ position: 48 , importance: #HIGH }],
+  identification: [{ position: 48 }],
+  fieldGroup: [{ position: 52, label: 'Receipt Print', qualifier: 'EitherGroup'}] }
+
+  rcpt_attachment;
+
+  @UI: { lineItem: [{ position: 60 }],
+     identification: [{ position: 60 }],
+     selectionField: [{ position: 60 }],
+     fieldGroup: [{ position: 60, label: 'TPA Corporate', qualifier: 'BasicGroup' }] }
+  tpa_cor;
+  @UI: { lineItem: [{ position: 70 }],
+     identification: [{ position: 70 }],
+     fieldGroup: [{ position: 70, label: 'Patient Source', qualifier: 'BasicGroup' }] }
+  pat_src;
+  @UI: { lineItem: [{ position: 80 }],
+     identification: [{ position: 80 }],
+     fieldGroup: [{ position: 10, label: 'External Doctor', qualifier: 'DoctorGroup' }] }
+  ext_doctor;
+  @UI: { lineItem: [{ position: 90 }],
+     identification: [{ position: 90 }],
+     fieldGroup: [{ position: 20, label: 'Hospital Doctor', qualifier: 'DoctorGroup' }] }
+  int_doctor;
+  @UI: { lineItem: [{ position: 100 }],
+     identification: [{ position: 100 }],
+     fieldGroup: [{ position: 10, label: 'Either', qualifier: 'EitherGroup' }] }
+  either;
+  @UI.hidden: true
+  HideClinic;
+  @UI.hidden: true
+  HideService;
+
+  @UI: { lineItem: [{ position: 110 }],
+     identification: [{ position: 110 }] ,
+     fieldGroup: [{ position: 10, label: 'Bill Settlement', qualifier: 'BillGroup' }] }
+  bill_settle;
+  @UI: { lineItem: [{ position: 120 }],
+     identification: [{ position: 120 }],
+     fieldGroup: [{ position: 20, label: 'Gross Amount', qualifier: 'BillGroup' }] }
+  gross_amount;
+  @UI: { lineItem: [{ position: 130 }],
+     identification: [{ position: 130 }],
+     fieldGroup: [{ position: 30, label: 'Discount Amount', qualifier: 'BillGroup' }] }
+  discount;
+  @UI: { lineItem: [{ position: 131 }],
+     identification: [{ position: 131 }],
+     fieldGroup: [{ position: 31, label: 'Service Discount', qualifier: 'BillGroup' }] }
+  srdiscount;
+  @UI: { lineItem: [{ position: 140 }],
+     identification: [{ position: 140 }],
+     fieldGroup: [{ position: 40, label: 'Net Amount', qualifier: 'BillGroup' }] }
+  net_amount;
+  @UI: { lineItem: [{ position: 141 }],
+     identification: [{ position: 141 }],
+     fieldGroup: [{ position: 41, label: 'Refund Amount', qualifier: 'BillGroup' }] }
+  refund_amount;
+  @UI: { lineItem: [{ position: 142 }],
+   identification: [{ position: 142 }],
+   fieldGroup: [{ position: 42, label: 'Cancel Amount', qualifier: 'BillGroup' }] }
+  cancel_amount;
+  @UI: { lineItem: [{ position: 142 }],
+     identification: [{ position: 142 }],
+     fieldGroup: [{ position: 42, label: 'After Receipt Due Amount', qualifier: 'BillGroup' }] }
+  due_amount;
+
+  @UI: { lineItem: [{ position: 143 }],
+    identification: [{ position: 143 }],
+    fieldGroup: [{ position: 43, label: ' Receipt Amount', qualifier: 'BillGroup' }] }
+  rcpt_amount;
+  @UI: { lineItem: [{ position: 150 }],
+   identification: [{ position: 150 }],
+   fieldGroup: [{ position: 50, label: 'Reference', qualifier: 'BillGroup' }] }
+  bill_ref;
+  //  @UI: { lineItem: [{ position: 160 }],
+  //   identification: [{ position: 160 }],
+  //   fieldGroup: [{ position: 10, label: 'Amount', qualifier: 'OtherGroup' }] }
+  //  other_amount;
+  //  @UI: { lineItem: [{ position: 170 }],
+  //   identification: [{ position: 170 }],
+  //   fieldGroup: [{ position: 20, label: 'Reference', qualifier: 'OtherGroup' }] }
+  //  oref;
+  //  @UI: { lineItem: [{ position: 180 }],
+  //   identification: [{ position: 180 }],
+  //   fieldGroup: [{ position: 30, label: 'Net Amount', qualifier: 'OtherGroup' }] }
+  //  amount;
+  @UI: { lineItem: [{ position: 170 }],
+     identification: [{ position: 170 }] }
+  zlcllastchanged;
+  @UI: { lineItem: [{ position: 160 }],
+     identification: [{ position: 160 }]
+     }
+  zlastchanged;
+  @UI: { lineItem: [{ position: 171, label: 'Changed By' }],
+       identification: [{ position: 171 }],
+       selectionField: [{ position: 171 }],
+          fieldGroup: [{ position: 171, label: 'Changed By', qualifier: 'BasicGroup' }] }
+  zchngdby;
+  @UI: { lineItem: [{ position: 172, label: 'Created By' }],
+       identification: [{ position: 172 }],
+       selectionField: [{ position: 172 }],
+          fieldGroup: [{ position: 172, label: 'Created By', qualifier: 'BasicGroup' }] }
+  zcreatedby;
+
+}

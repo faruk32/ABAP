@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZPATTERN_TY'
+define service ZC_ZPATTERN_TY_SD {
+  expose ZC_ZPATTERN_TY;
+}

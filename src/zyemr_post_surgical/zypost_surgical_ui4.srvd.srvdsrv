@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for Post Surgical'
+define service ZYPOST_SURGICAL_UI4 {
+  expose ZYPOST_C_SURGICAL;
+}

@@ -1,0 +1,214 @@
+managed implementation in class zbp_hims_zgensurgery_pres unique;
+strict ( 2 );
+with draft;
+define behavior for zhims_i_zgensurgery_pres //alias <alias_name>
+persistent table zgensurgery_pres
+draft table zgensurger_predt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+//etag master Zlastchanged
+//etag master <field_name>
+{
+  field ( numbering : managed ) Zuid;
+  field ( mandatory : create )
+  OpdBill, fetchm;
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance ) Edit;
+  draft action Discard;
+  draft determine action Prepare;
+
+  field ( readonly ) Zchngdby, Zcreatedat, Zcreatedby, Zlastchanged, Zlcllastchanged,
+  PhyBp, PhyResp, PhyHeight, PhyWeight, PhyTemp, PhyRhythm, PhyPulse,
+  Patientname, Payername, Gender, Age, AgeUnit, Patientid, Opddate,
+  Doctorname, Doctorid, Zuid;
+
+  //  field (mandatory) ChiefComp, HistPrestIllness, Diagnosis, Investigation, Fdate;
+  field ( readonly : update ) Opdbill;
+
+  association _med { create; with draft; }
+  mapping for zgensurgery_pres
+    {
+      Zuid                = zuid;
+      OpdBill             = opd_bill;
+      fetchm              = fetchm;
+      Patientname         = patientname;
+      Payername           = payername;
+      Gender              = gender;
+      Age                 = age;
+      AgeUnit             = age_unit;
+      Patientid           = patientid;
+      Opddate             = opddate;
+      Doctorname          = doctorname;
+      Doctorid            = doctorid;
+      payerhuid           = payerhuid;
+      ChiefComp           = chief_comp;
+      HistPrestIllness    = hist_prest_illness;
+      Painscreening       = painscreening;
+      Painscore           = painscore;
+      Painmanage          = painmanage;
+      MedHist             = med_hist;
+      FamHist             = fam_hist;
+      SocHist             = soc_hist;
+      CurrMed             = curr_med;
+      PhyRhythm           = phy_rhythm;
+      PhyBp               = phy_bp;
+      PhyResp             = phy_resp;
+      PhyTemp             = phy_temp;
+      PhyHeight           = phy_height;
+      PhyWeight           = phy_weight;
+      PhyPulse            = phy_pulse;
+      PhyNote             = phy_note;
+      vitalsign           = vitalsign;
+      Nutrition           = nutrition;
+      Prognosis           = prognosis;
+      genapp              = genapp;
+      obesity             = obesity;
+      emaciation          = emaciation;
+      conversant          = conversant;
+      deformities         = deformities;
+      abfconstitutional   = abfconstitutional;
+      pinkconjun          = pink_conjun;
+      ptosisabsent        = ptosis_absent;
+      jaundice            = jaundice;
+      perrla              = perrla;
+      abfeyes             = abfeyes;
+      otherseyes          = otherseyes;
+      ltgn                = ltgn;
+      oralmucosa          = oral_mucosa;
+      salglands           = sal_glands;
+      pharyngealerythema  = pharyngeal_erythema;
+      bleeding            = bleeding;
+      swellingenmt        = swellingenmt;
+      othersenmt          = othersenmt;
+      abfenmt             = abfenmt;
+      respiratoryeffort   = respiratory_effort;
+      causcultation       = c_auscultation;
+      cpercussion         = c_percussion;
+      palpationchest      = palpation_chest;
+      abfrespiratory      = abfrespiratory;
+      genitaliaabn        = genitalia_abn;
+      prostrateenlarged   = prostrate_enlarged;
+      abfgenitourinary    = abfgenitourinary;
+      tender              = tender;
+      masses              = masses;
+      trachialshift       = trachial_shift;
+      thyroid             = thyroid;
+      nodules             = nodules;
+      tendernessn         = tendernessn;
+      deglutition         = deglutition;
+      bruits              = bruits;
+      abfneck             = abfneck;
+      abnormalgait        = abnormal_gait;
+      digitalcyanosis     = digital_cyanosis;
+      wastingmuscle       = wasting_muscle;
+      deformity           = deformity;
+      limitmove           = limit_move;
+      abfmusculoskeletal  = abfmusculoskeletal;
+      insskin             = ins_skin;
+      ulcers              = ulcers;
+      swellings           = swellings;
+      naildeformity       = nail_deformity;
+      varicoseveins       = varicose_veins;
+      wounds              = wounds;
+      skinpalpation       = skin_palpation;
+      induration          = induration;
+      subcutaneousnodules = subcutaneous_nodules;
+      abfskin             = abfskin;
+      insbreast           = ins_breast;
+      symmetry            = symmetry;
+      skinchanges         = skin_changes;
+      nippledisc          = nipple_disc;
+      palpationbreast     = palpation_breast;
+      breastlump          = breast_lump;
+      tendernessb         = tendernessb;
+      abfbreast           = abfbreast;
+      neck                = neck;
+      axillae             = axillae;
+      groin               = groin;
+      abflymphatic        = abflymphatic;
+      distension          = distension;
+      soft                = soft;
+      mass                = mass;
+      tendernessa1        = tendernessa1;
+      bowelsounds         = bowel_sounds;
+      organomegaly        = organomegaly;
+      hernia              = hernia;
+      prproctoscopy       = prproctoscopy;
+      haemmorrhoids       = haemmorrhoids;
+      spasm               = spasm;
+      fissure             = fissure;
+      fistula             = fistula;
+      growth              = growth;
+      tendernessa2        = tendernessa2;
+      blood               = blood;
+      mucous              = mucous;
+      otherabdomen        = otherabdomen;
+      abfabdomen          = abfabdomen;
+      Diagnosis           = diagnosis;
+      Investigation       = investigation;
+      MedAdvice           = med_advice;
+      hospitalization     = hospitalization;
+      Elos                = elos;
+      Remarks             = remarks;
+      Allergy             = allergy;
+      Others              = others;
+      Fdate               = fdate;
+      Attachment          = attachment;
+      Mimetype            = mimetype;
+      Filename            = filename;
+      Zcreatedby          = zcreatedby;
+      Zcreatedat          = zcreatedat;
+      Zchngdby            = zchngdby;
+      Zlcllastchanged     = zlcllastchanged;
+      Zlastchanged        = zlastchanged;
+    }
+
+  action ( features : instance ) Print result [1] $self;
+  determination setpredefined_data on modify { create; }
+  determination fetchprevious_data on modify { field fetchm; create; }
+  determination SYSTEM_DATETIME on save { create; }
+  //   validation MANDATORY_FIELD_CHECK on save { create; update; }
+}
+
+define behavior for zhims_i_zopd_GS_med //alias <alias_name>
+persistent table zgs_pres_med
+draft table zgs_pres_meddt
+lock dependent by _presc
+authorization dependent by _presc
+early numbering
+//etag master <field_name>
+{
+
+  update;
+  delete;
+  field ( readonly ) Opdbill, Slno, ZUID;
+  //  field (mandatory) Medcinname;
+
+  mapping for zgs_pres_med
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      Medcinname      = medcinname;
+      Productstatus   = productstatus;
+      Route           = route;
+      Dosage          = dosage;
+      Value           = value;
+      Duration        = duration;
+      Zwhen           = zwhen;
+      Note            = note;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _presc { with draft; }
+  //   validation MANDATORY_FIELD_CHECK on save { create; update; }
+
+}

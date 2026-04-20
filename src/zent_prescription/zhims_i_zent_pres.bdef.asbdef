@@ -1,0 +1,335 @@
+managed implementation in class zbp_hims_i_zent_pres unique;
+strict ( 2 );
+with draft;
+define behavior for zhims_i_zent_pres //alias <alias_name>
+persistent table zent_pres
+draft table zent_presdt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+//etag master <field_name>
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( numbering : managed ) zuid;
+  association _med { create ( features : instance ); with draft; }
+  field ( readonly ) zuid, Payerhuid, Zchngdby, Zcreatedat, Zcreatedby, Zlastchanged, Zlcllastchanged,
+  Payername,
+  Patientname,
+  Patientid,
+  Gender,
+  Age,
+  AgeUnit,
+  Opddate,
+  Doctorname;
+  field ( readonly : update )
+  OpdBill;
+
+    field (mandatory : create)
+  predata;
+
+  field ( features : instance )
+  noceart,
+  earitchingt,
+  earblockt,
+  earpaint,
+  eardist,
+  hearingimpt,
+  tinnitust,
+  vertigot,
+  lsdt,
+  nocnoset,
+  noseblockt,
+  nasaldist,
+  nasalbleedt,
+  pnasaldript,
+  hawkingt,
+  drynesst,
+  congestiont,
+  snoringt,
+  defdevt,
+  sneezingt,
+  lossofsmellt,
+  noclarynxt,
+  voicechanget,
+  hoarsenesst,
+  burningthroatt,
+  breathdifft,
+  aspirationt,
+  noisybreatht,
+  refluxt,
+  nocoralt,
+  dysphagiat,
+  odynophagiat,
+  fbsensationt,
+  lithroatt,
+  halitosist,
+  trismust,
+  speechdifft,
+  bleedgumst,
+  distastet,
+  dissalt,
+  sorethroatt,
+  ELOS,
+  Painscore,
+  hfdt,
+  ppft,
+  saglt,
+  fastt,
+  Painmanage;
+
+  mapping for zent_pres
+    {
+      Zuid             = zuid;
+      OpdBill          = opd_bill;
+      Payerhuid        = payerhuid;
+      Patientname      = patientname;
+      Payername        = payername;
+      Gender           = gender;
+      Age              = age;
+      AgeUnit          = age_unit;
+      Patientid        = patientid;
+      Opddate          = opddate;
+      Doctorname       = doctorname;
+      Doctorid         = doctorid;
+      ChiefComp        = chief_comp;
+      HistPrestIllness = hist_prest_illness;
+      allergy          = allergy;
+      Painscreening    = painscreening;
+      Painscore        = painscore;
+      Painmanage       = painmanage;
+      MedHist          = med_hist;
+      FamHist          = fam_hist;
+      SocHist          = soc_hist;
+      CurrMed          = curr_med;
+      PhyHr            = phy_hr;
+      PhyBp            = phy_bp;
+      PhyResp          = phy_resp;
+      PhySpo2          = phy_spo2;
+      PhyHeight        = phy_height;
+      PhyWeight        = phy_weight;
+      PhyTemp          = phy_temp;
+      GenApp           = gen_app;
+      HfD              = hf_d;
+      HfDt             = hf_dt;
+      PpF              = pp_f;
+      PpFt             = pp_ft;
+      SaGl             = sa_gl;
+      SaGlt            = sa_glt;
+      FaSt             = fa_st;
+      FaStt            = fa_stt;
+      NoCEar           = no_c_ear;
+      NoCEart          = no_c_eart;
+      EarItching       = ear_itching;
+      EarItchingt      = ear_itchingt;
+      EarBlock         = ear_block;
+      EarBlockt        = ear_blockt;
+      EarPain          = ear_pain;
+      EarPaint         = ear_paint;
+      EarDis           = ear_dis;
+      EarDist          = ear_dist;
+      HearingImp       = hearing_imp;
+      HearingImpt      = hearing_impt;
+      Tinnitus         = tinnitus;
+      Tinnitust        = tinnitust;
+      Vertigo          = vertigo;
+      Vertigot         = vertigot;
+      Lsd              = lsd;
+      LsdT             = lsd_t;
+      NoCNose          = no_c_nose;
+      NoCNoset         = no_c_noset;
+      NoseBlock        = nose_block;
+      NoseBlockt       = nose_blockt;
+      NasalDis         = nasal_dis;
+      NasalDist        = nasal_dist;
+      NasalBleed       = nasal_bleed;
+      NasalBleedt      = nasal_bleedt;
+      PnasalDrip       = pnasal_drip;
+      PnasalDript      = pnasal_dript;
+      Hawking          = hawking;
+      Hawkingt         = hawkingt;
+      Dryness          = dryness;
+      Drynesst         = drynesst;
+      Congestion       = congestion;
+      Congestiont      = congestiont;
+      Snoring          = snoring;
+      Snoringt         = snoringt;
+      DefDev           = def_dev;
+      DefDevt          = def_devt;
+      Sneezing         = sneezing;
+      Sneezingt        = sneezingt;
+      LossOfSmell      = loss_of_smell;
+      LossOfSmellt     = loss_of_smellt;
+      NoCLarynx        = no_c_larynx;
+      NoCLarynxt       = no_c_larynxt;
+      VoiceChange      = voice_change;
+      VoiceChanget     = voice_changet;
+      Hoarseness       = hoarseness;
+      Hoarsenesst      = hoarsenesst;
+      BurningThroat    = burning_throat;
+      BurningThroatt   = burning_throatt;
+      BreathDiff       = breath_diff;
+      BreathDifft      = breath_difft;
+      Aspiration       = aspiration;
+      Aspirationt      = aspirationt;
+      NoisyBreath      = noisy_breath;
+      NoisyBreatht     = noisy_breatht;
+      Reflux           = reflux;
+      Refluxt          = refluxt;
+      NoCOral          = no_c_oral;
+      NoCOralt         = no_c_oralt;
+      Dysphagia        = dysphagia;
+      Dysphagiat       = dysphagiat;
+      Odynophagia      = odynophagia;
+      Odynophagiat     = odynophagiat;
+      FbSensation      = fb_sensation;
+      FbSensationt     = fb_sensationt;
+      LiThroat         = li_throat;
+      LiThroatt        = li_throatt;
+      Halitosis        = halitosis;
+      Halitosist       = halitosist;
+      Trismus          = trismus;
+      Trismust         = trismust;
+      SpeechDiff       = speech_diff;
+      SpeechDifft      = speech_difft;
+      BleedGums        = bleed_gums;
+      BleedGumst       = bleed_gumst;
+      DisTaste         = dis_taste;
+      DisTastet        = dis_tastet;
+      DisSal           = dis_sal;
+      DisSalt          = dis_salt;
+      SoreThroat       = sore_throat;
+      SoreThroatt      = sore_throatt;
+      EexaminEar       = eexamin_ear;
+      Otoscopic        = otoscopic;
+      AssmtHearing     = assmt_hearing;
+      AbFindEar        = ab_find_ear;
+      EiNose           = ei_nose;
+      InsNmst          = ins_nmst;
+      ExaminMirrorn    = examin_mirrorn;
+      AbFindNose       = ab_find_nose;
+      InsLtg           = ins_ltg;
+      ExaminOropharynx = examin_oropharynx;
+      AbFindThroat     = ab_find_throat;
+      InspPwps         = insp_pwps;
+      ExaminMirrorl    = examin_mirrorl;
+      AbFindMouth      = ab_find_mouth;
+      ExaminNeck       = examin_neck;
+      ExaminThyroid    = examin_thyroid;
+      AbFindNeck       = ab_find_neck;
+      Diagnosis        = diagnosis;
+      Investigation    = investigation;
+      MedAdvice        = med_advice;
+      Hospitalization  = hospitalization;
+      Elos             = elos;
+      Remarks          = remarks;
+      Others           = others;
+      Fdate            = fdate;
+      Attachment       = attachment;
+      Mimetype         = mimetype;
+      Filename         = filename;
+      Zcreatedby       = zcreatedby;
+      Zcreatedat       = zcreatedat;
+      Zchngdby         = zchngdby;
+      Zlcllastchanged  = zlcllastchanged;
+      Zlastchanged     = zlastchanged;
+    }
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance ) Edit;
+  draft action Discard;
+  draft determine action Prepare;
+  action ( features : instance ) Print;
+  determination setpredefined_data on modify { create; }
+
+  determination fetchdata on modify { field predata ;create;}
+
+  side effects
+  {
+    field nocear affects field noceart, $self;
+    field earitching affects field earitchingt, $self;
+    field earblock affects field earblockt, $self;
+    field earpain affects field earpaint, $self;
+    field eardis affects field eardist, $self;
+    field hearingimp affects field hearingimpt, $self;
+    field tinnitus affects field tinnitust, $self;
+    field vertigo affects field vertigot, $self;
+    field lsd affects field lsdt, $self;
+    field nocnose affects field nocnoset, $self;
+    field noseblock affects field noseblockt, $self;
+    field nasaldis affects field nasaldist, $self;
+    field nasalbleed affects field nasalbleedt, $self;
+    field pnasaldrip affects field pnasaldript, $self;
+    field hawking affects field hawkingt, $self;
+    field dryness affects field drynesst, $self;
+    field congestion affects field congestiont, $self;
+    field snoring affects field snoringt, $self;
+    field defdev affects field defdevt, $self;
+    field sneezing affects field sneezingt, $self;
+    field lossofsmell affects field lossofsmellt, $self;
+    field noclarynx affects field noclarynxt, $self;
+    field voicechange affects field voicechanget, $self;
+    field hoarseness affects field hoarsenesst, $self;
+    field burningthroat affects field burningthroatt, $self;
+    field breathdiff affects field breathdifft, $self;
+    field aspiration affects field aspirationt, $self;
+    field noisybreath affects field noisybreatht, $self;
+    field reflux affects field refluxt, $self;
+    field nocoral affects field nocoralt, $self;
+    field dysphagia affects field dysphagiat, $self;
+    field odynophagia affects field odynophagiat, $self;
+    field fbsensation affects field fbsensationt, $self;
+    field lithroat affects field lithroatt, $self;
+    field halitosis affects field halitosist, $self;
+    field trismus affects field trismust, $self;
+    field speechdiff affects field speechdifft, $self;
+    field bleedgums affects field bleedgumst, $self;
+    field distaste affects field distastet, $self;
+    field dissal affects field dissalt, $self;
+    field sorethroat affects field sorethroatt, $self;
+    field hfd affects field hfdt, $self;
+    field ppf affects field ppft, $self;
+    field sagl affects field saglt, $self;
+    field fast affects field fastt, $self;
+    field Painscreening affects field Painscore, field Painmanage, $self;
+    field Hospitalization affects field elos, $self;
+    action Print affects field Attachment, $self;
+  }
+
+}
+
+define behavior for ZHIMS_I_ZOPD_ENT_MED //alias <alias_name>
+persistent table zent_pres_med
+draft table zent_pres_med_d
+lock dependent by _presc
+authorization dependent by _presc
+early numbering
+//etag master <field_name>
+{
+
+  update;
+  delete;
+  field ( readonly ) Opdbill, Slno, ZUID;
+
+  mapping for zent_pres_med
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      Medcinname      = medcinname;
+      Route           = route;
+      Dosage          = dosage;
+      Value           = value;
+      Duration        = duration;
+      Zwhen           = zwhen;
+      Note            = note;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _presc { with draft; }
+
+}

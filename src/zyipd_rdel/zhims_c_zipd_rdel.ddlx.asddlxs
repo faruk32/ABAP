@@ -1,0 +1,100 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Pharmacy Refund Pay',
+    typeNamePlural: 'Pharmacy Refund Pay',
+    description:{
+        label: 'Manage Pharmacy Refund Pay',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_ZIPD_RDEL with
+{
+  @UI.facet: [
+                  {
+                  id: 'Gen_INFO',          // Tab for General Information
+                  purpose: #STANDARD,
+                  type:#COLLECTION,
+                  label: 'General Information'
+                  },
+                  {
+                  id: 'GenInfo',
+                  purpose: #STANDARD,
+                  parentId: 'Gen_INFO',
+                  position: 10,
+                  targetQualifier: 'Gen_INFO',
+                  type: #FIELDGROUP_REFERENCE,
+                  label: 'General Information'
+                  }
+                  ]
+
+  @UI.lineItem: [{position: 10, label: 'Service Request No.', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Service Request No.'
+  @UI.fieldGroup: [{ position: 10, label: 'Service Request No.' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  ServiceReqNo;
+
+  //    @UI.lineItem: [{position: 10, label: 'Item No.', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  //  @EndUserText.label: 'Item No.'
+  //  @UI.fieldGroup: [{ position: 10, label: 'Item No.' , qualifier: 'Gen_INFO'}]
+  //  @UI.identification: [{ position: 10 }]
+  //    ItemNo;
+
+  @UI.lineItem: [{position: 20, label: 'IPD Admission', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'IPD Admission'
+  @UI.fieldGroup: [{ position: 20, label: 'IPD Admission' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 20 }]
+  IpdAddmission;
+
+  @UI.lineItem: [{position: 30, label: 'Investigation', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Investigation'
+  @UI.fieldGroup: [{ position: 30, label: 'Investigation' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  Investigation;
+
+  @UI.lineItem: [{position: 40, label: 'Service Request Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Service Request Date'
+  @UI.fieldGroup: [{ position: 40, label: 'Service Request Date' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  ServiceReqDate;
+
+  @UI.lineItem: [{position: 50, label: 'Delivered?', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Delivered?'
+  @UI.fieldGroup: [{ position: 50, label: 'Delivered' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 50 }]
+  Delivered;
+
+  @UI.lineItem: [{position: 60, label: 'Delivery Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Delivery Date'
+  @UI.fieldGroup: [{ position: 60, label: 'Delivery Date' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 60 }]
+  DeliveryDate;
+
+  @UI.lineItem: [{position: 70, label: 'Delivery Time', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Delivery Time'
+  @UI.fieldGroup: [{ position: 70, label: 'Delivery Time' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 70 }]
+  DeliveryTime;
+
+  @UI.lineItem: [{position: 80, label: 'Last Changed (Local)', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Last Changed (Local)'
+  @UI.fieldGroup: [{ position: 80, label: 'Last Changed (Local)' , qualifier: 'BasicGroup'}]
+  @UI.identification: [{ position: 80 }]
+  Zlcllastchanged;
+
+  @UI.lineItem: [{position: 90, label: 'Last Changed', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 90 }]
+  @EndUserText.label: 'Last Changed'
+  @UI.fieldGroup: [{ position: 90, label: 'Last Changed' , qualifier: 'BasicGroup'}]
+  @UI.identification: [{ position: 90 }]
+  Zlastchanged;
+
+}

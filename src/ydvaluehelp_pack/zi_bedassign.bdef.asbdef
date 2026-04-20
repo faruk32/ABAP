@@ -1,0 +1,21 @@
+managed implementation in class zbp_i_bedassign unique;
+strict ( 2 );
+
+define behavior for ZI_BEDASSIGN //alias <alias_name>
+persistent table zbedassign_ty
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( mandatory ) BedId, BedType, Availability;
+  //  field (readonly : create)
+  mapping for zbedassign_ty
+    {
+      BedId        = bed_id;
+      BedType      = bed_type;
+      Availability = availability;
+    }
+}

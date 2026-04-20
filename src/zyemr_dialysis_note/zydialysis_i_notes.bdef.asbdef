@@ -1,0 +1,120 @@
+managed implementation in class zbp_ydialysis_i_notes unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZYDIALYSIS_I_NOTES alias notes
+persistent table zydialysis_notes
+draft table zydia_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( numbering : managed ) zuuid;
+  field ( mandatory : create ) AdmId;
+  field ( readonly : update ) AdmId;
+  field ( readonly ) zuuid, PatientId, PatientName, Age, sex, consultant;
+  association _Orders { create; with draft; }
+
+  mapping for zydialysis_notes
+    {
+      zuuid           = zuuid;
+      admid           = adm_id;
+      patientid       = patient_id;
+      patientname     = patient_name;
+      age             = age;
+      sex             = sex;
+      consultant      = consultant;
+      zdate           = zdate;
+      vascular        = vascular;
+      totalnumber     = total_number;
+      dialyser        = dialyser;
+      stdate          = st_date;
+      nouser          = no_user;
+      disdate         = dis_date;
+      weightdia       = weight_dia;
+      temperature     = temperature;
+      weightgain      = weight_gain;
+      machine         = machine;
+      heparin         = heparin;
+      bolus           = bolus;
+      infusion        = infusion;
+      startby         = start_by;
+      assisby         = assis_by;
+      sttime          = st_time;
+      endtime         = end_time;
+      hrdialysis      = hr_dialysis;
+      dryweight       = dry_weight;
+      postweight      = post_weight;
+      lossweight      = loss_weight;
+      closedby        = closed_by;
+      signur          = sig_nur;
+      sigtech         = sig_tech;
+      date1           = date1;
+      time1           = time1;
+      date2           = date2;
+      time2           = time2;
+      vitals          = vitals;
+      patwalk         = pat_walk;
+      conddis         = cond_dis;
+      discrt          = dis_crt;
+      sigdoctor       = sig_doctor;
+      date3           = date3;
+      time3           = time3;
+      note            = note;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}
+
+define behavior for ZYDIALYSIS_I_ORDERS alias orders
+persistent table zydialysis_order
+draft table zydia_ord_dt
+lock dependent by _Notes
+authorization dependent by _Notes
+etag master zlcllastchanged
+{
+  update;
+  delete;
+  field ( numbering : managed ) sid;
+  field ( readonly ) sid, Zuuid, AdmId;
+  association _Notes { with draft; }
+  mapping for zydialysis_order
+    {
+      zuuid           = zuuid;
+      admid           = adm_id;
+      sid             = sid;
+      entrytime       = entry_time;
+      bp              = bp;
+      pulse           = pulse;
+      blood           = blood;
+      vp              = vp;
+      tmp             = tmp;
+      uf              = uf;
+      remark          = remark;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Anaesthesia Consent'
+define service ZCANAES_CONS_SRV {
+  expose ZCANAES_CONS as AnaesthesiaConsent;
+}

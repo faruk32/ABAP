@@ -1,0 +1,106 @@
+managed implementation in class zbp_hims_i_zbm_schrast unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZBM_SCHRAST //alias <alias_name>
+persistent table zbm_schrast
+draft table zbm_schrast_dt
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) Schemerttyp, Payercat;
+  mapping for zbm_schrast {
+     Schemerttyp =      schemerttyp;
+     Payercat       =  payercat;
+     Payer          =   payer;
+     Servcharg      =   servcharg;
+     Fromdt          =   fromdt;
+     Todt            =   todt;
+     Zcreatedby      =   zcreatedby;
+     Zcreatedat      =   zcreatedat;
+     Zchngdby        =   zchngdby;
+     Zlcllastchanged =   zlcllastchanged;
+     Zlastchanged    =   zlastchanged;
+
+  }
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  determination setValidDate on save { create; }
+  association _bhditm { create; with draft;}
+  association _sditm { create;with draft; }
+}
+
+define behavior for ZHIMS_I_ZBM_SCHRAST_BHD //alias <alias_name>
+persistent table zbm_schrast_bhd
+draft table zbm_schrast_bdt
+lock dependent by _header
+authorization dependent by _header
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Schemerttyp, Payercat, Payer, Itemno;
+  mapping for zbm_schrast_bhd{
+      Schemerttyp   =  schemerttyp;
+      Payercat      =  payercat;
+      Payer         =   payer           ;
+      Itemno        =   itemno          ;
+      Billhead      =   billhead        ;
+      Dept          =   dept            ;
+      Zincrement    =   zincrement      ;
+      Incrounded    =   incrounded      ;
+      Incroundedtyp =   incroundedtyp   ;
+      Disc          =   disc            ;
+      Discrounded   =   discrounded     ;
+      Discroundedtyp =   discroundedtyp  ;
+      CukyField      =   cuky_field      ;
+      Sarvicechrg    =   sarvicechrg     ;
+      Zcreatedby     =   zcreatedby      ;
+      Zcreatedat     =   zcreatedat      ;
+      Zchngdby       =   zchngdby        ;
+      Zlcllastchanged =   zlcllastchanged ;
+      Zlastchanged    =   zlastchanged    ;
+
+  }
+  association _header{with draft;}
+}
+
+define behavior for ZHIMS_I_ZBM_SCHRAST_SD //alias <alias_name>
+persistent table zbm_schrast_sd
+draft table zbm_schrast_sdt
+lock dependent by _header
+authorization dependent by _header
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Schemerttyp, Payercat, Payer, Itemno;
+  mapping for zbm_schrast_sd {
+      Schemerttyp   =  schemerttyp;
+      Payercat      =  payercat;
+      Payer         =   payer           ;
+      Itemno        =   itemno          ;
+      CukyField     =  cuky_field;
+      Lowlimit      =   lowlimit        ;
+      Upperlimit    =   upperlimit      ;
+      Points        =   points          ;
+      Amount        =   amount          ;
+      Zcreatedby     =   zcreatedby      ;
+      Zcreatedat     =   zcreatedat      ;
+      Zchngdby       =   zchngdby        ;
+      Zlcllastchanged =   zlcllastchanged ;
+      Zlastchanged    =   zlastchanged    ;
+
+  }
+  association _header{with draft;}
+}

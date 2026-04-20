@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for Diet Assignment'
+define service ZHIMS_C_DIET_ASGMT_HDR_SD {
+  expose ZHIMS_C_DIET_ASGMT_HDR;
+  expose zhims_c_diet_asgmt_item;
+}

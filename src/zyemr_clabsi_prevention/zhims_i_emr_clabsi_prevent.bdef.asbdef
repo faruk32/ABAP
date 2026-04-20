@@ -1,0 +1,44 @@
+managed implementation in class zbp_hims_i_emr_clabsi_prevent unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_EMR_CLABSI_PREVENT //alias <alias_name>
+persistent table zclabsi_prevent
+draft table zclabsi_prev_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+{
+  mapping for zclabsi_prevent corresponding;
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( numbering : managed ) zuuid;
+  field ( readonly ) zuuid, Patient_Id, Patient_Name, Age,
+  sex, zdate, ztime;
+  field ( mandatory : create ) admissionid;
+  field ( readonly : update ) admissionid;
+  determination fetchpatdata on modify { create; }
+  association _MainBundle { create; with draft; }
+  action ( features : instance ) Print;
+  side effects { action Print affects field attachment, field filename, field mimetype, $self; }
+}
+
+define behavior for ZHIMS_I_EMR_CLABSI_MAIN_BUND //alias <alias_name>
+persistent table zclbsi_prev_main
+draft table zclbsi_prev_m_dt
+lock dependent by _parent
+authorization dependent by _parent
+etag master zlcllastchanged
+{
+  mapping for zclbsi_prev_main corresponding;
+  update;
+  delete;
+  field ( readonly ) zuuid, admissionid, itemno;
+  field ( numbering : managed ) itemno;
+  association _parent { with draft; }
+}

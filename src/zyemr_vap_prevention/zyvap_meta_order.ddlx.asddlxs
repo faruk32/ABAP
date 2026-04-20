@@ -1,0 +1,110 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Maintenance Bundle',
+    description :{
+        label: 'Maintenance Bundle',
+        type: #STANDARD
+    }
+ }
+annotate entity ZYVAP_C_ORDER with
+{
+  @UI.facet: [
+  {
+   id: 'ItemInfo',
+   purpose: #STANDARD,
+   position: 10,
+   type: #COLLECTION,
+   label: 'Maintenance Bundle'
+  },
+  {
+  id: 'Morinfo',
+  purpose: #STANDARD,
+  parentId: 'ItemInfo',
+  position: 10,
+  targetQualifier: 'Morinfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Morning Shift'
+  },
+  {
+  id: 'Eveninfo',
+  purpose: #STANDARD,
+  parentId: 'ItemInfo',
+  position: 20,
+  targetQualifier: 'Eveninfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Evening Shift'
+  },
+  {
+  id: 'Nightinfo',
+  purpose: #STANDARD,
+  parentId: 'ItemInfo',
+  position: 30,
+  targetQualifier: 'Nightinfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Night Shift'
+  }]
+
+  @UI: {lineItem: [{ position : 10, label: 'Date', importance: #HIGH  }],
+  fieldGroup: [{ position: 10, qualifier: 'Morinfo', label: 'Date' }]}
+  BundleDate;
+  @UI: {lineItem: [{ position : 20, label: 'No of Days', importance: #HIGH  }],
+  fieldGroup: [{ position: 15, qualifier: 'Morinfo', label: 'No of Days' }]}
+  MDay;
+  @UI: {lineItem: [{ position : 30, label: 'Head Elevations', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Morinfo', label: 'Head Elevations' }]}
+  MHead;
+  @UI: {lineItem: [{ position : 40, label: 'Sedation Vacation', importance: #HIGH  }],
+  fieldGroup: [{ position: 25, qualifier: 'Morinfo', label: 'Sedation Vacation' }]}
+  MVacation;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Morinfo', label: 'PUD' }]
+  MPud;
+  @UI.fieldGroup: [{ position: 35, qualifier: 'Morinfo', label: 'DVT Prophylaxis' }]
+  MDvt;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Morinfo', label: 'Daily Oral Care' }]
+  MDaily;
+  @UI.fieldGroup: [{ position: 45, qualifier: 'Morinfo', label: 'Subglotic aspiration' }]
+  MAsp;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Morinfo', label: 'Regual Cuff Presure' }]
+  MRegular;
+  @UI.fieldGroup: [{ position: 55, qualifier: 'Morinfo', label: 'Signature' }]
+  MSig;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Eveninfo', label: 'No of Days' }]
+  EDay;
+  @UI.fieldGroup: [{ position: 15, qualifier: 'Eveninfo', label: 'Head Elevations' }]
+  EHead;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Eveninfo', label: 'Sedation Vacation' }]
+  EVacation;
+  @UI.fieldGroup: [{ position: 25, qualifier: 'Eveninfo', label: 'PUD' }]
+  EPud;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Eveninfo', label: 'DVT Prophylaxis' }]
+  EDvt;
+  @UI.fieldGroup: [{ position: 35, qualifier: 'Eveninfo', label: 'Daily Oral Care' }]
+  EDaily;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Eveninfo', label: 'Subglotic aspiration' }]
+  EAsp;
+  @UI.fieldGroup: [{ position: 45, qualifier: 'Eveninfo', label: 'Regual Cuff Presure' }]
+  ERegular;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Eveninfo', label: 'Signature' }]
+  ESig;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Nightinfo', label: 'No of Days' }]
+  NDay;
+  @UI.fieldGroup: [{ position: 15, qualifier: 'Nightinfo', label: 'Head Elevations' }]
+  NHead;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Nightinfo', label: 'Sedation Vacation' }]
+  NVacation;
+  @UI.fieldGroup: [{ position: 25, qualifier: 'Nightinfo', label: 'PUD' }]
+  NPud;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Nightinfo', label: 'DVT Prophylaxis' }]
+  NDvt;
+  @UI.fieldGroup: [{ position: 35, qualifier: 'Nightinfo', label: 'Daily Oral Care' }]
+  NDaily;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Nightinfo', label: 'Subglotic aspiration' }]
+  NAsp;
+  @UI.fieldGroup: [{ position: 45, qualifier: 'Nightinfo', label: 'Regual Cuff Presure' }]
+  NRegular;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Nightinfo', label: 'Signature' }]
+  NSig;
+
+}

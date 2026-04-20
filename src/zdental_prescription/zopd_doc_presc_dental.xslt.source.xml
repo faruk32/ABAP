@@ -1,0 +1,236 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+<tt:root name="ROOT"/>
+
+<tt:template>
+<form1>
+    <opd_bill>
+        <tt:value ref= ".ROOT.OPD_BILL"/>
+    </opd_bill>
+    <patname>
+        <tt:value ref= ".ROOT.PATNAME"/>
+    </patname>
+    <doc_name>
+        <tt:value ref= ".ROOT.DOC_NAME"/>
+    </doc_name>
+    <bill_date>
+        <tt:value ref= ".ROOT.BILL_DATE"/>
+    </bill_date>
+    <pat_age>
+        <tt:value ref= ".ROOT.PAT_AGE"/>
+    </pat_age>
+    <uhid>
+        <tt:value ref= ".ROOT.UHID"/>
+    </uhid>
+    <gender>
+        <tt:value ref= ".ROOT.GENDER"/>
+    </gender>
+    <visit_date>
+        <tt:value ref= ".ROOT.VISIT_DATE"/>
+    </visit_date>
+    <payername>
+        <tt:value ref= ".ROOT.PAYERNAME"/>
+    </payername>
+    <cbg>
+        <tt:value ref= ".ROOT.CBG"/>
+    </cbg>
+    <pulse>
+        <tt:value ref= ".ROOT.PULSE"/>
+    </pulse>
+    <height>
+        <tt:value ref= ".ROOT.HEIGHT"/>
+    </height>
+    <bsa>
+        <tt:value ref= ".ROOT.BSA"/>
+    </bsa>
+    <temp>
+        <tt:value ref= ".ROOT.TEMP"/>
+    </temp>
+    <bmi>
+        <tt:value ref= ".ROOT.BMI"/>
+    </bmi>
+    <weight>
+        <tt:value ref= ".ROOT.WEIGHT"/>
+    </weight>
+    <spO2>
+        <tt:value ref= ".ROOT.SPO2"/>
+    </spO2>
+    <res_rate>
+        <tt:value ref= ".ROOT.RES_RATE"/>
+    </res_rate>
+    <bp>
+        <tt:value ref= ".ROOT.BP"/>
+    </bp>
+    <head_cirs>
+        <tt:value ref= ".ROOT.HEAD_CIRS"/>
+    </head_cirs>
+    <chief_comp>
+        <tt:value ref= ".ROOT.CHIEF_COMP"/>
+    </chief_comp>
+    <hist_prest_illness>
+        <tt:value ref= ".ROOT.HIST_PREST_ILLNESS"/>
+    </hist_prest_illness>
+    <nopain>
+        <tt:value ref= ".ROOT.NOPAIN"/>
+    </nopain>
+    <pain>
+        <tt:value ref= ".ROOT.PAIN"/>
+    </pain>
+    <pain_score>
+        <tt:value ref= ".ROOT.PAIN_SCORE"/>
+    </pain_score>
+    <pain_scoretxt>
+        <tt:value ref= ".ROOT.PAIN_SCORETXT"/>
+    </pain_scoretxt>
+    <pain_m_n>
+        <tt:value ref= ".ROOT.PAIN_M_N"/>
+    </pain_m_n>
+    <pain_m_y>
+        <tt:value ref= ".ROOT.PAIN_M_Y"/>
+    </pain_m_y>
+    <past_medi>
+        <tt:value ref= ".ROOT.PAST_MEDI"/>
+    </past_medi>
+    <family_hist>
+        <tt:value ref= ".ROOT.FAMILY_HIST"/>
+    </family_hist>
+    <social_hist>
+        <tt:value ref= ".ROOT.SOCIAL_HIST"/>
+    </social_hist>
+    <current_medi>
+        <tt:value ref= ".ROOT.CURRENT_MEDI"/>
+    </current_medi>
+    <el>
+        <tt:value ref= ".ROOT.EL"/>
+    </el>
+    <dl>
+        <tt:value ref= ".ROOT.DL"/>
+    </dl>
+    <cl>
+        <tt:value ref= ".ROOT.CL"/>
+    </cl>
+    <bl>
+        <tt:value ref= ".ROOT.BL"/>
+    </bl>
+    <al>
+        <tt:value ref= ".ROOT.AL"/>
+    </al>
+    <er>
+        <tt:value ref= ".ROOT.ER"/>
+    </er>
+    <dr>
+        <tt:value ref= ".ROOT.DR"/>
+    </dr>
+    <cr>
+        <tt:value ref= ".ROOT.CR"/>
+    </cr>
+    <br>
+        <tt:value ref= ".ROOT.BR"/>
+    </br>
+    <ar>
+        <tt:value ref= ".ROOT.AR"/>
+    </ar>
+    <C1L>
+        <tt:value ref= ".ROOT.C1L"/>
+    </C1L>
+    <C2L>
+        <tt:value ref= ".ROOT.C2L"/>
+    </C2L>
+    <C3L>
+        <tt:value ref= ".ROOT.C3L"/>
+    </C3L>
+    <C4L>
+        <tt:value ref= ".ROOT.C4L"/>
+    </C4L>
+    <C5L>
+        <tt:value ref= ".ROOT.C5L"/>
+     </C5L>
+     <C6L>
+        <tt:value ref= ".ROOT.C6L"/>
+     </C6L>
+     <C7L>
+        <tt:value ref= ".ROOT.C7L"/>
+     </C7L>
+     <C8L>
+        <tt:value ref= ".ROOT.C8L"/>
+     </C8L>
+     <C1R>
+        <tt:value ref= ".ROOT.C1R"/>
+     </C1R>
+     <C2R>
+        <tt:value ref= ".ROOT.C2R"/>
+     </C2R>
+     <C3R>
+        <tt:value ref= ".ROOT.C3R"/>
+     </C3R>
+     <C4R>
+        <tt:value ref= ".ROOT.C4R"/>
+     </C4R>
+     <C5R>
+        <tt:value ref= ".ROOT.C5R"/>
+     </C5R>
+     <C6R>
+        <tt:value ref= ".ROOT.C6R"/>
+     </C6R>
+     <C7R>
+        <tt:value ref= ".ROOT.C7R"/>
+     </C7R>
+     <C8R>
+        <tt:value ref= ".ROOT.C8R"/>
+     </C8R>
+     <C16>
+        <tt:value ref= ".ROOT.C16"/>
+     </C16>
+     <C11>
+        <tt:value ref= ".ROOT.C11"/>
+     </C11>
+     <C26>
+        <tt:value ref= ".ROOT.C26"/>
+     </C26>
+     <C31>
+        <tt:value ref= ".ROOT.C31"/>
+     </C31>
+     <C46>
+        <tt:value ref= ".ROOT.C46"/>
+     </C46>
+     <C36>
+        <tt:value ref= ".ROOT.C36"/>
+     </C36>
+     <oral_hygn_sts>
+        <tt:value ref= ".ROOT.ORAL_HYGN_STS"/>
+     </oral_hygn_sts>
+     <Others>
+        <tt:value ref= ".ROOT.OTHERS"/>
+     </Others>
+     <fdia>
+        <tt:value ref= ".ROOT.FDIA"/>
+     </fdia>
+     <invst>
+        <tt:value ref= ".ROOT.INVST"/>
+     </invst>
+     <m_treat>
+        <tt:value ref= ".ROOT.M_TREAT"/>
+     </m_treat>
+     <hr_yes>
+        <tt:value ref= ".ROOT.HR_YES"/>
+     </hr_yes>
+     <hr_no>
+        <tt:value ref= ".ROOT.HR_NO"/>
+     </hr_no>
+     <elos>
+        <tt:value ref= ".ROOT.ELOS"/>
+      </elos>
+      <curr_date>
+        <tt:value ref= ".ROOT.CURR_DATE"/>
+      </curr_date>
+      <curr_time>
+        <tt:value ref= ".ROOT.CURR_TIME"/>
+      </curr_time>
+      <signature>
+        <tt:value ref= ".ROOT.SIGNATURE"/>
+      </signature>
+</form1>
+</tt:template>
+
+</tt:transform>

@@ -1,0 +1,316 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <topmostSubform>
+      <dis_type>
+        <tt:value ref=".ROOT.DIS_TYPE"/>
+      </dis_type>
+      <inp_no>
+        <tt:value ref=".ROOT.INP_NO"/>
+      </inp_no>
+      <bed_no>
+        <tt:value ref=".ROOT.BED_NO"/>
+      </bed_no>
+      <pat_name>
+        <tt:value ref=".ROOT.PAT_NAME"/>
+      </pat_name>
+      <self>
+        <tt:value ref=".ROOT.SELF"/>
+      </self>
+      <Address>
+        <tt:value ref=".ROOT.ADDRESS"/>
+      </Address>
+      <tel_no>
+        <tt:value ref=".ROOT.TEL_NO"/>
+      </tel_no>
+      <consult_name>
+        <tt:value ref=".ROOT.CONSULT_NAME"/>
+      </consult_name>
+      <mang_icu>
+        <tt:value ref=".ROOT.MANG_ICU"/>
+      </mang_icu>
+      <refe_con>
+        <tt:value ref=".ROOT.REFE_CON"/>
+      </refe_con>
+      <pat_code>
+        <tt:value ref=".ROOT.PAT_CODE"/>
+      </pat_code>
+      <Adm_date>
+        <tt:value ref=".ROOT.ADM_DATE"/>
+      </Adm_date>
+      <adm_time>
+        <tt:value ref=".ROOT.ADM_TIME"/>
+      </adm_time>
+      <Disch_date>
+        <tt:value ref=".ROOT.DISCH_DATE"/>
+      </Disch_date>
+      <Disch_time>
+        <tt:value ref=".ROOT.DISCH_TIME"/>
+      </Disch_time>
+      <sex>
+        <tt:value ref=".ROOT.SEX"/>
+      </sex>
+      <age>
+        <tt:value ref=".ROOT.AGE"/>
+      </age>
+      <Table1>
+        <Row1Final_diatxt>
+          <FInal_dia_text>
+            <tt:value ref=".ROOT.FINAL_DIA_TEXT"/>
+          </FInal_dia_text>
+        </Row1Final_diatxt>
+        <Row1Final_dia>
+          <FInal_dia>
+            <tt:value ref=".ROOT.FINAL_DIA"/>
+          </FInal_dia>
+        </Row1Final_dia>
+
+        <Row9readm_txt>
+          <readm_txt>
+            <tt:value ref=".ROOT.READM_TXT"/>
+          </readm_txt>
+        </Row9readm_txt>
+        <Row9readm>
+          <readm>
+            <tt:value ref=".ROOT.READM"/>
+          </readm>
+        </Row9readm>
+
+        <Row2Clinictxt>
+          <clinical_summ_text>
+            <tt:value ref=".ROOT.CLINICAL_SUMM_TEXT"/>
+          </clinical_summ_text>
+        </Row2Clinictxt>
+        <Row2Clinic>
+          <clinical_summ>
+            <tt:value ref=".ROOT.CLINICAL_SUMM"/>
+          </clinical_summ>
+        </Row2Clinic>
+
+        <Row10proce_txt>
+          <proce_txt>
+            <tt:value ref=".ROOT.PROCE_TXT"/>
+          </proce_txt>
+        </Row10proce_txt>
+        <Row10proce>
+          <proce>
+            <tt:value ref=".ROOT.PROCE"/>
+          </proce>
+        </Row10proce>
+
+        <Row3Ottxt>
+          <ot_note_text>
+            <tt:value ref=".ROOT.OT_NOTE_TEXT"/>
+          </ot_note_text>
+        </Row3Ottxt>
+        <Row3Ot>
+          <otnote>
+            <tt:value ref=".ROOT.OTNOTE"/>
+          </otnote>
+        </Row3Ot>
+
+        <Row4Pat_contxt>
+          <Patient_condi_text>
+            <tt:value ref=".ROOT.PATIENT_CONDI_TEXT"/>
+          </Patient_condi_text>
+        </Row4Pat_contxt>
+        <Row4Pat_con>
+          <Patient_condi>
+            <tt:value ref=".ROOT.PATIENT_CONDI"/>
+          </Patient_condi>
+        </Row4Pat_con>
+
+        <Row5Resttxt>
+          <rest_con_text>
+            <tt:value ref=".ROOT.REST_CON_TEXT"/>
+          </rest_con_text>
+        </Row5Resttxt>
+        <Row5Rest>
+          <rest_con>
+            <tt:value ref=".ROOT.REST_CON"/>
+          </rest_con>
+        </Row5Rest>
+
+        <Row6Diettxt>
+          <diet_text>
+            <tt:value ref=".ROOT.DIET_TEXT"/>
+          </diet_text>
+        </Row6Diettxt>
+        <Row6Diet>
+          <diet>
+            <tt:value ref=".ROOT.DIET"/>
+          </diet>
+        </Row6Diet>
+
+        <Row7Fluidtxt>
+          <fluid_intake_text>
+            <tt:value ref=".ROOT.FLUID_INTAKE_TEXT"/>
+          </fluid_intake_text>
+        </Row7Fluidtxt>
+        <Row7Fluid>
+          <fluid_intake>
+            <tt:value ref=".ROOT.FLUID_INTAKE"/>
+          </fluid_intake>
+        </Row7Fluid>
+
+        <Row8Otherstxt>
+          <others_text>
+            <tt:value ref=".ROOT.OTHERS_TEXT"/>
+          </others_text>
+        </Row8Otherstxt>
+        <Row8Others>
+          <others>
+            <tt:value ref=".ROOT.OTHERS"/>
+          </others>
+        </Row8Others>
+
+        <Row_medicine2>
+          <medicine2txt>
+            <tt:value ref=".ROOT.MEDICINE2TXT"/>
+          </medicine2txt>
+        </Row_medicine2>
+      </Table1>
+
+      <medicine2>
+        <HeaderRow2/>
+        <tt:loop ref=".ROOT.DISCHARGE_ITEM2">
+          <discharge_item2>
+            <Tab2>
+              <tt:value ref="TAB2"/>
+            </Tab2>
+            <Drugs2>
+              <tt:value ref="DRUGS2"/>
+            </Drugs2>
+            <Dosage2>
+              <tt:value ref="DOSAGE2"/>
+            </Dosage2>
+            <Route2>
+              <tt:value ref="ROUTE2"/>
+            </Route2>
+            <Frequency2>
+              <tt:value ref="FREQUENCY2"/>
+            </Frequency2>
+            <Date>
+              <tt:value ref="DATE"/>
+            </Date>
+            <Time>
+              <tt:value ref="TIME"/>
+            </Time>
+          </discharge_item2>
+        </tt:loop>
+      </medicine2>
+
+      <medicine>
+        <HeaderRow/>
+        <tt:loop ref=".ROOT.DISCHARGE_ITEM">
+          <discharge_item>
+            <Tab>
+              <tt:value ref="TAB"/>
+            </Tab>
+            <Drugs>
+              <tt:value ref="DRUGS"/>
+            </Drugs>
+            <Dosage>
+              <tt:value ref="DOSAGE"/>
+            </Dosage>
+            <Route>
+              <tt:value ref="ROUTE"/>
+            </Route>
+            <Frequency>
+              <tt:value ref="FREQUENCY"/>
+            </Frequency>
+            <Relevenace>
+              <tt:value ref="RELEVENACE"/>
+            </Relevenace>
+            <Duration>
+              <tt:value ref="DURATION"/>
+            </Duration>
+          </discharge_item>
+        </tt:loop>
+      </medicine>
+
+      <therape_txt>
+        <tt:value ref=".ROOT.THERAPE_TXT"/>
+      </therape_txt>
+      <therape>
+        <tt:value ref=".ROOT.THERAPE"/>
+      </therape>
+      <Test_report>
+        <tt:value ref=".ROOT.TEST_REPORT"/>
+      </Test_report>
+      <dr_appoint1>
+        <tt:value ref=".ROOT.DR_APPOINT1"/>
+      </dr_appoint1>
+      <dr_appoint2>
+        <tt:value ref=".ROOT.DR_APPOINT2"/>
+      </dr_appoint2>
+      <Follow_up1>
+        <tt:value ref=".ROOT.FOLLOW_UP1"/>
+      </Follow_up1>
+      <follow_up2>
+        <tt:value ref=".ROOT.FOLLOW_UP2"/>
+      </follow_up2>
+      <Remarks>
+        <tt:value ref=".ROOT.REMARKS"/>
+      </Remarks>
+      <angtxt>
+        <tt:value ref=".ROOT.ANGTXT"/>
+      </angtxt>
+      <ang_val>
+        <tt:value ref=".ROOT.ANG_VAL"/>
+      </ang_val>
+      <meditxt>
+        <tt:value ref=".ROOT.MEDITXT"/>
+      </meditxt>
+      <medi_val>
+        <tt:value ref=".ROOT.MEDI_VAL"/>
+      </medi_val>
+      <cardtxt>
+        <tt:value ref=".ROOT.CARDTXT"/>
+      </cardtxt>
+      <card_val>
+        <tt:value ref=".ROOT.CARD_VAL"/>
+      </card_val>
+      <orthotxt>
+        <tt:value ref=".ROOT.ORTHOTXT"/>
+      </orthotxt>
+      <ortho_val>
+        <tt:value ref=".ROOT.ORTHO_VAL"/>
+      </ortho_val>
+      <surgtxt>
+        <tt:value ref=".ROOT.SURGTXT"/>
+      </surgtxt>
+      <sugr_val>
+        <tt:value ref=".ROOT.SUGR_VAL"/>
+      </sugr_val>
+      <gyntxt>
+        <tt:value ref=".ROOT.GYNTXT"/>
+      </gyntxt>
+      <gyn_val>
+        <tt:value ref=".ROOT.GYN_VAL"/>
+      </gyn_val>
+      <oncotxt>
+        <tt:value ref=".ROOT.ONCOTXT"/>
+      </oncotxt>
+      <onco_val>
+        <tt:value ref=".ROOT.ONCO_VAL"/>
+      </onco_val>
+      <newbtxt>
+        <tt:value ref=".ROOT.NEWBTXT"/>
+      </newbtxt>
+      <newb_val>
+        <tt:value ref=".ROOT.NEWB_VAL"/>
+      </newb_val>
+      <peditxt>
+        <tt:value ref=".ROOT.PEDITXT"/>
+      </peditxt>
+      <pedi_val>
+        <tt:value ref=".ROOT.PEDI_VAL"/>
+      </pedi_val>
+    </topmostSubform>
+  </tt:template>
+
+</tt:transform>

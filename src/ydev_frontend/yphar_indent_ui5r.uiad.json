@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Pharmacy Indent",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pharmacy Indent"
+  },
+  "ui5AppDetails": {
+    "appId": "ypharindent.ypharindent"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_A7683CAA7C7E9151ED8CB319350BB64DA31D7C97_TM",
+    "semanticObject": "yphar_indent",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_A7683CAA7C7E9151ED8CB319350BB64DA31D7C97_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pharmacy Indent"
+      }
+    }
+  ]
+}

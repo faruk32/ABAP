@@ -1,0 +1,88 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'IPD Discharge Ward Log',
+typeNamePlural: 'IPD Discharge Ward Log',
+    description:{
+        label: 'IPD Discharge Ward Log',
+        type: #STANDARD
+    }
+
+}
+annotate entity ZIPD_C_DISCHARGE_LOG_DETAILS with
+{
+  @UI.facet: [
+
+                {
+                  id: 'Head_Id',
+                  purpose: #STANDARD,
+                  type:#COLLECTION,
+
+                  label: 'Header Information',
+                  position: 10
+                  },
+                  {
+                     id: 'GenInfo',
+                     purpose: #STANDARD,
+                     parentId: 'Head_Id',
+                     position: 10,
+                     targetQualifier: 'Gen_INFO',
+                     type: #FIELDGROUP_REFERENCE,
+                     label: 'Header Information'
+                    }
+                    ]
+  //  Logid;
+  @UI.lineItem: [{ position: 10, label: 'Patient Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Id', qualifier : 'Gen_INFO' }]  //Object Page
+  Patientid;
+  @UI.lineItem: [{ position: 20, label: 'Admission Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Admission Id', qualifier : 'Gen_INFO' }]  //Object Page
+  Admissionid;
+  @UI.lineItem: [{ position: 30, label: 'Discharge Ward ID', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Discharge Ward ID', qualifier : 'Gen_INFO' }]  //Object Page
+  Diswardid;
+  @UI.lineItem: [{ position: 40, label: 'Discharge ID', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Discharge ID', qualifier : 'Gen_INFO' }]  //Object Page
+  Dischargeid;
+  @UI.lineItem: [{ position: 50, label: 'Patient Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Patient Name', qualifier : 'Gen_INFO' }]  //Object Page
+  Patientname;
+//  @UI.lineItem: [{ position: 60, label: 'Date' }] //List Report
+////  @UI.selectionField: [{ position: 60 }]
+//  @UI.fieldGroup: [{ position: 60, label: 'Date', qualifier : 'Gen_INFO' }]  //Object Page
+//  Zdate;
+//  @UI.lineItem: [{ position: 70, label: 'Time' }] //List Report
+////  @UI.selectionField: [{ position: 70 }]
+//  @UI.fieldGroup: [{ position: 70, label: 'Time', qualifier : 'Gen_INFO' }]  //Object Page
+//  Ztime;
+  @UI.lineItem: [{ position: 80, label: 'Created By', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Created By', qualifier : 'Gen_INFO' }]  //Object Page
+  Zcreatedby;
+  @UI.lineItem: [{ position: 90, label: 'Created At', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Created At', qualifier : 'Gen_INFO' }]  //Object Page
+  Zcreatedat;
+
+  //  Zchngdby;
+  @UI.lineItem: [{ position: 100, label: 'Changed By' }] //List Report
+//  @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Changed By', qualifier : 'Gen_INFO' }]  //Object Page
+  Zchangedby;
+  @UI.lineItem: [{ position: 110, label: 'Changed At' }] //List Report
+//  @UI.selectionField: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Changed At', qualifier : 'Gen_INFO' }]  //Object Page
+  Zchangeat;
+  @UI.lineItem: [{ position: 120, label: 'Changing Operation', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 120 }]
+  @UI.fieldGroup: [{ position: 120, label: 'Changing Operation', qualifier : 'Gen_INFO' }]  //Object Page
+  ChangingOperation;
+//  Zlcllastchanged;
+//  Zlastchanged;
+
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZETHNICITY'
+define service ZETHNICITY_SD {
+  expose zc_ethnicity;
+}

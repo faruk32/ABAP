@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "HSN Code",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "HSN Code"
+  },
+  "ui5AppDetails": {
+    "appId": "hsncode"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0CA563032B725F055CCD1C748FB72417AF3CEBD5_TM",
+    "semanticObject": "YHSN_CODE",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0CA563032B725F055CCD1C748FB72417AF3CEBD5_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "HSN Code"
+      }
+    }
+  ]
+}

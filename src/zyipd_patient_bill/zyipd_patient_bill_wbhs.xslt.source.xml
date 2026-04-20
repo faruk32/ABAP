@@ -1,0 +1,327 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <SubHeader/>
+      <bill_no>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </bill_no>
+      <inp_no>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </inp_no>
+      <bed_no>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </bed_no>
+      <pat_name>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </pat_name>
+      <pat_add>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </pat_add>
+      <tel_no/>
+      <pat_code>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </pat_code>
+      <adm_date>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </adm_date>
+      <adm_time>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </adm_time>
+      <sex>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </sex>
+      <age>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </age>
+      <polica_sta>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </polica_sta>
+      <dis_date>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </dis_date>
+      <bed_type>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </bed_type>
+      <type>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </type>
+      <doctor_name>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </doctor_name>
+      <bill_date>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </bill_date>
+      <insuarance>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </insuarance>
+      <status>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </status>
+      <nature>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </nature>
+      <sanc_amt>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </sanc_amt>
+      <tra_ref_no>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </tra_ref_no>
+      <summary_tab>
+        <headerrow/>
+        <tt:loop ref=".ROOT.SUMMARY">
+          <summary>
+            <sl_no>
+              <tt:value ref="SL_NO"/>
+            </sl_no>
+            <bill_head_parti>
+              <tt:value ref="SL_NO"/>
+            </bill_head_parti>
+            <bill_head_amt>
+              <tt:value ref="SL_NO"/>
+            </bill_head_amt>
+          </summary>
+        </tt:loop>
+        <tt:loop ref=".ROOT.SUMMARY_FOOTER">
+          <summary_footer>
+            <gross_amt>
+              <tt:value ref="SL_NO"/>
+            </gross_amt>
+            <phar_refnd_amt>
+              <tt:value ref="SL_NO"/>
+            </phar_refnd_amt>
+            <net_amt>
+              <tt:value ref="SL_NO"/>
+            </net_amt>
+            <less_pymt_amt>
+              <tt:value ref="SL_NO"/>
+            </less_pymt_amt>
+            <net_pay_amt>
+              <tt:value ref="SL_NO"/>
+            </net_pay_amt>
+          </summary_footer>
+        </tt:loop>
+      </summary_tab>
+      <refund_tab>
+        <refund_hdr/>
+        <tt:loop ref=".ROOT.REFUND_ITEM">
+          <refund_item>
+            <ref_date>
+              <tt:value ref="REF_DATE"/>
+            </ref_date>
+            <refund_no>
+              <tt:value ref="REF_DATE"/>
+            </refund_no>
+            <refund_amt>
+              <tt:value ref="REF_DATE"/>
+            </refund_amt>
+          </refund_item>
+        </tt:loop>
+      </refund_tab>
+      <table1>
+        <headerRow/>
+        <bed_hdr>
+          <bed_charge_txt>Bed Charge</bed_charge_txt>
+        </bed_hdr>
+        <tt:loop ref=".ROOT.BED_ITEM">
+          <bed_item>
+            <bed_date>
+              <tt:value ref="REF_DATE"/>
+            </bed_date>
+            <bed_particular>
+              <tt:value ref="REF_DATE"/>
+            </bed_particular>
+            <bed_qty>
+              <tt:value ref="REF_DATE"/>
+            </bed_qty>
+            <bed_rate>
+              <tt:value ref="REF_DATE"/>
+            </bed_rate>
+            <bed_amt>
+              <tt:value ref="REF_DATE"/>
+            </bed_amt>
+          </bed_item>
+        </tt:loop>
+        <tt:loop ref=".ROOT.BED_FOOT">
+          <bed_foot>
+            <bed_total_txt>Bed Total</bed_total_txt>
+            <bed_total_amt>
+              <tt:value ref="bed_total_amt"/>
+            </bed_total_amt>
+          </bed_foot>
+        </tt:loop>
+        <inv_hdr>
+          <inv_txt>Proinde</inv_txt>
+        </inv_hdr>
+        <tt:loop ref=".ROOT.INV_ITEM">
+          <inv_item>
+            <inv_date>
+              <tt:value ref="bed_total_amt"/>
+            </inv_date>
+            <inv_particular>
+              <tt:value ref="bed_total_amt"/>
+            </inv_particular>
+            <inv_qty>
+              <tt:value ref="bed_total_amt"/>
+            </inv_qty>
+            <inv_rate>
+              <tt:value ref="bed_total_amt"/>
+            </inv_rate>
+            <inv_amount>
+              <tt:value ref="bed_total_amt"/>
+            </inv_amount>
+          </inv_item>
+        </tt:loop>
+        <tt:loop ref=".ROOT.INV_FOOT">
+          <inv_foot>
+            <inv_total_txt>
+              <tt:value ref="bed_total_amt"/>
+            </inv_total_txt>
+            <inv_total_amt>
+              <tt:value ref="bed_total_amt"/>
+            </inv_total_amt>
+          </inv_foot>
+        </tt:loop>
+        <phar_hdr>
+          <phar_txt>Pharmacy</phar_txt>
+        </phar_hdr>
+        <tt:loop ref=".ROOT.PHAR_ITEM">
+          <phar_item>
+            <phar_date>
+              <tt:value ref="PHAR_DATE"/>
+            </phar_date>
+            <phar_particular>
+              <tt:value ref="PHAR_DATE"/>
+            </phar_particular>
+            <phar_batch>
+              <tt:value ref="PHAR_DATE"/>
+            </phar_batch>
+            <phar_exp_date>
+              <tt:value ref="PHAR_DATE"/>
+            </phar_exp_date>
+            <phar_qty>
+              <tt:value ref="PHAR_DATE"/>
+            </phar_qty>
+            <phar_rate>
+              <tt:value ref="PHAR_DATE"/>
+            </phar_rate>
+            <phar_amount>
+              <tt:value ref="PHAR_DATE"/>
+            </phar_amount>
+          </phar_item>
+        </tt:loop>
+        <tt:loop ref=".ROOT.PHAR_FOOT">
+          <phar_foot>
+            <phar_total_txt>Ego ille</phar_total_txt>
+            <phar_total_amt>Si manu vacuas</phar_total_amt>
+          </phar_foot>
+        </tt:loop>
+        <doc_hdr>
+          <doc_txt>
+          </doc_txt>
+        </doc_hdr>
+        <tt:loop ref=".ROOT.DOC_ITEM">
+          <doc_item>
+            <doc_date>Mirum est</doc_date>
+            <doc_particular>Licebit auctore</doc_particular>
+            <doc_rate>Proinde</doc_rate>
+          </doc_item>
+        </tt:loop>
+        <tt:loop ref=".ROOT.DOC_FOOT">
+          <doc_foot>
+            <doc_total_txt>Mirum est</doc_total_txt>
+            <doc_total_amt>Licebit auctore</doc_total_amt>
+          </doc_foot>
+        </tt:loop>
+        <equip_hdr>
+          <equip_txt>
+          </equip_txt>
+        </equip_hdr>
+        <tt:loop ref=".ROOT.EQUIP_ITEM">
+          <equip_item>
+            <equip_date>Am undique</equip_date>
+            <equip_particular>Ad retia sedebam</equip_particular>
+            <equip_qty>Vale</equip_qty>
+            <equip_rate>Ego ille</equip_rate>
+            <equip_amt>Si manu vacuas</equip_amt>
+          </equip_item>
+        </tt:loop>
+        <tt:loop ref=".ROOT.EQUIP_FOOT">
+          <equip_foot>
+            <equip_total_txt>Mirum est</equip_total_txt>
+            <equip_total_amt>Licebit auctore</equip_total_amt>
+          </equip_foot>
+        </tt:loop>
+        <other_hdr>
+          <other_txt>
+          </other_txt>
+        </other_hdr>
+        <tt:loop ref=".ROOT.OTHER_ITEM">
+          <other_item>
+            <other_Date>Am undique</other_Date>
+            <other_particular>Ad retia sedebam</other_particular>
+            <other_qty>Vale</other_qty>
+            <other_rate>Ego ille</other_rate>
+            <other_amount>Si manu vacuas</other_amount>
+          </other_item>
+        </tt:loop>
+        <tt:loop ref=".ROOT.OTHER_FOOT">
+          <other_foot>
+            <other_total_txt>Mirum est</other_total_txt>
+            <other_total_amt>Licebit auctore</other_total_amt>
+          </other_foot>
+        </tt:loop>
+        <ot_hdr>
+          <ot_txt>
+          </ot_txt>
+        </ot_hdr>
+        <tt:loop ref=".ROOT.OT_ITEM">
+          <ot_item>
+            <ot_date>Am undique</ot_date>
+            <ot_particular>Ad retia sedebam</ot_particular>
+            <ot_amt>Vale</ot_amt>
+          </ot_item>
+        </tt:loop>
+        <tt:loop ref=".ROOT.OT_FOOT">
+          <ot_foot>
+            <ot_total_txt>Am undique</ot_total_txt>
+            <ot_total_amt>Ad retia sedebam</ot_total_amt>
+          </ot_foot>
+        </tt:loop>
+        <phar_con_hdr>
+          <phar_con_txt>
+          </phar_con_txt>
+        </phar_con_hdr>
+        <tt:loop ref=".ROOT.PHAR_CON_ITEM">
+          <phar_con_item>
+            <phar_con_date>Ego ille</phar_con_date>
+            <phar_con_particular>Si manu vacuas</phar_con_particular>
+            <phar_con_qty>Apros tres et quidem</phar_con_qty>
+            <phar_con_rate>Mirum est</phar_con_rate>
+            <phar_con_amt>Licebit auctore</phar_con_amt>
+          </phar_con_item>
+        </tt:loop>
+        <tt:loop ref=".ROOT.FOOTERROW">
+          <footerrow>
+            <gross_amount>Am undique</gross_amount>
+            <net_amount>Ad retia sedebam</net_amount>
+          </footerrow>
+        </tt:loop>
+        <total_amt>
+          <total_amt>
+            <tt:value ref=".ROOT.TOTAL_AMT"/>
+          </total_amt>
+          <total_amt_txt>
+            <tt:value ref=".ROOT.TOTAL_AMT_TXT"/>
+          </total_amt_txt>
+        </total_amt>
+      </table1>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZADMITTED_IN'
+define service ZC_ZBILL_HEAD_TY_SD {
+  expose ZC_ZBILL_HEAD_TY;
+}

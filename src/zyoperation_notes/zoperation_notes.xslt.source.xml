@@ -1,0 +1,169 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+      <PositionedContent>
+        <Patientinfo>
+          <Pname>
+            <tt:value ref="ROOT.PNAME"/>
+          </Pname>
+          <age>
+            <tt:value ref="ROOT.AGE"/>
+          </age>
+          <sex>
+            <tt:value ref="ROOT.SEX"/>
+          </sex>
+          <uhid>
+            <tt:value ref="ROOT.UHID"/>
+          </uhid>
+          <consultant>
+            <tt:value ref="ROOT.CONSULTANT"/>
+          </consultant>
+        </Patientinfo>
+      </PositionedContent>
+
+      <FlowedContent>
+        <Table1>
+          <Row1>
+            <Surgeon>
+              <tt:value ref="ROOT.SURGEON"/>
+            </Surgeon>
+            <AsstSuregon>
+              <tt:value ref="ROOT.ASSTSURGEON"/>
+            </AsstSuregon>
+          </Row1>
+          <Row2>
+            <Anaesthetist>
+              <tt:value ref="ROOT.ANAESTHETIST"/>
+            </Anaesthetist>
+            <OTNurse>
+              <tt:value ref="ROOT.OTNURSE"/>
+            </OTNurse>
+          </Row2>
+          <Row3>
+            <PreOpDiagnosis>
+              <tt:value ref="ROOT.PREOPDIAGNOSIS"/>
+            </PreOpDiagnosis>
+            <Technician>
+              <tt:value ref="ROOT.TECHNICIAN"/>
+            </Technician>
+          </Row3>
+          <Row4>
+            <SurgicalProcedure>
+              <tt:value ref="ROOT.SURGICALPROCEDURE"/>
+            </SurgicalProcedure>
+          </Row4>
+          <Row5>
+            <IncisionTime>
+              <tt:value ref="ROOT.INCISIONTIME"/>
+            </IncisionTime>
+            <Site>
+              <Left>
+                <tt:value ref="ROOT.LEFT"/>
+              </Left>
+              <Right>
+                <tt:value ref="ROOT.RIGHT"/>
+              </Right>
+            </Site>
+          </Row5>
+        </Table1>
+
+        <Table2>
+          <Row1>
+            <Weight>
+              <tt:value ref="ROOT.WEIGHT"/>
+            </Weight>
+            <EntryDate>
+              <tt:value ref="ROOT.ENTRYDATE"/>
+            </EntryDate>
+            <EndTime>
+              <tt:value ref="ROOT.ENDTIME"/>
+            </EndTime>
+          </Row1>
+          <Row2>
+            <PostOpDiagnosis>
+              <tt:value ref="ROOT.POSTOPDIAGNOSIS"/>
+            </PostOpDiagnosis>
+          </Row2>
+          <Row3>
+            <PreOpComp>
+              <tt:value ref="ROOT.PREOPCOMP"/>
+            </PreOpComp>
+          </Row3>
+          <Row4>
+            <OperationNotes>
+              <tt:value ref="ROOT.OPERATIONNOTES"/>
+            </OperationNotes>
+          </Row4>
+          <Row5>
+            <Findings>
+              <tt:value ref="ROOT.FINDINGS"/>
+            </Findings>
+          </Row5>
+          <Row6>
+            <ProcedureNotes>
+              <tt:value ref="ROOT.PROCEDURENOTES"/>
+            </ProcedureNotes>
+          </Row6>
+          <Row7>
+            <Specimen>
+              <tt:value ref="ROOT.SPECIMEN"/>
+            </Specimen>
+          </Row7>
+          <Row8>
+            <DrainYes>
+              <tt:value ref="ROOT.DRAINYES"/>
+            </DrainYes>
+            <DrainNo>
+              <tt:value ref="ROOT.DRAINNO"/>
+            </DrainNo>
+            <SLNo>
+              <tt:value ref="ROOT.SLNO"/>
+            </SLNo>
+            <SLYes>
+              <tt:value ref="ROOT.SLYES"/>
+            </SLYes>
+            <CathetersYes>
+              <tt:value ref="ROOT.CATHETERSYES"/>
+            </CathetersYes>
+            <CathetersNo>
+              <tt:value ref="ROOT.CATHETERSNO"/>
+            </CathetersNo>
+          </Row8>
+        </Table2>
+
+        <Table3>
+          <Row1>
+            <BloodLoss>
+              <tt:value ref="ROOT.BLOODLOSS"/>
+            </BloodLoss>
+            <BloodTransfused>
+              <tt:value ref="ROOT.BLOODTRANSFUSED"/>
+            </BloodTransfused>
+          </Row1>
+          <Row2>
+            <SurgeonName>
+              <tt:value ref="ROOT.SURGEONNAME"/>
+            </SurgeonName>
+            <SurgeonSign>
+              <tt:value ref="ROOT.SURGEONSIGN"/>
+            </SurgeonSign>
+          </Row2>
+          <Row3>
+            <Date>
+              <tt:value ref="ROOT.DATE"/>
+            </Date>
+            <Time>
+              <tt:value ref="ROOT.TIME"/>
+            </Time>
+          </Row3>
+        </Table3>
+      </FlowedContent>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

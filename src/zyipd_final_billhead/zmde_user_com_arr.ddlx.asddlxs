@@ -1,0 +1,58 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Communication Arrangment Details',
+    typeNamePlural: 'Communication Arrangements Details'
+
+}
+
+annotate entity ZC_USER_COM_ARR with
+{
+  @UI.facet: [ {
+      id: 'ZC_USER_COM_ARR',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Communication Arrangement Details',
+      position: 1
+    } ]
+  @UI.lineItem: [{ position: 10, label: 'Sl no', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 10 }]
+  @EndUserText.label: 'Sl no'
+  slno;
+  @UI.lineItem: [{ position: 20, label: 'Communication User', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 20 }]
+  @EndUserText.label: 'Communication User'
+  commuser;
+  @UI.lineItem: [{ position: 30, label: 'Password', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 30 }]
+  @EndUserText.label: 'Password'
+  password;
+  @UI.lineItem: [{ position: 40, label: 'Communication Scenario', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 40 }]
+  @EndUserText.label: 'Communication Scenario'
+  comm_scenario;
+  @UI.lineItem: [{ position: 50, label: 'Sarvice ID', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 50 }]
+  @EndUserText.label: 'Sarvice ID'
+  service_id;
+  @UI.lineItem: [{ position: 60, label: 'URL', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 60 }]
+  @EndUserText.label: 'URL'
+  zurl;
+  @UI.lineItem: [{ position: 70, label: 'Created By', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 70 }]
+  zcreatedby;
+  @UI.lineItem: [{ position: 80, label: 'Created At', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 80 }]
+  zcreatedat;
+  @UI.lineItem: [{ position: 90, label: 'Changed By', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 90 }]
+  zchngdby;
+  @UI.lineItem: [{ position: 100, label: 'Local Last Changed', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 100 }]
+  zlcllastchanged;
+  @UI.lineItem: [{ position: 110, label: 'Last Changed', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 110 }]
+  zlastchanged;
+
+}

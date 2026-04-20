@@ -1,0 +1,21 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Admission Package', 
+    typeNamePlural: 'Admission Package' 
+      }
+}annotate entity ZC_ADM_PACk
+    with 
+{
+  @UI.facet: [ {
+    id: 'ZC_ADM_PACK', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Admission Package Table', 
+    position: 1 
+  } ]
+   @UI.identification: [ { position: 1 } ]
+ @UI.lineItem: [ { position: 1, label: 'Admission Package' } ]
+    Admpack;
+    
+}

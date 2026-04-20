@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS IPD Service Provided",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS IPD Service Provided"
+  },
+  "ui5AppDetails": {
+    "appId": "misipdserpro"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_112CB35A04D20631B4217392D4B58EF854773909_TM",
+    "semanticObject": "ymis_ipd_serpro",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_112CB35A04D20631B4217392D4B58EF854773909_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS IPD Service Provided"
+      }
+    }
+  ]
+}

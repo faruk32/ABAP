@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZHIMS_C_CANTEEN'
+@MappingRole: true
+define role ZHIMS_C_CANTEEN {
+  grant select on ZHIMS_C_CANTEEN
+  where INHERITING CONDITIONS FROM ENTITY ZHIMS_I_CANTEEN REPLACING { ROOT WITH _BaseEntity };
+}

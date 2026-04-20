@@ -1,0 +1,75 @@
+managed implementation in class zbp_i_molecule_group unique;
+strict ( 2 );
+with draft;
+define behavior for ZI_Molecule_group //alias <alias_name>
+persistent table zphar_mole_group
+draft table zphar_mole_grpdt
+lock master
+total etag Zlastchanged
+authorization master ( global )
+etag master Zlcllastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) Matnr, Sfmolecule, Location;
+  mapping for zphar_mole_group
+    {
+      matnr           = matnr;
+      sfmolecule      = sfmolecule;
+      location        = location;
+      maktx           = maktx;
+      moleculename    = moleculename;
+      moleculedes     = moleculedes;
+      productstatus   = productstatus;
+      drugtype        = drugtype;
+      leadtime        = leadtime;
+      orderingcost    = orderingcost;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      ZchangedBy      = zchngdby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  association _child { create ( features : instance ); with draft; }
+  static action UploadExcel parameter ZMU_PATIENT_REG_ABSTRACT;
+}
+define behavior for ZI_MOLECULE_GROUP_ITEM //alias <alias_name>
+persistent table zmole_i
+draft table zmole_idt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Matnr, Sfmolecule, Location, slno;
+
+  mapping for zmole_i
+    {
+      matnr           = matnr;
+      sfmolecule      = sfmolecule;
+      location        = location;
+      slno            = slno;
+      chmatnr         = chmatnr;
+      moleculename    = moleculename;
+      unitfield       = unit_field;
+      qty             = qty;
+      ProductStatus   = ProductStatus;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      ZchangedBy      = zchngdby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  association _parent { with draft; }
+
+
+}

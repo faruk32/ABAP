@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_API_CONFIG'
+@MappingRole: true
+define role ZR_API_CONFIG {
+  grant select on ZR_API_CONFIG
+  where TRUE;
+}

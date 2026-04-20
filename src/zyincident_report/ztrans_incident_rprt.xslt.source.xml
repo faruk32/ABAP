@@ -1,0 +1,244 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+<tt:root name="ROOT"/>
+
+<tt:template>
+<form1>
+
+<Incident_cb>
+ <tt:value ref="ROOT.INCIDENT"/>
+</Incident_cb>
+
+<Sentinel_event_cb>
+ <tt:value ref="ROOT.SENTINELEVENT"/>
+</Sentinel_event_cb>
+
+<Dateofincident>
+ <tt:value ref="ROOT.INCIDENTDATE"/>
+</Dateofincident>
+
+<Time>
+ <tt:value ref="ROOT.TIME"/>
+</Time>
+
+<SerialNum>
+ <tt:value ref="ROOT.SERIALNUM"/>
+</SerialNum>
+
+<Location>
+ <tt:value ref="ROOT.LOCATION"/>
+</Location>
+
+<Department>
+ <tt:value ref="ROOT.DEPARTMENT"/>
+</Department>
+
+<Staff_cb>
+ <tt:value ref="ROOT.STAFF"/>
+</Staff_cb>
+
+<Inpatient_cb>
+ <tt:value ref="ROOT.INPATIENT"/>
+</Inpatient_cb>
+
+<Outpatient_cb>
+ <tt:value ref="ROOT.OUTPATIENT"/>
+</Outpatient_cb>
+
+<Visitors_cb>
+ <tt:value ref="ROOT.VISITORS"/>
+</Visitors_cb>
+
+<Outsourcedstaff_cb>
+ <tt:value ref="ROOT.OUTSOURCESTAFF"/>
+</Outsourcedstaff_cb>
+
+<Others_cb>
+ <tt:value ref="ROOT.OTHERS_CB"/>
+</Others_cb>
+
+<OthersDescrip>
+ <tt:value ref="ROOT.OTHERSDESCRIP"/>
+</OthersDescrip>
+
+<Pname>
+<tt:value ref="ROOT.PATIENTNAME"/>
+</Pname>
+
+<UHID>
+<tt:value ref="ROOT.UHID"/>
+</UHID>
+
+<Age>
+<tt:value ref="ROOT.AGE"/>
+</Age>
+
+<Sex>
+<tt:value ref="ROOT.SEX"/>
+</Sex>
+
+<SName>
+<tt:value ref="ROOT.STAFFNAME"/>
+</SName>
+
+<SDesignation>
+<tt:value ref="ROOT.STAFFDESG"/>
+</SDesignation>
+
+<SDepartment>
+<tt:value ref="ROOT.STAFFDEP"/>
+</SDepartment>
+
+<EmpID>
+<tt:value ref="ROOT.EMPID"/>
+</EmpID>
+
+<Clinical_i_cb>
+<tt:value ref="ROOT.CLINASSOCINC"/>
+</Clinical_i_cb>
+
+<Security_I_cb>
+<tt:value ref="ROOT.SECINC"/>
+</Security_I_cb>
+
+<Radiation_i_cb>
+<tt:value ref="ROOT.RADINC"/>
+</Radiation_i_cb>
+
+<Medication_i_cb>
+<tt:value ref="ROOT.MEDINC"/>
+</Medication_i_cb>
+
+<Fire_i_cb>
+<tt:value ref="ROOT.FIREINC"/>
+</Fire_i_cb>
+
+<Equipment_i_cb>
+<tt:value ref="ROOT.EQUIPROP"/>
+</Equipment_i_cb>
+
+<Accident_i_cb>
+<tt:value ref="ROOT.PERSACCINJ"/>
+</Accident_i_cb>
+
+<Laboratory_I_cb>
+<tt:value ref="ROOT.LABINC"/>
+</Laboratory_I_cb>
+
+<Violance_i_cb>
+<tt:value ref="ROOT.VIOLENCEABUSE"/>
+</Violance_i_cb>
+
+<Others>
+<tt:value ref="ROOT.OTHERSINC"/>
+</Others>
+
+<OthIncDescrip>
+ <tt:value ref="ROOT.OTHINCDESCRIP"/>
+</OthIncDescrip>
+
+<Overview>
+<tt:value ref="ROOT.OVERVIEWINC"/>
+</Overview>
+
+<Immediate_action>
+<tt:value ref="ROOT.IMMEDIATEACTION"/>
+</Immediate_action>
+
+<Mi_yes_cb>
+<tt:value ref="ROOT.MI_YES_CB"/>
+</Mi_yes_cb>
+
+<Mi_no_cb>
+<tt:value ref="ROOT.MI_NO_CB"/>
+</Mi_no_cb>
+
+<Mi_na_cb>
+<tt:value ref="ROOT.MI_NA_CB"/>
+</Mi_na_cb>
+
+<Yes_explain>
+<tt:value ref="ROOT.MEDINTEREXP"/>
+</Yes_explain>
+
+<Rname>
+<tt:value ref="ROOT.REPORTNAME"/>
+</Rname>
+
+<Rdepartment>
+<tt:value ref="ROOT.REPORTDEPT"/>
+</Rdepartment>
+
+<Iname>
+<tt:value ref="ROOT.INVOLVENAME"/>
+</Iname>
+
+<Idepartment>
+<tt:value ref="ROOT.INVOLVEDEP"/>
+</Idepartment>
+
+<Corrective>
+<tt:value ref="ROOT.SUPRCMNT"/>
+</Corrective>
+
+<NName>
+<tt:value ref="ROOT.SUPRNAME"/>
+</NName>
+
+<NDesignation>
+<tt:value ref="ROOT.SUPRDESIG"/>
+</NDesignation>
+
+<NDate>
+<tt:value ref="ROOT.SUPRDATE"/>
+</NDate>
+
+<NTime>
+<tt:value ref="ROOT.SUPRTIME"/>
+</NTime>
+
+<Corrective_diffdepart>
+<tt:value ref="ROOT.INCHARGECMNT"/>
+</Corrective_diffdepart>
+
+<CName>
+<tt:value ref="ROOT.INCHARGENAME"/>
+</CName>
+
+<CDesignation>
+<tt:value ref="ROOT.INCHARGEDESIG"/>
+</CDesignation>
+
+<CDate>
+<tt:value ref="ROOT.INCHARGEDATE"/>
+</CDate>
+
+<CTime>
+<tt:value ref="ROOT.INCHARGETIME"/>
+</CTime>
+
+<Qreportnum>
+<tt:value ref="ROOT.INCREPNUM"/>
+</Qreportnum>
+
+<Qname>
+<tt:value ref="ROOT.REPRECNAME"/>
+</Qname>
+
+<Qsignature>
+<tt:value ref="ROOT.SUPRNAME"/>
+</Qsignature>
+
+<QDate>
+<tt:value ref="ROOT.REPRECDATE"/>
+</QDate>
+
+<QTime>
+<tt:value ref="ROOT.REPRECTIME"/>
+</QTime>
+
+</form1>
+</tt:template>
+
+</tt:transform>

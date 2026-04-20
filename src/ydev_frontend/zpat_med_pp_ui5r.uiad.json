@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Patient Medicine Trail With Purchase Price",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Patient Medicine Trail With Purchase Price"
+  },
+  "ui5AppDetails": {
+    "appId": "patientmedpp"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_86B8EE9DBADFDFA60BF2BAFD9531DA091653A976_TM",
+    "semanticObject": "zpat_med_pp",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_86B8EE9DBADFDFA60BF2BAFD9531DA091653A976_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Patient Medicine Trail With Purchase Price"
+      }
+    }
+  ]
+}

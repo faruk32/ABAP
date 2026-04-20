@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for Communication Arrangments'
+define service ZSD_USER_COM_ARR {
+  expose ZC_USER_COM_ARR;
+}

@@ -1,0 +1,97 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName: 'IPD',
+typeNamePlural: 'IPD'
+
+}
+annotate entity ZHIMS_C_IPD_RCPT_ITEM with
+{
+
+  @UI.facet: [{
+  id:'ItemInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Table',
+  targetQualifier: 'itemGroup'
+   }]
+
+  //
+  //    Receiptid;
+  //    Patientid;
+//      Admissionno;
+  //    Bedno;
+  @UI.lineItem: [{ position: 10, label: 'SL No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'SL No', qualifier: 'itemGroup' }]  //Object Page
+  Slno;
+  //    Paymenttype;
+
+  @UI.lineItem: [{ position: 11, label: 'Patientid', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 11 }]
+  @UI.fieldGroup: [{ position: 11, label: 'Patientid', qualifier: 'itemGroup' }]  //Object Page
+  Patientid;
+  @UI.lineItem: [{ position: 12, label: 'Advpatid', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 12 }]
+  @UI.fieldGroup: [{ position: 12, label: 'Advpatid', qualifier: 'itemGroup' }]  //Object Page
+  Advpatid;
+  @UI.lineItem: [{ position: 13, label: 'Finalpid', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 13 }]
+  @UI.fieldGroup: [{ position: 13, label: 'Finalpid', qualifier: 'itemGroup' }]  //Object Page
+  Finalpid;
+  @UI.lineItem: [{ position: 14, label: 'Admissionno', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 14 }]
+  @UI.fieldGroup: [{ position: 14, label: 'Admissionno', qualifier: 'itemGroup' }]  //Object Page
+  Admissionno;
+  @UI.lineItem: [{ position: 20, label: 'Payment Mode', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Payment Mode', qualifier: 'itemGroup' }]  //Object Page
+  Paymentmode;
+  @UI.lineItem: [{ position: 30, label: 'IPD Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'IPD Amount', qualifier: 'itemGroup' }]  //Object Page
+  Ipdamount;
+  @UI.lineItem: [{ position: 40, label: 'Marchant Bank', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Marchant Bank', qualifier: 'itemGroup' }]  //Object Page
+  Marchantbank;
+  @UI.lineItem: [{ position: 50, label: 'Trace NO', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Trace NO', qualifier: 'itemGroup' }]  //Object Page
+  Traceno;
+  @UI.lineItem: [{ position: 60, label: 'Approval Code', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Approval Code', qualifier: 'itemGroup' }]  //Object Page
+  Approvalcode;
+  @UI.lineItem: [{ position: 70, label: 'ECS No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'ECS NO', qualifier: 'itemGroup' }]  //Object Page
+  Ecsno;
+  @UI.lineItem: [{ position: 80, label: 'Cheque No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Cheque No', qualifier: 'itemGroup' }]  //Object Page
+  Chequeno;
+  @UI.lineItem: [{ position: 90, label: 'Documents No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Documents NO', qualifier: 'itemGroup' }]  //Object Page
+  Documentsno;
+  @UI.lineItem: [{ position: 100, label: 'IPD Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'IPD Date', qualifier: 'itemGroup' }]  //Object Page
+  Ipddate;
+  @UI.lineItem: [{ position: 110, label: 'Bank', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Bank', qualifier: 'itemGroup' }]  //Object Page
+  Bank;
+  //    Cuky;
+  @UI.lineItem: [{ position: 120, label: 'Local Last Changed', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 120 }]
+  @UI.fieldGroup: [{ position: 120, label: 'Local Last Changed', qualifier: 'itemGroup' }]  //Object Page
+  Llastchanged;
+  @UI.lineItem: [{ position: 130, label: 'Last changed', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 130 }]
+  @UI.fieldGroup: [{ position: 130, label: 'Last changed', qualifier: 'itemGroup' }]  //Object Page
+  Zlastchanged;
+
+}

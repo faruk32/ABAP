@@ -1,0 +1,12 @@
+@EndUserText.label: 'Service Definition: IPD Final Bill'
+define service ZHIMS_C_ZIPD_FBILL_HDR_SD {
+  expose ZHIMS_C_ZIPD_FBILL_HDR;
+  expose ZHIMS_C_ZBILL_HEAD_ITEM;
+  expose ZHIMS_C_PAT_BH_SPR;
+  expose ZHIMS_C_PAT_BH_BED;
+  expose ZHIMS_C_PAT_BH_DOC;
+  expose ZHIMS_C_PAT_BH_ot;
+  expose ZHIMS_C_PAT_BH_PHARMA;
+  expose ZHIMS_C_PAT_BH_PHARRFND;
+  expose ZHIMS_C_PAT_BH_EXCLUDE;
+}

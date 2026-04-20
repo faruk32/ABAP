@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Patient Area",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Patient Area"
+  },
+  "ui5AppDetails": {
+    "appId": "ypatarea.ypatarea"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_2EE43EA608252BFFFA4F5069E45654094E13CBD8_TM",
+    "semanticObject": "ypat_area",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_2EE43EA608252BFFFA4F5069E45654094E13CBD8_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Patient Area"
+      }
+    }
+  ]
+}

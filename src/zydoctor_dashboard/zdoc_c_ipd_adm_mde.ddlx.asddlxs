@@ -1,0 +1,97 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'IPD Admission',
+    typeNamePlural: 'IPD Admissions',
+    title: { value: 'full_name' }
+}
+
+@UI.selectionVariant: [{  qualifier:    'IPD', text: 'Total IPD Patients Admitted Under Doctor' }]
+annotate entity ZDOC_C_IPD_ADM with
+{
+
+  @UI.facet: [{
+       id: 'patient_Id',
+       purpose: #STANDARD,
+       type:#COLLECTION,
+       label: 'Patient Information',
+       position: 10
+       },
+       {
+       id: 'BasicData',
+       purpose: #STANDARD,
+       parentId: 'patient_Id',
+       position: 10,
+       targetQualifier: 'BasicGroup',
+       type: #FIELDGROUP_REFERENCE,
+       label: 'Basic Data'
+       }]
+
+  @UI: { lineItem: [{ position: 10, label: 'Patient Id', importance: #HIGH }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, qualifier: 'BasicGroup' }] }
+  patient_id;
+
+  @UI: { lineItem: [{ position: 20, label: 'Admission Id', importance: #HIGH }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, qualifier: 'BasicGroup' }] }
+  adm_id;
+
+  @UI: { lineItem: [{ position: 30, label: 'Patient Name', importance: #HIGH }],
+         identification: [{ position: 30 }],
+         fieldGroup: [{ position: 30, qualifier: 'BasicGroup' }] }
+  full_name;
+
+  @UI: { lineItem: [{ position: 40, label: 'Location', importance: #HIGH }],
+         identification: [{ position: 40 }],
+         fieldGroup: [{ position: 40, qualifier: 'BasicGroup' }] }
+  @UI.hidden: true
+  location;
+
+  @UI: { lineItem: [{ position: 50, label: 'Age', importance: #HIGH }],
+         identification: [{ position: 50 }],
+         fieldGroup: [{ position: 50, qualifier: 'BasicGroup' }] }
+  zage;
+
+  @UI: { lineItem: [{ position: 60, label: 'Admission Date', importance: #HIGH }],
+         identification: [{ position: 60 }],
+         fieldGroup: [{ position: 60, qualifier: 'BasicGroup' }] }
+  adm_date;
+
+  @UI: { lineItem: [{ position: 70, label: 'Billing Status', importance: #HIGH }],
+         identification: [{ position: 70 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 70, qualifier: 'BasicGroup' }] }
+  Status;
+
+  @UI: { lineItem: [{ position: 80, label: 'Present Bed', importance: #HIGH }],
+         identification: [{ position: 80 }],
+         fieldGroup: [{ position: 80, qualifier: 'BasicGroup' }] }
+  Changablebedid;
+
+  @UI.fieldGroup: [{ position: 90, label: 'Admitted Under (Doctor1)', qualifier: 'BasicGroup' }]
+  adm_under;
+
+  @UI.fieldGroup: [{ position: 100, label: 'Admitted Under (Doctor2)', qualifier: 'BasicGroup' }]
+  adm_under2;
+
+  @UI.fieldGroup: [{ position: 110, label: 'Admitted Under (Doctor3)', qualifier: 'BasicGroup' }]
+  adm_under3;
+
+  @UI.fieldGroup: [{ position: 120, label: 'Admitted Under (Doctor4)', qualifier: 'BasicGroup', hidden: true }]
+  adm_under4;
+
+  @UI.fieldGroup: [{ position: 130, label: 'Admitted Under (Doctor5)', qualifier: 'BasicGroup', hidden: true }]
+  adm_under5;
+
+  @UI: { lineItem: [{ position: 150, label: 'Payer Name' }],
+         fieldGroup: [{ position: 150, label: 'Payer Name', qualifier: 'BasicGroup' }] }
+  payeruhid;
+
+  @UI: { lineItem: [{ position: 160, label: 'Location Details', importance: #HIGH }],
+         fieldGroup: [{ position: 160, qualifier: 'BasicGroup' }] , hidden: true}
+
+  zloc_detl;
+
+}

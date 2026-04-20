@@ -1,0 +1,4 @@
+@EndUserText.label: 'Pharmacy Sale Register'
+define service ZPHAR_SALE_REG_SD {
+  expose ZPHAR_SALES_REG;
+}

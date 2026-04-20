@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination for EMR Treat Sht'
+define service ZHIMS_C_EMR_NRL_TREAT_SHT_SD {
+  expose ZHIMS_C_EMR_NRL_TREAT_SHT;
+}

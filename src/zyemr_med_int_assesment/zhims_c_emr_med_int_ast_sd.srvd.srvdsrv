@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Defination for ZHIMS_C_EMR_MED_INT_AST'
+define service ZHIMS_C_EMR_MED_INT_AST_SD {
+  expose ZHIMS_C_EMR_MED_INT_AST;
+  expose ZHIMS_C_EMR_MED_PRE_MED;
+  expose ZHIMS_C_EMR_MED_POST_MED;
+}

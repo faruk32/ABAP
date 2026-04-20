@@ -1,0 +1,4 @@
+@EndUserText.label: 'Sarvice Defination For DIETASSIGN Table'
+define service ZC_DIETASSIGN {
+  expose ZC_DIETASSIGN;
+}

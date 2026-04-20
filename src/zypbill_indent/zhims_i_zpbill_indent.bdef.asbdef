@@ -1,0 +1,68 @@
+managed implementation in class zbp_hims_i_zpbill_indent unique;
+strict ( 2 );
+
+define behavior for ZHIMS_I_ZPBILL_INDENT //alias <alias_name>
+persistent table zpbill_indent
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Zdate, Effecdate, Effectime, Bedno, Refedoc,
+                       Hospdoc, Zgrossamt,Discamt, Netamt;
+  field (readonly : update) Patientid, Provbill;
+  mapping for zpbill_indent
+  {  Patientid = patientid;
+    Provbill = provbill;
+    Indentno = indentno;
+    Zdate = zdate;
+    Effecdate = effecdate;
+    Effectime = effectime;
+    Patname = patname;
+    Custsta = custsta;
+    Bedno = bedno;
+    Refedoc = refedoc;
+    Hospdoc = hospdoc;
+    Billsettle = billsettle;
+    Basedon = basedon;
+    Zgrossamt = zgrossamt;
+    Discamt  = discamt;
+    Netamt = netamt;
+    Zlcllastchanged = zlcllastchanged;
+    Zlastchanged = zlastchanged;
+
+  }
+
+  association _child { create; }
+}
+
+define behavior for ZHIMS_I_ZPBILL_INDENT_I //alias <alias_name>
+persistent table zpbill_indent_i
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Patientid, Provbill, Itemno, Batch, Expdate, Discount, Netamt, Rate;
+  mapping for zpbill_indent_i
+  {
+     Patientid = patientid;
+    Provbill = provbill;
+    Itemno = itemno;
+    Molecule = molecule;
+    Material = material;
+    Batch = batch;
+    Expdate = expdate;
+    Rate = rate;
+    Zqty = zqty;
+    Discount = discount;
+    Netamt = netamt;
+    Zlcllastchanged = zlcllastchanged;
+    Zlastchanged = zlastchanged;
+
+  }
+  association _parent;
+}

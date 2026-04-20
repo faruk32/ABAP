@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "User Location",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "User Location"
+  },
+  "ui5AppDetails": {
+    "appId": "userlocation.userlocation"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_4432CB847EC3B0866A05561C4A86768D88036C93_TM",
+    "semanticObject": "yuser_location",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_4432CB847EC3B0866A05561C4A86768D88036C93_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "User Location"
+      }
+    }
+  ]
+}

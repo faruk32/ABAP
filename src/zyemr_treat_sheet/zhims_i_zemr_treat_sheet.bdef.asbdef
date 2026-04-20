@@ -1,0 +1,71 @@
+managed implementation in class zbp_hims_i_zemr_treat_sheet unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZEMR_TREAT_SHEET //alias <alias_name>
+persistent table zemr_treat_sheet
+draft table zemr_treat_draft
+lock master
+total etag Zlastchanged
+authorization master ( instance )
+etag master Zlcllastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  field ( readonly : update ) Patientid, Episodeid, Zfname, Zmname, Zlname, Age, Gender, Bedno;
+  //  field ( readonly ) Episodeid;
+  field ( readonly ) Zdate, Ztime;
+  association _INTIAL_TREAT { create; with draft; }
+  determination sys_fields on modify { create; }
+  determination print on save { create; }
+}
+
+define behavior for ZHIMS_I_ZEMR_INTL_TREAT_READ //alias <alias_name>
+persistent table zemr_intl_treat
+draft table zemr_intl_tredt
+lock dependent by _TREATMENT
+authorization dependent by _TREATMENT
+etag master Zlcllastchanged
+early numbering
+{
+  update;
+  delete;
+  mapping for zemr_intl_treat
+    {
+      Episodeid       = episodeid;
+      Patientid       = patientid;
+      Zfname          = zfname;
+      Zlname          = zlname;
+      Zmname          = zmname;
+      Age             = age;
+      Gender          = gender;
+      Bedno           = bedno;
+      Condoc          = condoc;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      BedSorePrev     = bed_sore_prev;
+      UlcerProphy     = ulcer_prophy;
+      DvtProphy       = dvt_prophy;
+      InfecCont       = infec_cont;
+      BowelBladder    = bowel_bladder;
+      ProvDiagnosis   = prov_diagnosis;
+      IntlInves       = intl_inves;
+      NutritonPlan    = nutriton_plan;
+      PlanCare        = plan_care;
+      RcntOpdInv      = rcnt_opd_inv;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+
+  field ( readonly ) Patientid, Episodeid;
+  association _TREATMENT { with draft; }
+}

@@ -1,0 +1,273 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Payer Wise Doctor Rate',
+    typeNamePlural: 'Payer Wise Doctor Rate'
+      }
+ }
+annotate entity ZC_PAYER_DOC_ITEM 
+    with 
+{
+    @UI.facet: [{
+  id:'DocInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Payer Wise Doctor Rate' ,
+  targetQualifier: 'itemGroup'
+   }] 
+    @UI.hidden: true
+  @UI.selectionField: [{ position: 20}]
+  @UI.lineItem: [{ position: 20, label: 'Payer'}]
+  @UI.fieldGroup: [{ position: 20, label: 'Payer', qualifier: 'itemGroup'}]
+  Payer;
+
+  @UI.selectionField: [{ position: 10}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+  @UI.lineItem: [{ position: 10, label: 'SL No'}]
+  @UI.fieldGroup: [{ position: 10, label: 'SL No', qualifier: 'itemGroup'}]
+  @UI.hidden: true
+  Slno;
+  @UI.selectionField: [{ position: 15}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+  @UI.lineItem: [{ position: 15, label: 'Location'}]
+  @UI.fieldGroup: [{ position: 15, label: 'Location', qualifier: 'itemGroup'}]
+  location;
+ @UI.selectionField: [{ position: 30}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+  @UI.lineItem: [{ position: 30, label: 'Department'}]
+  @UI.fieldGroup: [{ position: 30, label: 'Department', qualifier: 'itemGroup'}]
+
+  Dept;
+  @UI.selectionField: [{ position: 20}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+  @UI.lineItem: [{ position: 20, label: 'Doctor Name'}]
+  @UI.fieldGroup: [{ position: 20, label: 'Doctor Name', qualifier: 'itemGroup'}]
+  Docid;
+  @UI.selectionField: [{ position: 40}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+  @UI.lineItem: [{ position: 40, label: 'Doctor Name'}]
+  @UI.fieldGroup: [{ position: 40, label: 'Doctor Name', qualifier: 'itemGroup'}]
+  @UI.hidden: true
+  Docname;
+//  @UI.selectionField: [{ position: 40}]
+//  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+//  @UI.lineItem: [{ position: 40, label: 'Department Name'}]
+//  @UI.fieldGroup: [{ position: 40, label: 'Department Name', qualifier: 'itemGroup'}]
+//  Deptname;
+  @UI.selectionField: [{ position: 50}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+//  @UI.lineItem: [{ position: 70, label: 'Sub Division', importance: #LOW}]
+  @UI.fieldGroup: [{ position: 50, label: 'Sub Division', qualifier: 'itemGroup'}]
+  Subdivision;
+  @UI.selectionField: [{ position: 60}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+//  @UI.lineItem: [{ position: 80, label: 'Material No', importance: #LOW}]
+  @UI.fieldGroup: [{ position: 60, label: 'Material No', qualifier: 'itemGroup'}]
+  Matnr;
+  @UI.selectionField: [{ position: 70}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+  @UI.lineItem: [{ position: 70, label: 'Material Description', importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 70, label: 'Material Description', qualifier: 'itemGroup'}]
+  Matdesc;
+  @UI.selectionField: [{ position: 80}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+  @UI.lineItem: [{ position: 80, label: 'Material Group', importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 80, label: 'Material Group', qualifier: 'itemGroup'}]
+  Matgrp;
+  @UI.selectionField: [{ position: 90}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+  @UI.lineItem: [{ position: 90, label: 'General'}]
+  @EndUserText.label: 'General'
+  @UI.fieldGroup: [{ position: 90, label: 'General', qualifier: 'itemGroup'}]
+  Rate;
+  @UI.selectionField: [{ position: 100}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 100, label: 'ICU'}]
+  @UI.fieldGroup: [{ position: 100, label: 'ICU', qualifier: 'itemGroup'}]
+  @EndUserText.label: 'ICU'
+  Icurate;
+  @UI.selectionField: [{ position: 110}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 110, label: 'Day Care'}]
+  @UI.fieldGroup: [{ position: 110, label: 'Day Care', qualifier: 'itemGroup'}]
+  @EndUserText.label: 'Day Care'
+  Exerate;
+  @UI.selectionField: [{ position: 120}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 120, label: 'Double Room'}]
+  @UI.fieldGroup: [{ position: 120, label: 'Double Room', qualifier: 'itemGroup'}]
+  @EndUserText.label: 'Double Room'
+  Dourate;
+  @UI.selectionField: [{ position: 130}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 130, label: 'Single Room'}]
+  @UI.fieldGroup: [{ position: 130, label: 'Single Room', qualifier: 'itemGroup'}]
+  @EndUserText.label: 'Single Room'
+  Sinrate;
+  @UI.selectionField: [{ position: 133}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 133, label: 'Suite'}]
+  @UI.fieldGroup: [{ position: 133, label: 'Suite', qualifier: 'itemGroup'}]
+  @EndUserText.label: 'Suite'
+  Suirate;
+  @UI.selectionField: [{ position: 136}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 136, label: 'Isolation Ward'}]
+  @UI.fieldGroup: [{ position: 136, label: 'Isolation Ward', qualifier: 'itemGroup'}]
+  @EndUserText.label: 'Isolation Ward'
+  Isorate;
+  @UI.selectionField: [{ position: 138}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 138, label: 'Outpatient'}]
+  @UI.fieldGroup: [{ position: 138, label: 'Outpatient', qualifier: 'itemGroup'}]
+  @EndUserText.label: 'Outpatient'
+  Outrate;
+    @UI.selectionField: [{ position: 140}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 140, label: 'General Isolation'}]
+  @EndUserText.label: 'General Isolation'
+  @UI.fieldGroup: [{ position: 140, label: 'General Isolation', qualifier: 'itemGroup'}]
+  geisorate;
+  @UI.selectionField: [{ position: 150}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 150, label: 'Private Isolation'}]
+  @EndUserText.label: 'Private Isolation'
+  @UI.fieldGroup: [{ position: 150, label: 'Private Isolation', qualifier: 'itemGroup'}]
+  pvtisorate;
+  @UI.selectionField: [{ position: 160}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 160, label: 'Nursery'}]
+  @EndUserText.label: 'Nursery'
+  @UI.fieldGroup: [{ position: 160, label: 'Nursery', qualifier: 'itemGroup'}]
+  nursrate;
+  @UI.selectionField: [{ position: 170}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 170, label: 'Paediatric Ward'}]
+  @EndUserText.label: 'Paediatric Ward'
+  @UI.fieldGroup: [{ position: 170, label: 'Paediatric Ward', qualifier: 'itemGroup'}]
+  paedwrdrate;
+  @UI.selectionField: [{ position: 180}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 180, label: 'PICU'}]
+  @EndUserText.label: 'PICU'
+  @UI.fieldGroup: [{ position: 180, label: 'PICU', qualifier: 'itemGroup'}]
+  picurate;
+  @UI.selectionField: [{ position: 190}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 190, label: 'NICU'}]
+  @EndUserText.label: 'NICU'
+  @UI.fieldGroup: [{ position: 190, label: 'NICU', qualifier: 'itemGroup'}]
+  nicurate;
+  @UI.selectionField: [{ position: 200}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 200, label: 'ICU Level 1'}]
+  @EndUserText.label: 'ICU Level 1'
+  @UI.fieldGroup: [{ position: 200, label: 'ICU Level 1', qualifier: 'itemGroup'}]
+  iculrate;
+  @UI.selectionField: [{ position: 210}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 210, label: 'Burn Unit'}]
+  @EndUserText.label: 'Burn Unit'
+  @UI.fieldGroup: [{ position: 210, label: 'Burn Unit', qualifier: 'itemGroup'}]
+  burnrate;
+  @UI.selectionField: [{ position: 91}]
+  @UI.lineItem: [{ position: 91, label: 'General Discount(%)'}]
+  @EndUserText.label: 'General Discount(%)'
+  @UI.fieldGroup: [{ position: 91, label: 'General Discount(%)', qualifier: 'itemGroup'}]
+  Gedis;
+  @UI.selectionField: [{ position: 101}]
+  @UI.lineItem: [{ position: 101, label: 'ICU Discount(%)'}]
+  @EndUserText.label: 'ICU Discount(%)'
+  @UI.fieldGroup: [{ position: 101, label: 'ICU Discount(%)', qualifier: 'itemGroup'}]
+  Icudis;
+  @UI.selectionField: [{ position: 111}]
+  @UI.lineItem: [{ position: 111, label: 'Day Care Discount(%)'}]
+  @EndUserText.label: 'Day Care Discount(%)'
+  @UI.fieldGroup: [{ position: 111, label: 'Day Care Discount(%)', qualifier: 'itemGroup'}]
+  Exedis;
+  @UI.selectionField: [{ position: 121}]
+  @UI.lineItem: [{ position: 121, label: 'Double Room Discount(%)'}]
+  @EndUserText.label: 'Double Room Discount(%)'
+  @UI.fieldGroup: [{ position: 121, label: 'Double Room Discount(%)', qualifier: 'itemGroup'}]
+  Doudis;
+  @UI.selectionField: [{ position: 131}]
+  @UI.lineItem: [{ position: 131, label: 'Single Room Discount(%)'}]
+  @EndUserText.label: 'Single Room Discount(%)'
+  @UI.fieldGroup: [{ position: 131, label: 'Single Room Discount(%)', qualifier: 'itemGroup'}]
+  Sindis;
+  @UI.selectionField: [{ position: 134}]
+  @UI.lineItem: [{ position: 134, label: 'Suite Discount(%)'}]
+  @EndUserText.label: 'Suite Discount(%)'
+  @UI.fieldGroup: [{ position: 134, label: 'Suite Discount(%)', qualifier: 'itemGroup'}]
+  Suidis;
+  @UI.selectionField: [{ position: 137}]
+  @UI.lineItem: [{ position: 137, label: 'Isolation Ward Discount(%)'}]
+  @EndUserText.label: 'Isolation Ward Discount(%)'
+  @UI.fieldGroup: [{ position: 137, label: 'Isolation Ward Discount(%)', qualifier: 'itemGroup'}]
+  Isodis;
+  @UI.selectionField: [{ position: 139}]
+  @UI.lineItem: [{ position: 139, label: 'Outpatient Discount(%)'}]
+  @EndUserText.label: 'Outpatient Discount(%)'
+  @UI.fieldGroup: [{ position: 139, label: 'Outpatient Discount(%)', qualifier: 'itemGroup'}]
+  Outdis;
+  @UI.selectionField: [{ position: 141}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 141, label: 'General Isolation Discount(%)'}]
+  @EndUserText.label: 'General Isolation Discount(%)'
+  @UI.fieldGroup: [{ position: 141, label: 'General Isolation Discount(%)', qualifier: 'itemGroup'}]
+  geisodis;
+  @UI.selectionField: [{ position: 151}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 151, label: 'Private Isolation Discount(%)'}]
+  @EndUserText.label: 'Private Isolation Discount(%)'
+  @UI.fieldGroup: [{ position: 151, label: 'Private Isolation Discount(%)', qualifier: 'itemGroup'}]
+  pvtisodis;
+  @UI.selectionField: [{ position: 161}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 161, label: 'Nursery Discount(%)'}]
+  @EndUserText.label: 'Nursery Discount(%)'
+  @UI.fieldGroup: [{ position: 161, label: 'Nursery Discount(%)', qualifier: 'itemGroup'}]
+  nursdis;
+  @UI.selectionField: [{ position: 171}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 171, label: 'Paediatric Ward Discount(%)'}]
+  @EndUserText.label: 'Paediatric Ward Discount(%)'
+  @UI.fieldGroup: [{ position: 171, label: 'Paediatric Ward Discount(%)', qualifier: 'itemGroup'}]
+  paedwrddis;
+  @UI.selectionField: [{ position: 181}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 181, label: 'PICU Discount(%)'}]
+  @EndUserText.label: 'PICU Discount(%)'
+  @UI.fieldGroup: [{ position: 181, label: 'PICU Discount(%)', qualifier: 'itemGroup'}]
+  picudis;
+  @UI.selectionField: [{ position: 191}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 191, label: 'NICU Discount(%)'}]
+  @EndUserText.label: 'NICU Discount(%)'
+  @UI.fieldGroup: [{ position: 191, label: 'NICU Discount(%)', qualifier: 'itemGroup'}]
+  nicurdis;
+  @UI.selectionField: [{ position: 201}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 201, label: 'ICU Level 1 Discount(%)'}]
+  @EndUserText.label: 'ICU Level 1 Discount(%)'
+  @UI.fieldGroup: [{ position: 201, label: 'ICU Level 1 Discount(%)', qualifier: 'itemGroup'}]
+  iculdis;
+  @UI.selectionField: [{ position: 211}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 211, label: 'Burn Unit Discount(%)'}]
+  @EndUserText.label: 'Burn Unit Discount(%)'
+  @UI.fieldGroup: [{ position: 211, label: 'Burn Unit Discount(%)', qualifier: 'itemGroup'}]
+  burndis;
+  @UI.selectionField: [{ position: 250}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 250, label: 'Valid From'}]
+  @UI.fieldGroup: [{ position: 250, label: 'Valid From', importance: #HIGH, qualifier: 'itemGroup'}]
+  validfo;
+  @UI.selectionField: [{ position: 260}]
+  //    @UI.identification: [{ position: 40, label: 'Rate', importance: #HIGH}]
+  @UI.lineItem: [{ position: 260, label: 'Valid To'}]
+  @UI.fieldGroup: [{ position: 260, label: 'Valid To', importance: #HIGH, qualifier: 'itemGroup'}]
+  validto;
+
+}

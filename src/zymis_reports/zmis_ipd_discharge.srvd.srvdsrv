@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for IPD Discharge'
+define service ZMIS_IPD_DISCHARGE {
+  expose ZMIS_IPD_DISCHARGE;
+}

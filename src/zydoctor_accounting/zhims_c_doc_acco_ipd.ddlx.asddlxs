@@ -1,0 +1,183 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Doctor Fees Structure(IPD)',
+    typeNamePlural: 'Doctor Fees Structures(IPD)',
+    description:{
+        label: 'Doctor Fees Structure(-PD)',
+        type: #STANDARD
+    }
+ }
+annotate view ZHIMS_C_DOC_ACCO_IPD with
+{
+  @UI.facet: [{
+
+                          id: 'Bed_INFO',          // Tab for Bed Information
+                          purpose: #STANDARD,
+                          type:#COLLECTION,
+                          position: 10,
+                          label: 'Fees Information'
+                          },
+                          {
+                          id: 'BedInfo',
+                          purpose: #STANDARD,
+                          parentId: 'Bed_INFO',
+                          position: 10,
+                          targetQualifier: 'Bed_INFO',
+                          type: #FIELDGROUP_REFERENCE,
+                          label: 'Fees Information'
+                          },
+                          {
+                          id: 'Log_INFO',          // Tab for Log Information
+                          purpose: #STANDARD,
+                          type:#COLLECTION,
+                          position: 20,
+                          label: 'Log Information'
+                          },
+                          {
+                          id: 'LogInfo',
+                          purpose: #STANDARD,
+                          parentId: 'Log_INFO',
+                          position: 20,
+                          targetQualifier: 'Log_INFO',
+                          type: #FIELDGROUP_REFERENCE,
+                          label: 'Log Information'
+                          }
+
+                 ]
+
+  @UI.lineItem: [{position: 10, label: 'Doctor Id' }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Doctor Id'
+  @UI.fieldGroup: [{ position: 10, label: 'Doctor Id' , qualifier: 'Bed_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  Doctorid;
+
+  @UI: { lineItem: [{ position: 20, label: 'Doctor Name' }],
+         identification: [{ position: 20 }],
+       selectionField: [{ position: 20 }],
+       fieldGroup: [{ position: 20, label: 'Doctor Name', qualifier: 'Bed_INFO' }] }
+  @EndUserText.label: 'Doctor Name'
+  Docname;
+  @UI: { lineItem: [{ position: 30 , label: 'Payer Category'}],
+          identification: [{ position: 30 }],
+  //        selectionField: [{ position: 30 }],
+        fieldGroup: [{ position: 30, label: 'Payer Category', qualifier: 'Bed_INFO' }] }
+  @EndUserText.label: 'Payer Category'
+  Payercat;
+
+  @UI: { fieldGroup: [{ position: 35, label: 'Payer UHID', qualifier: 'Bed_INFO' }],
+         selectionField: [{ position: 35 }] }
+  @EndUserText.label: 'Payer UHID'
+  Payerid;
+
+  @UI: { lineItem: [{ position: 40 }],
+        selectionField: [{ position: 40 }],
+        fieldGroup: [{ position: 40, label: 'Payer Name', qualifier: 'Bed_INFO' }] }
+  @EndUserText.label: 'Payer Name'
+  Payer;
+
+  @UI: { lineItem: [{ position: 50 }],
+        selectionField: [{ position: 50 }],
+        fieldGroup: [{ position: 50, label: 'Role', qualifier: 'Bed_INFO' }] }
+  @EndUserText.label: 'Role'
+  Role;
+
+  @UI: { lineItem: [{ position: 55 }],
+        selectionField: [{ position: 55 }],
+        fieldGroup: [{ position: 55, label: 'Type Of Case', qualifier: 'Bed_INFO' }] }
+  @EndUserText.label: 'Type Of Case'
+  Typecase;
+
+  @UI: { fieldGroup: [{ position: 60, label: 'General', qualifier: 'Bed_INFO' }] }
+  GeneralPer;
+
+  @UI: {fieldGroup: [{ position: 65, label: 'Cardiology', qualifier: 'Bed_INFO' }] }
+  Cardiology;
+  @UI: { fieldGroup: [{ position: 70, label: 'Hematologist', qualifier: 'Bed_INFO' }] }
+  Hematologist;
+
+  @UI: {fieldGroup: [{ position: 75, label: 'Padeatrict', qualifier: 'Bed_INFO' }] }
+  Padeatrict;
+
+  @UI: {fieldGroup: [{ position: 80, label: 'Radiation', qualifier: 'Bed_INFO' }] }
+  Radiation;
+  @UI: {fieldGroup: [{ position: 81, label: 'Radiation Fixed Rate', qualifier: 'Bed_INFO' }] }
+  radiation_fix;
+  //  @UI: { fieldGroup: [{ position: 85, label: 'Currency Type', qualifier: 'Bed_INFO' }] }
+  //  CukyField;
+  @UI: { fieldGroup: [{ position: 85, label: 'Barchy(ICRT)', qualifier: 'Bed_INFO' }] }
+  Brachy;
+  @UI: {fieldGroup: [{ position: 90, label: 'Chemo Package', qualifier: 'Bed_INFO' }] }
+  Chemo;
+  //  @UI: {fieldGroup: [{ position: 100, label: 'PET CT Charges To Patient', qualifier: 'Bed_INFO' }] }
+  //  PetChrgPat;
+  @UI: {fieldGroup: [{ position: 105, label: 'Kidney Biopsy Package', qualifier: 'Bed_INFO' }] }
+  Kidneybio;
+  @UI: { fieldGroup: [{ position: 110, label: 'Retuximab Injection', qualifier: 'Bed_INFO' }] }
+  Retuximab;
+  @UI: {fieldGroup: [{ position: 115, label: 'Open OT', qualifier: 'Bed_INFO' }] }
+  open_ot;
+  @UI: { fieldGroup: [{ position: 120, label: 'Nephro Uro Package', qualifier: 'Bed_INFO' }] }
+  Nephrouro;
+  @UI: {fieldGroup: [{ position: 125, label: 'CAG', qualifier: 'Bed_INFO' }] }
+  Cag;
+  @UI: {fieldGroup: [{ position: 125, label: 'CABG', qualifier: 'Bed_INFO' }] }
+  Cbg;
+  @UI: {fieldGroup: [{ position: 130, label: 'PTCA(SS)', qualifier: 'Bed_INFO' }] }
+  PtcaSs;
+  @UI: {fieldGroup: [{ position: 135, label: 'PTCA(DS)', qualifier: 'Bed_INFO' }] }
+  PtcaDs;
+  @UI: {fieldGroup: [{ position: 140, label: 'PTCA(TS)', qualifier: 'Bed_INFO' }] }
+  PtcaTs;
+  @UI: {fieldGroup: [{ position: 145, label: 'PPM(DDDR)', qualifier: 'Bed_INFO' }] }
+  PpmDddr;
+  @UI: {fieldGroup: [{ position: 150, label: 'DC MRI ICD', qualifier: 'Bed_INFO' }] }
+  DcMriIcd;
+  @UI: {fieldGroup: [{ position: 155, label: 'CRT - P MRI', qualifier: 'Bed_INFO' }] }
+  CrtPMri;
+  @UI: {fieldGroup: [{ position: 160, label: 'CRT -D MRI', qualifier: 'Bed_INFO' }] }
+  CrtDMri;
+  @UI: { fieldGroup: [{ position: 165, label: 'Referance', qualifier: 'Bed_INFO' }] }
+  Reference;
+  @UI: { fieldGroup: [{ position: 170, label: 'Referal Fixed Rate', qualifier: 'Bed_INFO' }] }
+  ReferalFixRate;
+  @UI: { fieldGroup: [{ position: 175, label: 'Pshysiotherapy', qualifier: 'Bed_INFO' }] }
+  Pshysiotherapy;
+
+  //  @UI: { fieldGroup: [{ position: 180, label: 'Charges To Patient', qualifier: 'Bed_INFO' }] }
+  //  chargt;
+  @UI: { fieldGroup: [{ position: 185, label: 'PUV Fulguration', qualifier: 'Bed_INFO' }] }
+  puv_fulguration;
+  @UI: { fieldGroup: [{ position: 190, label: 'Pyeloplasty (OPEN)', qualifier: 'Bed_INFO' }] }
+  pyeloplastyopen;
+  @UI: { fieldGroup: [{ position: 195, label: 'Pyeloplasty (lap)', qualifier: 'Bed_INFO' }] }
+  pyeloplastylap;
+  @UI: { fieldGroup: [{ position: 200, label: 'PD Catheter Injection', qualifier: 'Bed_INFO' }] }
+  pd_cath_inj;
+  @UI: { fieldGroup: [{ position: 205, label: 'Phimisis (Circumcision/ Preputialplasty) GR-A', qualifier: 'Bed_INFO' }] }
+  phimisis_gr_a;
+  @UI: { fieldGroup: [{ position: 210, label: 'Hernia(Unilateral) GR-B', qualifier: 'Bed_INFO' }] }
+  hernia_gr_b;
+  @UI: { fieldGroup: [{ position: 215, label: 'Hernia(Bilateral) GR-C', qualifier: 'Bed_INFO' }] }
+  hernia_gr_c;
+  @UI: { fieldGroup: [{ position: 220, label: 'UDT(Overidopery) (Unilateral open)', qualifier: 'Bed_INFO' }] }
+  udt_uni_open;
+  @UI: { fieldGroup: [{ position: 225, label: 'UDT(Overidopery) (Bilateral open)', qualifier: 'Bed_INFO' }] }
+  udt_bil_open;
+  @UI: { fieldGroup: [{ position: 230, label: 'Overidopexy (Lap) GR-D', qualifier: 'Bed_INFO' }] }
+  overidop_gr_d;
+  @UI: { fieldGroup: [{ position: 235, label: 'Appendix (Lap) GR-C', qualifier: 'Bed_INFO' }] }
+  appendix_gr_c;
+  @UI: { fieldGroup: [{ position: 240, label: 'Cholecystectomy (Lap) GR-C', qualifier: 'Bed_INFO' }] }
+  cholecyst_gr_c;
+  @UI: { fieldGroup: [{ position: 240, label: 'All Package', qualifier: 'Bed_INFO' }] }
+  all_pack;
+  @UI: { fieldGroup: [{ position: 300, label: 'Created By', qualifier: 'Log_INFO' }] }
+  Zcreatedby;
+  @UI: { fieldGroup: [{ position: 310, label: 'Created At', qualifier: 'Log_INFO' }] }
+  Zcreatedat;
+  @UI: { fieldGroup: [{ position: 320, label: 'Changed By', qualifier: 'Log_INFO' }] }
+  Zchangedby;
+  @UI: { fieldGroup: [{ position: 330, label: 'Changed At', qualifier: 'Log_INFO' }] }
+  Zlcllastchanged;
+}

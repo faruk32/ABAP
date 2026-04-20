@@ -1,0 +1,135 @@
+@Metadata.layer:#CORE
+@UI.headerInfo:{
+    typeName: 'Pharmacy Receipts and Refunds',
+    typeNamePlural: 'Pharmacy Receipt',
+    description:{
+        label: 'Pharmacy Receipts',
+        type: #STANDARD
+    }
+ }
+annotate entity ZMIS_PHAR_RCPT_C with
+{
+  @UI.facet: [
+                 {
+                 id: 'Gen_INFO',          // Tab for General Information
+                 purpose: #STANDARD,
+                 type:#COLLECTION,
+                 label: 'General Information'
+                 },
+                 {
+                 id: 'GenInfo',
+                 purpose: #STANDARD,
+                 parentId: 'Gen_INFO',
+                 position: 10,
+                 targetQualifier: 'Gen_INFO',
+                 type: #FIELDGROUP_REFERENCE,
+                 label: 'General Information'
+                 }
+
+                 ]
+
+  @UI.lineItem: [{position: 9, label: 'Patient Id', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 9 }]
+  @EndUserText.label: 'UHID'
+  @UI.fieldGroup: [{ position: 9, label: 'Patient Id' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 9 }]
+  ZpatientId;
+
+  @UI.lineItem: [{position: 10, label: 'Patient Name', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Patient Name'
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Name' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  patientname;
+
+  @UI.lineItem: [{position: 12, label: 'Customer Type', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 12 }]
+  @EndUserText.label: 'Customer Type'
+  @UI.fieldGroup: [{ position: 12, label: 'Customer Type' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 12 }]
+  customertype;
+
+  @UI.lineItem: [{position: 3, label: 'Bill NO', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 3 }]
+  @EndUserText.label: 'Bill NO'
+  @UI.fieldGroup: [{ position: 3, label: 'Bill NO' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 3 }]
+  BillNo;
+  @UI.lineItem: [{position: 4, label: 'Bill Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 4 }]
+  @EndUserText.label: 'Bill Date'
+  @UI.fieldGroup: [{ position: 4, label: 'Bill Date' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 4 }]
+  billdate;
+  @UI.lineItem: [{position: 11, label: 'Bill Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 11 }]
+  @EndUserText.label: 'Bill Amount'
+  @UI.fieldGroup: [{ position: 11, label: 'Bill Amount' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 11 }]
+  BillAmt;
+
+  @UI.lineItem: [{position: 1, label: 'Receipt No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 1 }]
+  @EndUserText.label: 'Receipt No'
+  @UI.fieldGroup: [{ position: 1, label: 'Receipt No' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 1 }]
+  Rcptno;
+  @UI.lineItem: [{position: 2, label: 'Receipt Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 2 }]
+  @EndUserText.label: 'Receipt Date'
+  @UI.fieldGroup: [{ position: 2, label: 'Receipt Date' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 2 }]
+  rcptDate;
+  @UI.lineItem: [{position: 7, label: 'Receipt Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 7 }]
+  @EndUserText.label: 'Receipt Amount'
+  @UI.fieldGroup: [{ position: 7, label: 'Receipt Amount' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 7 }]
+  Zamt;
+  @UI.lineItem: [{position: 5, label: 'Mode', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 5 }]
+  @EndUserText.label: 'Mode'
+  @UI.fieldGroup: [{ position: 5, label: 'Mode' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 5 }]
+  ZpaymntMode;
+  @UI.lineItem: [{position: 6, label: 'Document No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 6 }]
+  @EndUserText.label: 'Document No'
+  @UI.fieldGroup: [{ position: 6, label: 'Document No' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 6 }]
+  ZdocNo;
+  @UI.lineItem: [{position: 15, label: 'Refund no', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 15 }]
+  @EndUserText.label: 'Refund no'
+  @UI.fieldGroup: [{ position: 15, label: 'Refund no' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 15 }]
+  rfndno;
+
+  @UI.lineItem: [{position: 16, label: 'Refund Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 16 }]
+  @EndUserText.label: 'Refund Date'
+  @UI.fieldGroup: [{ position: 16, label: 'Refund Date' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 16 }]
+  rfnddate;
+
+  @UI.lineItem: [{position: 17, label: 'Refund Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 17 }]
+  @EndUserText.label: 'Refund Amount'
+  @UI.fieldGroup: [{ position: 17, label: 'Refund Amount' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 17 }]
+  refundamt;
+  @UI.lineItem: [{position: 8, label: 'Receipt Created By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 8 }]
+  @EndUserText.label: 'Receipt Created By'
+  @UI.fieldGroup: [{ position: 8, label: 'Receipt Created By' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 8 }]
+  createdby;
+  @UI.lineItem: [{position: 9, label: 'Receipt Changed By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 9 }]
+  @EndUserText.label: 'Receipt Changed By'
+  @UI.fieldGroup: [{ position: 140, label: 'Receipt Changed By' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 140 }]
+  changedby;
+
+
+}

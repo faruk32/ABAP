@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Address",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Address"
+  },
+  "ui5AppDetails": {
+    "appId": "pataddress.pataddress"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_723EC456117D0C16A459650636335C8659667B6E_TM",
+    "semanticObject": "ypat_address",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_723EC456117D0C16A459650636335C8659667B6E_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Address"
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{ 
+typeName: 'Normal Emergency Initial Treatment',
+typeNamePlural: 'Normal Emergency Initial Treatment'
+}
+annotate entity ZHIMS_C_EMR_NRL_INT_TREAT
+    with 
+{  
+@UI.facet: [
+                      {
+                      id: 'Gen_INFO',          // Tab for Patient Information
+                      purpose: #STANDARD,
+                      type:#COLLECTION,
+                      position: 10,
+                      label: 'General Information'
+                      },
+                      {
+                      id: 'GenInfo',
+                      purpose: #STANDARD,
+                      parentId: 'Gen_INFO',
+                      position: 10,
+                      targetQualifier: 'GenInfo',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Patient Information'
+                      },
+                      {
+                      id: 'PRE_CARE',
+                      purpose: #STANDARD,
+                      parentId: 'Gen_INFO',
+                      position: 20,
+                      targetQualifier: 'PRE_CARE',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'Prevantavie Care'
+                      },
+                      {
+                      id: 'Des',
+                      purpose: #STANDARD,
+                      parentId: 'Gen_INFO',
+                      position: 30,
+                      targetQualifier: 'Des',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: ''
+                      },
+                      {
+                      id: 'LOG_INFO',          // Tab for Log Information
+                      purpose: #STANDARD,
+                      type:#COLLECTION,
+                      position: 20,
+                      label: 'LOG Information'
+                      },
+                      {  
+                      id: 'LOGINFO',
+                      purpose: #STANDARD,
+                      parentId: 'LOG_INFO',
+                      position: 10,
+                      targetQualifier: 'LOG_INFO',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'LOG Information'
+                      }
+                      ]
+    @UI.lineItem: [{ position: 20, label: 'UHID', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 20 }]
+    @UI.fieldGroup: [{ position: 20, label: 'UHID', qualifier: 'GenInfo' }]  //Object Page  
+    Patientid;
+    
+    @UI.lineItem: [{ position: 10, label: 'Episode ID', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 10 }]
+    @UI.fieldGroup: [{ position: 10, label: 'Episode ID', qualifier: 'GenInfo' }]  //Object Page
+    Episodeid;
+    
+    @UI.lineItem: [{ position: 30, label: 'Patient Name', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 30 }]
+    @UI.fieldGroup: [{ position: 30, label: 'Patient Name', qualifier: 'GenInfo' }]  //Object Page
+    Patname;
+    
+//    @UI.lineItem: [{ position: 40, label: 'Age', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 40 }]
+    @UI.fieldGroup: [{ position: 40, label: 'Age', qualifier: 'GenInfo' }]  //Object Page
+    Age;
+    
+//    @UI.lineItem: [{ position: 45, label: 'Age Unit', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 45 }]
+    @UI.fieldGroup: [{ position: 45, label: 'Age Unit', qualifier: 'GenInfo' }]  //Object Page
+    Ageunit;
+    
+//    @UI.lineItem: [{ position: 50, label: 'Sex', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 50 }]
+    @UI.fieldGroup: [{ position: 50, label: 'Sex', qualifier: 'GenInfo' }]  //Object Page
+    Gender;
+    
+//    @UI.lineItem: [{ position: 60, label: 'Bed Number', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 60 }]
+    @UI.fieldGroup: [{ position: 60, label: 'Bed Number', qualifier: 'GenInfo' }]  //Object Page
+    Bedno;
+    
+//    @UI.lineItem: [{ position: 65, label: 'Name of Consultant(S)', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 65 }]
+    @UI.fieldGroup: [{ position: 65, label: 'Name of Consultant(S)', qualifier: 'GenInfo' }]  //Object Page
+    Consdoc;
+    
+//    @UI.lineItem: [{ position: 70, label: 'Date', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 70 }]
+    @UI.fieldGroup: [{ position: 70, label: 'Date', qualifier: 'GenInfo' }]  //Object Page
+    Zdate;
+    
+//    @UI.lineItem: [{ position: 80, label: 'Time', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 80 }]
+    @UI.fieldGroup: [{ position: 80, label: 'Time', qualifier: 'GenInfo' }]  //Object Page
+    Ztime;
+    
+//    @UI.lineItem: [{ position: 90, label: 'Bed Sore Prevention', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 90 }]
+    @UI.fieldGroup: [{ position: 90, label: 'Bed Sore Prevention', qualifier: 'PRE_CARE' }]  //Object Page
+    BedSorePrev;
+    
+//    @UI.lineItem: [{ position: 100, label: 'Ulcer Prophylaxis', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 100 }]
+    @UI.fieldGroup: [{ position: 100, label: 'Ulcer Prophylaxis', qualifier: 'PRE_CARE' }]  //Object Page
+    UlcerProphy;
+    
+//    @UI.lineItem: [{ position: 110, label: 'DVT Prophylaxis', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 110 }]
+    @UI.fieldGroup: [{ position: 110, label: 'DVT Prophylaxis', qualifier: 'PRE_CARE' }]  //Object Page
+    DvtProphy;
+    
+//    @UI.lineItem: [{ position: 120, label: 'Infection Control', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 120 }]
+    @UI.fieldGroup: [{ position: 120, label: 'Infection Control', qualifier: 'PRE_CARE' }]  //Object Page
+    InfecCont;
+    
+//    @UI.lineItem: [{ position: 130, label: 'Care of Bowel And Bladder', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 130 }]
+    @UI.fieldGroup: [{ position: 130, label: 'Care of Bowel And Bladder', qualifier: 'PRE_CARE' }]  //Object Page
+    BowelBladder;
+    
+//    @UI.lineItem: [{ position: 140, label: 'Provisional Diagnosis', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 140 }]
+    @UI.fieldGroup: [{ position: 140, label: 'Provisional Diagnosis', qualifier: 'Des' }]  //Object Page
+    ProvDiagnosis;
+    
+//    @UI.lineItem: [{ position: 150, label: 'Initial Investigation Plan', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 150 }]
+    @UI.fieldGroup: [{ position: 150, label: 'Initial Investigation Plan', qualifier: 'Des' }]  //Object Page
+    IntlInves;
+    
+//    @UI.lineItem: [{ position: 160, label: 'Nutritional Plan', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 160 }]
+    @UI.fieldGroup: [{ position: 160, label: 'Nutritional Plan', qualifier: 'Des' }]  //Object Page
+    NutritonPlan;
+    
+//    @UI.lineItem: [{ position: 170, label: 'Plan of Care', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 170 }]
+    @UI.fieldGroup: [{ position: 170, label: 'Plan of Care', qualifier: 'Des' }]  //Object Page
+    PlanCare;
+    
+//    @UI.lineItem: [{ position: 180, label: 'Recent OPD Investigation', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 180 }]
+    @UI.fieldGroup: [{ position: 180, label: 'Recent OPD Investigation', qualifier: 'Des' }]  //Object Page
+    RcntOpdInv;   
+    
+//    @UI.lineItem: [{ position: 190, label: 'Created By', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 190 }]
+    @UI.fieldGroup: [{ position: 190, label: 'Created By', qualifier: 'LOG_INFO' }]  //Object Page
+    Zcreatedby;
+    
+//    @UI.lineItem: [{ position: 200, label: 'Created At', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 200 }]
+    @UI.fieldGroup: [{ position: 200, label: 'Created At', qualifier: 'LOG_INFO' }]  //Object Page
+    Zcreatedat;
+    
+//    @UI.lineItem: [{ position: 210, label: 'Changed By', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 210 }]
+    @UI.fieldGroup: [{ position: 210, label: 'Changed By', qualifier: 'LOG_INFO' }]  //Object Page
+    Zchngdby;
+    
+//    @UI.lineItem: [{ position: 230, label: 'Local Last Changed', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 230 }]
+    @UI.fieldGroup: [{ position: 230, label: 'Local Last Changed', qualifier: 'LOG_INFO' }]  //Object Page
+    Zlcllastchanged;
+    
+//    @UI.lineItem: [{ position: 240, label: 'Last Changed', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 240 }]
+    @UI.fieldGroup: [{ position: 240, label: 'Last Changed', qualifier: 'LOG_INFO' }]  //Object Page
+    Zlastchanged;
+    
+}

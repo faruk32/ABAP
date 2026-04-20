@@ -1,0 +1,117 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Pre Dialysis Medical',
+        typeNamePlural: 'Pre Dialysis Medical',
+        title: {
+            type: #STANDARD, value: 'Patientid'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZYPRE_C_DIALYSIS with
+{
+  @UI.facet: [
+     {
+      id: 'Patientid',
+      purpose: #STANDARD,
+      position: 10,
+      type: #COLLECTION,
+      label: 'Patient Information'
+     },
+     {
+      id: 'Patientinfo',
+      purpose: #STANDARD,
+      parentId: 'Patientid',
+      position: 10,
+      targetQualifier: 'Patientinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Patient Information'
+     },
+     {
+      id: 'Patmedical',
+      purpose: #STANDARD,
+      position: 20,
+      type: #COLLECTION,
+      label: 'Medical Assessment'
+     },
+     {
+      id: 'Patmedinfo',
+      purpose: #STANDARD,
+      parentId: 'Patmedical',
+      position: 10,
+      targetQualifier: 'Patmedinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Medical Assessment'
+      },
+      {
+       id:'ItemInfo',
+       purpose: #STANDARD,
+       position: 30,
+       type: #LINEITEM_REFERENCE,
+       targetElement: '_Orders',
+       label: 'Doctor orders'
+     },
+     {
+      id: 'Doctornm',
+      purpose: #STANDARD,
+      position: 40,
+      type: #COLLECTION,
+      label: 'Doctor Name & Sign'
+     },
+     {
+      id: 'Docinfo',
+      purpose: #STANDARD,
+      parentId: 'Doctornm',
+      position: 10,
+      targetQualifier: 'Docinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Doctor Name & Sign'
+      }]
+
+  @UI: { lineItem: [{ position : 10, label: 'Admission ID', importance: #HIGH  }, 
+       { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+    selectionField: [{ position: 10 }],
+    identification: [{ position: 10 }, 
+                      { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH } ],
+                        fieldGroup: [{ position: 10, qualifier: 'Patientinfo', label: 'Admission ID' }]}
+  AdmId;
+  @UI: {lineItem: [{ position : 20, label: 'Patient ID', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Patientinfo', label: 'Patient ID' }]}
+  PatientId;
+  @UI: {lineItem: [{ position : 30, label: 'Patient Name', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'Patientinfo', label: 'Patient Name' }]}
+  PatientName;
+  @UI: {lineItem: [{ position : 40, label: 'Age', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'Patientinfo', label: 'Age' }]}
+  Age;
+  @UI: {lineItem: [{ position : 50, label: 'Sex', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, qualifier: 'Patientinfo', label: 'Sex' }]}
+  Sex;
+  @UI: {lineItem: [{ position : 60, label: 'Consultant', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, qualifier: 'Patientinfo', label: 'Consultant' }]}
+  Consultant;
+  @UI: {lineItem: [{ position : 70, label: 'Date', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Patientinfo', label: 'Date' }]}
+  Zdate;
+  @UI: {lineItem: [{ position : 80, label: 'Attachment', importance: #HIGH  }],
+  fieldGroup: [{ position: 80, qualifier: 'Patientinfo', label: 'Attachment' }]}
+  Attachment;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Patmedinfo', label: 'Chief complaint/Condition' }]
+  @UI.multiLineText: true
+  ChiefComp;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Patmedinfo', label: 'Review of systems' }]
+  @UI.multiLineText: true
+  RevSystem;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Patmedinfo', label: 'Pain Score' }]
+  PainScr;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Patmedinfo', label: 'Reason for Admission' }]
+  @UI.multiLineText: true
+  ReaAdm;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Docinfo', label: 'Doctor Name' }]
+  DocNm;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Docinfo', label: 'Date' }]
+  Date1;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Docinfo', label: 'Time' }]
+  Time1;
+}

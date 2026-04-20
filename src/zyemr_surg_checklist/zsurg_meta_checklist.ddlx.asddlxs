@@ -1,0 +1,395 @@
+@Metadata.layer:  #CORE
+@UI.headerInfo:{
+    typeName: 'Surgical Safety Checklist Form',
+    typeNamePlural: 'Surgical Safety Checklist Form',
+    title: {
+            type: #STANDARD, value: 'zpatient_id'
+        },
+        description :{
+        label: 'Surgical Safety Checklist Form',
+        type: #STANDARD
+    }
+ }
+annotate entity ZSURG_C_CHECKLIST with
+{
+
+  @UI.facet:[
+
+  // Parent 1 - Position 1
+  { id: 'SurgicalID',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Surgical Safety Checklist Filled For',
+    position : 10 },
+
+       // Parent 1 - Child 1
+       { id: 'SurgicalInfo',
+         purpose: #STANDARD,
+         parentId: 'SurgicalID',
+         position: 10,
+         targetQualifier: 'SurgicalInfo',
+         type: #FIELDGROUP_REFERENCE,
+         label: 'Surgical Safety Checklist Filled For' },
+
+  // Parent 2 - Position 2
+  { id:'SigninID',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Before Induction Of Anesthesia Sign IN',
+    position : 20 },
+
+        // Parent 2 - Child 1
+        { id: 'PatientHasConfirmed',
+          purpose: #STANDARD,
+          parentId: 'SigninID',
+          position: 10,
+          targetQualifier: 'PatientHasConfirmed',
+          type: #FIELDGROUP_REFERENCE,
+          label: 'Patient Has Confirmed' },
+
+        // Parent 2 - Child 2
+        { id: 'DoespatientHave',
+          purpose: #STANDARD,
+          parentId: 'SigninID',
+          position: 20,
+          targetQualifier: 'DoespatientHave',
+          type: #FIELDGROUP_REFERENCE,
+          label: 'Does patient Have' },
+
+        // Parent 2 - Child 3
+        { id: 'Signature',
+          purpose: #STANDARD,
+          parentId: 'SigninID',
+          position: 30,
+          targetQualifier: 'Signature',
+          type: #FIELDGROUP_REFERENCE,
+          label: 'Signature' },
+
+  // Parent 3 - Position 3
+  { id:'TimeoutID' ,
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Before Skin Incision Time Out',
+    position : 30 },
+
+       // Parent 3 - Child 1
+       { id: 'TeamInfo',
+         purpose: #STANDARD,
+         parentId: 'TimeoutID',
+         position: 10,
+         targetQualifier: 'TeamInfo',
+         type: #FIELDGROUP_REFERENCE,
+         label: 'Confirm all team members have' },
+
+       // Parent 3 - Child 2
+       { id: 'SAPN',
+         purpose: #STANDARD,
+         parentId: 'TimeoutID',
+         position: 20,
+         targetQualifier: 'SAPN',
+         type: #FIELDGROUP_REFERENCE,
+         label: 'Surgeon, Anesthesia & Nurse Verbally Confirm' },
+
+       // Parent 3 - Child 3
+       { id: 'AG',
+         purpose: #STANDARD,
+         parentId: 'TimeoutID',
+         position: 30,
+         targetQualifier: 'AG',
+         type: #FIELDGROUP_REFERENCE,
+         label: 'Has Antibiotic Prophylaxis been given?' },
+
+       // Parent 3 - Child 4
+       { id: 'SAN',
+         purpose: #STANDARD,
+         parentId: 'TimeoutID',
+         position: 40,
+         targetQualifier: 'SAN',
+         type: #FIELDGROUP_REFERENCE,
+         label: 'Surgeon, Anesthesia, Nursing Team Review' },
+
+       // Parent 3 - Child 5
+       { id: 'Signaturet',
+         purpose: #STANDARD,
+         parentId: 'TimeoutID',
+         position: 50,
+         targetQualifier: 'Signaturet',
+         type: #FIELDGROUP_REFERENCE,
+         label: 'Is Essential Imaging Displayed?' },
+
+  // Parent 4 - Position 4
+  { id:'SignoutID' ,
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Before Patient Leaves Op Room Sign Out',
+    position : 40 },
+
+       // Parent 4 - Child 1
+       { id: 'NVC',
+         purpose: #STANDARD,
+         parentId: 'SignoutID',
+         position: 10,
+         targetQualifier: 'NVC',
+         type: #FIELDGROUP_REFERENCE,
+         label: 'Nurse Verbally Confirms With the Team:' },
+
+       // Parent 4 - Child 1
+       { id: 'Signatures',
+         purpose: #STANDARD,
+         parentId: 'SignoutID',
+         position: 20,
+         targetQualifier: 'Signatures',
+         type: #FIELDGROUP_REFERENCE,
+         label: 'To Surgeon, Anesthetist and Nurse:' }
+  ]
+
+  @UI.hidden: true
+  Zuid;
+
+  @UI.lineItem: [{ position: 10, label: 'Patient No.' },
+  { type: #FOR_ACTION, dataAction: 'print_form', label: 'Update Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.identification: [{ position: 10 },
+  { type: #FOR_ACTION, dataAction: 'print_form', label: 'Update Print', emphasized: true , position: 30, importance: #HIGH }]
+  @EndUserText.label: 'Patient Id'
+  zpatient_id;
+
+  // ******************************************************************************************
+  // * Surgical Safety Checklist Filled For
+  // ******************************************************************************************
+  @UI: { lineItem: [{ position : 10, importance: #HIGH  }],
+         fieldGroup: [{ position: 10, qualifier: 'SurgicalInfo' }] }
+  @EndUserText.label: 'Patient''s Name'
+  Name;
+
+  @UI: { lineItem: [{ position : 20, label: 'Date', importance: #HIGH  }],
+         fieldGroup: [{ position: 20, label: 'Date', qualifier: 'SurgicalInfo' }] }
+  Zdate;
+
+  @UI: { lineItem: [{ position : 30, label: 'Time', importance: #HIGH  }],
+         fieldGroup: [{ position: 30, label: 'Time', qualifier: 'SurgicalInfo' }] }
+  Ztime;
+
+  @UI: { lineItem: [{ position : 40,  label: 'Gender', importance: #HIGH  }],
+         fieldGroup: [{ position: 40,  label: 'Gender', qualifier: 'SurgicalInfo' }] }
+  @EndUserText.label: 'Patient''s Name'         
+  Zgender;
+
+  @UI: { lineItem: [{ position : 50,  label: 'Age', importance: #HIGH  }],
+         fieldGroup: [{ position: 50,  label: 'Age', qualifier: 'SurgicalInfo' }] }
+  Zage;
+
+  @UI: { lineItem: [{ position : 60, label: 'Name Of Consultant`s', importance: #HIGH  }],
+         fieldGroup: [{ position: 60, label: 'Name Of Consultant`s', qualifier: 'SurgicalInfo' }] }
+  Nconsultant;
+
+  @UI: { lineItem: [{ position : 70, label: 'UHID No.', importance: #HIGH  }],
+         fieldGroup: [{ position: 70, label: 'UHID No.', qualifier: 'SurgicalInfo' }] }
+  Uhid_no;
+
+  @UI: { lineItem: [{ position : 80, label: 'Inp No', importance: #HIGH  }],
+         fieldGroup: [{ position: 80, label: 'Inp No', qualifier: 'SurgicalInfo' }] }
+  Inp_No;
+
+  @UI: { lineItem: [{ position : 90, label: 'Name of Procedure', importance: #HIGH  }],
+         fieldGroup: [{ position: 90, label: 'Name of Procedure', qualifier: 'SurgicalInfo' }] }
+  @UI.multiLineText: true
+  Nprocedure;
+
+  @UI: { lineItem: [{ position : 100, label: 'Attachment', importance: #HIGH  }],
+         fieldGroup: [{ position: 100, label: 'Attachment', qualifier: 'SurgicalInfo' }],
+  identification: [{ position: 100 }] }
+  Attachment;
+
+  // ******************************************************************************************
+  // * Patient Has Confirmed
+  // ******************************************************************************************
+  @UI: { lineItem: [{ position : 10, label: 'Sign In Time', importance: #HIGH  }],
+         fieldGroup: [{ position: 10, label: 'Sign In Time', qualifier: 'PatientHasConfirmed' }] }
+  Sintime;
+
+  @UI: { lineItem: [{ position : 20, label: 'Identity', importance: #HIGH  }],
+         fieldGroup: [{ position: 20, label: 'Identity', qualifier: 'PatientHasConfirmed' }] }
+  Identity_Ok;
+
+  @UI: { lineItem: [{ position : 30, label: 'Site', importance: #HIGH  }],
+         fieldGroup: [{ position: 30, label: 'Site', qualifier: 'PatientHasConfirmed' }] }
+  Site_Ok;
+
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientHasConfirmed', label: 'Procedure' }]
+  Procedure_Ok;
+
+  @UI.fieldGroup: [{ position: 50, qualifier: 'PatientHasConfirmed', label: 'Consent' }]
+  Consent_Ok;
+
+  @UI: { lineItem: [{ position : 60, label: 'Site Marked', importance: #HIGH  }],
+         fieldGroup: [{ position: 60, label: 'Site Marked', qualifier: 'PatientHasConfirmed' }] }
+  Site_Marked;
+
+  @UI: { lineItem: [{ position : 70, label: 'AnesthesiaSafety Check Completed', importance: #HIGH  }],
+         fieldGroup: [{ position: 70, label: 'Anesthesia Safety Check Completed', qualifier: 'PatientHasConfirmed' }] }
+  Anesthesia_Check;
+
+  @UI: { lineItem: [{ position : 80, label: 'Pulse Oximeter on Patient & Functioning', importance: #HIGH  }],
+         fieldGroup: [{ position: 80, label: 'Pulse Oximeter on Patient & Functioning', qualifier: 'PatientHasConfirmed' }] }
+  Pulse_Oximeter;
+
+  // ******************************************************************************************
+  // * Does patient Have
+  // ******************************************************************************************
+  @UI: { lineItem: [{ position : 10, label: 'Known Alergy?', importance: #HIGH  }],
+         fieldGroup: [{ position: 10, label: 'Known Alergy?', qualifier: 'DoespatientHave' }] }
+  Allergy;
+
+  @UI.fieldGroup: [{ position: 20, qualifier: 'DoespatientHave', label: 'Difficult Airway / Aspiration Risk?' }]
+  Difficult_Airway;
+
+  @UI: { lineItem: [{ position : 30, label: 'Risk of BloodLoss', importance: #HIGH  }],
+         fieldGroup: [{ position: 30, label: 'Risk of BloodLoss', qualifier: 'DoespatientHave' }] }
+  Blood_Loss_Risk;
+
+  @UI: { lineItem: [{ position : 40, label: 'Access and Fluids Planned', importance: #HIGH  }],
+         fieldGroup: [{ position: 40, label: 'Access and Fluids Planned', qualifier: 'DoespatientHave' }] }
+  Iv_Access_Planned;
+
+  @UI: { lineItem: [{ position : 50, label: 'Bloods Unit Reserved:', importance: #HIGH  }],
+         fieldGroup: [{ position: 50, label: 'Bloods Unit Reserved:', qualifier: 'DoespatientHave' }] }
+  Blood_Reserved;
+
+  @UI: { lineItem: [{ position : 60, label: 'Availiabilty Of Implant', importance: #HIGH  }],
+         fieldGroup: [{ position: 60, label: 'Availiabilty Of Implant', qualifier: 'DoespatientHave' }] }
+  Implant_Available;
+
+  @UI: { lineItem: [{ position : 70, label: 'Special Medical Equipment', importance: #HIGH  }],
+         fieldGroup: [{ position: 70, label: 'Special Medical Equipment', qualifier: 'DoespatientHave' }] }
+  Special_Equipment;
+
+  @UI: { lineItem: [{ position : 80, label: 'Availiabilty of all relevant Documents,', importance: #HIGH  }],
+         fieldGroup: [{ position: 80, label: 'Availiabilty of all relevant Documents,', qualifier: 'DoespatientHave' }] }
+  Imaging_Available;
+
+  // ******************************************************************************************
+  // * Signature
+  // ******************************************************************************************
+  @UI: { lineItem: [{ position : 10, label: 'Signature of Nurse', importance: #HIGH  }],
+         fieldGroup: [{ position: 10, label: 'Signature of Nurse', qualifier: 'Signature' }] }
+  Nurse_Signature;
+
+  @UI: { lineItem: [{ position : 20, label: 'Signature of Anaesthetist', importance: #HIGH  }],
+         fieldGroup: [{ position: 20, label: 'Signature of Anaesthetist', qualifier: 'Signature' }] }
+  Anesthetist_Signature;
+
+  // ******************************************************************************************
+  // * Team Information
+  // ******************************************************************************************
+  @UI: { lineItem: [{ position : 110, label: 'Time Out Time', importance: #HIGH  }],
+         fieldGroup: [{ position: 110, label: 'Time Out Time', qualifier: 'TeamInfo' }] }
+  Touttime;
+
+  @UI: { lineItem: [{ position : 280, label: 'Introduced themselves By Name & Role', importance: #HIGH  }],
+         fieldGroup: [{ position: 280, label: 'Introduced themselves By Name & Role', qualifier: 'TeamInfo' }] }
+  Team_Introduced;
+
+  // ******************************************************************************************
+  // * Surgeon, Anesthesia & Nurse Verbally Confirm
+  // ******************************************************************************************
+  @UI: { lineItem: [{ position : 290, label: 'Correct Patient', importance: #HIGH  }],
+         fieldGroup: [{ position: 290, label: 'Correct Patient', qualifier: 'SAPN' }] }
+  Correct_Patient;
+
+  @UI: { lineItem: [{ position : 300, label: 'Correct Site', importance: #HIGH  }],
+         fieldGroup: [{ position: 300, label: 'Correct Site', qualifier: 'SAPN' }] }
+  Correct_Site;
+
+  @UI: { lineItem: [{ position : 310, label: 'Correct Procedure', importance: #HIGH  }],
+         fieldGroup: [{ position: 310, label: 'Correct Procedure', qualifier: 'SAPN' }] }
+  Correct_Procedure;
+
+  // ******************************************************************************************
+  // * Has Antibiotic Prophylaxis been given?
+  // ******************************************************************************************
+  @UI: { lineItem: [{ position : 320, label: 'Within the last 60 minutes?', importance: #HIGH  }],
+         fieldGroup: [{ position: 320, label: 'Within the last 60 minutes?', qualifier: 'AG' }] }
+  Antibiotic_Given;
+
+  @UI: { lineItem: [{ position : 330, label: 'Name Of Antibiotic Prophylaxis', importance: #HIGH  }],
+         fieldGroup: [{ position: 330, label: 'Name Of Antibiotic Prophylaxis ', qualifier: 'AG' }] }
+  Antibiotic_Name;
+
+  // ******************************************************************************************
+  // * Surgeon, Anesthesia, Nursing Team Review
+  // ******************************************************************************************
+  @UI: { lineItem: [{ position : 340, label: 'Surgeon Review', importance: #HIGH  }],
+         fieldGroup: [{ position: 340, label: 'What are the Critical or Unexpected Steps, Operative Duration, Anticipated Blood Loss?', qualifier: 'SAN' }] }
+  Surgeon_Review;
+
+  @UI: { lineItem: [{ position : 370, label: 'Anthesia Review', importance: #HIGH  }],
+         fieldGroup: [{ position: 370, label: 'Are There Any Patient-specific Concerns', qualifier: 'SAN' }] }
+  Anthesia_Review;
+
+  @UI: { lineItem: [{ position : 350, label: 'Has Sterlity', importance: #HIGH  }],
+         fieldGroup: [{ position: 350, label: 'Has Sterility (including indicator results) been confirmed?', qualifier: 'SAN' }] }
+  Has_Sterlity;
+
+  @UI: { lineItem: [{ position : 360, label: 'Issue Concenrn', importance: #HIGH  }],
+         fieldGroup: [{ position: 360, label: 'Are there equipment issues or any concerns?', qualifier: 'SAN' }] }
+  Issue_Concenrn;
+
+  // ******************************************************************************************
+  // * Is Essential Imaging Displayed?
+  // ******************************************************************************************
+  @UI: { lineItem: [{ position : 10, label: 'Signature of Nurse', importance: #HIGH  }],
+         fieldGroup: [{ position: 10, label: 'Signature of Nurse', qualifier: 'Signaturet' }] }
+  Nurse_signature_t;
+
+  @UI: { lineItem: [{ position : 20, label: 'Signature of Anaesthetist', importance: #HIGH  }],
+         fieldGroup: [{ position: 20, label: 'Signature of Anaesthetist', qualifier: 'Signaturet' }] }
+  Anesthetist_signature_t;
+
+  // ******************************************************************************************
+  // * Nurse Verbally Confirms With the Team:
+  // ******************************************************************************************
+  @UI: { lineItem: [{ position : 110, label: 'Sign Out Time', importance: #HIGH  }],
+         fieldGroup: [{ position: 110, label: 'Sign Out Time', qualifier: 'NVC' }] }
+  Souttime;
+
+  @UI: { lineItem: [{ position : 380, label: 'Procedure Recorded', importance: #HIGH  }],
+         fieldGroup: [{ position: 380, label: 'The Name of the Procedure Recorded', qualifier: 'NVC' }] }
+  Procedure_Recorded;
+
+  @UI: { lineItem: [{ position : 390, label: 'Instrument Count Ok', importance: #HIGH  }],
+         fieldGroup: [{ position: 390, label: 'The Instrument,Sponge,Needle Counts are Correct(or Not Applicable)', qualifier: 'NVC' }] }
+  Instrument_Count_Ok;
+
+  @UI: { lineItem: [{ position : 400, label: 'Specimen Labelled', importance: #HIGH  }],
+         fieldGroup: [{ position: 400, label: 'The Specimen Labelled(including patient name)', qualifier: 'NVC' }] }
+  Specimen_Labelled;
+
+  @UI: { lineItem: [{ position : 410, label: 'Equipment Problems', importance: #HIGH  }],
+         fieldGroup: [{ position: 410, label: 'Whether there are any Equipment Problems to be addressed', qualifier: 'NVC' }] }
+  Equipment_Problems;
+
+  // ******************************************************************************************
+  // * To Surgeon, Anesthetist and Nurse:
+  // ******************************************************************************************
+  @UI: { lineItem: [{ position : 10, label: 'Recovery Concerns', importance: #HIGH  }],
+         fieldGroup: [{ position: 10, label: 'What are the key Conecerns for recovery & mangement of this patient?', qualifier: 'Signatures' }] }
+  Recovery_Concerns;
+
+  @UI: { lineItem: [{ position : 20, label: 'Recovery Concerns details', importance: #HIGH  }],
+         fieldGroup: [{ position: 20, label: 'Recovery Concerns details', qualifier: 'Signatures' }] }
+  @UI.multiLineText: true
+  Recovery_Concernsdtl;
+
+  @UI: { lineItem: [{ position : 30, label: 'Signature of Nurse', importance: #HIGH  }],
+         fieldGroup: [{ position: 30, label: 'Signature of Nurse', qualifier: 'Signatures' }] }
+  Nurse_signature_s;
+
+  @UI: { lineItem: [{ position : 40, label: 'Signature of Anaesthetist', importance: #HIGH  }],
+         fieldGroup: [{ position: 40, label: 'Signature of Anaesthetist', qualifier: 'Signatures' }] }
+  Anesthetist_signature_s;
+
+  @UI: { lineItem: [{ position : 50, label: 'Signature of Surgeon', importance: #HIGH  }],
+         fieldGroup: [{ position: 50, label: 'Signature of Surgeon', qualifier: 'Signatures' }] }
+  Surgeon_signature_s;
+
+}

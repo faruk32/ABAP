@@ -1,0 +1,93 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'IPD Doctor Visit',
+    typeNamePlural: 'IPD Doctor Visits',
+    description:{
+        label: 'IPD Doctor Visit',
+        type: #STANDARD
+    }
+ }
+annotate view ZHIMS_C_IPD_DOC_VISIT with
+{
+
+  @UI.facet: [{
+            id: 'patient_Id',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            label: 'General Information'
+            },
+            {
+            id: 'BasicData',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 10,
+            targetQualifier: 'BasicGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Doctor Visitor'
+            },
+                           {
+             id: 'ItemInfo',    // for Item Details
+             purpose: #STANDARD,
+             type: #LINEITEM_REFERENCE,
+             position: 20,
+             targetElement: '_item',
+             label: 'Doctor Visitor Details'
+             }
+            ]
+
+  @UI: { lineItem: [{ position: 10, label: 'UHID' }],
+//         identification: [{ position: 11 }],
+  //         selectionField: [{ position: 11 }],
+         fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'BasicGroup' }]}
+         @Consumption.filter.hidden: true
+  patient_id;
+
+  @UI: { lineItem: [{ position: 11, label: 'Admission Id' }],
+//       identification: [{ position: 10 }],
+//         selectionField: [{ position: 10 }], 
+       fieldGroup: [{ position: 11, label: 'Admission Id', qualifier: 'BasicGroup' }]}
+       @Consumption.filter.hidden: true
+  adm_id;
+
+  @UI: { lineItem: [{ position: 20, label: 'System date' }],
+//         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'System date', qualifier: 'BasicGroup' }]}
+  sydate;
+  @UI: { lineItem: [{ position: 20, label: 'System date' }],
+//       identification: [{ position: 20 }],
+       selectionField: [{ position: 20 }],
+       fieldGroup: [{ position: 20, label: 'System date', qualifier: 'BasicGroup' }]}
+  vdate;
+  @UI: {
+  //         lineItem: [{ position: 20, label: 'System date' }],
+  //         identification: [{ position: 20 }],
+         selectionField: [{ position: 21 }]
+  //         fieldGroup: [{ position: 20, label: 'System date', qualifier: 'BasicGroup' }]
+         }
+  @Consumption.filter.hidden: true
+  fullname;
+  @UI: { lineItem: [{ position: 25, label: 'Payer Category' }],
+//       identification: [{ position: 25 }],
+  //       selectionField: [{ position: 25 }],
+       fieldGroup: [{ position: 25, label: 'Payer Category', qualifier: 'BasicGroup' }]}
+  payer;
+  @UI: { lineItem: [{ position: 26, label: 'Payer' }],
+//       identification: [{ position: 26 }],
+  //       selectionField: [{ position: 26 }],
+       fieldGroup: [{ position: 26, label: 'Payer', qualifier: 'BasicGroup' }]}
+  payeruhid;
+  @UI: { lineItem: [{ position: 27, label: 'Total Amount' }],
+//      identification: [{ position: 27 }],
+  //      selectionField: [{ position: 27 }],
+      fieldGroup: [{ position: 27, label: 'Total Amount', qualifier: 'BasicGroup' }]}
+  netamount;
+  @UI: { lineItem: [{ position: 30, label: 'Prepared By' }],
+//         identification: [{ position: 30 }],
+  //         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Prepared By', qualifier: 'BasicGroup' }]}
+  prepd;
+  /* Associations */
+
+
+}

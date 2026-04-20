@@ -1,0 +1,303 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'SSI Prevention Bundle',
+        typeNamePlural: 'SSI Prevention Bundle',
+        title: {
+            type: #STANDARD, value: 'PatientID'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZYSSI_C_BUNDLE with
+{
+  @UI.facet: [
+    {
+  id: 'Patientid',
+  purpose: #STANDARD,
+  position: 10,
+  type: #COLLECTION,
+  label: 'Patient Information'
+  },
+  {
+  id: 'Patientinfo',
+  purpose: #STANDARD,
+  parentId: 'Patientid',
+  position: 10,
+  targetQualifier: 'Patientinfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Patient Information'
+  },
+  {
+  id: 'Preid',
+  purpose: #STANDARD,
+  position: 20,
+  type: #COLLECTION,
+  label: 'Preoperative'
+  },
+  {
+  id: 'preoperateinfo',
+  purpose: #STANDARD,
+  parentId: 'Preid',
+  position: 10,
+  targetQualifier: 'preoperateinfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Preoperative'
+  },
+  {
+  id: 'Perioid',
+  purpose: #STANDARD,
+  position: 30,
+  type: #COLLECTION,
+  label: 'Perioperative'
+  },
+  {
+  id: 'perioperateinfo',
+  purpose: #STANDARD,
+  parentId: 'Perioid',
+  position: 10,
+  targetQualifier: 'perioperateinfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Perioperative'
+  },
+  {
+   id: 'ItemInfo',
+   purpose: #STANDARD,
+   position: 40,
+   type: #COLLECTION,
+   label: 'Post Operative'
+   },
+     {
+  id: 'Maintaininfo',
+  purpose: #STANDARD,
+  parentId: 'ItemInfo',
+  position: 10,
+  targetQualifier: 'Maintaininfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Maintain Sterile Dressing'
+  },
+  {
+  id: 'Handinfo',
+  purpose: #STANDARD,
+  parentId: 'ItemInfo',
+  position: 20,
+  targetQualifier: 'Handinfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Hand Hygiene'
+  },
+  {
+  id: 'sigid',
+  purpose: #STANDARD,
+  position: 50,
+  type: #COLLECTION,
+  label: 'Signature'
+  },
+  {
+  id: 'siginfo',
+  purpose: #STANDARD,
+  parentId: 'sigid',
+  position: 10,
+  targetQualifier: 'siginfo',
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Signature'
+  }]
+
+  @UI: { lineItem: [{ position : 10, label: 'Admission ID', importance: #HIGH  },
+  { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+  selectionField: [{ position: 10 }],
+  identification: [{ position: 10 },
+                 { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH } ],
+                   fieldGroup: [{ position: 10, qualifier: 'Patientinfo', label: 'Admission ID' }]}
+  PatientCode;
+  @UI: {lineItem: [{ position : 20, label: 'Patient ID', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Patientinfo', label: 'Patient ID' }]}
+  PatientId;
+  @UI: {lineItem: [{ position : 30, label: 'Patient Name', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'Patientinfo', label: 'Patient Name' }]}
+  PatientName;
+  @UI: {lineItem: [{ position : 40, label: 'Age', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'Patientinfo', label: 'Age' }]}
+  Age;
+  @UI: {lineItem: [{ position : 50, label: 'Sex', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, qualifier: 'Patientinfo', label: 'Sex' }]}
+  Sex;
+  @UI: {lineItem: [{ position : 60, label: 'Name of Surgeon', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, qualifier: 'Patientinfo', label: 'Name of Surgeon' }]}
+  Surgeon;
+  @UI: {lineItem: [{ position : 70, label: 'Date', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Patientinfo', label: 'Date' }]}
+  Zdate;
+  @UI: {lineItem: [{ position : 80, label: 'Time', importance: #HIGH  }],
+  fieldGroup: [{ position: 80, qualifier: 'Patientinfo', label: 'Time' }]}
+  Ztime;
+  @UI: {lineItem: [{ position : 90, label: 'Surgery Name', importance: #HIGH  }],
+  fieldGroup: [{ position: 90, qualifier: 'Patientinfo', label: 'Surgery Name' }]}
+  SurNm;
+  @UI: {lineItem: [{ position : 100, label: 'Surgery Date', importance: #HIGH  }],
+  fieldGroup: [{ position: 100, qualifier: 'Patientinfo', label: 'Surgery Date' }]}
+  SurDate;
+  @UI: {lineItem: [{ position : 110, label: 'Attachment', importance: #HIGH  }],
+  fieldGroup: [{ position: 110, qualifier: 'Patientinfo', label: 'Attachment' }]}
+  Attachment;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'preoperateinfo', label: 'Blood Glucose Level (140 - 200)' }]
+  PreBlood;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'preoperateinfo', label: 'Preoperative bathing' }]
+  Preoper;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'preoperateinfo', label: 'Hair removal' }]
+  Hair;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'preoperateinfo', label: 'Hair removel remark' }]
+  HairRemark;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'perioperateinfo', label: 'Surgical antimicrobial' }]
+  SurgicalAnt;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'perioperateinfo', label: 'Scrub gown' }]
+  Scrub;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'perioperateinfo', label: 'Surgical Instruments' }]
+  SurgicalIns;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'perioperateinfo', label: 'Surfaces and environment' }]
+  Surface;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'perioperateinfo', label: 'Surgical site skin' }]
+  SurgicalSite;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'perioperateinfo', label: 'Hand scrub' }]
+  HandScrub;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'perioperateinfo', label: 'Oxygenation' }]
+  Oxygen;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'perioperateinfo', label: 'Normothermia' }]
+  Normoth;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'perioperateinfo', label: 'Blood glucose' }]
+  BloodGlucose;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'perioperateinfo', label: 'Normovolemia' }]
+  Normovo;
+  
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Maintaininfo', label: 'D0' }]
+  MD0;
+  @UI.fieldGroup: [{ position: 15, qualifier: 'Maintaininfo', label: 'D1' }]
+  MD1;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Maintaininfo', label: 'D2' }]
+  MD2;
+  @UI.fieldGroup: [{ position: 25, qualifier: 'Maintaininfo', label: 'D3' }]
+  MD3;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Maintaininfo', label: 'D4' }]
+  MD4;
+  @UI.fieldGroup: [{ position: 35, qualifier: 'Maintaininfo', label: 'D5' }]
+  MD5;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Maintaininfo', label: 'D6' }]
+  MD6;
+  @UI.fieldGroup: [{ position: 45, qualifier: 'Maintaininfo', label: 'D7' }]
+  MD7;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Maintaininfo', label: 'D8' }]
+  MD8;
+  @UI.fieldGroup: [{ position: 55, qualifier: 'Maintaininfo', label: 'D9' }]
+  MD9;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Maintaininfo', label: 'D10' }]
+  MD10;
+  @UI.fieldGroup: [{ position: 65, qualifier: 'Maintaininfo', label: 'D11' }]
+  MD11;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Maintaininfo', label: 'D12' }]
+  MD12;
+  @UI.fieldGroup: [{ position: 75, qualifier: 'Maintaininfo', label: 'D13' }]
+  MD13;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Maintaininfo', label: 'D14' }]
+  MD14;
+  @UI.fieldGroup: [{ position: 85, qualifier: 'Maintaininfo', label: 'D15' }]
+  MD15;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Maintaininfo', label: 'D16' }]
+  MD16;
+  @UI.fieldGroup: [{ position: 95, qualifier: 'Maintaininfo', label: 'D17' }]
+  MD17;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'Maintaininfo', label: 'D18' }]
+  MD18;
+  @UI.fieldGroup: [{ position: 105, qualifier: 'Maintaininfo', label: 'D19' }]
+  MD19;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'Maintaininfo', label: 'D20' }]
+  MD20;
+  @UI.fieldGroup: [{ position: 115, qualifier: 'Maintaininfo', label: 'D21' }]
+  MD21;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'Maintaininfo', label: 'D22' }]
+  MD22;
+  @UI.fieldGroup: [{ position: 125, qualifier: 'Maintaininfo', label: 'D23' }]
+  MD23;
+  @UI.fieldGroup: [{ position: 130, qualifier: 'Maintaininfo', label: 'D24' }]
+  MD24;
+  @UI.fieldGroup: [{ position: 135, qualifier: 'Maintaininfo', label: 'D25' }]
+  MD25;
+  @UI.fieldGroup: [{ position: 140, qualifier: 'Maintaininfo', label: 'D26' }]
+  MD26;
+  @UI.fieldGroup: [{ position: 145, qualifier: 'Maintaininfo', label: 'D27' }]
+  MD27;
+  @UI.fieldGroup: [{ position: 150, qualifier: 'Maintaininfo', label: 'D28' }]
+  MD28;
+  @UI.fieldGroup: [{ position: 155, qualifier: 'Maintaininfo', label: 'D29' }]
+  MD29;
+  @UI.fieldGroup: [{ position: 160, qualifier: 'Maintaininfo', label: 'D30' }]
+  MD30;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Handinfo', label: 'D0' }]
+  HandD0;
+  @UI.fieldGroup: [{ position: 15, qualifier: 'Handinfo', label: 'D1' }]
+  HandD1;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Handinfo', label: 'D2' }]
+  HandD2;
+  @UI.fieldGroup: [{ position: 25, qualifier: 'Handinfo', label: 'D3' }]
+  HandD3;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Handinfo', label: 'D4' }]
+  HandD4;
+  @UI.fieldGroup: [{ position: 35, qualifier: 'Handinfo', label: 'D5' }]
+  HandD5;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Handinfo', label: 'D6' }]
+  HandD6;
+  @UI.fieldGroup: [{ position: 45, qualifier: 'Handinfo', label: 'D7' }]
+  HandD7;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Handinfo', label: 'D8' }]
+  HandD8;
+  @UI.fieldGroup: [{ position: 55, qualifier: 'Handinfo', label: 'D9' }]
+  HandD9;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Handinfo', label: 'D10' }]
+  HandD10;
+  @UI.fieldGroup: [{ position: 65, qualifier: 'Handinfo', label: 'D11' }]
+  HandD11;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Handinfo', label: 'D12' }]
+  HandD12;
+  @UI.fieldGroup: [{ position: 75, qualifier: 'Handinfo', label: 'D13' }]
+  HandD13;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Handinfo', label: 'D14' }]
+  HandD14;
+  @UI.fieldGroup: [{ position: 85, qualifier: 'Handinfo', label: 'D15' }]
+  HandD15;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Handinfo', label: 'D16' }]
+  HandD16;
+  @UI.fieldGroup: [{ position: 95, qualifier: 'Handinfo', label: 'D17' }]
+  HandD17;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'Handinfo', label: 'D18' }]
+  HandD18;
+  @UI.fieldGroup: [{ position: 105, qualifier: 'Handinfo', label: 'D19' }]
+  HandD19;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'Handinfo', label: 'D20' }]
+  HandD20;
+  @UI.fieldGroup: [{ position: 115, qualifier: 'Handinfo', label: 'D21' }]
+  HandD21;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'Handinfo', label: 'D22' }]
+  HandD22;
+  @UI.fieldGroup: [{ position: 125, qualifier: 'Handinfo', label: 'D23' }]
+  HandD23;
+  @UI.fieldGroup: [{ position: 130, qualifier: 'Handinfo', label: 'D24' }]
+  HandD24;
+  @UI.fieldGroup: [{ position: 135, qualifier: 'Handinfo', label: 'D25' }]
+  HandD25;
+  @UI.fieldGroup: [{ position: 140, qualifier: 'Handinfo', label: 'D26' }]
+  HandD26;
+  @UI.fieldGroup: [{ position: 145, qualifier: 'Handinfo', label: 'D27' }]
+  HandD27;
+  @UI.fieldGroup: [{ position: 150, qualifier: 'Handinfo', label: 'D28' }]
+  HandD28;
+  @UI.fieldGroup: [{ position: 155, qualifier: 'Handinfo', label: 'D29' }]
+  HandD29;
+  @UI.fieldGroup: [{ position: 160, qualifier: 'Handinfo', label: 'D30' }]
+  HandD30;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'siginfo', label: 'Signature of on Duty Staff' }]
+  SignatureDuty;
+
+}

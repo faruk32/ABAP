@@ -1,0 +1,47 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'Adm_id'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'patient_id'
+annotate view ZHIMS_C_IPD_CONS_VISIT_DTLITM with
+{
+  @UI.facet: [ {
+    label: 'General Information',
+    id: 'Items',
+    purpose: #STANDARD,
+    position: 10 ,
+    type: #FIELDGROUP_REFERENCE,
+    targetQualifier: 'itemGroup'
+
+  } ]
+
+  @UI: { lineItem: [{ position: 5, label: 'Visit date', importance: #HIGH }],
+           identification: [{ position: 5 }],
+           selectionField: [{ position: 5 }],
+           fieldGroup: [{ position: 5, label: 'Visit Date', qualifier: 'itemGroup' }] }
+  vdate;
+
+  @UI: {
+           lineItem: [{ position: 20,  label: 'Visit Time', importance: #HIGH }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Visit Time', qualifier: 'itemGroup' }] }
+  vtime;
+
+  @UI: {
+           lineItem: [{ position: 22,  label: 'Doctor Name', importance: #HIGH }],
+         identification: [{ position: 22 }],
+         selectionField: [{ position: 22 }],
+         fieldGroup: [{ position: 22, label: 'Doctor Name', qualifier: 'itemGroup' }] }
+  docname;
+
+  @UI: {
+           lineItem: [{ position: 25,  label: 'Remarks', importance: #HIGH }],
+         identification: [{ position: 25 }],
+         selectionField: [{ position: 25 }],
+         fieldGroup: [{ position: 25, label: 'Remarks', qualifier: 'itemGroup' }] }
+  @UI.multiLineText: true
+  remarks;
+
+
+}

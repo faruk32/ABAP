@@ -1,0 +1,15 @@
+managed implementation in class zbp_i_zpattern_ty unique;
+strict ( 2 );
+
+define behavior for ZI_ZPATTERN_TY //alias <alias_name>
+persistent table zpattern_ty
+lock master
+authorization master ( instance )
+early numbering
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Pid;
+}

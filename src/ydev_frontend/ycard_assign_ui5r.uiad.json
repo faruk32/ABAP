@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Card Assign",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Card Assign"
+  },
+  "ui5AppDetails": {
+    "appId": "cardassign"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_04BDE5D7ABE595988BB4691B5D7BDCE530FCFEE6_TM",
+    "semanticObject": "ycard_assign",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_04BDE5D7ABE595988BB4691B5D7BDCE530FCFEE6_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Card Assign"
+      }
+    }
+  ]
+}

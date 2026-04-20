@@ -1,0 +1,251 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Pharmacy Refund',
+    typeNamePlural: 'Pharmacy Refunds',
+    description:{
+        label: 'Manage Pharmacy Refund',
+        type: #STANDARD
+        }
+        }
+annotate entity ZHIMS_C_ZPHAR_RFND_PRJ with
+{
+
+  @UI.facet: [{
+                id: 'patient_Id',
+                purpose: #STANDARD,
+                type:#COLLECTION,
+                position: 10,
+                label: 'General Information'
+                },
+                {
+                id: 'BasicData',
+                purpose: #STANDARD,
+                parentId: 'patient_Id',
+                position: 10,
+                targetQualifier: 'BasicGroup',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'Patient'
+                },
+                {
+                id: 'PaymentData',
+                purpose: #STANDARD,
+                parentId: 'patient_Id',
+                position: 20,
+                targetQualifier: 'PayGroup',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'Payment Data'
+                },
+                {
+                id: 'LogData',
+                purpose: #STANDARD,
+                parentId: 'patient_Id',
+                position: 30,
+                targetQualifier: 'LogGroup',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'Log Data'
+                },
+                {
+                id: 'Print',
+                purpose: #STANDARD,
+                parentId: 'patient_Id',
+                position: 40,
+                targetQualifier: 'Gen_INFO',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'Print'
+                },
+                                {
+                id: 'TextData',
+                purpose: #STANDARD,
+                parentId: 'patient_Id',
+                position: 40,
+                targetQualifier: 'TextGroup',
+                type: #FIELDGROUP_REFERENCE,
+                label: ''
+                },
+                 {
+                 id: 'ItemInfo',    // for Item Details
+                 purpose: #STANDARD,
+                 type: #LINEITEM_REFERENCE,
+                 position: 20,
+                 targetElement: '_phar_rfnd_item',
+                 label: 'Refund Item Details'
+                 },
+                 {
+                 id: 'ItemInfo1',    // for Item Details
+                 purpose: #STANDARD,
+                 type: #LINEITEM_REFERENCE,
+                 position: 25,
+                 targetElement: '_PHAR_RFND_PARTIAL',
+                 label: 'Date wise Refund Item Details'
+                 }
+  //                {
+  //                id: 'Dia',
+  //                purpose: #STANDARD,
+  //                type:#COLLECTION,
+  //                position: 30,
+  //                label: 'Diagnosis'
+  //                },
+  //                {
+  //                id: 'DiaData',
+  //                purpose: #STANDARD,
+  //                parentId: 'Dia',
+  //                position: 30,
+  //                targetQualifier: 'DiaGroup',
+  //                type: #FIELDGROUP_REFERENCE,
+  //                label: 'Diagnosis'
+  //                },
+  //                {
+  //                id: 'Remarks',
+  //                purpose: #STANDARD,
+  //                type:#COLLECTION,
+  //                position: 40,
+  //                label: 'Remarks'
+  //                },
+  //                {
+  //                id: 'RemarksData',
+  //                purpose: #STANDARD,
+  //                parentId: 'Remarks',
+  //                position: 40,
+  //                targetQualifier: 'RemarksGroup',
+  //                type: #FIELDGROUP_REFERENCE,,{ type: #FOR_ACTION, dataAction: 'refundprocess', label: 'Post', emphasized: true }
+  //                label: 'Remarks'
+  //                }
+
+                ]
+
+  @UI.lineItem: [{position: 10, label: 'UHID', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'UHID'
+  @UI.fieldGroup: [{ position: 10, label: 'UHID' , qualifier: 'BasicGroup'},{ type: #FOR_ACTION, dataAction: 'print', label: 'Print', emphasized: true }]
+  @UI.identification: [{ position: 10 },{ type: #FOR_ACTION, dataAction: 'print', label: 'Print', emphasized: true }]
+  UHID;
+
+  @UI.lineItem: [{position: 20, label: 'Bill No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Bill No'
+  @UI.fieldGroup: [{ position: 20, label: 'Bill No' , qualifier: 'BasicGroup'}]
+  @UI.identification: [{ position: 20 }]
+  zrfndBillNo;
+
+  @UI.lineItem: [{position: 25, label: 'Refund No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 25 }]
+  @EndUserText.label: 'Refund No'
+  @UI.fieldGroup: [{ position: 25, label: 'Refund No' , qualifier: 'BasicGroup'}]
+  @UI.identification: [{ position: 25 }]
+  Zrefund;
+  @UI.lineItem: [{position: 10, label: 'Addmission Id', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Addmission Id'
+  @UI.fieldGroup: [{ position: 10, label: 'Addmission Id' , qualifier: 'BasicGroup'}]
+  @UI.identification: [{ position: 10 }]
+  ZpatientId;
+  @UI.lineItem: [{position: 26, label: 'Customer Status', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 26 }]
+  @EndUserText.label: 'Customer Status'
+  @UI.fieldGroup: [{ position: 26, label: 'Customer Status' , qualifier: 'BasicGroup'}]
+  @UI.identification: [{ position: 26 }]
+  ZcustStatus;
+
+  @UI.lineItem: [{position: 30, label: 'Patient Name', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Patient Name'
+  @UI.fieldGroup: [{ position: 30, label: 'Patient Name' , qualifier: 'BasicGroup'}]
+  @UI.identification: [{ position: 30 }]
+  ZpatientName;
+  @UI.lineItem: [{position: 31, label: 'Payer Name', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 31 }]
+  @EndUserText.label: 'Payer Name'
+  @UI.fieldGroup: [{ position: 31, label: 'Payer Name' , qualifier: 'BasicGroup'}]
+  @UI.identification: [{ position: 31 }]
+  payername;
+  @UI.lineItem: [{position: 40, label: 'Bill Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Bill Date'
+  @UI.fieldGroup: [{ position: 40, label: 'Bill Date' , qualifier: 'LogGroup'}]
+  @UI.identification: [{ position: 40 }]
+  Zdate;
+
+  @UI.lineItem: [{position: 50, label: 'Refund Time', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Time'
+  @UI.fieldGroup: [{ position: 50, label: 'Refund Time' , qualifier: 'LogGroup'}]
+  @UI.identification: [{ position: 50 }]
+  Ztime;
+
+
+
+  @UI.lineItem: [{position: 70, label: 'Total Bill Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Total Bill Amount'
+  @UI.fieldGroup: [{ position: 70, label: 'Total Bill Amount' , qualifier: 'PayGroup'}]
+  @UI.identification: [{ position: 70 }]
+  Amount;
+
+  @UI.lineItem: [{position: 71, label: 'Total Refund Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 71 }]
+  @EndUserText.label: 'Total Refund Amount'
+  @UI.fieldGroup: [{ position: 71, label: 'Total Refund Amount' , qualifier: 'PayGroup'}]
+  @UI.identification: [{ position: 71 }]
+  TotalRefAmt;
+
+  @UI.lineItem: [{position: 72, label: 'Adjusted Final Bill Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 72 }]
+  @EndUserText.label: 'Adjusted Final Bill Amount'
+  @UI.fieldGroup: [{ position: 72, label: 'Adjusted Final Bill Amount' , qualifier: 'PayGroup'}]
+  @UI.identification: [{ position: 72 }]
+  FinalAdjBillAmt;
+
+  @UI.lineItem: [{position: 80, label: 'Payment Mode', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Payment Mode'
+  @UI.fieldGroup: [{ position: 80, label: 'Payment Mode' , qualifier: 'PayGroup'}]
+  @UI.identification: [{ position: 80 }]
+  ZpaymntMode;
+
+  @UI.lineItem: [{position: 90, label: 'Cheque/DD No.', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 90 }]
+  @EndUserText.label: 'Cheque/DD No.'
+  @UI.fieldGroup: [{ position: 90, label: 'Cheque/DD No.' , qualifier: 'PayGroup'}]
+  @UI.identification: [{ position: 90 }]
+  ChequeDdNo;
+
+  @UI.lineItem: [{position: 100, label: 'Refund Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Refund Date'
+  @UI.fieldGroup: [{ position: 100, label: 'Refund Date' , qualifier: 'LogGroup'}]
+  @UI.identification: [{ position: 100 }]
+  ZtranDate;
+
+  @UI.lineItem: [{position: 110, label: 'Bank', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 110 }]
+  @EndUserText.label: 'Bank'
+  @UI.fieldGroup: [{ position: 110, label: 'Bank' , qualifier: 'PayGroup'}]
+  @UI.identification: [{ position: 110 }]
+  Zbank;
+
+  @UI.lineItem: [{position: 120, label: 'Reversal Reason', importance: #LOW  }]
+  @UI.selectionField: [{ position: 120 }]
+  @EndUserText.label: 'Reversal Reason'
+  @UI.fieldGroup: [{ position: 120, label: 'Reversal Reason' , qualifier: 'LogGroup'}]
+  @UI.identification: [{ position: 120 }]
+  @UI.multiLineText: true
+  ZrevslResn;
+
+  @UI.lineItem: [{position: 55, label: 'Pharmacy Print', importance: #HIGH}]
+  //    @UI.selectionField: [{ position: 55 }]
+  @EndUserText.label: 'Pharmacy Print'
+  @UI.fieldGroup: [{ position: 55, label: 'Pharmacy Print' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 55 }]
+  attachment;
+
+  //  Cuky;
+  @UI.lineItem: [{position: 130, label: 'Last Changed', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 120 }]
+  @EndUserText.label: 'Last Changed'
+  @UI.fieldGroup: [{ position: 130, label: 'Last Changed' , qualifier: 'LogGroup'}]
+  @UI.identification: [{ position: 130 }]
+  Zlcllastchanged;
+  //  Zlastchanged;
+  //  /* Associations */
+  //    _phar_rfnd_item;
+}

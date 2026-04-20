@@ -1,0 +1,55 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Daily Nutritional Review',
+        typeNamePlural: 'Daily Nutritional Reviews',
+        title: {
+            type: #STANDARD, label: 'Patient', value: 'patient_code'
+        }
+    }
+    }
+
+annotate entity ZC_NUTRI_TABLE with
+{
+  @UI.facet: [
+      {
+      id: 'DateTime',
+      purpose: #STANDARD,
+      position: 10,
+      targetQualifier: 'DateTime',
+      type: #FIELDGROUP_REFERENCE
+      },
+      {
+      id: 'Remarks',
+      purpose: #STANDARD,
+      position: 20,
+      targetQualifier: 'Remarks',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Remarks'
+      },
+        {
+      id: 'Signature',
+      purpose: #STANDARD,
+      position: 30,
+      targetQualifier: 'Signature',
+      type: #FIELDGROUP_REFERENCE
+      }
+      ]
+
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'DateTime' }]
+  @UI.lineItem: [{ position: 10 }]
+  entry_date;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'DateTime' }]
+  @UI.lineItem: [{ position: 20 }]
+  entry_time;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Remarks' }]
+  @UI.lineItem: [{ position: 30 }]
+  @UI.multiLineText: true
+  remarks;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Signature' }]
+  @UI.lineItem: [{ position: 40 }]
+  signature;
+}

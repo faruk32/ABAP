@@ -1,0 +1,107 @@
+managed implementation in class zbp_hims_i_phar_indent_hdr unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_PHAR_INDENT_HDR //alias <alias_name>
+persistent table zphar_indent with additional save
+draft table zphar_indent_dt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+//etag master <field_name>
+early numbering
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Indno, Admid, Patname, Paycat, bedno, Dept, Inddat, Indtime,
+  Zcreatedby, Zcreatedat, Zchngdby, Zlastchanged, Zlcllastchanged;
+  field ( mandatory : create ) paitentid;
+  field ( mandatory ) Nurse, Doctor, authcheck;
+  field ( readonly : update ) Paitentid;
+  mapping for zphar_indent
+    {
+      Paitentid       = paitentid;
+      Indno           = indno;
+      Admid           = admid;
+      bedno           = bedno;
+      Patname         = patname;
+      Inddat          = inddat;
+      Indtime         = indtime;
+      Paycat          = paycat;
+      payeruhid       = payeruhid;
+      Doctor          = doctor;
+      Nurse           = nurse;
+      Remarks         = remarks;
+      Dept            = dept;
+      Status          = status;
+      Dat             = dat;
+      Medrequired     = medrequired;
+      Attachment      = attachment;
+      Mimetype        = mimetype;
+      Filename        = filename;
+      authcheck       = authcheck;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _child { create; with draft; }
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { validation mandatory_field_check; validation checkitem; }
+  determination setpredefined on modify { create; }
+  determination settime on save { create; }
+  determination setbed on modify { create; field Inddat; }
+  validation mandatory_field_check on save { create; update; }
+  validation checkitem on save { create; update; }
+
+  action ( features : instance ) Print_indent;
+
+  side effects
+  {
+    action Print_indent affects field attachment, $self;
+    field Inddat affects field bedno, field Dept, $self;
+  }
+}
+
+define behavior for ZHIMS_I_PHAR_INDENT_ITM //alias <alias_name>
+persistent table zphar_indent_itm with additional save
+draft table zphar_indent_idt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Paitentid, Indno, Admid, Itemno;
+  field ( features : instance ) Servpackage;
+  mapping for zphar_indent_itm
+    {
+      Paitentid       = paitentid;
+      Indno           = indno;
+      Admid           = admid;
+      Itemno          = itemno;
+      Molecule        = molecule;
+      matnr           = matnr;
+      sfmolecule      = sfmolecule;
+      location        = location;
+      QuanField       = quan_field;
+      Qty1            = qty1;
+      Smatnr          = smatnr;
+      Servpackage     = servpackage;
+      Smatgrp         = smatgrp;
+      serflag         = serflag;
+      Zlastchanged    = zlastchanged;
+      Zlcllastchanged = zlcllastchanged;
+    }
+  association _parent { with draft; }
+  validation check_item on save { create; update; }
+  determination setquanfield on modify { create; }
+  determination Setpharmacybill on save { create; }
+
+}

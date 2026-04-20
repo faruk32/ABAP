@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service for Cauti Bundle Prevention'
+define service ZYCAUTI_BUNDLE_UI4 {
+  expose ZYCAUTI_C_BUNDLE as Bundle;
+  expose ZYCAUTI_C_ORDER  as Orders;
+}

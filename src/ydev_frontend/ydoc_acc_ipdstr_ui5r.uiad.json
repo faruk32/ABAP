@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Doctor Fees Structure",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Doctor Fees Structure"
+  },
+  "ui5AppDetails": {
+    "appId": "docaccipdstr.docaccipdstr"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_4DF54D3A3E727B013A087675A88DA9CF68B8F09E_TM",
+    "semanticObject": "ydoc_acc_ipdstr",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_4DF54D3A3E727B013A087675A88DA9CF68B8F09E_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Doctor Fees Structure"
+      }
+    }
+  ]
+}

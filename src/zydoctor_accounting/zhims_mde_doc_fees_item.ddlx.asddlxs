@@ -1,0 +1,195 @@
+@Metadata.layer: #CORE
+//@UI.headerInfo:{
+//    typeName: 'Doctor Fees',
+//    typeNamePlural: 'Doctor Fees',
+//    description:{
+//        label: 'Doctor Fees',
+//        type: #STANDARD
+//    }
+// }
+annotate entity ZHIMS_C_DOC_FEES_ITEM with
+{
+  @UI.facet: [{
+    id:'FeesInfo',
+    purpose: #STANDARD,
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Doctor Fees per Date',
+    targetQualifier: 'itemGrp'
+    }]
+
+  @UI.lineItem: [{ importance: #HIGH, position: 10, label: 'Date'  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Date'
+  @UI.fieldGroup: [{ position: 10, label: 'Date' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 10 }]
+  accodate;
+  @UI.lineItem: [{ importance: #HIGH, position: 20, label: 'Doctor Name' }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Doctor Name'
+  @UI.fieldGroup: [{ position: 20, label: 'Doctor Name' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 20 }]
+  doctorname;
+  
+  @UI.lineItem: [{ importance: #HIGH, position: 25, label: 'Doctor Department' }]
+  @UI.selectionField: [{ position: 25 }]
+  @EndUserText.label: 'Doctor Department'
+  @UI.fieldGroup: [{ position: 25, label: 'Doctor Department' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 25 }]
+  doctordept;
+  
+  @UI.lineItem: [{ importance: #HIGH, position: 30, label: 'Payer Name' }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Date'
+  @UI.fieldGroup: [{ position: 30, label: 'Payer Name' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 30 }]
+  payername;
+//  @UI.lineItem: [{ importance: #HIGH, position: 40, label: 'Payer' }]
+//  @UI.selectionField: [{ position: 40 }]
+//  @EndUserText.label: 'Date'
+//  @UI.fieldGroup: [{ position: 40, label: 'Date' , qualifier: 'itemGrp'}]
+//  @UI.identification: [{ position: 40 }]
+//  payercat;
+  @UI.lineItem: [{ importance: #HIGH, position: 50, label: 'Patient Id' }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Patient Id'
+  @UI.fieldGroup: [{ position: 50, label: 'Patient Id' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 50 }]
+  patientid;
+  
+  @UI.lineItem: [{ importance: #HIGH, position: 55, label: 'Patient Name' }]
+  @UI.selectionField: [{ position: 55 }]
+  @EndUserText.label: 'Patient Name'
+  @UI.fieldGroup: [{ position: 55, label: 'Patient Name' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 55 }]
+  patientname;
+  
+  @UI.lineItem: [{ importance: #HIGH, position: 60, label: 'Bill No' }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Bill No'
+  @UI.fieldGroup: [{ position: 60, label: 'Bill No' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 60 }]
+  billno;
+  @UI.lineItem: [{ importance: #HIGH, position: 70, label: 'Admission Id' }]
+  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Admission Id'
+  @UI.fieldGroup: [{ position: 70, label: 'Admission Id' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 70 }]
+  admid;
+  @UI.lineItem: [{ importance: #HIGH, position: 80, label: 'Admission Date' }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Admission Date'
+  @UI.fieldGroup: [{ position: 80, label: 'Admission Date' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 80 }]
+  admdate;
+  @UI.lineItem: [{ importance: #HIGH, position: 90, label: 'Discharge Date' }]
+  @UI.selectionField: [{ position: 90 }]
+  @EndUserText.label: 'Discharge Date'
+  @UI.fieldGroup: [{ position: 90, label: 'Discharge Date' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 90 }]
+  disdate;
+  @UI.lineItem: [{ importance: #HIGH, position: 100, label: 'Doctor Rate' }]
+  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Doctor Rate'
+  @UI.fieldGroup: [{ position: 100, label: 'Doctor Rate' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 100 }]
+  billcharge;
+  @UI.lineItem: [{ importance: #HIGH, position: 110, label: 'Qty' }]
+  @UI.selectionField: [{ position: 110 }]
+  @EndUserText.label: 'Qty'
+  @UI.fieldGroup: [{ position: 110, label: 'Qty' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 110 }]
+  docqty;
+  @UI.lineItem: [{ importance: #HIGH, position: 120, label: 'Service Type' }]
+  @UI.selectionField: [{ position: 120 }]
+  @EndUserText.label: 'Service Type'
+  @UI.fieldGroup: [{ position: 120, label: 'Service Type' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 120 }]
+  servicetype;
+  @UI.lineItem: [{ importance: #HIGH, position: 130, label: 'OPD Procedure' }]
+  @UI.selectionField: [{ position: 130 }]
+  @EndUserText.label: 'OPD Procedure'
+  @UI.fieldGroup: [{ position: 130, label: 'OPD Procedure' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 130 }]
+  opdprocedure;
+  @UI.lineItem: [{ importance: #HIGH, position: 140, label: 'IPD Procedure' }]
+  @UI.selectionField: [{ position: 140 }]
+  @EndUserText.label: 'IPD Procedure'
+  @UI.fieldGroup: [{ position: 140, label: 'IPD Procedure' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 140 }]
+  ipdprocedure;
+  @UI.lineItem: [{ importance: #HIGH, position: 150, label: 'Role Play' }]
+  @UI.selectionField: [{ position: 150 }]
+  @EndUserText.label: 'Role Play'
+  @UI.fieldGroup: [{ position: 150, label: 'Role Play' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 150 }]
+  roleplay;
+  @UI.lineItem: [{ importance: #HIGH, position: 160, label: 'Role play Qty' }]
+  @UI.selectionField: [{ position: 160 }]
+  @EndUserText.label: 'Role play Qty'
+  @UI.fieldGroup: [{ position: 160, label: 'Role play Qty' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 160 }]
+  roleplayqty;
+  @UI.lineItem: [{ importance: #HIGH, position: 170, label: 'Role play Charge' }]
+  @UI.selectionField: [{ position: 170 }]
+  @EndUserText.label: 'Role play Charge'
+  @UI.fieldGroup: [{ position: 170, label: 'Role play Charge' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 170 }]
+  roleplayamt;
+  @UI.lineItem: [{ importance: #HIGH, position: 180, label: 'Referal' }]
+  @UI.selectionField: [{ position: 180 }]
+  @EndUserText.label: 'Referal'
+  @UI.fieldGroup: [{ position: 180, label: 'Referal' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 180 }]
+  referral;
+  @UI.lineItem: [{ importance: #HIGH, position: 190, label: 'Gross Amount' }]
+  @UI.selectionField: [{ position: 190 }]
+  @EndUserText.label: 'Gross Amount'
+  @UI.fieldGroup: [{ position: 190, label: 'Gross Amount' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 190 }]
+  grossamt;
+  @UI.lineItem: [{ importance: #HIGH, position: 200, label: 'TDs' }]
+  @UI.selectionField: [{ position: 200 }]
+  @EndUserText.label: 'TDs'
+  @UI.fieldGroup: [{ position: 200, label: 'TDs' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 200 }]
+  tds;
+  @UI.lineItem: [{ importance: #HIGH, position: 210, label: 'Net Amount' }]
+  @UI.selectionField: [{ position: 210 }]
+  @EndUserText.label: 'Net Amount'
+  @UI.fieldGroup: [{ position: 210, label: 'Net Amount' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 210 }]
+  netamt;
+  @UI.lineItem: [{ importance: #HIGH, position: 220, label: 'Income' }]
+  @UI.selectionField: [{ position: 220 }]
+  @EndUserText.label: 'Income'
+  @UI.fieldGroup: [{ position: 220, label: 'Income' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 220 }]
+  packageamt;
+  @UI.lineItem: [{ importance: #HIGH, position: 215, label: 'Device Charge' }]
+  @UI.selectionField: [{ position: 215 }]
+  @EndUserText.label: 'Device Charge'
+  @UI.fieldGroup: [{ position: 215, label: 'Device Charge' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 215 }]
+  device;
+  @UI.lineItem: [{ importance: #HIGH, position: 230, label: 'Implant stent / Valve/ Pacemaker' }]
+  @UI.selectionField: [{ position: 230 }]
+  @EndUserText.label: 'Implant stent / Valve/ Pacemaker'
+  @UI.fieldGroup: [{ position: 230, label: 'Implant stent / Valve/ Pacemaker' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 230 }]
+  implant;
+  @UI.lineItem: [{ importance: #HIGH, position: 240, label: 'Implant balloon' }]
+  @UI.selectionField: [{ position: 240 }]
+  @EndUserText.label: 'Implant balloon'
+  @UI.fieldGroup: [{ position: 240, label: 'Implant balloon' , qualifier: 'itemGrp'}]
+  @UI.identification: [{ position: 10 }]
+  implantballon;
+  //  zcreatedby;
+  //  zcreatedat;
+  //  zchangedby;
+  //  zlcllastchanged;
+  //  zlastchanged;
+  //  /* Associations */
+  //  _hdr;
+
+}

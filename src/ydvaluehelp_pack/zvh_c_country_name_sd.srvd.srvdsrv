@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for Country Name'
+define service ZVH_C_COUNTRY_NAME_SD {
+  expose ZVH_C_COUNTRY_NAME;
+}

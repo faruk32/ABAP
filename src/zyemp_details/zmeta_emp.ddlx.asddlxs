@@ -1,0 +1,113 @@
+@Metadata.layer: #CORE
+annotate entity ZYEMP_C_DETAILS with
+{
+ 
+  @UI.facet: [
+
+    /* Employee Section */
+    {
+      id: 'EmpId',
+      purpose: #STANDARD,
+      type: #COLLECTION,
+      label: 'Employee Information',
+      position: 10
+    },
+    {
+      id: 'UserInfo',
+      purpose: #STANDARD,
+      parentId: 'EmpId',
+      position: 10,
+      targetQualifier: 'UserInfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Employee Information'
+    },
+
+    /* Company Section */
+    {
+      id: 'CompanyBlock',
+      purpose: #STANDARD,
+      type:#COLLECTION,
+      label: 'Company Details',
+      position : 20
+    },
+    {
+      id: 'CompanyInfo',
+      parentId: 'CompanyBlock',
+      purpose: #STANDARD,
+      position: 20,
+      targetQualifier: 'CompanyGroup',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Company Details'
+    }
+
+  ]
+
+
+  /*====================================
+      EMPLOYEE FIELDS
+    ====================================*/
+  @UI: {
+    lineItem: [{ position: 10, label: 'EMPID', importance: #HIGH }],
+    fieldGroup: [{ position: 10, label: 'EMPID', qualifier: 'UserInfo' }]
+  }
+  EmpId;
+
+  @UI: {
+    lineItem: [{ position: 20, label: 'EMPLOYEE NAME', importance: #HIGH }],
+    fieldGroup: [{ position: 20, label: 'EMPLOYEE NAME', qualifier: 'UserInfo' }]
+  }
+  EmpName;
+
+  @UI: {
+    lineItem: [{ position: 30, label: 'EMPLOYEE DEPARTMENT', importance: #HIGH }],
+    fieldGroup: [{ position: 30, label: 'EMPLOYEE DEPARTMENT', qualifier: 'UserInfo' }]
+  }
+  EmpDep;
+
+  @UI: {
+    lineItem: [{ position: 40, label: 'EMPLOYEE SALARY', importance: #HIGH }],
+    fieldGroup: [{ position: 40, label: 'EMPLOYEE SALARY', qualifier: 'UserInfo' }]
+  }
+  EmpSalary;
+
+  @UI: {
+    lineItem: [{ position: 50, label: 'EMPLOYEE JOINING DATE', importance: #HIGH }],
+    fieldGroup: [{ position: 50, label: 'EMPLOYEE JOINING DATE', qualifier: 'UserInfo' }]
+  }
+  EmpJoiningDate;
+
+  @UI: {
+    lineItem: [{ position: 60, label: 'EMPLOYEE CONTACT', importance: #HIGH }],
+    fieldGroup: [{ position: 60, label: 'EMPLOYEE CONTACT', qualifier: 'UserInfo' }]
+  }
+  EmpContact;
+
+  @UI: {
+    lineItem: [{ position: 70, label: 'EMPLOYEE GENDER', importance: #HIGH }],
+    fieldGroup: [{ position: 70, label: 'EMPLOYEE GENDER', qualifier: 'UserInfo' }]
+  }
+  EmpGender;
+
+
+  /*====================================
+      COMPANY FIELDS
+    ====================================*/
+  @UI: {
+    lineItem: [{ position: 80, label: 'COMPANY NAME' }],
+    fieldGroup: [{ position: 10, label: 'COMPANY NAME', qualifier: 'CompanyGroup' }]
+  }
+  CompanyName;
+
+  @UI: {
+    lineItem: [{ position: 90, label: 'COMPANY ADDRESS' }],
+    fieldGroup: [{ position: 20, label: 'COMPANY ADDRESS', qualifier: 'CompanyGroup' }]
+  }
+  CompanyAddress;
+
+  @UI: {
+    lineItem: [{ position: 100, label: 'COMPANY EMAIL' }],
+    fieldGroup: [{ position: 30, label: 'COMPANY EMAIL', qualifier: 'CompanyGroup' }]
+  }
+  CompanyEmail;
+
+}

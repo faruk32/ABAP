@@ -1,0 +1,69 @@
+managed implementation in class zbp_hims_i_opd_rdel_hdr unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_OPD_RDEL_HDR //alias <alias_name>
+persistent table zopd_rdel_hdr
+draft table zopd_rdel_hdrDT
+lock master
+total etag zlcllastchanged
+authorization master ( instance )
+etag master zlastchanged
+//etag master <field_name>
+
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) ZbillNo;
+  mapping for zopd_rdel_hdr
+    {
+      ZbillNo         = zbill_no;
+      AmountDue       = amount_due;
+      Cuky            = cuky;
+      Zlastchanged    = zlastchanged;
+      Zlcllastchanged = zlcllastchanged;
+    }
+  draft action Resume;
+  draft action Activate optimized ;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare {  }
+
+  association _service {with draft;}
+}
+
+
+
+
+define behavior for zhims_i_opd_rdel_service //alias <alias_name>
+persistent table zservices
+draft table zopd_rdel_serdt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) OpdId, Slno, Payer;
+  mapping for zservices
+    {
+      OpdId         = opd_id;
+      Payer         = payer;
+      Slno          = slno;
+      Payeruhid     = payeruhid;
+      So            = so;
+      Soitem        = soitem;
+      PatientId     = patient_id;
+      SerPack       = ser_pack;
+      Sermatnr      = sermatnr;
+      Sermtart      = sermtart;
+      BookDt        = book_dt;
+      Zdelivered    = zdelivered;
+      Zdeltime      = zdeltime;
+      Refundstatus  = refundstatus;
+      Zllastchanged = zllastchanged;
+      Zlastchanged  = zlastchanged;
+    }
+  association _parent {with draft;}
+}

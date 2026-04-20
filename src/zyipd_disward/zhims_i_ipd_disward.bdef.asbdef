@@ -1,0 +1,34 @@
+managed implementation in class zbp_hims_i_ipd_disward unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZHIMS_I_IPD_DISWARD //alias <alias_name>
+persistent table zipd_disward with additional save
+draft table zipd_disward_dt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+
+etag master zlastchanged
+//etag master <field_name>
+early numbering
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Diswardid;
+  field ( mandatory : create, readonly : update ) Patientid, Admissionid, Dischargeid;
+  //  field ( mandatory : create) Patientid, Admissionid;
+  field (readonly) Actdisward;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance ) Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  determination setDateTime on modify { create; }
+  determination updatebedstatus on save { create; delete; }
+  validation actual_dischargeward on save { field Actdisward;}
+  validation checkdischward on save { create; field Admissionid;}
+  validation checkpart1bill on save { create; }
+  validation mandatory_field on save { create; update; }
+}

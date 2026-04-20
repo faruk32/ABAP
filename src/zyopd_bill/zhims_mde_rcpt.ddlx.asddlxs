@@ -1,0 +1,96 @@
+@Metadata.layer: #CORE
+//@UI.headerInfo:{
+//    typeName: 'OPD Receipt',
+//    typeNamePlural: 'OPD Receipt'
+//    }
+annotate entity ZHIMS_C_OPD_RCPT with
+{
+  @UI.facet: [{
+  id:'RcptInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Receipts',
+  targetQualifier: 'itemGrp'
+  }]
+  @UI: { lineItem: [{ position: 15, label: 'Payment Mode' , importance: #HIGH }],
+        identification: [{ position: 15 }],
+      selectionField: [{ position: 15 }],
+      fieldGroup: [{ position: 15, label: 'Payment Mode', qualifier: 'itemGrp' }] }
+  paymentmode;
+  @UI: { lineItem: [{ position: 20, label: 'Pay Amount', importance: #HIGH  }],
+    identification: [{ position: 20 }],
+  //  selectionField: [{ position: 20 }],
+  fieldGroup: [{ position: 20, label: 'Pay Amount', qualifier: 'itemGrp' }] }
+  opdamount;
+  @UI: { lineItem: [{ position: 30, label: 'Marchent Bank', importance: #HIGH  }],
+    identification: [{ position: 30 }],
+  //  selectionField: [{ position: 30 }],
+  fieldGroup: [{ position: 30, label: 'Marchent Bank', qualifier: 'itemGrp' }] }
+  marchantbank;
+  @UI: { lineItem: [{ position: 40, label: 'Trace No/ Author Code' , importance: #HIGH }],
+    identification: [{ position: 40 }],
+  selectionField: [{ position: 40 }],
+  fieldGroup: [{ position: 40, label: 'Trace No/ Author Code', qualifier: 'itemGrp' }] }
+  traceno;
+  @UI: { lineItem: [{ position: 50, label: 'Approval Code/ Author Code', importance: #HIGH  }],
+    identification: [{ position: 50 }],
+  selectionField: [{ position: 50 }],
+  fieldGroup: [{ position: 50, label: 'Approval Code/ Author Code', qualifier: 'itemGrp' }] }
+  approvalcode;
+  @UI: { lineItem: [{ position: 60, label: 'ESC No' , importance: #HIGH }],
+    identification: [{ position: 60 }],
+  selectionField: [{ position: 60 }],
+  fieldGroup: [{ position: 60, label: 'ESC No', qualifier: 'itemGrp' }] }
+  ecsno;
+  @UI: { lineItem: [{ position: 70, label: 'Cheque No. / DD No.' , importance: #HIGH }],
+    identification: [{ position: 70 }],
+  selectionField: [{ position: 70 }],
+  fieldGroup: [{ position: 70, label: 'Cheque No. / DD No.', qualifier: 'itemGrp' }] }
+  chequeno;
+  @UI: { lineItem: [{ position: 80, label: 'Document No', importance: #HIGH  }],
+    identification: [{ position: 80 }],
+  selectionField: [{ position: 80 }],
+  fieldGroup: [{ position: 80, label: 'Document No', qualifier: 'itemGrp' }] }
+  documentsno;
+  @UI: { lineItem: [{ position: 90, label: 'OPD Date', importance: #HIGH  }],
+    identification: [{ position: 90 }],
+  selectionField: [{ position: 90 }],
+  fieldGroup: [{ position: 90, label: 'OPD Date', qualifier: 'itemGrp' }] }
+  opddate;
+  @UI: { lineItem: [{ position: 100, label: 'Bank', importance: #HIGH  }],
+    identification: [{ position: 100 }],
+  selectionField: [{ position: 100 }],
+  fieldGroup: [{ position: 100, label: 'Bank', qualifier: 'itemGrp' }] }
+  bank;
+
+  @UI: { lineItem: [{ position: 110, label: 'Created By' }],
+    identification: [{ position: 110 }],
+  //  selectionField: [{ position: 110 }],
+  fieldGroup: [{ position: 110, label: 'Created By', qualifier: 'itemGrp' }] }
+
+  zcreatedby;
+  @UI: { lineItem: [{ position: 120, label: 'Created At' }],
+    identification: [{ position: 120 }],
+  //      selectionField: [{ position: 120 }],
+  fieldGroup: [{ position: 120, label: 'Created At', qualifier: 'itemGrp' }] }
+  zcreatedat;
+  @UI: { lineItem: [{ position: 130, label: 'Changed By' }],
+    identification: [{ position: 130 }],
+  //      selectionField: [{ position: 130 }],
+  fieldGroup: [{ position: 130, label: 'Changed By', qualifier: 'itemGrp' }] }
+  zchngdby;
+  @UI: { lineItem: [{ position: 140, label: 'Last Changed' }],
+    identification: [{ position: 140 }],
+  //      selectionField: [{ position: 140 }],
+  fieldGroup: [{ position: 140, label: 'Last Changed', qualifier: 'itemGrp' }] }
+  zllastchanged;
+  //      @UI: { lineItem: [{ position: 30, label: 'Marchent Bank' }],
+  //        identification: [{ position: 30 }],
+  //      selectionField: [{ position: 30 }],
+  //      fieldGroup: [{ position: 30, label: 'Marchent Bank', qualifier: 'itemGrp' }] }
+  //      zlastchanged;
+  /* Associations */
+
+
+}

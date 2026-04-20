@@ -1,0 +1,110 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'MIS Cancel Master',
+typeNamePlural: 'MIS Cancel Master'
+
+}
+annotate entity ZMIS_CANCEL_MASTER with
+{
+
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  position: 10,
+  label: 'MIS Cancel Master'
+  },
+       {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 10,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'MIS Cancel Master',
+  targetQualifier: 'hdrGroup'
+
+  }]
+
+  @UI.lineItem: [{ position: 5, label: 'Bill Type', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 5 }]
+  @UI.identification: [{ position: 5 }]
+  @UI.fieldGroup: [{ position: 5, label: 'Bill Type', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Bill Type'
+  bill_type;
+  @UI.lineItem: [{ position: 10, label: 'Bill No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Bill No', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Bill No'
+  bill_no;
+  @UI.lineItem: [{ position: 15, label: 'Location', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.identification: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Location', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Location'
+  location;
+  @UI.lineItem: [{ position: 20, label: 'Bill Item', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Bill Item', qualifier: 'hdrGroup' }]  //Object Page
+  @Consumption.filter.hidden: true
+  bill_item;
+  @UI.lineItem: [{ position: 30, label: 'Cancel Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Cancel Date', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Cancel Date'
+  cancel_date;
+  @UI.lineItem: [{ position: 40, label: 'Cancel Item', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Cancel Item', qualifier: 'hdrGroup' }]  //Object Page
+  cancel_time;
+  @UI.lineItem: [{ position: 50, label: 'Bill Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Bill Date', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Bill Date'
+  bill_date;
+  @UI.lineItem: [{ position: 60, label: 'Item Description', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.identification: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Item Description', qualifier: 'hdrGroup' }]  //Object Page
+  item_desc;
+  @UI.lineItem: [{ position: 50, label: 'Doctor Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.identification: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Doctor Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Doctor Name'
+  doctor_name;
+
+  @UI.lineItem: [{ position: 70, label: 'Patient Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 70 }]
+  @UI.identification: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Patient Id', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Patient Id'
+  patient_id;
+  @UI.lineItem: [{ position: 80, label: 'Gross Bill Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 80 }]
+  @UI.identification: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Gross Bill Amount', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Gross Bill Amount'
+  @Consumption.filter.hidden: true
+  gross_bill_amt;
+  @UI.lineItem: [{ position: 90, label: 'Cancel Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.identification: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Cancel Amount', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Cancel Amount'
+  @Consumption.filter.hidden: true
+  cancel_amt;
+  @UI.lineItem: [{ position: 100, label: 'Cancel Remarks', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 100 }]
+  @UI.identification: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Cancel Remarks', qualifier: 'hdrGroup' }]  //Object Page
+  @Consumption.filter.hidden: true
+  cancel_remark;
+  //  CUKY;
+
+}

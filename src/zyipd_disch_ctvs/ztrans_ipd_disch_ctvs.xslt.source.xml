@@ -1,0 +1,61 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <pat_name>
+        <tt:value ref="ROOT.PAT_NAME"/>
+      </pat_name>
+      <bed_no>
+        <tt:value ref="ROOT.BED_NO"/>
+      </bed_no>
+      <Add>
+        <tt:value ref="ROOT.ADD"/>
+      </Add>
+      <ph_no>
+        <tt:value ref="ROOT.PH_NO"/>
+      </ph_no>
+      <!--<seen_by>
+        <tt:value ref="ROOT.SEEN_BY"/>
+      </seen_by>-->
+      <Inp_no>
+        <tt:value ref="ROOT.INP_NO"/>
+      </Inp_no>
+      <Ref_by>
+        <tt:value ref="ROOT.REF_BY"/>
+      </Ref_by>
+      <adm_date>
+        <tt:value ref="ROOT.ADM_DATE"/>
+      </adm_date>
+      <adm_time>
+        <tt:value ref="ROOT.ADM_TIME"/>
+      </adm_time>
+      <cate>
+        <tt:value ref="ROOT.CATE"/>
+      </cate>
+      <Age>
+        <tt:value ref="ROOT.AGE"/>
+      </Age>
+      <sex>
+        <tt:value ref="ROOT.SEX"/>
+      </sex>
+      <dis_date>
+        <tt:value ref="ROOT.DIS_DATE"/>
+      </dis_date>
+      <dis_time>
+        <tt:value ref="ROOT.DIS_TIME"/>
+      </dis_time>
+      <pat_id>
+        <tt:value ref="ROOT.PAT_ID"/>
+      </pat_id>
+      <Describtion>
+        <tt:value ref="ROOT.DESCRIBTION"/>
+      </Describtion>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

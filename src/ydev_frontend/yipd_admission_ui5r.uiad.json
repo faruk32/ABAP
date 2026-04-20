@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Admission",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Admission"
+  },
+  "ui5AppDetails": {
+    "appId": "ipdadmission"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_9E351CD5ACFCD339EE1555DE0689FF0AB4588C58_TM",
+    "semanticObject": "YIPD_Admission",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_9E351CD5ACFCD339EE1555DE0689FF0AB4588C58_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Admission"
+      }
+    }
+  ]
+}

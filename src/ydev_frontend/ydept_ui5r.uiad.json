@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Department",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Department"
+  },
+  "ui5AppDetails": {
+    "appId": "department"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_F5DFB674E6D54F0F99EBFE2D9FA89DCEFFA5D117_TM",
+    "semanticObject": "ydept",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_F5DFB674E6D54F0F99EBFE2D9FA89DCEFFA5D117_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Department"
+      }
+    }
+  ]
+}

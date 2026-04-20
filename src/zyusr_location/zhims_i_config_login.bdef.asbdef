@@ -1,0 +1,53 @@
+managed implementation in class ZBP_I_CONFIG_LOGIN unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZHIMS_I_CONFIG_LOGIN alias ZhimsIConfigLogin
+persistent table zconfig_login
+extensible
+draft table zconfig_login_d
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( global )
+{
+  field ( mandatory : create )
+  UserID;
+
+  field ( readonly )
+  Zcreatedby,
+  Zcreatedat,
+  Zchangedby,
+  Zlcllastchanged,
+  Zlastchanged;
+
+  field ( readonly : update )
+  UserID,
+  Name;
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zconfig_login corresponding extensible
+    {
+      UserID          = user_id;
+      Name            = name;
+      Location        = location;
+      PMSUsername     = username;
+      PMSPassword     = password;
+      PCSUsername     = pcsusername;
+      PCSPassword     = pcspassword;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchangedby      = zchangedby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+
+}

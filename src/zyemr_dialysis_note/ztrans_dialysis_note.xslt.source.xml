@@ -1,0 +1,202 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+      <PAGE1>
+
+        <NAME>
+          <tt:value ref="ROOT.NAME"/>
+        </NAME>
+        <AGE>
+          <tt:value ref="ROOT.AGE"/>
+        </AGE>
+        <SEX>
+          <tt:value ref="ROOT.SEX"/>
+        </SEX>
+        <UHIDNO>
+          <tt:value ref="ROOT.UHIDNO"/>
+        </UHIDNO>
+        <INPNO>
+          <tt:value ref="ROOT.INPNO"/>
+        </INPNO>
+        <NAMECON>
+          <tt:value ref="ROOT.NAMECON"/>
+        </NAMECON>
+        <JUGULAR>
+          <tt:value ref="ROOT.JUGULAR"/>
+        </JUGULAR>
+        <FEMORAL>
+          <tt:value ref="ROOT.FEMORAL"/>
+        </FEMORAL>
+        <AVFISTULA>
+          <tt:value ref="ROOT.AVFISTULA"/>
+        </AVFISTULA>
+        <GRAFT>
+          <tt:value ref="ROOT.GRAFT"/>
+        </GRAFT>
+        <TOTALDIALYSIS>
+          <tt:value ref="ROOT.TOTALDIALYSIS"/>
+        </TOTALDIALYSIS>
+        <DIANEW>
+          <tt:value ref="ROOT.DIANEW"/>
+        </DIANEW>
+        <DIAREUSE>
+          <tt:value ref="ROOT.DIAREUSE"/>
+        </DIAREUSE>
+        <STARTDATE>
+          <tt:value ref="ROOT.STARTDATE"/>
+        </STARTDATE>
+        <NOOFUSES>
+          <tt:value ref="ROOT.NOOFUSES"/>
+        </NOOFUSES>
+        <DISDATE>
+          <tt:value ref="ROOT.DISDATE"/>
+        </DISDATE>
+        <WBD>
+          <tt:value ref="ROOT.WBD"/>
+        </WBD>
+        <TEMP>
+          <tt:value ref="ROOT.TEMP"/>
+        </TEMP>
+        <WGAIN>
+          <tt:value ref="ROOT.WGAIN"/>
+        </WGAIN>
+        <MACHINENO>
+          <tt:value ref="ROOT.MACHINENO"/>
+        </MACHINENO>
+        <HERPARIN>
+          <tt:value ref="ROOT.HERPARIN"/>
+        </HERPARIN>
+        <BOLUS>
+          <tt:value ref="ROOT.BOLUS"/>
+        </BOLUS>
+        <INFUSION>
+          <tt:value ref="ROOT.INFUSION"/>
+        </INFUSION>
+        <STARTEDBY>
+          <tt:value ref="ROOT.STARTEDBY"/>
+        </STARTEDBY>
+        <ASSISTEDBY>
+          <tt:value ref="ROOT.ASSISTEDBY"/>
+        </ASSISTEDBY>
+        <STARTTIME>
+          <tt:value ref="ROOT.STARTTIME"/>
+        </STARTTIME>
+        <ENDINGTIME>
+          <tt:value ref="ROOT.ENDINGTIME"/>
+        </ENDINGTIME>
+        <HOURSOFDIA>
+          <tt:value ref="ROOT.HOURSOFDIA"/>
+        </HOURSOFDIA>
+        <HDATE>
+          <tt:value ref="ROOT.HDATE"/>
+        </HDATE>
+
+        <Table1>
+          <tt:loop ref="ROOT.ROW1">
+            <Row1>
+              <TIME>
+                <tt:value ref="TIME"/>
+              </TIME>
+              <BP>
+                <tt:value ref="BP"/>
+              </BP>
+              <PULSE>
+                <tt:value ref="PULSE"/>
+              </PULSE>
+              <BLOOD>
+                <tt:value ref="BLOOD"/>
+              </BLOOD>
+              <VP>
+                <tt:value ref="VP"/>
+              </VP>
+              <TMP>
+                <tt:value ref="TMP"/>
+              </TMP>
+              <UF>
+                <tt:value ref="UF"/>
+              </UF>
+              <REMARKS>
+                <tt:value ref="REMARKS"/>
+              </REMARKS>
+            </Row1>
+          </tt:loop>
+        </Table1>
+
+        <POSTWEIGHT>
+          <tt:value ref="ROOT.POSTWEIGHT"/>
+        </POSTWEIGHT>
+        <LOSSWEIGHT>
+          <tt:value ref="ROOT.LOSSWEIGHT"/>
+        </LOSSWEIGHT>
+        <CLOSEBY>
+          <tt:value ref="ROOT.CLOSEBY"/>
+        </CLOSEBY>
+        <SIGNNURSE>
+          <tt:value ref="ROOT.SIGNNURSE"/>
+        </SIGNNURSE>
+        <DATENURSE>
+          <tt:value ref="ROOT.DATENURSE"/>
+        </DATENURSE>
+        <TIMENURSE>
+          <tt:value ref="ROOT.TIMENURSE"/>
+        </TIMENURSE>
+        <TIMETECH>
+          <tt:value ref="ROOT.TIMETECH"/>
+        </TIMETECH>
+        <DATETECH>
+          <tt:value ref="ROOT.DATETECH"/>
+        </DATETECH>
+        <SIGNTECH>
+          <tt:value ref="ROOT.SIGNTECH"/>
+        </SIGNTECH>
+        <VITALYES>
+          <tt:value ref="ROOT.VITALYES"/>
+        </VITALYES>
+        <VITALNO>
+          <tt:value ref="ROOT.VITALNO"/>
+        </VITALNO>
+        <WALKWITH>
+          <tt:value ref="ROOT.WALKWITH"/>
+        </WALKWITH>
+        <WALKIND>
+          <tt:value ref="ROOT.WALKIND"/>
+        </WALKIND>
+        <WALKUNABLE>
+          <tt:value ref="ROOT.WALKUNABLE"/>
+        </WALKUNABLE>
+        <CONDFAIR>
+          <tt:value ref="ROOT.CONDFAIR"/>
+        </CONDFAIR>
+        <CONDSTABLE>
+          <tt:value ref="ROOT.CONDSTABLE"/>
+        </CONDSTABLE>
+        <CONDUNA>
+          <tt:value ref="ROOT.CONDUNA"/>
+        </CONDUNA>
+        <DISMET>
+          <tt:value ref="ROOT.DISMET"/>
+        </DISMET>
+        <DISNOTMET>
+          <tt:value ref="ROOT.DISNOTMET"/>
+        </DISNOTMET>
+        <Note>
+          <tt:value ref="ROOT.Note"/>
+        </Note>
+        <SIGNDOC>
+          <tt:value ref="ROOT.SIGNDOC"/>
+        </SIGNDOC>
+        <DATEDOC>
+          <tt:value ref="ROOT.DATEDOC"/>
+        </DATEDOC>
+        <TIMEDOC>
+          <tt:value ref="ROOT.TIMEDOC"/>
+        </TIMEDOC>
+
+      </PAGE1>
+    </form1>
+  </tt:template>
+</tt:transform>

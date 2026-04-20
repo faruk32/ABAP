@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "OPD Clinic Booking",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "OPD Clinic Booking"
+  },
+  "ui5AppDetails": {
+    "appId": "zopdctb.zopdctd"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_943EED68B969618C78274D83A2A4985DD6F659B2_TM",
+    "semanticObject": "yopd_ctb",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_943EED68B969618C78274D83A2A4985DD6F659B2_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "OPD Clinic Booking"
+      }
+    }
+  ]
+}

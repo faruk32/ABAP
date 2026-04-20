@@ -1,0 +1,50 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'MIS Report IPD fbill(Split 5)',
+typeNamePlural: 'MIS Report IPD fbill(Split 5)'
+
+}
+annotate entity ZMIS_FBILL_LIST_V with
+{
+  @UI.facet: [{
+  id:'HdrInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Fbill List Split-1' ,
+  targetQualifier: 'GenGroup'
+  }]
+
+  @UI: { lineItem: [{ position: 10 }],
+    selectionField: [{ position: 10 }],
+    fieldGroup: [{ position: 10, label: 'Patient ID', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Patient ID'
+  patient_id;
+  @UI: { lineItem: [{ position: 11 }],
+       selectionField: [{ position: 11 }],
+       fieldGroup: [{ position: 11, label: 'Episode Id', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Episode Id'
+  adm_id;
+  @UI: { lineItem: [{ position: 20 }],
+       selectionField: [{ position: 20 }],
+       fieldGroup: [{ position: 20, label: 'Patient Name', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Patient Name'
+  patname;
+  @UI: { lineItem: [{ position: 30 }],
+       selectionField: [{ position: 30 }],
+       fieldGroup: [{ position: 30, label: 'Payer Name', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Payer Name'
+  payeruhid;
+  @UI: { lineItem: [{ position: 40 }],
+       selectionField: [{ position: 40 }],
+       fieldGroup: [{ position: 40, label: 'Final Bill Value', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Final Bill Value'
+  finalamt;
+  @UI: { lineItem: [{ position: 50 }],
+       selectionField: [{ position: 50 }],
+       fieldGroup: [{ position: 50, label: 'Net Payable Amount', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Net Payable Amount'
+  dueamount;
+
+}

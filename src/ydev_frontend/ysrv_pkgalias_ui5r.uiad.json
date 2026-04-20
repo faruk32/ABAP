@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Service Package Alias",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Service Package Alias"
+  },
+  "ui5AppDetails": {
+    "appId": "srvpkgalias"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_CAC0BBA503C8EA7282B46F3300E7FF57743D42CD_TM",
+    "semanticObject": "ysrv_pkg_alias",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_CAC0BBA503C8EA7282B46F3300E7FF57743D42CD_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Service Package Alias"
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'MIS Report for ROL & ROQ',
+    typeNamePlural: 'MIS Report for ROL & ROQ'
+//    description:{
+//        label: 'MIS Report for ROL & ROQ',
+//        type: #STANDARD
+//    }
+ }
+annotate entity Z_C_ZTF_ROL_ROQ_MIS with
+{
+  @UI.facet: [ {
+     id: 'ZROL_ROQ',
+     purpose: #STANDARD,
+     type: #IDENTIFICATION_REFERENCE,
+     label: 'MIS Report for ROL & ROQ',
+     position: 10
+    } ]
+
+  @UI.lineItem:       [{ position: 10, label: 'Material', importance: #HIGH }]
+  material;
+  @UI.lineItem:       [{ position: 20, label: 'Material Description', importance: #HIGH }]
+  //@UI.identification: [{ position: 20 }]
+  material_des;
+  @UI.lineItem:       [{ position: 30, label: 'Injection/Surgical', importance: #HIGH  }]
+  //@UI.identification: [{ position: 30 }]
+  material_type;
+  @UI.hidden: true
+  quan;
+  @UI.lineItem:       [{ position: 35, label: 'High Risk/Emergency', importance: #HIGH  }]
+  drugtype;
+  @UI.lineItem:       [{ position: 38, label: 'Closing Stock', importance: #HIGH  }]
+  stock;
+  @UI.hidden: true
+  cuky;
+  @UI.hidden: true
+  leadtime;
+  @UI.hidden: true
+  orderingcost;
+  @UI.hidden: true
+  quantity;
+  @UI.hidden: true
+  tot_cost;
+  @UI.hidden: true
+  unit_cost;
+  @UI.hidden: true
+  reoCriticality;
+  @UI.hidden: true
+  roqCriticality;
+  @UI.hidden: true
+  daliy_avg;
+  @UI.lineItem:       [{ position: 40, label: 'Reorder Level', importance: #HIGH,
+  criticality: 'reoCriticality',criticalityRepresentation: #WITHOUT_ICON  }]
+  //@UI.identification: [{ position: 40 }]
+  reorder_lvl;
+  @UI.hidden: true
+  eoq;
+  @UI.hidden: true
+  eoq_check;
+  @UI.hidden: true
+  roq_check;
+  @UI.lineItem:       [{ position: 50, label: 'ROQ', importance: #HIGH,
+  criticality: 'roqCriticality',criticalityRepresentation: #WITHOUT_ICON  }]
+  //@UI.identification: [{ position: 50 }]
+  roq;
+  //@UI.lineItem:       [{ position: 60, label: 'Storage', importance: #HIGH }]
+  @UI.selectionField: [{ position: 10 }]
+  storage;
+
+}

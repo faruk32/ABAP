@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS IPD Doctor Visit",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS IPD Doctor Visit"
+  },
+  "ui5AppDetails": {
+    "appId": "ymisipddocser.ymisipddocser"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_78CB34C91C5CE847BD3AF4ECB510690BD4E8AD99_TM",
+    "semanticObject": "ymis_ipd_docser",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_78CB34C91C5CE847BD3AF4ECB510690BD4E8AD99_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS IPD Doctor Visit"
+      }
+    }
+  ]
+}

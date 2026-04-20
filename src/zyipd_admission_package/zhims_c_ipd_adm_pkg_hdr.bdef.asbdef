@@ -1,0 +1,50 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+define behavior for ZHIMS_C_IPD_ADM_PKG_HDR //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use association _dt { create; with draft;}
+  use association _subhdr { create; with draft; }
+  use association _srv { create; with draft; }
+  use association _role { create; with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_ADM_PKG_DT //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _hdr{with draft;}
+}
+
+define behavior for ZHIMS_C_IPD_BILL_SUB //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _hdr{with draft;}
+}
+
+define behavior for ZHIMS_C_IPD_PKG_SRV //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _hdr{with draft;}
+}
+define behavior for ZHIMS_C_IPD_ADM_PKG_ROLE //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _hdr{with draft;}
+}

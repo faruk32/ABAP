@@ -1,0 +1,73 @@
+managed implementation in class zbp_hims_i_doc_acco_opd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_DOC_ACCO_OPD //alias <alias_name>
+persistent table zdoc_acco_opd
+draft table zdoc_acco_opd_d
+lock master
+total etag zlastchanged
+authorization master ( global )
+etag master zlcllastchanged
+//etag master <field_name>
+{
+  field ( numbering : managed ) zuid;
+  mapping for zdoc_acco_opd
+    {
+      zuid             = zuid;
+      doctorid         = doctorid;
+      payercat         = payercat;
+      payerid          = payerid;
+      payer            = payer;
+      docname          = docname;
+      role             = role;
+      typecase         = typecase;
+      general_per      = general_per;
+      cardiology       = cardiology;
+      hematologist     = hematologist;
+      padeatrict       = padeatrict;
+      radiation        = radiation;
+      radiation_fix    = radiation_fix;
+      brachy           = brachy;
+      cuky_field       = cuky_field;
+      chemo            = chemo;
+      pet_chrg_pat     = pet_chrg_pat;
+      bladdercl        = bladdercl;
+      reference        = reference;
+      referal_fix_rate = referal_fix_rate;
+      pshysiotherapy   = pshysiotherapy;
+      zcreatedby       = zcreatedby;
+      zcreatedat       = zcreatedat;
+      zchangedby       = zchangedby;
+      zlcllastchanged  = zlcllastchanged;
+      zlastchanged     = zlastchanged;
+    }
+  field ( mandatory : create )
+  Docname,
+  Doctorid,
+  Payercat,
+  Payerid;
+
+  field ( readonly )
+  zuid,
+  Zcreatedby,
+  Zcreatedat,
+  Zchangedby,
+  Zlcllastchanged,
+  Zlastchanged;
+
+  field ( readonly : update )
+  Doctorid,
+  Payercat,
+  Payerid;
+  create;
+  update;
+  delete;
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  determination Setpredefined on modify { create; }
+  static action UploadExcel parameter ZMU_PATIENT_REG_ABSTRACT;
+
+}

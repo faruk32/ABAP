@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "OPD Doctor Scheduling",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "OPD Doctor Scheduling"
+  },
+  "ui5AppDetails": {
+    "appId": "zopddocsch.zopddocsch"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_701B61D9AD73CB17C8BDFBE5A3318BCEC459FE5C_TM",
+    "semanticObject": "yopd_doc_sch",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_701B61D9AD73CB17C8BDFBE5A3318BCEC459FE5C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "OPD Doctor Scheduling"
+      }
+    }
+  ]
+}

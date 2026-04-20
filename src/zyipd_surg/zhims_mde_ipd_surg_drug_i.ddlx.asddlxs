@@ -1,0 +1,90 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Drug Batch',
+    typeNamePlural: 'Drug Batch'
+ }
+
+annotate entity ZHIMS_C_IPD_SURG_DRUG_I with
+{
+  @UI.facet: [{
+    id:'DrugInfo',
+    purpose: #STANDARD,
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Drug Batch' ,
+    targetQualifier: 'itemGroup'
+     }]
+
+  @UI.lineItem: [{ position: 10, label: 'Patient Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Id', qualifier: 'itemGroup' }]  //Object Page
+  Patientid;
+
+  @UI.lineItem: [{ position: 1, label: 'Storage Loction', importance: #HIGH }]     //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Storage Loction', qualifier: 'itemGroup' }]  //Object Page
+  stlocation;
+
+  @UI.lineItem: [{ position: 30, label: 'Drug', importance: #HIGH },{ type: #FOR_ACTION, dataAction: 'canceldrug', label: 'Cancel Drug' }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Drug', qualifier: 'itemGroup' }]  //Object Page
+  Drug;
+
+  @UI.lineItem: [{ position: 40, label: 'Expiry Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Expiry Date', qualifier: 'itemGroup' }]  //Object Page
+  Expdate;
+
+  //  @UI.lineItem: [{ position: 40, label: 'Storage Location', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 40 }]
+  //  @UI.fieldGroup: [{ position: 40, label: 'Storage Location', qualifier: 'itemGroup' }]  //Object Page
+  //  stlocation;
+  //    CukyField;
+
+  @UI.lineItem: [{ position: 50, label: 'Rate', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Rate', qualifier: 'itemGroup' }]  //Object Page
+  Rate;
+  //    UnitField;
+
+  @UI.lineItem: [{ position: 55, label: 'Quantity', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 55 }]
+  @UI.fieldGroup: [{ position: 55, label: 'Quantity', qualifier: 'itemGroup' }]  //Object Page
+  Quan;
+
+  @UI.lineItem: [{ position: 60, label: 'UOM', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'UOM', qualifier: 'itemGroup' }]  //Object Page
+  Uom;
+
+  @UI.lineItem: [{ position: 65, label: 'Status', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 65, label: 'Status', qualifier: 'itemGroup' }]  //Object Page
+  Cancel;
+
+  //    @UI.lineItem: [{ position: 50, label: 'Fees', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Cancel Reason', qualifier: 'itemGroup' }] //Object Page
+  Cancelrsn;
+
+  //    @UI.lineItem: [{ position: 50, label: 'Fees', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Remarks', qualifier: 'itemGroup' }] //Object Page
+  Remarks;
+  //  @UI.lineItem: [{ position: 90, label: 'Cancel Date', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Cancel Date', qualifier: 'itemGroup' }] //Object Page
+  Candt;
+  //  @UI.lineItem: [{ position: 100, label: 'Cancel By', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Cancel By', qualifier: 'itemGroup' }] //Object Page
+  Cancelby;
+
+  //    Zcreatedat;
+  //    Zchngdby;
+  //    Zlcllastchanged;
+  //    Zlastchanged;
+  //    /* Associations */
+  //    _parent;
+
+}

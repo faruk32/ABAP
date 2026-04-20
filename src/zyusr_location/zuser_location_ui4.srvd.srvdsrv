@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for User Location'
+define service ZUSER_LOCATION_UI4 {
+  expose ZUSER_C_LOCATION;
+}

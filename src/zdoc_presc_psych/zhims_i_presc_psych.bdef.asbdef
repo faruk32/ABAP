@@ -1,0 +1,165 @@
+managed implementation in class ZHIMS_I_BP_PRESC_PSYCH unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_PRESC_PSYCH alias ZhimsIPrescPsych
+persistent table zpresc_psych
+draft table zpresc_psych_d
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( instance, global )
+
+{
+  field ( numbering : managed ) Zuid;
+  field ( mandatory : create )
+  OpdBill;
+
+  field ( readonly )
+  Zcreatedby, Zcreatedat, Zchangedby, Zlcllastchanged, Zlastchanged,
+  //  PhyBp, PhyResp, PhySpo2, PhyHeight, PhyWeight, PhyTemp,
+  Patientname, Payername, Gender, Age, AgeUnit, Patientid, Opddate,
+  Doctorname, Doctorid, Zuid, Zdate,Ztime;
+
+  field ( readonly : update )
+  OpdBill;
+
+  // add on 06-11-2025***************************************************************************
+
+  field ( mandatory : create ) FetchM;
+
+  //*************************************************************************************************
+
+  field ( features : instance ) InfromOth, PainScore, PainManage, HosStay;
+  association _med { create ( features : instance ); with draft; }
+
+  // add on 06-11-2025***************************************************************************
+
+  determination fetchPreviousData on modify { field FetchM; create; }
+
+  //*************************************************************************************************
+
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zpresc_psych
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      FetchM          = fetchm;
+      Patientname     = patientname;
+      Payername       = payername;
+      Gender          = gender;
+      Age             = age;
+      AgeUnit         = age_unit;
+      Patientid       = patientid;
+      Opddate         = opddate;
+      Doctorname      = doctorname;
+      Doctorid        = doctorid;
+      Occupation      = occupation;
+      MaritalStatus   = marital_status;
+      Education       = education;
+      Religion        = religion;
+      PrimaryLanguage = primary_language;
+      AccompainedBy   = accompained_by;
+      ChiefComp       = chief_comp;
+      HistPrstIll     = hist_prst_ill;
+      allergy         = allergy;
+      Infromant       = infromant;
+      InfromOth       = infrom_oth;
+      PainScrn        = pain_scrn;
+      PainScore       = pain_score;
+      PainManage      = pain_manage;
+      PastMedHist     = past_med_hist;
+      FamilyHist      = family_hist;
+      SocialHist      = social_hist;
+      PersonalHist    = personal_hist;
+      CurrMedi        = curr_medi;
+      PhyBp           = phy_bp;
+      PhyResp         = phy_resp;
+      PhySpo2         = phy_spo2;
+      PhyHeight       = phy_height;
+      PhyWeight       = phy_weight;
+      PhyTemp         = phy_temp;
+      GenaralAppear   = genaral_appear;
+      MexamSpeech     = mexam_speech;
+      MexamMood       = mexam_mood;
+      Mthought        = mthought;
+      MexamThought    = mexam_thought;
+      MexamAssoc      = mexam_assoc;
+      MexamAbnormal   = mexam_abnormal;
+      MexamMemory     = mexam_memory;
+      MexamOrien      = mexam_orien;
+      MexamConcern    = mexam_concern;
+      MexamLanguage   = mexam_language;
+      MexamKnowledge  = mexam_knowledge;
+      MexamJudgment   = mexam_judgment;
+      ProDiagnosis    = pro_diagnosis;
+      TreatInves      = treat_inves;
+      TreatMain       = treat_main;
+      HosRequir       = hos_requir;
+      HosStay         = hos_stay;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      remarks         = remarks;
+      ifother         = ifother;
+      followdate      = followdate;
+      Attachment      = attachment;
+      Mimetype        = mimetype;
+      Filename        = filename;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchangedby      = zchangedby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  action ( features : instance ) Print;
+  determination setpredefined_data on modify { create; }
+  determination SYSTEM_DATETIME on save { create; }
+  side effects
+  {
+    field painscrn affects field painscore, field painmanage, $self;
+    field hosrequir affects field hosstay, $self;
+    field Infromant affects field InfromOth, $self;
+    action Print affects field attachment, $self;
+
+  }
+}
+define behavior for ZHIMS_I_PRESC_PSYCH_MED //alias <alias_name>
+persistent table zpsych_med
+draft table zpsych_meddt
+lock dependent by _presc
+authorization dependent by _presc
+early numbering
+//etag master <field_name>
+{
+
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Opdbill, Slno, ZUID;
+  mapping for zpsych_med
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      Medcinname      = medcinname;
+      Route           = route;
+      Dosage          = dosage;
+      Value           = value;
+      Duration        = duration;
+      Zwhen           = zwhen;
+      Note            = note;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _presc { with draft; }
+
+}

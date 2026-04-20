@@ -1,0 +1,29 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+define behavior for ZHIMS_C_IPD_POBILL_HD_TREAT //alias <alias_name>
+{
+  use create;
+  use update;
+//  use delete;
+
+  use action Resume;
+  use action Activate;
+  use action Edit;
+  use action Discard;
+  use action Prepare;
+
+  use association _TREATMENT {create; with draft; }
+}
+
+define behavior for ZHIMS_C_IPDPST_EMR_NRL_TREAT //alias <alias_name>
+{
+  use update;
+//  use delete;
+
+  use action print;
+  use action cumulative_print;
+
+  use association _HDR { with draft; }
+}

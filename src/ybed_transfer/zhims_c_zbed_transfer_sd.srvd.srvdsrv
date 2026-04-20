@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition: BED Transfer'
+define service ZHIMS_C_ZBED_TRANSFER_SD {
+  expose ZHIMS_C_ZBED_TRANSFER;
+}

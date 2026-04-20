@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "HIMS Medicine",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "HIMS Medicine"
+  },
+  "ui5AppDetails": {
+    "appId": "ypharmedhims.ypharmedhims"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_419FEA745897D46BA72959CA080107C039E51D83_TM",
+    "semanticObject": "yphar_med_hims",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_419FEA745897D46BA72959CA080107C039E51D83_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "HIMS Medicine"
+      }
+    }
+  ]
+}

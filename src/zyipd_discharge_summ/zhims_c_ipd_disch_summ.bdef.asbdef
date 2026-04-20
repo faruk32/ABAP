@@ -1,0 +1,62 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+define behavior for ZHIMS_C_IPD_DISCH_SUMM //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action print;
+
+  use action Resume;
+  use action Activate;
+  use action Edit;
+  use action Discard;
+  use action Prepare;
+
+  use association _med { create; with draft; }
+  use association _icu { create; with draft; }
+  use association _refdoc { create; with draft; }
+  use association _unddoc { create; with draft; }
+  use association _aftmed { create; with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_DISCH_MED //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _summ5 { with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_MNG_ICU //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _summ3 { with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_REF_DOC //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _summ2 { with draft; }
+}
+define behavior for ZHIMS_C_IPD_UND_DOC //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _summ { with draft; }
+}
+define behavior for ZHIMS_C_IPD_DIS_AFTMED //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _summ5 { with draft; }
+}

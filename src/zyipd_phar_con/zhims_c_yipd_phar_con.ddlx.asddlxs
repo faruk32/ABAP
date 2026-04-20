@@ -1,0 +1,242 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'Admid'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'Admid'
+annotate view ZHIMS_C_YIPD_PHAR_CON with
+{
+  @UI.facet: [ {
+    label: 'General Information',
+    id: 'GeneralInfo',
+    purpose: #STANDARD,
+    position: 10 ,
+    type: #IDENTIFICATION_REFERENCE
+  } ]
+  @UI.identification: [ {
+    position: 5
+  },{ type: #FOR_ACTION, dataAction: 'sending', label: 'SEND', emphasized: true } ]
+  @UI.lineItem: [ {
+    position: 5
+  },{ type: #FOR_ACTION, dataAction: 'sending', label: 'SEND', emphasized: true } ]
+  @UI.selectionField: [ {
+    position: 5
+  } ]
+  Admid;
+  @EndUserText.label: 'Pharmacy Bill No'
+  @UI.identification: [ {
+  position: 10
+  } ]
+  @UI.lineItem: [ {
+    position: 10
+  } ]
+  @UI.selectionField: [ {
+    position: 10
+  } ]
+  Billno;
+
+  @EndUserText.label: 'Pharmacy Bill Date'
+  @UI.identification: [ {
+  position: 15
+  } ]
+  @UI.lineItem: [ {
+    position: 15
+  } ]
+  @UI.selectionField: [ {
+    position: 15
+  } ]
+  Billdate;
+
+  @EndUserText.label: 'Patient id'
+  @UI.identification: [ {
+    position: 20
+  } ]
+  @UI.lineItem: [ {
+    position: 20
+  } ]
+  @UI.selectionField: [ {
+    position: 20
+  } ]
+  Patientid;
+
+  @EndUserText.label: 'Patient Name'
+  @UI.identification: [ {
+    position: 30 ,
+    label: 'Patient Name'
+  } ]
+  @UI.lineItem: [ {
+    position: 30 ,
+    label: 'Patient Name'
+  } ]
+  @UI.selectionField: [ {
+    position: 30
+  } ]
+  Patname;
+  //
+  //  @UI.identification: [ {
+  //    position: 40
+  //  } ]
+  //  @UI.lineItem: [ {
+  //    position: 40
+  //  } ]
+  //  @UI.selectionField: [ {
+  //    position: 40
+  //  } ]
+  //  Material;
+  @EndUserText.label: 'Material Description'
+  @UI.identification: [ {
+    position: 50,
+    label : 'Material Description'
+  } ]
+  @UI.lineItem: [ {
+    position: 50,
+    label : 'Material Description'
+  } ]
+  @UI.selectionField: [ {
+    position: 50
+  } ]
+  Matdes;
+  @EndUserText.label: 'Rate'
+  @UI.identification: [ {
+    position: 60
+  } ]
+  @UI.lineItem: [ {
+    position: 60
+  } ]
+  @UI.selectionField: [ {
+    position: 60
+  } ]
+  Rate;
+  @EndUserText.label: 'Bill Quantity'
+  @UI.identification: [ {
+    position: 70
+  } ]
+  @UI.lineItem: [ {
+    position: 70
+  } ]
+  @UI.selectionField: [ {
+    position: 70
+  } ]
+  Billqty;
+  @EndUserText.label: 'Consume Quantity'
+  @UI.identification: [ {
+    position: 80
+  } ]
+  @UI.lineItem: [ {
+    position: 80
+  } ]
+  @UI.selectionField: [ {
+    position: 80
+  } ]
+  Consumqty;
+  @EndUserText.label: 'Type'
+  @UI.identification: [ {
+    position: 85
+  } ]
+  @UI.lineItem: [ {
+    position: 85
+  } ]
+  @UI.selectionField: [ {
+    position: 85
+  } ]
+  Consumtype;
+  @EndUserText.label: 'Send By'
+  @UI.identification: [ {
+    position: 90
+  } ]
+  @UI.lineItem: [ {
+    position: 90
+  } ]
+  @UI.selectionField: [ {
+    position: 90
+  } ]
+  Sendby;
+  @EndUserText.label: 'Send Time'
+  @UI.identification: [ {
+    position: 100
+  } ]
+  @UI.lineItem: [ {
+    position: 100
+  } ]
+  @UI.selectionField: [ {
+    position: 100
+  } ]
+  Sendtime;
+//  @EndUserText.label: 'Received By'
+//  @UI.identification: [ {
+//    position: 110
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 110
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 110
+//  } ]
+//  recptby;
+//  @EndUserText.label: 'Received Time'
+//  @UI.identification: [ {
+//    position: 120
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 120
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 120
+//  } ]
+//  recpttime;
+
+  //  @UI.identification: [ {
+  //    position: 130
+  //  } ]
+  //  @UI.lineItem: [ {
+  //    position: 130
+  //  } ]
+  //  @UI.selectionField: [ {
+  //    position: 130
+  //  } ]
+  //  Zcreatedby;
+  //
+  //  @UI.identification: [ {
+  //    position: 140
+  //  } ]
+  //  @UI.lineItem: [ {
+  //    position: 140
+  //  } ]
+  //  @UI.selectionField: [ {
+  //    position: 140
+  //  } ]
+  //  Zcreatedat;
+  //
+  //  @UI.identification: [ {
+  //    position: 150
+  //  } ]
+  //  @UI.lineItem: [ {
+  //    position: 150
+  //  } ]
+  //  @UI.selectionField: [ {
+  //    position: 150
+  //  } ]
+  //  Zchngdby;
+  //
+  //  @UI.identification: [ {
+  //    position: 160
+  //  } ]
+  //  @UI.lineItem: [ {
+  //    position: 160
+  //  } ]
+  //  @UI.selectionField: [ {
+  //    position: 160
+  //  } ]
+  //  Zlcllastchanged;
+  //
+  //  @UI.identification: [ {
+  //    position: 170
+  //  } ]
+  //  @UI.lineItem: [ {
+  //    position: 170
+  //  } ]
+  //  @UI.selectionField: [ {
+  //    position: 170
+  //  } ]
+  //  Zlastchanged;
+
+}

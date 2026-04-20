@@ -1,0 +1,42 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName: 'Sarvice Package',
+typeNamePlural: 'Sarvice Package',
+description:{
+type: #STANDARD
+}}
+annotate entity ZHIMS_C_ZBM_PAYCATSUP_SP
+    with 
+{
+        @UI.facet: [
+     {
+                    id: 'SpInfo',
+                    purpose: #STANDARD,
+//                    position: 10,
+                    targetQualifier: 'SP_INFO',
+                    type: #FIELDGROUP_REFERENCE,
+                    label: 'Sarvice Package'
+                    }
+                    ]
+  @UI.lineItem: [{position: 10, label: 'Sl No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Sl No'
+  @UI.fieldGroup: [{ position: 10, label: 'Sl No' , qualifier: 'SP_INFO'}]
+  @UI.identification: [{ position: 10 }]
+                    Itemno;
+  @UI.lineItem: [{position: 20, label: 'Sarvice Package', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Sarvice Package'
+  @UI.fieldGroup: [{ position: 20, label: 'Sarvice Package' , qualifier: 'SP_INFO'}]
+  @UI.identification: [{ position: 20 }]
+                    Sarvicepack;
+  @UI.lineItem: [{position: 30, label: 'Day', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Day'
+  @UI.fieldGroup: [{ position: 30, label: 'Day' , qualifier: 'SP_INFO'}]
+  @UI.identification: [{ position: 30 }]
+                    Zday;
+ 
+    
+}

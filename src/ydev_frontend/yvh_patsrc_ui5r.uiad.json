@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Patient Source",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Patient Source"
+  },
+  "ui5AppDetails": {
+    "appId": "patsrc.zpatsrc"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_46FA5959F0423AEF629AC5793290FD9E379327BD_TM",
+    "semanticObject": "yvh_patsrc",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_46FA5959F0423AEF629AC5793290FD9E379327BD_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Patient Source"
+      }
+    }
+  ]
+}

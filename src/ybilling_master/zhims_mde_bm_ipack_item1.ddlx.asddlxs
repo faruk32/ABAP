@@ -1,0 +1,42 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Package Bed Detail',
+    typeNamePlural: 'Package Bed Details'
+ }
+annotate entity ZHIMS_C_BM_IPACK_ITEM1
+    with 
+{
+ @UI.facet: [{
+  id:'BedInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Package Bed Detail' ,
+  targetQualifier: 'itemGroup'
+   }]
+   
+//    Ipdpack;
+//    @UI.lineItem: [{ position: 10, label: 'Sl No', importance: #HIGH }] //List Report
+//    @UI.selectionField: [{ position: 10 }]
+//    @UI.fieldGroup: [{ position: 10, label: 'Sl No', qualifier: 'itemGroup' }]  //Object Pag
+    Itemno;
+    
+    @UI.lineItem: [{ position: 20, label: 'Bed Type', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 20 }]
+    @UI.fieldGroup: [{ position: 20, label: 'Bed Type', qualifier: 'itemGroup' }]  //Object Pag
+    Bedty;
+//    UnitField;
+
+    @UI.lineItem: [{ position: 30, label: 'Quantity', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 30 }]
+    @UI.fieldGroup: [{ position: 30, label: 'Quantity', qualifier: 'itemGroup' }]  //Object Pag
+    Quan;
+//    Zcreatedby;
+//    Zcreatedat;
+//    Zchngdby;
+//    Zlcllastchanged;
+//    Zlastchanged;
+    /* Associations */
+//    _parent;
+    
+}

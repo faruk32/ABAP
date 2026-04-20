@@ -1,0 +1,22 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Food Habit', 
+    typeNamePlural: 'Food Habit' 
+      }
+}
+annotate entity ZC_FOOD_HABIT
+    with 
+{
+    @UI.facet: [ {
+    id: 'ZC_FOOD_HABIT', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Food Habit', 
+    position: 1 
+  } ]
+   @UI.identification: [ { position: 10 } ]
+   @UI.lineItem: [ { position: 10, label: 'Food Habit' } ]
+    Food;
+    
+}

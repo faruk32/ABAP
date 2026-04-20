@@ -1,0 +1,4 @@
+@EndUserText.label: 'Religion'
+define service ZC_RELIGION {
+  expose zc_religion;
+}

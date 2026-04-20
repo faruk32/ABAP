@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Posting Bill",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Posting Bill"
+  },
+  "ui5AppDetails": {
+    "appId": "postingbill"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_307444F8CABAD696A3A0F84E02219E16E16E4EB7_TM",
+    "semanticObject": "zposting_bill_2",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_307444F8CABAD696A3A0F84E02219E16E16E4EB7_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Posting Bill"
+      }
+    }
+  ]
+}

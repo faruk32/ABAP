@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_API_CONFIG'
+@MappingRole: true
+define role ZC_API_CONFIG {
+  grant select on ZC_API_CONFIG
+  where INHERITING CONDITIONS FROM ENTITY ZR_API_CONFIG REPLACING { ROOT WITH _BaseEntity };
+}

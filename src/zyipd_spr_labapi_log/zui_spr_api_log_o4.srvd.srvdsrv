@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZIPD_C_SPR_API_LOG'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZIPD_C_SPR_API_LOG'
+  }
+}
+define service ZUI_SPR_API_LOG_O4 provider contracts odata_v4_ui {
+  expose ZIPD_C_SPR_API_LOG as SPR_API;
+}

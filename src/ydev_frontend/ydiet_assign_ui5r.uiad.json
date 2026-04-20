@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Diet Assigned",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Diet Assigned"
+  },
+  "ui5AppDetails": {
+    "appId": "dietassign"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_44A18B364F93B4BE7E915A1E410F08BA9348D690_TM",
+    "semanticObject": "ydiet_assigned",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_44A18B364F93B4BE7E915A1E410F08BA9348D690_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Diet Assigned"
+      }
+    }
+  ]
+}

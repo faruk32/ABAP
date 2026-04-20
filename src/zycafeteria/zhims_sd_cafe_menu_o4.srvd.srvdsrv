@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZHIMS_C_CAFE_MENU'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZHIMS_C_CAFE_MENU'
+  }
+}
+define service ZHIMS_SD_CAFE_MENU_O4 provider contracts odata_v4_ui {
+  expose ZHIMS_C_CAFE_MENU;
+}

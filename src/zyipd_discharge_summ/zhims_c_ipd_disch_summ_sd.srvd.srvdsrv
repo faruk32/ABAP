@@ -1,0 +1,8 @@
+@EndUserText.label: 'Service Defination for IPD Discharge Summary'
+define service ZHIMS_C_IPD_DISCH_SUMM_SD {
+  expose ZHIMS_C_IPD_DISCH_SUMM;
+  expose ZHIMS_C_IPD_UND_DOC;
+  expose ZHIMS_C_IPD_REF_DOC;
+  expose ZHIMS_C_IPD_MNG_ICU;
+  expose ZHIMS_C_IPD_DISCH_MED;
+}

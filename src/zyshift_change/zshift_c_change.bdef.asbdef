@@ -1,0 +1,18 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+
+define behavior for ZSHIFT_C_CHANGE alias Shiftchange
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Activate;
+  use action Discard;
+  use action Edit;
+  use action Resume;
+  use action Prepare;
+  use action print_form;
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Molecule Mapping – IPD Service",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Molecule Mapping – IPD Service"
+  },
+  "ui5AppDetails": {
+    "appId": "pharipdservice.pharipdservice"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_8833B2EED522DDE4E60F4964E98B8FB465657671_TM",
+    "semanticObject": "yphar_ipd_serv",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_8833B2EED522DDE4E60F4964E98B8FB465657671_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Molecule Mapping – IPD Service"
+      }
+    }
+  ]
+}

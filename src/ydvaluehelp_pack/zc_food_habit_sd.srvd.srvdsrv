@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination for food habit'
+define service ZC_FOOD_HABIT_SD {
+  expose ZC_FOOD_HABIT;
+}

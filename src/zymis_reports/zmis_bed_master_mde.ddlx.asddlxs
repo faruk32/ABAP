@@ -1,0 +1,46 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+typeName:'MIS Bed Master',
+typeNamePlural: 'MIS Bed Master'
+
+}
+annotate entity ZMIS_BED_MASTER with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'MIS Bed Master'
+  },
+        {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'MIS Bed Master',
+  targetQualifier: 'hdrGroup'
+
+  }]
+  @UI.lineItem: [{ position: 1, label: 'Location', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Location', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Location'
+  Location;
+  @UI.lineItem: [{ position: 5, label: 'Bed No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 5 }]
+  @UI.fieldGroup: [{ position: 5, label: 'Bed No', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Bed No'
+  Bedid;
+  @UI.lineItem: [{ position: 10, label: 'Bed Type', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Bed Type', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Bed Type'
+  BedType;
+  @UI.lineItem: [{ position: 15, label: 'Floor Location', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Floor Location', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Floor Location'
+  floorlocation;
+
+}

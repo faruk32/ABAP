@@ -1,0 +1,13 @@
+managed implementation in class zbp_i_ins_com unique;
+strict ( 2 );
+
+define behavior for ZI_INS_COM //alias <alias_name>
+persistent table zinscom
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+}

@@ -1,0 +1,152 @@
+@Metadata.layer:#CORE
+@UI.headerInfo:{
+    typeName: 'MIS IPD Refund',
+    typeNamePlural: 'MIS IPD Refund',
+    description:{
+        label: 'MIS IPD Refund',
+        type: #STANDARD
+    }
+ }
+annotate entity ZMIS_IPD_RFND
+    with 
+{
+     @UI.facet: [
+                    {
+                    id: 'Gen_INFO',          // Tab for General Information
+                    purpose: #STANDARD,
+                    type:#COLLECTION,
+                    label: 'General Information' 
+                    },
+                    {
+                    id: 'GenInfo',
+                    purpose: #STANDARD,
+                    parentId: 'Gen_INFO',
+                    position: 10,
+                    targetQualifier: 'Gen_INFO',
+                    type: #FIELDGROUP_REFERENCE,
+                    label: 'General Information'
+                    }
+
+                    ]
+ @UI.lineItem: [{position: 1, label: 'Location', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 1 }]
+  @EndUserText.label: 'Location'
+  @UI.fieldGroup: [{ position: 1, label: 'Location' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 1 }]
+  location;     
+      
+  @UI.lineItem: [{position: 5, label: 'Refund No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 5 }]
+  @EndUserText.label: 'Refund No'
+  @UI.fieldGroup: [{ position: 5, label: 'Refund No' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 5 }]
+  RefundNo;
+  @UI.lineItem: [{position: 10, label: 'Refund Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Refund Date'
+  @UI.fieldGroup: [{ position: 10, label: 'Refund Date' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  RefundDate;
+  
+  @UI.lineItem: [{position: 11, label: 'INP NO', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 11 }]
+  @EndUserText.label: 'INP NO'
+  @UI.fieldGroup: [{ position: 11, label: 'INP NO' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 11 }]
+  AdmId;
+  
+  @UI.lineItem: [{position: 15, label: 'Payer Category', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 35 }]
+  @EndUserText.label: 'Payer Category'
+  @UI.fieldGroup: [{ position: 15, label: 'Payer Category' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 15 }]
+  payer;
+
+  @UI.lineItem: [{position: 20, label: 'INP/Receipt No', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Refund No.'
+  @UI.fieldGroup: [{ position: 20, label: 'INP/Receipt No' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 20 }]
+  Billno;
+
+  @UI.lineItem: [{position: 30, label: 'Patient Name', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Patient Name'
+  @UI.fieldGroup: [{ position: 30, label: 'Patient Name' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  Patientname;
+  
+  @UI.lineItem: [{position: 35, label: 'Status', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 35 }]
+  @EndUserText.label: 'Status'
+  @UI.fieldGroup: [{ position: 35, label: 'Status' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 35 }]
+  payeruhid;
+  
+  @UI.lineItem: [{position: 50, label: 'Payment Type', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Payment Type'
+  @UI.fieldGroup: [{ position: 50, label: 'Payment Type' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 50 }]
+  Paymenttype;
+
+  @UI.lineItem: [{position: 60, label: 'Mode', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Mode'
+  @UI.fieldGroup: [{ position: 60, label: 'Mode' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 60 }]
+  PaymentMode;
+
+  @UI.lineItem: [{position: 70, label: 'Refund Amount', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Refund Amount'
+  @UI.fieldGroup: [{ position: 70, label: 'Refund Amount' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 70 }]
+  Amount;
+
+  @UI.lineItem: [{position: 80, label: 'Login Id', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Login Id'
+  @UI.fieldGroup: [{ position: 80, label: 'Login Id' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 80 }]
+  Createdby;
+
+//  @UI.lineItem: [{position: 90, label: 'Cheque/DD No.', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 90 }]
+//  @EndUserText.label: 'Cheque/DD No.'
+//  @UI.fieldGroup: [{ position: 90, label: 'Cheque/DD No.' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 90 }]
+//  ChequeDdNo;
+//
+//  @UI.lineItem: [{position: 100, label: 'Bank', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 100 }]
+//  @EndUserText.label: 'Bank'
+//  @UI.fieldGroup: [{ position: 100, label: 'Bank' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 100 }]
+//  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_BANKDETAILS', element: 'BankInternalID' }}]
+//  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+//  Zbank;
+
+  @UI.lineItem: [{position: 110, label: 'Remarks', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 110 }]
+  @EndUserText.label: 'Remarks'
+  @UI.fieldGroup: [{ position: 110, label: 'Remarks' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 110 }]
+  Remarks;
+
+  //  Cuky;
+//  @UI.lineItem: [{position: 130, label: 'Local Last Changed', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 130 }]
+//  @EndUserText.label: 'Local Last Changed'
+//  @UI.fieldGroup: [{ position: 130, label: 'Local Last Changed' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 130 }]
+//  zlcllastchanged;
+//
+//  @UI.lineItem: [{position: 140, label: 'Last Changed', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 140 }]
+//  @EndUserText.label: 'Local Last Changed'
+//  @UI.fieldGroup: [{ position: 140, label: 'Last Changed' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 140 }]
+//  zlastchanged;
+    
+}

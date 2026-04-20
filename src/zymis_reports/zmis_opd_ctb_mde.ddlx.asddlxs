@@ -1,0 +1,102 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'OPD Clinic Tele Booking',
+typeNamePlural: 'OPD Clinic Tele Booking'
+
+}
+annotate entity ZMIS_OP_CTB with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'OPD Clinic Tele Booking'
+  },
+        {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'OPD Clinic Tele Booking',
+  targetQualifier: 'hdrGroup'
+
+  }]
+  //    Slno;
+    @UI.lineItem: [{ position: 1, label: 'Location', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Location', qualifier: 'hdrGroup' }]  //Object Page
+  keylocation;
+  @UI.lineItem: [{ position: 5, label: 'Patient Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 5 }]
+  @UI.fieldGroup: [{ position: 5, label: 'Patient Id', qualifier: 'hdrGroup' }]  //Object Page
+  Patientid;
+  @UI.lineItem: [{ position: 10, label: 'Patient Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Name', qualifier: 'hdrGroup' }]  //Object Page
+  Patient;
+  @UI.lineItem: [{ position: 15, label: 'Address', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Address', qualifier: 'hdrGroup' }]  //Object Page
+  Address;
+  @UI.lineItem: [{ position: 16, label: 'Locality', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 16, label: 'Locality', qualifier: 'hdrGroup' }]  //Object Page
+  locality;
+  @UI.lineItem: [{ position: 17, label: 'City', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 17 }]
+  @UI.fieldGroup: [{ position: 17, label: 'City', qualifier: 'hdrGroup' }]  //Object Page
+  city;
+  @UI.lineItem: [{ position: 20, label: 'Pin Code', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Pin Code', qualifier: 'hdrGroup' }]  //Object Page
+  pincode;
+  @UI.lineItem: [{ position: 40, label: 'Phone Number', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Phone Number', qualifier: 'hdrGroup' }]  //Object Page
+  Mob;
+  @UI.lineItem: [{ position: 50, label: 'Payer', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Payer', qualifier: 'hdrGroup' }]  //Object Page
+  payername;
+  @UI.lineItem: [{ position: 51, label: 'Clinic Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 51 }]
+  @UI.fieldGroup: [{ position: 51, label: 'Clinic Name', qualifier: 'hdrGroup' }]  //Object Page
+  clinicname;
+  @UI.lineItem: [{ position: 52, label: 'Department', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 52 }]
+  @UI.fieldGroup: [{ position: 52, label: 'Department', qualifier: 'hdrGroup' }]  //Object Page
+  Department;
+  @UI.lineItem: [{ position: 53, label: 'Doctor Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 53 }]
+  @UI.fieldGroup: [{ position: 53, label: 'Doctor Name', qualifier: 'hdrGroup' }]  //Object Page
+  Doctorname;
+  @UI.lineItem: [{ position: 55, label: 'Booking Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 55 }]
+  @UI.fieldGroup: [{ position: 55, label: 'Booking Date', qualifier: 'hdrGroup' }]  //Object Page
+  Bookdate;
+  @UI.lineItem: [{ position: 60, label: 'Tele Booking Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Tele Booking Id', qualifier: 'hdrGroup' }]  //Object Page
+  Telebookingid;
+
+  @UI.lineItem: [{ position: 65, label: 'OPD Visist bill no', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 65 }]
+  @UI.fieldGroup: [{ position: 65, label: 'OPD Visist bill no', qualifier: 'hdrGroup' }]  //Object Page
+  OPD_BILL;
+  @UI.lineItem: [{ position: 65, label: 'OPD Visist bill Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 65 }]
+  @UI.fieldGroup: [{ position: 65, label: 'OPD Visist bill Date', qualifier: 'hdrGroup' }]  //Object Page
+  Billdate;
+  @UI.lineItem: [{ position: 95, label: 'Slot', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 95 }]
+  @UI.fieldGroup: [{ position: 95, label: 'Slot', qualifier: 'hdrGroup' }]  //Object Page
+  Slot;
+  /* Associations */
+  //    _adm;
+  //    _docsch;
+  //    _head;
+  //    _parent;
+
+}

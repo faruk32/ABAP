@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for Endocrinology'
+define service ZOPD_C_ENDOCRINOLOGY_SD {
+  expose ZOPD_C_ENDOCRINOLOGY;
+  expose ZOPD_C_ENDOCRN_MED;
+}

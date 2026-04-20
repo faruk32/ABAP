@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for Paitent Source'
+define service ZUI_PAT_SRC {
+  expose ZC_PAT_SRC;
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for ZIPD_SPR'
+define service ZHIMS_C_ZIPD_spr_sd {
+  expose zhims_c_zipd_spr;
+  expose zhims_c_zipd_spr_item;
+}

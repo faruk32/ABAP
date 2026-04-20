@@ -1,0 +1,83 @@
+managed implementation in class zbp_opd_i_neurosurgery unique;
+strict ( 2 );
+with draft;
+define behavior for ZOPD_I_NEUROSURGERY //alias <alias_name>
+persistent table zneurosurg_pres
+draft table zneurosurg_dt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+etag master zlcllastchanged
+//etag master <field_name>
+{
+  create;
+  update (features : instance);
+  delete (features : instance);
+  field ( readonly ) zuid;
+  field ( mandatory : create ) predata;
+
+  field ( numbering : managed ) zuid;
+
+  draft action (features : instance) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare;
+  field ( readonly : update )
+  OpdBill;
+
+  action (features : instance) NEURO;
+  association _med { create; with draft; }
+  field ( features : instance ) painscreening, hospitalization, painscore, elos,
+  patientname, patientid, gender, zage, zage_unit, payername, doctorname;
+  side effects
+  {
+
+    field painscreening affects field painscore, $self;
+    field hospitalization affects field elos, $self;
+    action NEURO affects field attachment, $self;
+
+
+  }
+
+  determination setpredefined_data on modify { create; }
+
+  determination fetchPreviousData on modify { field predata; create; }
+
+  mapping for zneurosurg_pres corresponding;
+
+}
+define behavior for ZHIMS_I_NEUROSURGERY_MED //alias <alias_name>
+persistent table zneurs_pres_med
+draft table zneurs_pres_medd
+lock dependent by _presc
+authorization dependent by _presc
+early numbering
+//etag master <field_name>
+{
+
+  update;
+  delete;
+  field ( readonly ) Opdbill, Slno, ZUID;
+
+  mapping for zneurs_pres_med
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      Medcinname      = medcinname;
+      Route           = route;
+      Dosage          = dosage;
+      Value           = value;
+      Duration        = duration;
+      Zwhen           = zwhen;
+      Note            = note;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _presc { with draft; }
+
+}

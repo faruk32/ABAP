@@ -1,0 +1,26 @@
+projection;
+strict ( 2 );
+use side effects;
+define behavior for ZMIS_C_OPD_PDF_HDR //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action print_pdf;
+
+  use association _rcpt_item;
+  use association _rfnd_item;
+}
+
+define behavior for ZMIS_C_OPD_PDF_RCPT_ITM //alias <alias_name>
+{
+
+  use association _parent;
+}
+
+define behavior for ZMIS_C_OPD_PDF_RFND_ITM //alias <alias_name>
+{
+
+  use association _parent;
+}

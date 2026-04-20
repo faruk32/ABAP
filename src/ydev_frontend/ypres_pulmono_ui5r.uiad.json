@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Pulmonology",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pulmonology"
+  },
+  "ui5AppDetails": {
+    "appId": "docprespulmonology.docprespulmonology"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_2D7CB44B9B614E0129EFFAEBEAD8F8C6D0A10C3F_TM",
+    "semanticObject": "ypres_pulmono",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_2D7CB44B9B614E0129EFFAEBEAD8F8C6D0A10C3F_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pulmonology"
+      }
+    }
+  ]
+}

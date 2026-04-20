@@ -1,0 +1,48 @@
+managed implementation in class zbp_hims_i_doc_fees_hd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_DOC_FEES_HD  //alias <alias_name>
+persistent table zdoc_fees_hd with additional save
+draft table zdoc_fees_hddt
+lock master
+total etag zlastchanged
+authorization master ( global, instance )
+etag master zlcllastchanged
+
+//etag master <field_name>
+{
+  mapping for zdoc_fees_hd corresponding;
+  create;
+  update;
+  delete;
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  field ( readonly ) uuid;
+  field ( numbering : managed ) uuid;
+  field ( mandatory ) opdflag, ipdflag;
+  association _feesitem { create; with draft; }
+  validation flags on save { create; }
+}
+
+define behavior for ZHIMS_I_DOC_FEES_ITEM //alias <alias_name>
+persistent table zdoc_fees_item
+draft table zdoc_fees_itdt
+lock dependent by _hdr
+authorization dependent by _hdr
+//etag master <field_name>
+{
+  mapping for zdoc_fees_item corresponding;
+  update;
+  delete;
+  field ( readonly ) uuid, slno;
+  association _hdr { with draft; }
+  determination docfees on modify { field docqty, device; }
+  side effects
+  {
+    field device affects field netamt, field grossamt, field tds, $self;
+    field docqty affects field netamt, field grossamt, field tds, $self;
+  }
+}

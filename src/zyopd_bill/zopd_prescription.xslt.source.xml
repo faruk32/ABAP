@@ -1,0 +1,84 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <Mainform>
+        <book_doc_no>
+          <tt:value ref=".ROOT.BOOK_DOC_NO"/>
+        </book_doc_no>
+        <pat_name>
+          <tt:value ref=".ROOT.PAT_NAME"/>
+        </pat_name>
+        <doc_name>
+          <tt:value ref=".ROOT.DOC_NAME"/>
+        </doc_name>
+        <bill_date>
+          <tt:value ref=".ROOT.BILL_DATE"/>
+        </bill_date>
+        <ref_no>
+          <tt:value ref=".ROOT.REF_NO"/>
+        </ref_no>
+        <payer>
+          <tt:value ref=".ROOT.PAYER"/>
+        </payer>
+        <pat_code>
+          <tt:value ref=".ROOT.PAT_CODE"/>
+        </pat_code>
+        <sex>
+          <tt:value ref=".ROOT.SEX"/>
+        </sex>
+        <age>
+          <tt:value ref=".ROOT.AGE"/>
+        </age>
+        <visit_date>
+          <tt:value ref=".ROOT.VISIT_DATE"/>
+        </visit_date>
+        <scheme>
+          <tt:value ref=".ROOT.SCHEME"/>
+        </scheme>
+        <validity_date>
+          <tt:value ref=".ROOT.VALIDITY_DATE"/>
+        </validity_date>
+        <Table1>
+          <HeaderRow/>
+          <tt:loop ref=".ROOT.ROW1">
+            <Row1>
+              <doctor_name>
+                <tt:value ref="DOCTOR_NAME"/>
+              </doctor_name>
+              <clini_type>
+                <tt:value ref="CLINI_TYPE"/>
+              </clini_type>
+              <amount>
+                <tt:value ref="AMOUNT"/>
+              </amount>
+            </Row1>
+          </tt:loop>
+          <tt:loop ref=".ROOT.FOOTERROW">
+            <FooterRow>
+              <gross_amt>
+                <tt:value ref="GROSS_AMT"/>
+              </gross_amt>
+              <net_amt>
+                <tt:value ref="NET_AMT"/>
+              </net_amt>
+              <paid_amt>
+                <tt:value ref="PAID_AMT"/>
+              </paid_amt>
+              <due_amt>
+                <tt:value ref="DUE_AMT"/>
+              </due_amt>
+            </FooterRow>
+          </tt:loop>
+        </Table1>
+      </Mainform>
+    </form1>
+
+
+  </tt:template>
+
+</tt:transform>

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Pharmacy Receipt MIS",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pharmacy Receipt MIS"
+  },
+  "ui5AppDetails": {
+    "appId": "yzmisrcptphar"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_14BB983812A9D67E0EE643D8A6B9A7A6EE192E0F_TM",
+    "semanticObject": "yzmis_rcpt_phar",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_14BB983812A9D67E0EE643D8A6B9A7A6EE192E0F_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pharmacy Receipt MIS"
+      }
+    }
+  ]
+}

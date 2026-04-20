@@ -1,0 +1,173 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <Patientinfo>
+        <Pname>
+          <tt:value ref="ROOT.PNAME"/>
+        </Pname>
+        <age>
+          <tt:value ref="ROOT.AGE"/>
+        </age>
+        <sex>
+          <tt:value ref="ROOT.SEX"/>
+        </sex>
+        <uhid>
+          <tt:value ref="ROOT.UHID"/>
+        </uhid>
+        <entry_date>
+          <tt:value ref="ROOT.ADM_DATE"/>
+        </entry_date>
+        <consultant>
+          <tt:value ref="ROOT.CONSULTANT"/>
+        </consultant>
+      </Patientinfo>
+      <blank/>
+      <chief_complaints>
+        <tt:value ref="ROOT.CHIEF_COMPLAINT"/>
+      </chief_complaints>
+      <history_present>
+        <tt:value ref="ROOT.HISTORY_PRESENT"/>
+      </history_present>
+      <history_past>
+        <tt:value ref="ROOT.HISTORY_PAST"/>
+      </history_past>
+      <history_past_desc>
+        <tt:value ref="ROOT.HISTORY_PAST_DESC"/>
+      </history_past_desc>
+      <family_history>
+        <tt:value ref="ROOT.FAMILY_HISTORY"/>
+      </family_history>
+      <personal_history>
+        <tt:value ref="ROOT.PERSONAL_HISTORY"/>
+      </personal_history>
+      <obstetrics>
+        <tt:value ref="ROOT.OBSTETRICS"/>
+      </obstetrics>
+      <Medication_history>
+        <tt:value ref="ROOT.MEDICATION_HISTORY"/>
+      </Medication_history>
+      <allergy>
+        <tt:value ref="ROOT.ALLERGY"/>
+      </allergy>
+      <pain_wrap>
+        <pain>
+          <tt:value ref="ROOT.PAIN"/>
+        </pain>
+      </pain_wrap>
+      <pulse_rate>
+        <tt:value ref="ROOT.PULSE"/>
+      </pulse_rate>
+      <temperature>
+        <tt:value ref="ROOT.TEMP"/>
+      </temperature>
+      <resp_rate>
+        <tt:value ref="ROOT.RESPRATE"/>
+      </resp_rate>
+      <blood_pressure>
+        <tt:value ref="ROOT.BP"/>
+      </blood_pressure>
+      <other_findings>
+        <tt:value ref="ROOT.OTHER_FINDING"/>
+      </other_findings>
+      <spO2>
+        <tt:value ref="ROOT.SPO2"/>
+      </spO2>
+      <CBC>
+        <tt:value ref="ROOT.CBC"/>
+      </CBC>
+      <GCS>
+        <tt:value ref="ROOT.GCS"/>
+      </GCS>
+      <blank/>
+      <cardio>
+        <tt:value ref="ROOT.CARDIO"/>
+      </cardio>
+      <respiratory>
+        <tt:value ref="ROOT.RESPIRATORY"/>
+      </respiratory>
+      <abdomen>
+        <tt:value ref="ROOT.ABDOMEN"/>
+      </abdomen>
+      <cns>
+        <tt:value ref="ROOT.CNS"/>
+      </cns>
+      <Genitourinary>
+        <tt:value ref="ROOT.GENITO"/>
+      </Genitourinary>
+      <muscle>
+        <tt:value ref="ROOT.MUSCLE"/>
+      </muscle>
+      <other_systemic>
+        <tt:value ref="ROOT.OTHER_SYSTEMIC"/>
+      </other_systemic>
+      <provisional_diagnosis>
+        <tt:value ref="ROOT.PROV_DIAGNOSIS"/>
+      </provisional_diagnosis>
+      <blank/>
+      <investigations>
+        <tt:value ref="ROOT.INVESTIGATIONS"/>
+      </investigations>
+      <interventions>
+        <tt:value ref="ROOT.INTERVENTIONS"/>
+      </interventions>
+      <diet_plan>
+        <tt:value ref="ROOT.DIET_PLAN"/>
+      </diet_plan>
+      <further_plan>
+        <tt:value ref="ROOT.FURTHER_PLAN"/>
+      </further_plan>
+      <rehab>
+        <tt:value ref="ROOT.REHAB"/>
+      </rehab>
+      <outcome>
+        <tt:value ref="ROOT.OUTCOME"/>
+      </outcome>
+      <blank/>
+      <last_wrap>
+        <W1>
+          <sign_mo>
+            <tt:value ref="ROOT.MO_SIGN"/>
+          </sign_mo>
+          <name_block>
+            <tt:value ref="ROOT.MO_NAME"/>
+          </name_block>
+          <reg_number>
+            <tt:value ref="ROOT.MO_REG"/>
+          </reg_number>
+        </W1>
+        <W2>
+          <sign_rel>
+            <tt:value ref="ROOT.REL_SIGN"/>
+          </sign_rel>
+          <name_rel>
+            <tt:value ref="ROOT.REL_NAME"/>
+          </name_rel>
+        </W2>
+        <W3>
+          <cons_sign>
+            <tt:value ref="ROOT.CONS_SIGN"/>
+          </cons_sign>
+          <cons_name_block>
+            <tt:value ref="ROOT.CONS_NAME"/>
+          </cons_name_block>
+          <cons_reg_number>
+            <tt:value ref="ROOT.CONS_REG"/>
+          </cons_reg_number>
+        </W3>
+      </last_wrap>
+      <sysdate>
+        <tt:value ref="ROOT.SYSDATE"/>
+      </sysdate>
+      <systime>
+        <tt:value ref="ROOT.SYSTIME"/>
+      </systime>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

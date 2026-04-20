@@ -1,0 +1,5 @@
+@EndUserText.label: 'SD for ZBM_SCHM'
+define service ZHIMS_C_ZBM_SCHM_SD {
+  expose ZHIMS_C_ZBM_SCHM;
+  expose ZHIMS_C_ZBM_SCHM_ITEM;
+}

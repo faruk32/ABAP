@@ -1,0 +1,44 @@
+@Metadata.layer:#CORE 
+@UI.headerInfo:{
+    typeName: 'Discharge CTVS Type',
+    typeNamePlural: 'Discharge CTVS Type',
+    description:{
+        label: 'Discharge CTVS Type',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_DISCH_CTVSTY_ITEM
+    with 
+{
+   
+   @UI.facet: [{
+  id:'ItemInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Discharge CTVS Type' ,
+  targetQualifier: 'itemGroup'
+   }]
+//    Paitentid;
+//    AdmId;
+//    DischargeId;
+
+//    @UI.lineItem: [{ position: 30, label: 'Item No', importance: #HIGH }] //List Report
+//    @UI.selectionField: [{ position: 30 }]
+//    @UI.fieldGroup: [{ position: 30, label: 'Item No', qualifier: 'itemGroup' }]  //Object Page
+//    Item;
+    @UI.lineItem: [{ position: 40, label: 'Hospital Doctor', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 40 }]
+    @UI.fieldGroup: [{ position: 40, label: 'Hospital Doctor', qualifier: 'itemGroup' }]  //Object Page
+    Doctor;
+    
+    @UI.lineItem: [{ position: 50, label: 'Discipline', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 50 }]
+    @UI.fieldGroup: [{ position: 50, label: 'Discipline', qualifier: 'itemGroup' }]  //Object Page
+    Discipline;
+//    Zlcllastchanged;
+//    Zlastchanged;
+//    /* Associations */
+//    _parent;
+    
+}

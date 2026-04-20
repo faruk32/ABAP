@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service for ZOPD_REFUND'
+define service ZHIMS_C_OPD_REFUND_SD {
+  expose ZHIMS_C_OPD_REFUND;
+  expose ZHIMS_C_OPD_REFUND_ITEM;
+}

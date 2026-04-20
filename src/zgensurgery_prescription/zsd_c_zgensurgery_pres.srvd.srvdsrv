@@ -1,0 +1,10 @@
+@EndUserText.label: 'SD for ZHIMS_C_ZGENSURGERY_PRES'
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZHIMS_C_ZGENSURGERY_PRES'
+  }
+}
+define service Zsd_c_zgensurgery_pres {
+  expose zhims_c_zgensurgery_pres;
+  expose ZHIMS_C_GS_MED;
+}

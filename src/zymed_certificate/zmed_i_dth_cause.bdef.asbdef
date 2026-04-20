@@ -1,0 +1,79 @@
+managed implementation in class zbp_med_i_dth_cause unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZMED_I_DTH_CAUSE alias CertDeathCause
+draft table zcertdth_dt
+persistent table zmed_cert
+lock master total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+{
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  create ( authorization : global );
+  update;
+  delete;
+  field ( mandatory : create ) AdmId;
+  field ( readonly : update ) AdmId;
+  field ( readonly ) BedNum, AdmDate, AdmTime, PatientName, Age, Sex;
+
+  mapping for zmed_cert
+    {
+      AdmId                   = adm_id;
+      BedNum                  = bed_num;
+      AdmDate                 = adm_date;
+      AdmTime                 = adm_time;
+      EntryDate               = entry_date;
+      EntryTime               = entry_time;
+      Age                     = age;
+      Sex                     = sex;
+      DeceasedName            = deceased_name;
+      AgeDeath                = age_death;
+      ImmediateCause          = immediate_cause;
+      ImmediateCauseIcd       = immediate_cause_icd;
+      AntecedentCause         = antecedent_cause;
+      AntecedentCauseIcd      = antecedent_cause_icd;
+      SignificantCondition    = significant_condition;
+      SignificantConditionIcd = significant_condition_icd;
+      StatisticalOfficerUse   = statistical_officer_use;
+      MannerOfDeath           = manner_of_death;
+      InjuryOccur             = injury_occur;
+      FemalePregnanat         = female_pregnanat;
+      DateOfVerification      = date_of_verification;
+      SignatureMo             = signature_mo;
+      NameBlockLetter         = name_block_letter;
+      RegistrationNum         = registration_num;
+      PatientName             = patient_name;
+      PatientRelName          = patient_rel_name;
+      Religion                = religion;
+      Address                 = address;
+      ExpiryDate              = expiry_date;
+      ExpiryTims              = expiry_tims;
+      DeathCause              = death_cause;
+      EntryDate2              = entry_date2;
+      SignatureMo2            = signature_mo2;
+      NameBlockLetter2        = name_block_letter2;
+      RegistrationNum2        = registration_num2;
+      Attachment              = attachment;
+      Mimetype                = mimetype;
+      Filename                = filename;
+      Zcreatedby              = zcreatedby;
+      Zcreatedat              = zcreatedat;
+      Zchangedby              = zchangedby;
+      Zlcllastchanged         = zlcllastchanged;
+      Zlastchanged            = zlastchanged;
+    }
+
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}

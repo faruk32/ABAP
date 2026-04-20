@@ -1,0 +1,7 @@
+@EndUserText.label: 'Service Defination for OPD Bill'
+define service ZHIMS_C_OPD_BILL_SD {
+  expose ZHIMS_C_OPD_BILL;
+  expose ZHIMS_C_CLINIC_BOOK;
+  expose ZHIM_C_SERVICES;
+  expose ZHIMS_C_OPD_RCPT;
+}

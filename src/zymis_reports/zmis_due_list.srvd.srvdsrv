@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition: MIS Due List'
+define service ZMIS_DUE_LIST {
+  expose zmis_due_list;
+}

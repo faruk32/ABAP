@@ -1,0 +1,5 @@
+@EndUserText.label: 'SD for ZHIMS_C_NEUROLOGY_PRES'
+define service ZHIMS_SD_NEUROLOGY_PRES {
+  expose ZHIMS_C_NEUROLOGY_PRES;
+  expose ZHIMS_C_NEUROL_MED;
+}

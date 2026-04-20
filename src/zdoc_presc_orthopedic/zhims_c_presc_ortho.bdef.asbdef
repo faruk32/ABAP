@@ -1,0 +1,29 @@
+// determination determinationdeterminationprojection implementation in class ZHIMS_C_BP_PRESC_ORTHO unique;
+projection;
+strict ( 2 );
+use draft;
+define behavior for ZHIMS_C_PRESC_ORTHO alias ZhimsCPrescOrtho
+use etag
+
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Print;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _med { create; with draft; }
+}
+define behavior for ZHIMS_C_ORTHOPEDIC_MED //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _presc { with draft; }
+}

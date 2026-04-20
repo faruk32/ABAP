@@ -1,0 +1,58 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Item',
+    typeNamePlural: 'Items',
+//    title:{ value: 'concatenated_name'  },
+    description:{
+    label: 'OPD Clinical  Schedule',
+    type: #STANDARD
+    }
+}
+annotate entity ZHIMS_C_OPD_CS_ITM with
+{
+  @UI.facet: [{
+  id:'ItemInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Table',
+  targetQualifier: 'itemGroup'
+   }]
+
+  //    Zdoctorid;
+//  @UI.lineItem: [{ position: 5, label: 'Sl No', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 5 }]
+  @UI.fieldGroup: [{ position: 5, label: 'Sl No', qualifier: 'itemGroup' }] // Object Page
+  
+  Zslno;
+  @UI.lineItem: [{ position: 10, label: 'Day', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'day', qualifier: 'itemGroup' }] // Object Page
+  Zday;
+  @UI.lineItem: [{ position: 20, label: 'Time From(hh)', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Time From(hh)', qualifier: 'itemGroup' }]// Object Page
+  Ztimefromhour;
+  @UI.lineItem: [{ position: 30, label: 'Time From(mm)', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Time From(mm)', qualifier: 'itemGroup' }] // Object Page
+  Ztimefrommin;
+  @UI.lineItem: [{ position: 40, label: 'Time To(hh)', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Time To(hh)', qualifier: 'itemGroup' }]// Object Page
+  Ztimetohour;
+  @UI.lineItem: [{ position: 50, label: 'Time To(mm)', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Time To(mm)', qualifier: 'itemGroup' }]// Object Page
+  Ztimetomin;
+  @UI.lineItem: [{ position: 60, label: 'Schedule Week', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Schedule Week', qualifier: 'itemGroup' }]// Object Page
+  Zscheduleweek;
+  @UI.lineItem: [{ position: 70, label: 'Max Allowed Booking', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Max Allowed Booking', qualifier: 'itemGroup' }]// Object Page
+  Zmaxallowbooking;
+
+}

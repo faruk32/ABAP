@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Ethnicity",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Ethnicity"
+  },
+  "ui5AppDetails": {
+    "appId": "ethnicity"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_35B7E01826BB8287CF1B726ABA6EDA736E5ACD71_TM",
+    "semanticObject": "yethnicity",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_35B7E01826BB8287CF1B726ABA6EDA736E5ACD71_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Ethnicity"
+      }
+    }
+  ]
+}

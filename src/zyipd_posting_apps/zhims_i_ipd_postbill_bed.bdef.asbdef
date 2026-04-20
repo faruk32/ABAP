@@ -1,0 +1,98 @@
+managed implementation in class zbp_hims_i_ipd_postbill_bed unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZHIMS_I_IPD_POSTBILL_BED //alias <alias_name>
+persistent table zipd_bed with additional save
+draft table zipd_bed_pdt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+//etag master <field_name>
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) BedId, BedType, Ratetyp, EffDate, EffTime, Bednetamount, Availability;
+  field ( readonly : update ) PatientId, AdmId;
+  mapping for zipd_bed
+    {
+      PatientId       = patient_id;
+      AdmId           = adm_id;
+      BedId           = bed_id;
+      BedType         = bed_type;
+      Ratetyp         = rate_typ;
+      Availability    = availability;
+      EffDate         = eff_date;
+      EffTime         = eff_time;
+      CukyField       = cuky_field;
+      Bednetamount    = bednetamount;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _child { create; with draft; }
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { validation ZHIMS_I_IPD_POSTBILL_BED_ITEM~mandatory_field; }
+  internal action recalnetamount;
+
+}
+
+define behavior for ZHIMS_I_IPD_POSTBILL_BED_ITEM //alias <alias_name>
+persistent table zipd_bed_item with additional save
+draft table zipd_bed_itm_pdt
+lock dependent by _parent
+authorization dependent by _parent
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) PatientId, AdmId, SlNo,  Noofdays, Rate, Fromdt, Charge;
+//  field ( mandatory ) Chgblratetyp;
+  //  field ( readonly : update ) Changablebed, Changablebedid;
+  mapping for zipd_bed_item
+    {
+      PatientId       = patient_id;
+      AdmId           = adm_id;
+      SlNo            = sl_no;
+      Presentbedid    = presentbedid;
+      Presentbed      = presentbed;
+      Preratetyp      = pre_rate_typ;
+      Changablebedid  = changablebedid;
+      Changablebed    = changablebed;
+      Fromdt          = fromdt;
+      Todt            = todt;
+      Efftime         = eff_time;
+      Noofdays        = noofdays;
+      CukyField       = cuky_field;
+      Charge          = charge;
+      Rate            = rate;
+      Chgblratetyp    = chgbl_rate_typ;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _parent { with draft; }
+  determination SetSystemTime on modify { create; }
+  determination setpresentbed on modify { create; }
+  determination setRateType on modify { field Changablebedid; }
+  determination calnoofdays on modify { field Fromdt, Todt; }
+  determination calnet on save { create; }
+  determination calnetamount on modify { create; delete; field Changablebed, Noofdays, rate; }
+  validation mandatory_field on save { create; update; }
+
+  side effects
+  {
+    field Fromdt affects field Noofdays, $self;
+    field todt affects field Noofdays, $self;
+    field Changablebedid affects field Chgblratetyp, $self;
+  }
+}

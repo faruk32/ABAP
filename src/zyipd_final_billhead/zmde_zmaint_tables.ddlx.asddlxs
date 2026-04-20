@@ -1,0 +1,200 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Bp Master Data',
+    typeNamePlural: 'Bp Master Data'
+
+}
+annotate entity ZHIMS_I_BPMASTER with
+{
+  @UI.facet: [
+  {
+    id:'Basic',
+     position: 10,
+    purpose: #STANDARD,
+    type: #COLLECTION,
+    label: 'Location & Role'
+     },
+  {
+    id:'Collection',
+     position: 20,
+    purpose: #STANDARD,
+    type: #COLLECTION,
+    label: 'BP Customer Master Data'
+     },
+                {
+    id:'LocationInfo',
+    purpose: #STANDARD,
+    parentId: 'Basic',
+    position: 10,
+    type: #FIELDGROUP_REFERENCE,
+  //    label: 'Location & Role',
+    targetQualifier: 'locGroup'
+
+     },
+       {
+    id:'CompanyPartner',
+     position: 20,
+    purpose: #STANDARD,
+    type: #COLLECTION,
+      label: 'Company Code Data'
+     },
+           {
+    id:'HeaderInfo',
+    purpose: #STANDARD,
+    parentId: 'CompanyPartner',
+
+    position: 10,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Company Code Data',
+    targetQualifier: 'hdrGroup'
+
+     },
+              {
+    id:'salesInfo',
+    purpose: #STANDARD,
+    parentId: 'Collection',
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Sales data',
+    targetQualifier: 'salesGroup'
+
+     },
+                   {
+    id:'taxInfo',
+    purpose: #STANDARD,
+    parentId: 'Collection',
+    position: 30,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Tax data',
+    targetQualifier: 'taxGroup'
+
+     },
+                             {
+    id:'blankInfo',
+    purpose: #STANDARD,
+    parentId: 'CompanyPartner',
+    position: 30,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Partner function',
+    targetQualifier: 'blankGroup'
+
+     },
+                        {
+    id:'partnerInfo',
+    purpose: #STANDARD,
+    parentId: 'Collection',
+    position: 40,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Partner function',
+    targetQualifier: 'partGroup'
+
+     }
+     ]
+  @UI.lineItem: [{ position: 10, label: 'Location', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Location', qualifier: 'locGroup' }]
+  Location;
+  @UI.lineItem: [{ position: 20, label: 'Role', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Role', qualifier: 'locGroup' }]
+  Role;
+  @UI.lineItem: [{ position: 30, label: 'Company code', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Company code', qualifier: 'hdrGroup' }]
+  Companycode;
+  @UI.lineItem: [{ position: 40, label: 'Reconcilation account', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Reconcilation account', qualifier: 'hdrGroup' }]
+  Reconacc;
+  @UI.lineItem: [{ position: 50, label: 'Short key', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Short key', qualifier: 'hdrGroup' }]
+  Shortkey;
+  @UI.lineItem: [{ position: 60, label: 'Payment term', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Payment term', qualifier: 'hdrGroup' }]
+  Paymentterm;
+  @UI.lineItem: [{ position: 70, label: 'Sales organization', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Sales organization', qualifier: 'salesGroup' }]
+  Salesorg;
+  @UI.lineItem: [{ position: 80, label: 'Distribution channel', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Distribution channel', qualifier: 'salesGroup' }]
+  Distchannel;
+  @UI.lineItem: [{ position: 90, label: 'Division', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Division', qualifier: 'salesGroup' }]
+  Division;
+  @UI.lineItem: [{ position: 95, label: 'Stroge Location', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 140 }]
+  @UI.fieldGroup: [{ position: 95, label: 'Stroge Location', qualifier: 'salesGroup' }]
+  Lgort;
+  @UI.lineItem: [{ position: 100, label: 'Order probability', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Order probability', qualifier: 'salesGroup' }]
+  Orderprob;
+  @UI.lineItem: [{ position: 110, label: 'Delivery priority', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Delivery priority', qualifier: 'salesGroup' }]
+  Delivprior;
+  @UI.lineItem: [{ position: 120, label: 'Shipping condition', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 120 }]
+  @UI.fieldGroup: [{ position: 120, label: 'Shipping condition', qualifier: 'salesGroup' }]
+  Shipcondn;
+  @UI.lineItem: [{ position: 130, label: 'Incoterms', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 130 }]
+  @UI.fieldGroup: [{ position: 130, label: 'Incoterms', qualifier: 'salesGroup' }]
+  Incoterms;
+  @UI.lineItem: [{ position: 140, label: 'Incoterm location1', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 140 }]
+  @UI.fieldGroup: [{ position: 140, label: 'Incoterm location1', qualifier: 'salesGroup' }]
+  Incotloc1;
+
+  @UI.lineItem: [{ position: 150, label: 'Account assignment group of the customer', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 150 }]
+  @UI.fieldGroup: [{ position: 150, label: 'Account assignment group of the customer', qualifier: 'salesGroup' }]
+  Accassgngrpcus;
+  @UI.lineItem: [{ position: 160, label: 'Joig', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 160 }]
+  @UI.fieldGroup: [{ position: 160, label: 'Joig', qualifier: 'taxGroup' }]
+  Joig;
+  @UI.lineItem: [{ position: 170, label: 'Josg', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 170 }]
+  @UI.fieldGroup: [{ position: 170, label: 'Josg', qualifier: 'taxGroup' }]
+  Josg;
+  @UI.lineItem: [{ position: 180, label: 'Jocg', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 180 }]
+  @UI.fieldGroup: [{ position: 180, label: 'Jocg', qualifier: 'taxGroup' }]
+  Jocg;
+  @UI.lineItem: [{ position: 190, label: 'Joug', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 190 }]
+  @UI.fieldGroup: [{ position: 190, label: 'Joug', qualifier: 'taxGroup' }]
+  Joug;
+  @UI.lineItem: [{ position: 200, label: 'Jgos', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 200 }]
+  @UI.fieldGroup: [{ position: 200, label: 'Jgos', qualifier: 'taxGroup' }]
+  Jgos;
+  @UI.lineItem: [{ position: 210, label: 'Jtc1', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 210 }]
+  @UI.fieldGroup: [{ position: 210, label: 'Jtc1', qualifier: 'taxGroup' }]
+  Jtc1;
+  @UI.lineItem: [{ position: 220, label: 'Sold-to-Party', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 220 }]
+  @UI.fieldGroup: [{ position: 220, label: 'Sold-to-Party', qualifier: 'partGroup' }]
+  Sp;
+  @UI.lineItem: [{ position: 230, label: 'Ship-to-Party', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 230 }]
+  @UI.fieldGroup: [{ position: 230, label: 'Ship-to-Party', qualifier: 'partGroup' }]
+  Sh;
+  @UI.lineItem: [{ position: 240, label: 'Bill-to-Party', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 240 }]
+  @UI.fieldGroup: [{ position: 240, label: 'Bill-to-Party', qualifier: 'partGroup' }]
+  Bp;
+  @UI.lineItem: [{ position: 250, label: 'Payer', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 250 }]
+  @UI.fieldGroup: [{ position: 250, label: 'Payer', qualifier: 'partGroup' }]
+  Py;
+
+}

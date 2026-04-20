@@ -1,0 +1,149 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Post Operative',
+        typeNamePlural: 'Post Operatives',
+        title: {
+            type: #STANDARD, value: 'AdmId'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZC_POST_OPERATIVE with
+{
+  @UI.facet: [
+      {
+     id: 'PatientDetails',
+     purpose: #STANDARD,
+     position: 10,
+     targetQualifier: 'PatientDetails',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Patient Details'
+     },
+     {
+     id: 'SurgeryDetails',
+     purpose: #STANDARD,
+     position: 20,
+     targetQualifier: 'SurgeryDetails',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Surgery Details'
+     },
+     {
+     id: 'OnArrival',
+     purpose: #STANDARD,
+     position: 30,
+     targetQualifier: 'OnArrival',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'On Arrival to PICU/NICU/ICU/Ward'
+     },
+     {
+     id: 'HandoverGiven',
+     purpose: #STANDARD,
+     position: 40,
+     targetQualifier: 'HandoverGiven',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Handover Given By'
+     },
+     {
+     id: 'HandoverTaken',
+     purpose: #STANDARD,
+     position: 50,
+     targetQualifier: 'HandoverTaken',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Handover Taken By'
+     },
+     {
+     id: 'Advice',
+     purpose: #STANDARD,
+     position: 60,
+     targetQualifier: 'Advice',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Post Operative Advice'
+     }]
+  @UI.identification: [{ type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.lineItem: [{ position: 10, label: 'Patient Code' },
+   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PatientDetails', label: 'PatientCode' }]
+  AdmId;
+  @UI.lineItem: [{ position: 20, label: 'Patient Name' }]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PatientDetails', label: 'Patient Name' }]
+  PatientName;
+  @UI.lineItem: [{ position: 30, label: 'Age' }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'PatientDetails', label: 'Age' }]
+  Age;
+  @UI.lineItem: [{ position: 40, label: 'Sex' }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientDetails', label: 'Sex' }]
+  Sex;
+  @UI.lineItem: [{ position: 50, label: 'Name of Consultant' }]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'PatientDetails', label: 'Name of Consultant' }]
+  Consultant;
+  @UI.lineItem: [{ position: 60, label: 'Date' }]
+  EntryDate;
+  @UI.lineItem: [{ position: 70, label: 'Time' }]
+  EntryTime;
+  @UI.fieldGroup: [{ position: 5, qualifier: 'SurgeryDetails', label: 'Shift from OT to' }]
+  ShiftTo;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'SurgeryDetails', label: 'Name of Surgery' }]
+  SurgeryName;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'SurgeryDetails', label: 'Drugs used for sedation' }]
+  @UI.multiLineText: true
+  DrugsUsed;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'SurgeryDetails', label: 'IV Fluid Type/Amount used' }]
+  @UI.multiLineText: true
+  IvFluid;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'SurgeryDetails', label: 'Input (ml)' }]
+  FluidInput;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'SurgeryDetails', label: 'Output (ml)' }]
+  FluidOutput;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'SurgeryDetails', label: 'Blood Loss (ml)' }]
+  BloodLoss;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'SurgeryDetails', label: 'Blood Transfusion if any' }]
+  BloodTransfusion;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'SurgeryDetails', label: 'Any intra operative event' }]
+  @UI.multiLineText: true
+  IntraOperative;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'OnArrival', label: 'Temperature (Fahrenheit)' }]
+  Temperature;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'OnArrival', label: 'Hear Rate (/minute)' }]
+  Hr;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'OnArrival', label: 'Respiratory Rate (/minute)' }]
+  Rr;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'OnArrival', label: 'Blood Pressure (/minute)' }]
+  Bp;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'OnArrival', label: 'CRT' }]
+  Crt;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'OnArrival', label: 'Peripheries' }]
+  Peripheries;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'OnArrival', label: 'SPO2' }]
+  Spo2;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'OnArrival', label: 'Inotropic' }]
+  @UI.multiLineText: true
+  Inotropic;
+  @UI.fieldGroup: [{ position: 85, qualifier: 'OnArrival', label: 'Drains' }]
+  @UI.multiLineText: true
+  drains;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'OnArrival', label: 'ET Tube' }]
+  EtTube;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'OnArrival', label: 'Size of ETT' }]
+  EttSize;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'OnArrival', label: 'Length for fixation of ETT' }]
+  EttLength;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'OnArrival', label: 'Surgeon Notes' }]
+  SurgeonNote;
+  @UI.fieldGroup: [{ position: 130, qualifier: 'OnArrival', label: 'Time of Arrival to Unit' }]
+  ArrivalTime;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'HandoverGiven', label: 'Anaesthesiologist Name' }]
+  AnesthesiologistName;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'HandoverGiven', label: 'Signature' }]
+  AnesthesiologistSign;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'HandoverTaken', label: 'Doctor Name' }]
+  DoctorName;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'HandoverTaken', label: 'Signature' }]
+  DoctorSign;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Advice', label: 'Description' }]
+  @UI.multiLineText: true
+  PostOpAdvice;
+  @UI.lineItem: [{ position: 80, label: 'Attachment' }]
+  @UI.fieldGroup: [{ position: 80, qualifier: 'PatientDetails', label: 'Attachment' }]
+  Attachment;
+}

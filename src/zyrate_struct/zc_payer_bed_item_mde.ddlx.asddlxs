@@ -1,0 +1,77 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Payer Wise Bed Rate',
+    typeNamePlural: 'Payer Wise Bed Rate'
+      }
+ }
+annotate entity ZC_PAYER_BED_ITEM with
+{
+  @UI.facet: [{
+  id:'BedInfo',
+  purpose: #STANDARD,
+  position: 30,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Payer Wise Bed Rate' ,
+  targetQualifier: 'BED_INFO'
+   }]
+  @UI.hidden: true
+  @UI.selectionField: [{ position: 20}]
+  @UI.identification: [ { position: 10 } ]
+  @UI.lineItem: [{ position: 20, label: 'Payer'}]
+  @UI.fieldGroup: [{ position: 20, label: 'Payer', qualifier: 'BED_INFO'}]
+  Payer;
+  @UI.hidden: true
+  @UI.selectionField: [{ position: 11}]
+  @UI.identification: [{ position: 20 }]
+  @UI.lineItem: [{ position: 11, label: 'UHID'}]
+  @UI.fieldGroup: [{ position: 11, label: 'UHID', qualifier: 'BED_INFO'}]
+  Uhid;
+  @UI.selectionField: [{ position: 30}]
+  @UI.identification: [{ position: 30 }]
+  @UI.lineItem: [{ position: 30, label: 'Bed id'}]
+  @UI.fieldGroup: [{ position: 30, label: 'Bed id', qualifier: 'BED_INFO'}]
+  Bedid;
+  @UI.selectionField: [{ position: 5}]
+  //    @UI.identification: [{ position: 30, label: 'SL No', importance: #HIGH}]
+  @UI.lineItem: [{ position: 5, label: 'SL No'}]
+  @UI.fieldGroup: [{ position: 5, label: 'SL No', qualifier: 'BED_INFO'}]
+  @UI.hidden: true
+  Slno;
+  @UI.selectionField: [{ position: 25}]
+  @UI.identification: [{ position: 25 }]
+  @UI.lineItem: [{ position: 25, label: 'Location'}]
+  @UI.fieldGroup: [{ position: 25, label: 'Location', qualifier: 'BED_INFO'}]
+  location;
+  @UI.selectionField: [{ position: 40}]
+  @UI.identification: [{ position: 40 }]
+  @UI.lineItem: [{ position: 40, label: 'Bed type'}]
+  @UI.fieldGroup: [{ position: 40, label: 'Bed type', qualifier: 'BED_INFO'}]
+  Bedtype;
+  @UI.selectionField: [{ position: 50}]
+  @UI.identification: [{ position: 50 }]
+  @UI.lineItem: [{ position: 50, label: 'Rate type'}]
+  @UI.fieldGroup: [{ position: 50, label: 'Rate type', qualifier: 'BED_INFO'}]
+  Ratetype;
+  @UI.selectionField: [{ position: 60}]
+  @UI.identification: [{ position: 60 }]
+  @UI.lineItem: [{ position: 60, label: 'Rate'}]
+  @UI.fieldGroup: [{ position: 60, label: 'Rate', qualifier: 'BED_INFO'}]
+  Rate;
+  @UI.selectionField: [{ position: 70}]
+  @UI.identification: [{ position: 70 }]
+  @UI.lineItem: [{ position: 70, label: 'Discount(%)'}]
+  @UI.fieldGroup: [{ position: 70, label: 'Discount(%)', qualifier: 'BED_INFO'}]
+  Disc;
+  @UI.selectionField: [{ position: 80}]
+//  @UI.identification: [{ position: 80, label: 'Valid From', importance: #HIGH}]
+  @UI.lineItem: [{ position: 80, label: 'Valid From'}]
+  @UI.fieldGroup: [{ position: 80, label: 'Valid From', qualifier: 'BED_INFO'}]
+  validfo;
+  @UI.selectionField: [{ position: 90}]
+//  @UI.identification: [{ position: 90, label: 'Valid To', importance: #HIGH}]
+  @UI.lineItem: [{ position: 90, label: 'Valid To'}]
+  @UI.fieldGroup: [{ position: 90, label: 'Valid To', qualifier: 'BED_INFO'}]
+  validto;
+
+}

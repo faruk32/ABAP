@@ -1,0 +1,41 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Doctor Signature',
+    typeNamePlural: 'Doctor Signatures',
+    description:{
+        label: 'Upload Doctor Signature',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_DOC_SIGN with
+{
+  @UI.facet: [{
+    purpose: #STANDARD,
+    position: 10,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Doctor Information',
+    targetQualifier: 'DocInfo'
+    }]
+  @UI: { lineItem: [{ position: 40 }],
+  identification: [{ position: 40 }],
+  selectionField: [{ position: 40 }],
+  fieldGroup: [{ position: 40, label: 'Doctor Id', qualifier: 'DocInfo' }] }
+  doctorid;
+  @UI: { lineItem: [{ position: 40 }],
+  identification: [{ position: 40 }],
+  selectionField: [{ position: 40 }],
+  fieldGroup: [{ position: 40, label: 'Doctor User Id', qualifier: 'DocInfo' }] }
+  doctoruserid;
+  @UI: { lineItem: [{ position: 40 }],
+  identification: [{ position: 40 }],
+  selectionField: [{ position: 40 }],
+  fieldGroup: [{ position: 40, label: 'Doctor Name', qualifier: 'DocInfo' }] }
+  doctorname;
+  @UI: { lineItem: [{ position: 40 }],
+  identification: [{ position: 40 }],
+//  selectionField: [{ position: 40 }],
+  fieldGroup: [{ position: 40, label: 'Doctor Signature', qualifier: 'DocInfo' }] }
+  attachment;
+
+
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Applicability",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Applicability"
+  },
+  "ui5AppDetails": {
+    "appId": "applicability.zapplicability"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1367B491D1F43E30C0D54FFB23BC146FA6E7FA82_TM",
+    "semanticObject": "yvh_applicabil",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1367B491D1F43E30C0D54FFB23BC146FA6E7FA82_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Applicability"
+      }
+    }
+  ]
+}

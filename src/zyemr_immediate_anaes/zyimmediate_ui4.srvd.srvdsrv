@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service for Immediate Pre Anaesthetic'
+define service ZYIMMEDIATE_UI4 {
+  expose ZYIMMEDIATE_C_PRE as immediate;
+}

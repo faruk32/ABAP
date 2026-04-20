@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_DOMA" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DD01V>
+    <DOMNAME>ZSCHEME</DOMNAME>
+    <DDLANGUAGE>E</DDLANGUAGE>
+    <DATATYPE>CHAR</DATATYPE>
+    <LENG>000030</LENG>
+    <OUTPUTLEN>000030</OUTPUTLEN>
+    <VALEXI>X</VALEXI>
+    <DDTEXT>Scheme</DDTEXT>
+    <DOMMASTER>E</DOMMASTER>
+   </DD01V>
+   <DD07V_TAB>
+    <DD07V>
+     <DOMNAME>ZSCHEME</DOMNAME>
+     <VALPOS>0001</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>DISC</DOMVALUE_L>
+     <DDTEXT>30% Discount</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZSCHEME</DOMNAME>
+     <VALPOS>0002</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>CG/WB</DOMVALUE_L>
+     <DDTEXT>CG/WB Pensioners Scheme</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZSCHEME</DOMNAME>
+     <VALPOS>0003</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>MIOAMORE</DOMVALUE_L>
+     <DDTEXT>MioAmore (General) Scheme</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZSCHEME</DOMNAME>
+     <VALPOS>0004</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>MIOAMORE1</DOMVALUE_L>
+     <DDTEXT>MioAmore (Senior Citizen) Scheme</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZSCHEME</DOMNAME>
+     <VALPOS>0005</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>REVIEW</DOMVALUE_L>
+     <DDTEXT>Review Desun Liver Gastro clinic</DDTEXT>
+    </DD07V>
+   </DD07V_TAB>
+  </asx:values>
+ </asx:abap>
+</abapGit>

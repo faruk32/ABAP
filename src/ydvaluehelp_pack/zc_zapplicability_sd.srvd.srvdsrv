@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZAPPLICABILITY'
+define service ZC_ZAPPLICABILITY_SD {
+  expose ZC_ZAPPLICABILITY;
+}

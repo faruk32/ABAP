@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination for Location master'
+define service ZMIS_LOCATION_MASTER_SD {
+  expose ZMIS_LOCATION_MASTER;
+}

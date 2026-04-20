@@ -1,0 +1,61 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Item',
+    typeNamePlural: 'Items',
+    description:{
+    label: 'Diet Assignment Deatils',
+    type: #STANDARD
+    }
+}
+annotate view zhims_c_diet_asgmt_item
+    with 
+{
+  @UI.facet: [{
+  id:'ItemInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Table',
+  targetQualifier: 'itemGroup'
+   }]
+//  @UI: { lineItem: [{ position: 10 }],
+//         identification: [{ position: 10 }],
+//         selectionField: [{ position: 10 }]}
+//    patient_id;
+//  @UI: { lineItem: [{ position: 10 }],
+//         identification: [{ position: 10 }],
+//         selectionField: [{ position: 10 }]}
+//    ipd_id;
+//  @UI: { lineItem: [{ position: 10 }],
+//         identification: [{ position: 10 }],
+//         selectionField: [{ position: 10 }]}
+//    asgmt_id;
+  @UI: { lineItem: [{ position: 10, label: 'Diet Assignment', importance: #HIGH }], 
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'Diet Assigned', qualifier: 'itemGroup' }] }
+    diet_asgd;
+  @UI: { lineItem: [{ position: 20, label: 'Breakfast', importance: #HIGH }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Breakfast', qualifier: 'itemGroup' }]}
+    bkf;
+  @UI: { lineItem: [{ position: 30, label: 'Lunch', importance: #HIGH }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Lunch', qualifier: 'itemGroup' }]}
+    lunch;
+  @UI: { lineItem: [{ position: 40, label: 'Dinner', importance: #HIGH }],
+         identification: [{ position: 40 }],
+         selectionField: [{ position: 40 }],
+         fieldGroup: [{ position: 40, label: 'Dinner', qualifier: 'itemGroup' }]}
+    dinner;
+  @UI: { lineItem: [{ position: 50, label: 'Valid From', importance: #HIGH }],
+         fieldGroup: [{ position: 50, label: 'Valid From', qualifier: 'itemGroup' }]}
+    validf;
+  @UI: { lineItem: [{ position: 60, label: 'Valid To', importance: #HIGH }],
+         fieldGroup: [{ position: 60, label: 'Valid To', qualifier: 'itemGroup' }]}
+    validt;    
+    
+}

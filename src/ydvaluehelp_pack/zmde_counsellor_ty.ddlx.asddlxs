@@ -1,0 +1,31 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Counsellor Type Table', 
+    typeNamePlural: 'Counsellor Type Tables' 
+//    title: {
+//      type: #STANDARD, 
+//      label: 'Counsellor Type table', 
+//      value: 'Cnslrty'
+//    }
+  }
+}
+annotate entity ZC_COUNSELLOR_TY
+    with 
+{
+ @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'ZC_COUNSELLOR_TY', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Counsellor Type table', 
+    position: 1 
+  } ]
+    Cnslrty;
+    
+}

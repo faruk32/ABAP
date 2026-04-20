@@ -1,0 +1,1008 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <opd_bill>
+        <tt:value ref=".ROOT.OPD_BILL"/>
+      </opd_bill>
+      <patname>
+        <tt:value ref=".ROOT.PATNAME"/>
+      </patname>
+      <doc_name>
+        <tt:value ref=".ROOT.DOC_NAME"/>
+      </doc_name>
+      <bill_date>
+        <tt:value ref=".ROOT.BILL_DATE"/>
+      </bill_date>
+      <pat_age>
+        <tt:value ref=".ROOT.PAT_AGE"/>
+      </pat_age>
+      <uhid>
+        <tt:value ref=".ROOT.UHID"/>
+      </uhid>
+      <gender>
+        <tt:value ref=".ROOT.GENDER"/>
+      </gender>
+      <Vist_date>
+        <tt:value ref=".ROOT.VIST_DATE"/>
+      </Vist_date>
+      <payername>
+        <tt:value ref=".ROOT.PAYERNAME"/>
+      </payername>
+      <chieftxt>
+        <tt:value ref=".ROOT.CHIEFTXT"/>
+      </chieftxt>
+      <chiefvalue>
+        <tt:value ref=".ROOT.CHIEFVALUE"/>
+      </chiefvalue>
+      <present_txt>
+        <tt:value ref=".ROOT.PRESENT_TXT"/>
+      </present_txt>
+      <present_val>
+        <tt:value ref=".ROOT.PRESENT_VAL"/>
+      </present_val>
+      <allergy>
+        <tt:value ref=".ROOT.ALLERGY"/>
+      </allergy>
+      <nopain>
+        <tt:value ref=".ROOT.NOPAIN"/>
+      </nopain>
+      <pain>
+        <tt:value ref=".ROOT.PAIN"/>
+      </pain>
+      <pain_score>
+        <tt:value ref=".ROOT.PAIN_SCORE"/>
+      </pain_score>
+      <pmd_no>
+        <tt:value ref=".ROOT.PMD_NO"/>
+      </pmd_no>
+      <pmd_yes>
+        <tt:value ref=".ROOT.PMD_YES"/>
+      </pmd_yes>
+      <past_medi>
+        <tt:value ref=".ROOT.PAST_MEDI"/>
+      </past_medi>
+      <family_hist>
+        <tt:value ref=".ROOT.FAMILY_HIST"/>
+      </family_hist>
+      <social_hist>
+        <tt:value ref=".ROOT.SOCIAL_HIST"/>
+      </social_hist>
+      <current_medi>
+        <tt:value ref=".ROOT.CURRENT_MEDI"/>
+      </current_medi>
+      <bp>
+        <tt:value ref=".ROOT.BP"/>
+      </bp>
+      <temp>
+        <tt:value ref=".ROOT.TEMP"/>
+      </temp>
+      <resp>
+        <tt:value ref=".ROOT.RESP"/>
+      </resp>
+      <pulse>
+        <tt:value ref=".ROOT.PULSE"/>
+      </pulse>
+      <rhythm>
+        <tt:value ref=".ROOT.RHYTHM"/>
+      </rhythm>
+      <char>
+        <tt:value ref=".ROOT.CHAR"/>
+      </char>
+      <phynote>
+        <tt:value ref=".ROOT.PHYNOTE"/>
+      </phynote>
+      <genapp>
+        <tt:value ref=".ROOT.GENAPP"/>
+      </genapp>
+      <devlop_his>
+        <tt:value ref=".ROOT.DEVLOP_HIS"/>
+      </devlop_his>
+      <nutrition>
+        <tt:value ref=".ROOT.NUTRITION"/>
+      </nutrition>
+      <others>
+        <tt:value ref=".ROOT.OTHERS"/>
+      </others>
+      <follow_date>
+        <tt:value ref=".ROOT.FOLLOW_DATE"/>
+      </follow_date>
+      <remarks>
+        <tt:value ref=".ROOT.REMARKS"/>
+      </remarks>
+
+      <!-- CONSTITUTIONAL Table -->
+      <Table1>
+        <Row1_heading>CONSTITUTIONAL</Row1_heading>
+        <tt:loop ref=".ROOT.CONSTITUTIONAL_ITEMS">
+          <Row1>
+            <cory>
+              <tt:value ref="CORY"/>
+            </cory>
+            <corn>
+              <tt:value ref="CORN"/>
+            </corn>
+          </Row1>
+          <Row2>
+            <cogy>
+              <tt:value ref="COGY"/>
+            </cogy>
+            <cogn>
+              <tt:value ref="COGN"/>
+            </cogn>
+          </Row2>
+          <Row3>
+            <cooby>
+              <tt:value ref="COOBY"/>
+            </cooby>
+            <coobn>
+              <tt:value ref="COOBN"/>
+            </coobn>
+          </Row3>
+          <Row4>
+            <coey>
+              <tt:value ref="COEY"/>
+            </coey>
+            <coen>
+              <tt:value ref="COEN"/>
+            </coen>
+          </Row4>
+          <Row5>
+            <cocy>
+              <tt:value ref="COCY"/>
+            </cocy>
+            <cocn>
+              <tt:value ref="COCN"/>
+            </cocn>
+          </Row5>
+          <Row6>
+            <cody>
+              <tt:value ref="CODY"/>
+            </cody>
+            <codn>
+              <tt:value ref="CODN"/>
+            </codn>
+          </Row6>
+          <Row7>
+            <coabf>
+              <tt:value ref="COABF"/>
+            </coabf>
+          </Row7>
+        </tt:loop>
+      </Table1>
+
+      <!-- EYES Table -->
+      <Table2>
+        <Row2_heading>EYES</Row2_heading>
+        <tt:loop ref=".ROOT.EYES_ITEMS">
+          <Row1>
+            <eoth>
+              <tt:value ref="EOTH"/>
+            </eoth>
+          </Row1>
+          <Row2>
+            <epiy>
+              <tt:value ref="EPIY"/>
+            </epiy>
+            <epin>
+              <tt:value ref="EPIN"/>
+            </epin>
+          </Row2>
+          <Row3>
+            <epty>
+              <tt:value ref="EPTY"/>
+            </epty>
+            <eptn>
+              <tt:value ref="EPTN"/>
+            </eptn>
+          </Row3>
+          <Row4>
+            <ejay>
+              <tt:value ref="EJAY"/>
+            </ejay>
+            <ejan>
+              <tt:value ref="EJAN"/>
+            </ejan>
+          </Row4>
+          <Row5>
+            <epey>
+              <tt:value ref="EPEY"/>
+            </epey>
+            <epen>
+              <tt:value ref="EPEN"/>
+            </epen>
+          </Row5>
+          <Row6>
+            <eyabf>
+              <tt:value ref="EYABF"/>
+            </eyabf>
+          </Row6>
+        </tt:loop>
+      </Table2>
+
+      <!-- EARS/NOSE/MOUTH/THROAT Table -->
+      <Table3>
+        <Row3_heading>EARS/NOSE/MOUTH/THROAT</Row3_heading>
+        <tt:loop ref=".ROOT.THROAT_ITEMS">
+          <Row1>
+            <thliy>
+              <tt:value ref="THLIY"/>
+            </thliy>
+            <thlin>
+              <tt:value ref="THLIN"/>
+            </thlin>
+          </Row1>
+          <Row2>
+            <thory>
+              <tt:value ref="THORY"/>
+            </thory>
+            <thorn>
+              <tt:value ref="THORN"/>
+            </thorn>
+          </Row2>
+          <Row3>
+            <thsay>
+              <tt:value ref="THSAY"/>
+            </thsay>
+            <thsan>
+              <tt:value ref="THSAN"/>
+            </thsan>
+          </Row3>
+          <Row4>
+            <thphy>
+              <tt:value ref="THPHY"/>
+            </thphy>
+            <thphn>
+              <tt:value ref="THPHN"/>
+            </thphn>
+          </Row4>
+          <Row5>
+            <thbly>
+              <tt:value ref="THBLY"/>
+            </thbly>
+            <thbln>
+              <tt:value ref="THBLN"/>
+            </thbln>
+          </Row5>
+          <Row6>
+            <thswy>
+              <tt:value ref="THSWY"/>
+            </thswy>
+            <thswn>
+              <tt:value ref="THSWN"/>
+            </thswn>
+          </Row6>
+          <Row7>
+            <thabf>
+              <tt:value ref="THABF"/>
+            </thabf>
+          </Row7>
+        </tt:loop>
+      </Table3>
+
+      <!-- RESPIRATORY Table -->
+      <Table4>
+        <Row4_heading>RESPIRATORY</Row4_heading>
+        <tt:loop ref=".ROOT.RESPIRATORY_ITEMS">
+          <Row1>
+            <reefy>
+              <tt:value ref="REEFY"/>
+            </reefy>
+            <reefn>
+              <tt:value ref="REEFN"/>
+            </reefn>
+          </Row1>
+          <Row2>
+            <reasy>
+              <tt:value ref="REASY"/>
+            </reasy>
+            <reasn>
+              <tt:value ref="REASN"/>
+            </reasn>
+          </Row2>
+          <Row3>
+            <repey>
+              <tt:value ref="REPEY"/>
+            </repey>
+            <repen>
+              <tt:value ref="REPEN"/>
+            </repen>
+          </Row3>
+          <Row4>
+            <rechy>
+              <tt:value ref="RECHY"/>
+            </rechy>
+            <rechn>
+              <tt:value ref="RECHN"/>
+            </rechn>
+          </Row4>
+          <Row5>
+            <reabf>
+              <tt:value ref="REABF"/>
+            </reabf>
+          </Row5>
+        </tt:loop>
+      </Table4>
+
+      <!-- GENITOURINARY Table -->
+      <Table5>
+        <Row5_heading>GENITOURINARY</Row5_heading>
+        <tt:loop ref=".ROOT.GENITOURINARY_ITEMS">
+          <Row1>
+            <ggeny>
+              <tt:value ref="GGENY"/>
+            </ggeny>
+            <ggenn>
+              <tt:value ref="GGENN"/>
+            </ggenn>
+          </Row1>
+          <Row2>
+            <gepry>
+              <tt:value ref="GEPRY"/>
+            </gepry>
+            <geprn>
+              <tt:value ref="GEPRN"/>
+            </geprn>
+          </Row2>
+          <Row3>
+            <geabf>
+              <tt:value ref="GEABF"/>
+            </geabf>
+          </Row3>
+        </tt:loop>
+      </Table5>
+
+      <!-- NECK Table -->
+      <Table6>
+        <Row6_heading>NECK</Row6_heading>
+        <tt:loop ref=".ROOT.NECK_ITEMS">
+          <Row1>
+            <ntey>
+              <tt:value ref="NTEY"/>
+            </ntey>
+            <nten>
+              <tt:value ref="NTEN"/>
+            </nten>
+          </Row1>
+          <Row2>
+            <nmay>
+              <tt:value ref="NMAY"/>
+            </nmay>
+            <nman>
+              <tt:value ref="NMAN"/>
+            </nman>
+          </Row2>
+          <Row3>
+            <ntry>
+              <tt:value ref="NTRY"/>
+            </ntry>
+            <ntrn>
+              <tt:value ref="NTRN"/>
+            </ntrn>
+          </Row3>
+          <Row4>
+            <nthy>
+              <tt:value ref="NTHY"/>
+            </nthy>
+            <nthn>
+              <tt:value ref="NTHN"/>
+            </nthn>
+          </Row4>
+          <Row5>
+            <nnoy>
+              <tt:value ref="NNOY"/>
+            </nnoy>
+            <nnon>
+              <tt:value ref="NNON"/>
+            </nnon>
+          </Row5>
+          <Row6>
+            <nnesy>
+              <tt:value ref="nnesy"/>
+            </nnesy>
+            <nnesn>
+              <tt:value ref="nnesn"/>
+            </nnesn>
+          </Row6>
+          <Row7>
+            <nmoy>
+              <tt:value ref="NMOY"/>
+            </nmoy>
+            <nmon>
+              <tt:value ref="NMON"/>
+            </nmon>
+          </Row7>
+          <Row8>
+            <nbry>
+              <tt:value ref="NBRY"/>
+            </nbry>
+            <nbrn>
+              <tt:value ref="NBRN"/>
+            </nbrn>
+          </Row8>
+          <Row9>
+            <nabf>
+              <tt:value ref="NABF"/>
+            </nabf>
+          </Row9>
+        </tt:loop>
+      </Table6>
+
+      <!-- CARDIOVASCULAR Table -->
+      <Table7>
+        <Row7_heading>CARDIOVASCULAR</Row7_heading>
+        <tt:loop ref=".ROOT.CARDIOVASCULAR_ITEMS">
+          <Row1>
+            <capey>
+              <tt:value ref="CAPEY"/>
+            </capey>
+            <capen>
+              <tt:value ref="CAPEN"/>
+            </capen>
+          </Row1>
+          <Row2>
+            <cacay>
+              <tt:value ref="CACAY"/>
+            </cacay>
+            <cacan>
+              <tt:value ref="CACAN"/>
+            </cacan>
+          </Row2>
+          <Row3>
+            <capary>
+              <tt:value ref="CAPARY"/>
+            </capary>
+            <caparn>
+              <tt:value ref="CAPARN"/>
+            </caparn>
+          </Row3>
+          <Row4>
+            <caabf>
+              <tt:value ref="CAABF"/>
+            </caabf>
+          </Row4>
+        </tt:loop>
+      </Table7>
+
+      <!-- ABDOMEN Table -->
+      <Table8>
+        <Row8_heading>ABDOMEN</Row8_heading>
+        <tt:loop ref=".ROOT.ABDOMEN_ITEMS">
+          <Row1>
+            <adiy>
+              <tt:value ref="ADIY"/>
+            </adiy>
+            <adin>
+              <tt:value ref="ADIN"/>
+            </adin>
+          </Row1>
+          <Row2>
+            <asoy>
+              <tt:value ref="ASOY"/>
+            </asoy>
+            <ason>
+              <tt:value ref="ASON"/>
+            </ason>
+          </Row2>
+          <Row3>
+            <amay>
+              <tt:value ref="AMAY"/>
+            </amay>
+            <aman>
+              <tt:value ref="AMAN"/>
+            </aman>
+          </Row3>
+          <Row4>
+            <atey>
+              <tt:value ref="ATEY"/>
+            </atey>
+            <aten>
+              <tt:value ref="ATEN"/>
+            </aten>
+          </Row4>
+          <Row5>
+            <aboy>
+              <tt:value ref="ABOY"/>
+            </aboy>
+            <abon>
+              <tt:value ref="ABON"/>
+            </abon>
+          </Row5>
+          <Row6>
+            <aory>
+              <tt:value ref="AORY"/>
+            </aory>
+            <aorn>
+              <tt:value ref="AORN"/>
+            </aorn>
+          </Row6>
+          <Row7>
+            <ahey>
+              <tt:value ref="AHEY"/>
+            </ahey>
+            <ahen>
+              <tt:value ref="AHEN"/>
+            </ahen>
+          </Row7>
+          <Row8>
+            <apry>
+              <tt:value ref="APRY"/>
+            </apry>
+            <aprn>
+              <tt:value ref="APRN"/>
+            </aprn>
+          </Row8>
+          <Row9>
+            <ahay>
+              <tt:value ref="AHAY"/>
+            </ahay>
+            <ahan>
+              <tt:value ref="AHAN"/>
+            </ahan>
+          </Row9>
+          <Row10>
+            <aspy>
+              <tt:value ref="ASPY"/>
+            </aspy>
+            <aspn>
+              <tt:value ref="ASPN"/>
+            </aspn>
+          </Row10>
+          <Row11>
+            <afissy>
+              <tt:value ref="AFISSY"/>
+            </afissy>
+            <afissn>
+              <tt:value ref="AFISSN"/>
+            </afissn>
+          </Row11>
+          <Row12>
+            <agry>
+              <tt:value ref="AGRY"/>
+            </agry>
+            <agrn>
+              <tt:value ref="AGRN"/>
+            </agrn>
+          </Row12>
+          <Row13>
+            <atney>
+              <tt:value ref="ATNEY"/>
+            </atney>
+            <atnen>
+              <tt:value ref="ATNEN"/>
+            </atnen>
+          </Row13>
+          <Row14>
+            <ably>
+              <tt:value ref="ABLY"/>
+            </ably>
+            <abln>
+              <tt:value ref="ABLN"/>
+            </abln>
+          </Row14>
+          <Row15>
+            <amuy>
+              <tt:value ref="AMUY"/>
+            </amuy>
+            <amun>
+              <tt:value ref="AMUN"/>
+            </amun>
+          </Row15>
+          <Row16>
+            <aabf>
+              <tt:value ref="AABF"/>
+            </aabf>
+          </Row16>
+          <Row17>
+            <afisty>
+              <tt:value ref="AFISTY"/>
+            </afisty>
+            <afistn>
+              <tt:value ref="AFISTN"/>
+            </afistn>
+          </Row17>
+        </tt:loop>
+      </Table8>
+
+      <!-- MUSCULOSKELETAL Table -->
+      <Table9>
+        <Row9_heading>MUSCULOSKELETAL</Row9_heading>
+        <tt:loop ref=".ROOT.MUSCULOSKELETAL_ITEMS">
+          <Row1>
+            <maby>
+              <tt:value ref="MABY"/>
+            </maby>
+            <mabn>
+              <tt:value ref="MABN"/>
+            </mabn>
+          </Row1>
+          <Row2>
+            <mdiy>
+              <tt:value ref="MDIY"/>
+            </mdiy>
+            <mdin>
+              <tt:value ref="MDIN"/>
+            </mdin>
+          </Row2>
+          <Row3>
+            <mway>
+              <tt:value ref="MWAY"/>
+            </mway>
+            <mwan>
+              <tt:value ref="MWAN"/>
+            </mwan>
+          </Row3>
+          <Row4>
+            <mdey>
+              <tt:value ref="MDEY"/>
+            </mdey>
+            <mden>
+              <tt:value ref="MDEN"/>
+            </mden>
+          </Row4>
+          <Row5>
+            <mliy>
+              <tt:value ref="MLIY"/>
+            </mliy>
+            <mlin>
+              <tt:value ref="MLIN"/>
+            </mlin>
+          </Row5>
+          <Row6>
+            <mabf>
+              <tt:value ref="MABF"/>
+            </mabf>
+          </Row6>
+        </tt:loop>
+      </Table9>
+
+      <!-- NEUROLOGIC Table -->
+      <Table10>
+        <Row10_heading>NEUROLOGIC</Row10_heading>
+        <tt:loop ref=".ROOT.NEUROLOGIC_ITEMS">
+          <Row1>
+            <nucoy>
+              <tt:value ref="NUCOY"/>
+            </nucoy>
+            <nucon>
+              <tt:value ref="NUCON"/>
+            </nucon>
+          </Row1>
+          <Row2>
+            <nuaby>
+              <tt:value ref="NUABY"/>
+            </nuaby>
+            <nuabn>
+              <tt:value ref="NUABN"/>
+            </nuabn>
+          </Row2>
+          <Row3>
+            <nuabf>
+              <tt:value ref="NUABF"/>
+            </nuabf>
+          </Row3>
+        </tt:loop>
+      </Table10>
+
+      <!-- BREAST Table -->
+      <Table11>
+        <Row11_heading>BREAST</Row11_heading>
+        <tt:loop ref=".ROOT.BREAST_ITEMS">
+          <Row1>
+            <biny>
+              <tt:value ref="BINY"/>
+            </biny>
+            <binn>
+              <tt:value ref="BINN"/>
+            </binn>
+          </Row1>
+          <Row2>
+            <bsyy>
+              <tt:value ref="BSYY"/>
+            </bsyy>
+            <bsyn>
+              <tt:value ref="BSYN"/>
+            </bsyn>
+          </Row2>
+          <Row3>
+            <bsky>
+              <tt:value ref="BSKY"/>
+            </bsky>
+            <bskn>
+              <tt:value ref="BSKN"/>
+            </bskn>
+          </Row3>
+          <Row4>
+            <bniy>
+              <tt:value ref="BNIY"/>
+            </bniy>
+            <bnin>
+              <tt:value ref="BNIN"/>
+            </bnin>
+          </Row4>
+          <Row5>
+            <bpay>
+              <tt:value ref="BPAY"/>
+            </bpay>
+            <bpan>
+              <tt:value ref="BPAN"/>
+            </bpan>
+          </Row5>
+          <Row6>
+            <bbry>
+              <tt:value ref="BBRY"/>
+            </bbry>
+            <bbrn>
+              <tt:value ref="BBRN"/>
+            </bbrn>
+          </Row6>
+          <Row7>
+            <btey>
+              <tt:value ref="BTEY"/>
+            </btey>
+            <bten>
+              <tt:value ref="BTEN"/>
+            </bten>
+          </Row7>
+          <Row8>
+            <babf>
+              <tt:value ref="BABF"/>
+            </babf>
+          </Row8>
+        </tt:loop>
+      </Table11>
+
+      <!-- LYMPHATIC Table -->
+      <Table12>
+        <Row12_heading>LYMPHATIC</Row12_heading>
+        <tt:loop ref=".ROOT.LYMPHATIC_ITEMS">
+          <Row1>
+            <lney>
+              <tt:value ref="LNEY"/>
+            </lney>
+            <lnen>
+              <tt:value ref="LNEN"/>
+            </lnen>
+          </Row1>
+          <Row2>
+            <lxiy>
+              <tt:value ref="LXIY"/>
+            </lxiy>
+            <lxin>
+              <tt:value ref="LXIN"/>
+            </lxin>
+          </Row2>
+          <Row3>
+            <lgry>
+              <tt:value ref="LGRY"/>
+            </lgry>
+            <lgrn>
+              <tt:value ref="LGRN"/>
+            </lgrn>
+          </Row3>
+          <Row4>
+            <lyoth>
+              <tt:value ref="LYOTH"/>
+            </lyoth>
+          </Row4>
+          <Row5>
+            <labf>
+              <tt:value ref="LABF"/>
+            </labf>
+          </Row5>
+        </tt:loop>
+      </Table12>
+
+      <!-- SKIN Table -->
+      <Table13>
+        <Row13_heading>SKIN</Row13_heading>
+        <tt:loop ref=".ROOT.SKIN_ITEMS">
+          <Row1>
+            <siny>
+              <tt:value ref="SINY"/>
+            </siny>
+            <sinn>
+              <tt:value ref="SINN"/>
+            </sinn>
+          </Row1>
+          <Row2>
+            <suly>
+              <tt:value ref="SULY"/>
+            </suly>
+            <suln>
+              <tt:value ref="SULN"/>
+            </suln>
+          </Row2>
+          <Row3>
+            <sswy>
+              <tt:value ref="SSWY"/>
+            </sswy>
+            <sswn>
+              <tt:value ref="SSWN"/>
+            </sswn>
+          </Row3>
+          <Row4>
+            <snay>
+              <tt:value ref="SNAY"/>
+            </snay>
+            <snan>
+              <tt:value ref="SNAN"/>
+            </snan>
+          </Row4>
+          <Row5>
+            <svay>
+              <tt:value ref="SVAY"/>
+            </svay>
+            <svan>
+              <tt:value ref="SVAN"/>
+            </svan>
+          </Row5>
+          <Row6>
+            <swoy>
+              <tt:value ref="SWOY"/>
+            </swoy>
+            <swon>
+              <tt:value ref="SWON"/>
+            </swon>
+          </Row6>
+          <Row7>
+            <ssky>
+              <tt:value ref="SSKY"/>
+            </ssky>
+            <sskn>
+              <tt:value ref="SSKN"/>
+            </sskn>
+          </Row7>
+          <Row8>
+            <sindy>
+              <tt:value ref="SINDY"/>
+            </sindy>
+            <sindn>
+              <tt:value ref="SINDN"/>
+            </sindn>
+          </Row8>
+          <Row9>
+            <ssuy>
+              <tt:value ref="SSUY"/>
+            </ssuy>
+            <ssun>
+              <tt:value ref="SSUN"/>
+            </ssun>
+          </Row9>
+          <Row10>
+            <sabf>
+              <tt:value ref="SABF"/>
+            </sabf>
+          </Row10>
+        </tt:loop>
+      </Table13>
+
+      <!-- PSYCHIATRIC Table -->
+      <Table14>
+        <Row14_heading>PSYCHIATRIC</Row14_heading>
+        <tt:loop ref=".ROOT.PSYCHIATRIC_ITEMS">
+          <Row1>
+            <pory>
+              <tt:value ref="PORY"/>
+            </pory>
+            <porn>
+              <tt:value ref="PORN"/>
+            </porn>
+          </Row1>
+          <Row2>
+            <papy>
+              <tt:value ref="PAPY"/>
+            </papy>
+            <papn>
+              <tt:value ref="PAPN"/>
+            </papn>
+          </Row2>
+          <Row3>
+            <piny>
+              <tt:value ref="PINY"/>
+            </piny>
+            <pinn>
+              <tt:value ref="PINN"/>
+            </pinn>
+          </Row3>
+          <!--<Row4>
+            <lyoth>
+              <tt:value ref="LYOTH"/>
+            </lyoth>
+          </Row4>-->
+          <Row5>
+            <pabf>
+              <tt:value ref="PABF"/>
+            </pabf>
+          </Row5>
+        </tt:loop>
+      </Table14>
+
+      <med_inv>
+        <med_head>
+          <MED_HEAD_NAME/>
+          <MED_HEAD_ROUT/>
+          <MED_HEAD_FRE/>
+          <MED_HEAD_VALU/>
+          <MED_HEAD_DUR/>
+          <MED_HEAD_WHEN/>
+        </med_head>
+        <tt:loop ref=".ROOT.MED_ITEMS">
+          <med_item>
+            <med_name>
+              <tt:value ref="MED_NAME"/>
+            </med_name>
+            <med_route>
+              <tt:value ref="MED_ROUTE"/>
+            </med_route>
+            <med_fre>
+              <tt:value ref="MED_FRE"/>
+            </med_fre>
+            <med_valu>
+              <tt:value ref="MED_VALU"/>
+            </med_valu>
+            <med_dur>
+              <tt:value ref="MED_DUR"/>
+            </med_dur>
+            <med_when>
+              <tt:value ref="MED_WHEN"/>
+            </med_when>
+          </med_item>
+        </tt:loop>
+        <tt:loop ref=".ROOT.NOTE">
+          <note>
+            <notetxt>
+              <tt:value ref="NOTETXT"/>
+            </notetxt>
+            <notevalue>
+              <tt:value ref="NOTEVALUE"/>
+            </notevalue>
+          </note>
+        </tt:loop>
+      </med_inv>
+
+      <docname2>
+        <tt:value ref=".ROOT.DOCNAME2"/>
+      </docname2>
+      <doc_degree>
+        <tt:value ref=".ROOT.DOC_DEGREE"/>
+      </doc_degree>
+      <doc_reg>
+        <tt:value ref=".ROOT.DOC_REG"/>
+      </doc_reg>
+      <pdfd>
+        <tt:value ref=".ROOT.PDFD"/>
+      </pdfd>
+      <inv_plan>
+        <tt:value ref=".ROOT.INV_PLAN"/>
+      </inv_plan>
+      <medi_adv>
+        <tt:value ref=".ROOT.MEDI_ADV"/>
+      </medi_adv>
+      <hr_yes>
+        <tt:value ref=".ROOT.HR_YES"/>
+      </hr_yes>
+      <hr_no>
+        <tt:value ref=".ROOT.HR_NO"/>
+      </hr_no>
+      <elos>
+        <tt:value ref=".ROOT.ELOS"/>
+      </elos>
+      <curr_date>
+        <tt:value ref=".ROOT.CURR_DATE"/>
+      </curr_date>
+      <curr_time>
+        <tt:value ref=".ROOT.CURR_TIME"/>
+      </curr_time>
+      <signature>
+        <tt:value ref=".ROOT.SIGNATURE"/>
+      </signature>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

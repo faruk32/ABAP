@@ -1,0 +1,12 @@
+@EndUserText: {
+  label: 'Service Definition for ZHIMS_C_IPD_CONS_VISIT_DTLHD'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZHIMS_C_IPD_CONS_VISIT_DTLHD'
+  }
+}
+define service ZHIMS_SD_IPD_CONS_VSIT_DETL {
+  expose ZHIMS_C_IPD_CONS_VISIT_DTLHD;
+  expose ZHIMS_C_IPD_CONS_VISIT_DTLITM;
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for OPD Cardiology'
+define service ZOPD_C_CARDIOLOGY_SD {
+  expose ZOPD_C_CARDIOLOGY;
+  expose ZOPD_C_CARDIO_MEDICINE;
+}

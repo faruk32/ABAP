@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service definition for Pre Dialysis'
+define service ZYPRE_DIALYSIS_UI4 {
+  expose ZYPRE_C_DIALYSIS as dialysis;
+  expose ZYPRE_C_ORDERS   as Orders;
+}

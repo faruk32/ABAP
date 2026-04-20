@@ -1,0 +1,4 @@
+@EndUserText.label: 'Admission pack'
+define service ZC_ADM_PACK {
+  expose ZC_ADM_PACk;
+}

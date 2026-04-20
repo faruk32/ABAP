@@ -1,0 +1,98 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'OPD Doctor Scheduling Log ',
+typeNamePlural: 'OPD Doctor Scheduling Log ',
+    description:{
+        label: 'OPD Doctor Scheduling Log ',
+        type: #STANDARD
+    }
+
+}
+annotate entity zopd_c_doc_sch_log_details with
+{
+  @UI.facet: [
+
+                {
+                  id: 'Head_Id',
+                  purpose: #STANDARD,
+                  type:#COLLECTION,
+
+                  label: 'Doctor Scheduling Header Information',
+                  position: 10
+                  },
+                  {
+                     id: 'GenInfo',
+                     purpose: #STANDARD,
+                     parentId: 'Head_Id',
+                     position: 10,
+                     targetQualifier: 'Gen_INFO',
+                     type: #FIELDGROUP_REFERENCE,
+                     label: 'Header Information'
+                     }
+                     ,
+                      {
+                    id: 'idSLOTS',
+                    purpose: #STANDARD,
+                    position: 20,
+                    targetElement: '_child',
+                    type: #LINEITEM_REFERENCE,
+                    label: 'Doctor Scheduling Items Information'
+                    },
+                      {
+                    id: 'idLEAVE',
+                    purpose: #STANDARD,
+                    position: 30,
+                    targetElement: '_leave',
+                    type: #LINEITEM_REFERENCE,
+                    label: 'Doctor Scheduling Leave Information'
+                    }
+                    ]
+
+
+  //      Logid;
+  @UI.lineItem: [{ position: 10, label: 'Department', importance: #HIGH }] //List Report
+
+  @UI.fieldGroup: [{ position: 10, label: 'Department', qualifier : 'Gen_INFO' }]  //Object Page
+  Dept;
+  @UI.lineItem: [{ position: 15, label: 'Doctor Name', importance: #HIGH }] //List Report
+
+  @UI.fieldGroup: [{ position: 15, label: 'Doctor Name', qualifier : 'Gen_INFO' }]  //Object Page
+  Docname;
+  @UI.lineItem: [{ position: 20, label: 'Doctor Id', importance: #HIGH }] //List Report
+
+  @UI.fieldGroup: [{ position: 20, label: 'Doctor Id', qualifier : 'Gen_INFO' }]  //Object Page
+  Docid;
+  @UI.lineItem: [{ position: 25, label: 'Created By', importance: #HIGH }] //List Report
+
+  @UI.fieldGroup: [{ position: 25, label: 'Created By', qualifier : 'Gen_INFO' }]  //Object Page
+  Zcreatedby;
+  @UI.lineItem: [{ position: 30, label: 'Created At', importance: #HIGH }] //List Report
+
+  @UI.fieldGroup: [{ position: 30, label: 'Created At', qualifier : 'Gen_INFO' }]  //Object Page
+  Zcreatedat;
+
+  //  Zchngdby;
+  @UI.lineItem: [{ position: 35, label: 'Changed By', importance: #HIGH }] //List Report
+
+  @UI.fieldGroup: [{ position: 35, label: 'Changed By', qualifier : 'Gen_INFO' }]  //Object Page
+  Zchangedby;
+  @UI.lineItem: [{ position: 40, label: 'Changed At', importance: #HIGH }] //List Report
+
+  @UI.fieldGroup: [{ position: 40, label: 'Changed At', qualifier : 'Gen_INFO' }]  //Object Page
+  Zchangeat;
+  @UI.lineItem: [{ position: 28, label: 'Changing Operation', importance: #HIGH }] //List Report
+
+  @UI.fieldGroup: [{ position: 28, label: 'Changing Operation', qualifier : 'Gen_INFO' }]  //Object Page
+  ChangingOperation;
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 80, label: 'Last Changed At', importance: #LOW }] //List Report
+  @UI.identification: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Last Changed At', qualifier: 'Gen_INFO' }]  //Object Page
+  Zlcllastchanged;
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 90, label: 'Created At', importance: #LOW }] //List Report
+  @UI.fieldGroup: [{ position: 90, label: 'Created At', qualifier: 'Gen_INFO' }]  //Object Page
+  Zlastchanged;
+
+}

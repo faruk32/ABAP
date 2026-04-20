@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Bed",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Bed"
+  },
+  "ui5AppDetails": {
+    "appId": "yipdbed"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_28BE3CB030FC0486EEC1DE3EB934F440140D2855_TM",
+    "semanticObject": "ZYIPD_BED",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_28BE3CB030FC0486EEC1DE3EB934F440140D2855_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Bed"
+      }
+    }
+  ]
+}

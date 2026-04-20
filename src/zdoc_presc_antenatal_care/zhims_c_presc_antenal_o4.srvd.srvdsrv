@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Def for ZHIMS_C_PRESC_ANTENAL_O4'
+define service ZHIMS_C_PRESC_ANTENAL_O4 {
+  expose ZHIMS_C_PRESC_ANTENAL;
+  expose ZHIMS_C_PRESC_ANTENAL_I;
+  expose ZHIMS_C_PRESC_ANTENAL_M;
+}

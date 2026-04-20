@@ -1,0 +1,352 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'OPD Doctor Prescription',
+    typeNamePlural: 'OPD Doctor Prescriptions',
+    description:{
+        label: 'Manage Doctor Prescription',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_ZOPD_DOC_PRESC with
+{
+
+  @UI.facet: [{
+     id: 'patient_Id',
+     purpose: #STANDARD,
+     type:#COLLECTION,
+
+     label: 'General Information',
+     position: 10
+     },
+           {
+           id: 'BasicData',
+           purpose: #STANDARD,
+           parentId: 'patient_Id',
+           position: 10,
+           targetQualifier: 'BasicGroup',
+           type: #FIELDGROUP_REFERENCE,
+           label: 'Basic Data'
+           },
+           {
+           id: 'Defination',
+           purpose: #STANDARD,
+           parentId: 'patient_Id',
+           position: 20,
+           targetQualifier: 'Defination',
+           type: #FIELDGROUP_REFERENCE,
+           label: ''
+           },
+           {
+           id: 'Defination1',
+           purpose: #STANDARD,
+           parentId: 'patient_Id',
+           position: 30,
+           targetQualifier: 'Defination1',
+           type: #FIELDGROUP_REFERENCE,
+           label: ''
+           },
+           {
+           id: 'Defination2',
+           purpose: #STANDARD,
+           parentId: 'patient_Id',
+           position: 40,
+           targetQualifier: 'Defination2',
+           type: #FIELDGROUP_REFERENCE,
+           label: ''
+           },
+
+     {
+     id: 'SerInfo',    // for Item Details
+     purpose: #STANDARD,
+     type: #LINEITEM_REFERENCE,
+     position: 30,
+  //   parentId: 'Item',
+     targetElement: '_ser',
+     label: 'Investigation Suggested'
+
+     },
+              {
+     id: 'MedInfo',
+     purpose: #STANDARD,
+     type: #LINEITEM_REFERENCE,
+     position: 40,
+     targetElement: '_med',
+     label: 'Medications'
+
+     },
+    { id: 'Sytem',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Systematic Examination',
+    position: 20
+    },
+
+        {
+        id: 'SystemDef',
+        purpose: #STANDARD,
+        parentId: 'Sytem',
+        position: 20,
+        targetQualifier: 'SystemDef',
+        type: #FIELDGROUP_REFERENCE,
+        label: 'Systematic Examination'
+        },
+        {
+        id: 'SystemDef1',
+        purpose: #STANDARD,
+        parentId: 'Sytem',
+        position: 30,
+        targetQualifier: 'SystemDef1',
+        type: #FIELDGROUP_REFERENCE,
+        label: '.'
+        },
+         {
+        id: 'SystemTreat',
+        purpose: #STANDARD,
+        parentId: 'Sytem',
+        position: 40,
+        targetQualifier: 'SystemTreat',
+        type: #FIELDGROUP_REFERENCE,
+        label: 'Treatment'
+        },
+        {
+    id: 'ideye',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Eye',
+    position:15
+    },
+    {
+      id: 'idcheye',
+      purpose: #STANDARD,
+      parentId: 'ideye',
+      position: 10,
+      targetQualifier: 'eye',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'EYE'
+      },
+    {
+    id: 'idFollow',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Follow',
+    position: 50
+    },
+    {
+      id: 'idchFollow',
+      purpose: #STANDARD,
+      parentId: 'idFollow',
+      position: 50,
+      targetQualifier: 'Follow',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Follow'
+      },
+
+      {
+      id: 'LOG_INFO',          // Tab for Log Information
+      purpose: #STANDARD,
+      type:#COLLECTION,
+      position: 70,
+      label: 'LOG Information'
+      },
+      {
+      id: 'LOGINFO',
+      purpose: #STANDARD,
+      parentId: 'LOG_INFO',
+      position: 70,
+      targetQualifier: 'LOG_INFO',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'LOG Information'
+      }
+        ]
+
+
+  @UI: { lineItem: [{ position: 15 , label: 'OPD Bill'},
+  { type: #FOR_ACTION, dataAction: 'PRINT_PRESC', label: 'Generate Print',  emphasized: true }
+  ],
+       identification: [{ position: 15 },
+       { type: #FOR_ACTION, dataAction: 'print_presc', label: 'Generate Print', emphasized: true , position: 16, importance: #HIGH }
+       ],
+       selectionField: [{ position: 15 }],
+       fieldGroup: [{ position: 15, label: 'OPD Bill', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'OPD Bill'
+  Opdbill;
+
+  @UI: { lineItem: [{ position: 18 , label: 'Prescription No'}],
+       identification: [{ position: 18 }],
+       selectionField: [{ position: 18 }],
+       fieldGroup: [{ position: 18, label: 'Prescription No', qualifier: 'BasicGroup' }] }
+
+  Prescno;
+
+  @UI: { lineItem: [{ position: 20, label: 'Patient Name' }],
+      identification: [{ position: 20 }],
+      selectionField: [{ position: 20 }],
+      fieldGroup: [{ position: 20, label: 'Patient Name', qualifier: 'Defination' }] }
+  Patientname;
+
+  @UI: { lineItem: [{ position: 21, label: 'Payer Name' }],
+     identification: [{ position: 21 }],
+     selectionField: [{ position: 21 }],
+     fieldGroup: [{ position: 21, label: 'Payer Name', qualifier: 'Defination' }] }
+  Payername;
+  @UI: { lineItem: [{ position: 25, label: 'Gender' }],
+     identification: [{ position: 25 }],
+     fieldGroup: [{ position: 25, label: 'Gender', qualifier: 'BasicGroup' }] }
+  Gender;
+  @UI: { lineItem: [{ position: 30, label: 'Patient Id' }],
+     identification: [{ position: 30 }],
+     selectionField: [{ position: 30 }],
+     fieldGroup: [{ position: 30, label: 'Patient Id', qualifier: 'BasicGroup' }] }
+  Patientid;
+  @UI: { lineItem: [{ position: 35, label: 'OPD Date' }],
+    identification: [{ position: 35 }],
+    selectionField: [{ position: 35 }],
+    fieldGroup: [{ position: 35, label: 'OPD Date', qualifier: 'Defination' }] }
+  Opddate;
+  @UI: { lineItem: [{ position: 40, label: 'Doctor Name' }],
+   identification: [{ position: 40 }],
+   selectionField: [{ position: 40 }],
+   fieldGroup: [{ position: 40, label: 'Doctor Name', qualifier: 'Defination' }] }
+  Doctorname;
+  @UI: { lineItem: [{ position: 45, label: 'Body Temparature' }],
+    identification: [{ position: 45 }],
+    fieldGroup: [{ position: 45, label: 'Body Temparature', qualifier: 'BasicGroup' }] }
+  Bodytemp;
+  @UI: { lineItem: [{ position: 50, label: 'Blood Pressure' }],
+   identification: [{ position: 50 }],
+   fieldGroup: [{ position: 50, label: 'Blood Pressure', qualifier: 'BasicGroup' }] }
+  Bodypres;
+  @UI: { lineItem: [{ position: 31 , label: 'Prescription'}],
+        identification: [{ position: 31 }],
+//        selectionField: [{ position: 31 }],
+        fieldGroup: [{ position: 31, label: 'Prescription', qualifier: 'Defination' }] }
+  @EndUserText.label: 'Prescription'
+  attachment;
+  //  @UI.lineItem: [{ position: 90, label: 'Respiratory Rate', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Respiratory Rate (/minute)', qualifier: 'Defination' }] //Object Page
+  Resprate;
+  //  @UI.lineItem: [{ position: 100, label: 'Height', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Height', qualifier: 'BasicGroup' }] //Object Page
+  Height;
+  //    @UI.lineItem: [{ position: 110, label: 'Weight', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Weight (Kg)', qualifier: 'BasicGroup' }] //Object Page
+  Weight;
+  //    @UI.lineItem: [{ position: 120, label: 'SpO2', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 120 }]
+  @UI.fieldGroup: [{ position: 120, label: 'SpO2 (%)', qualifier: 'Defination' }] //Object Page
+  Spo2;
+  //    @UI.lineItem: [{ position: 130, label: 'Pulse / Heart Rate', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 130 }]
+  @UI.fieldGroup: [{ position: 130, label: 'Pulse / Heart Rate  (BPM)', qualifier: 'Defination' }] //Object Page
+  Pulse;
+  //    @UI.lineItem: [{ position: 140, label: 'Capilary Blood Glucose', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 140 }]
+  @UI.fieldGroup: [{ position: 140, label: 'Capilary Blood Glucose', qualifier: 'BasicGroup' }] //Object Page
+  Capbldgluco;
+  //    @UI.lineItem: [{ position: 150, label: 'BMI', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 150 }]
+  @UI.fieldGroup: [{ position: 150, label: 'BMI', qualifier: 'BasicGroup' }] //Object Page
+  Bmi;
+  //    @UI.lineItem: [{ position: 160, label: 'Head Circumfrence', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 160 }]
+  @UI.fieldGroup: [{ position: 160, label: 'Head Circumfrence', qualifier: 'Defination' }] //Object Page
+  Headcircum;
+  //  @UI.lineItem: [{ position: 170, label: 'Body Surface Area', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 170 }]
+  @UI.fieldGroup: [{ position: 170, label: 'Body Surface Area', qualifier: 'Defination' }] //Object Page
+  Bodysur;
+  @UI.fieldGroup: [{ position: 180, label: 'Cheif Complaints', qualifier: 'Defination1' }]
+  @UI.multiLineText: true
+  Cheifcompl;
+  @UI.fieldGroup: [{ position: 190, label: 'Past Medical/ Surgical History', qualifier: 'Defination1' }]
+  @UI.multiLineText: true
+  Pastmedhis;
+  @UI.fieldGroup: [{ position: 200, label: 'GCS Score', qualifier: 'Defination1' }]
+  @UI.multiLineText: true
+  Gcs;
+  @UI.fieldGroup: [{ position: 210, label: 'Family or Social History', qualifier: 'Defination1' }]
+  @UI.multiLineText: true
+  Famsochis;
+  @UI.fieldGroup: [{ position: 220, label: 'Past Investigation', qualifier: 'Defination1' }]
+  @UI.multiLineText: true
+  Pastinves;
+  @UI.fieldGroup: [{ position: 230, label: 'General Examination', qualifier: 'Defination2' }]
+  @UI.multiLineText: true
+  Genexam;
+  @UI.fieldGroup: [{ position: 240, label: 'History of allergies', qualifier: 'Defination2' }]
+  @UI.multiLineText: true
+  Allergihis;
+  @UI.fieldGroup: [{ position: 250, label: 'Previous Medication', qualifier: 'Defination2' }]
+  @UI.multiLineText: true
+  Premed;
+  @UI.fieldGroup: [{ position: 260, label: 'Local Examination', qualifier: 'Defination2' }]
+  @UI.multiLineText: true
+  Loclexm;
+  @UI.fieldGroup: [{ position: 270, label: 'Pallor', qualifier: 'eye' }]
+  Pallor;
+  @UI.fieldGroup: [{ position: 280, label: 'Icterus', qualifier: 'eye' }]
+  Icterus;
+  @UI.fieldGroup: [{ position: 290, label: 'Oedema', qualifier: 'eye' }]
+  Oedema;
+  @UI.fieldGroup: [{ position: 300, label: 'Clubbing', qualifier: 'eye' }]
+  Clubbing;
+  @UI.fieldGroup: [{ position: 310, label: 'Lymphedema', qualifier: 'eye' }]
+  Lymphedema;
+  @UI.fieldGroup: [{ position: 320, label: 'Nutritional Screen', qualifier: 'eye' }]
+  Nutriscreen;
+  @UI.fieldGroup: [{ position: 330, label: 'CNS', qualifier: 'SystemDef' }]
+  @UI.multiLineText: true
+  Cns;
+  @UI.fieldGroup: [{ position: 340, label: 'Others', qualifier: 'SystemDef' }]
+  @UI.multiLineText: true
+  Others;
+  @UI.fieldGroup: [{ position: 350, label: 'OBG/Gynae', qualifier: 'SystemDef' }]
+  @UI.multiLineText: true
+  Obggynae;
+  @UI.fieldGroup: [{ position: 360, label: 'Diagnosis', qualifier: 'SystemDef' }]
+  @UI.multiLineText: true
+  Diagnosis;
+  @UI.fieldGroup: [{ position: 370, label: 'CVS', qualifier: 'SystemDef1' }]
+  @UI.multiLineText: true
+  Cvs;
+  @UI.fieldGroup: [{ position: 380, label: 'Per Abdomen', qualifier: 'SystemDef1' }]
+  @UI.multiLineText: true
+  Perabdomen;
+  @UI.fieldGroup: [{ position: 390, label: 'Respiratory System', qualifier: 'SystemDef1' }]
+  @UI.multiLineText: true
+  Respiratory;
+  @UI.fieldGroup: [{ position: 400, label: 'Maternal Nutrition Advice', qualifier: 'SystemDef1' }]
+  @UI.multiLineText: true
+  Maternal;
+  @UI.fieldGroup: [{ position: 410, label: 'Conservative Management', qualifier: 'SystemTreat' }]
+  @UI.multiLineText: true
+  Consermang;
+  @UI.fieldGroup: [{ position: 420, label: 'Any Proposed Surgery/ Procedure', qualifier: 'SystemTreat' }]
+  @UI.multiLineText: true
+  Anyprosurgpro;
+  @UI.fieldGroup: [{ position: 430, label: 'Proposal Admission', qualifier: 'SystemTreat' }]
+  Proposaladm;
+  @UI.fieldGroup: [{ position: 440, label: 'Surgery Date', qualifier: 'SystemTreat' }]
+  Admdate;
+  @UI.fieldGroup: [{ position: 450, label: 'Remarks', qualifier: 'Follow' }]
+  @UI.multiLineText: true
+  Remarks;
+  @UI.fieldGroup: [{ position: 460, label: 'If Others', qualifier: 'Follow' }]
+  @UI.multiLineText: true
+  Ifother;
+  @UI.fieldGroup: [{ position: 470, label: 'Follow Up Date', qualifier: 'Follow' }]
+  Followdate;
+  @UI.fieldGroup: [{ position: 480, label: 'Created By', qualifier: 'LOG_INFO' }] //Object Page
+  Zcreatedby;
+  @UI.fieldGroup: [{ position: 490, label: 'Created At', qualifier: 'LOG_INFO' }] //Object Page
+  Zcreatedat;
+  @UI.fieldGroup: [{ position: 500, label: 'Changed By', qualifier: 'LOG_INFO' }] //Object Page
+  Zchngdby;
+  @UI.fieldGroup: [{ position: 510, label: 'Local Last Changed', qualifier: 'LOG_INFO' }] //Object Page
+  Zlcllastchanged;
+  @UI.fieldGroup: [{ position: 520, label: 'Last Changed', qualifier: 'LOG_INFO' }] //Object Page
+  Zlastchanged;
+}

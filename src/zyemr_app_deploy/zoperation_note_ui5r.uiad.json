@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Operation Note",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Operation Note"
+  },
+  "ui5AppDetails": {
+    "appId": "operationnote.operationnote"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_F24ED2E8E3C3549187F0CBB5DF8CF9E152D2422D_TM",
+    "semanticObject": "zoperation_note",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_F24ED2E8E3C3549187F0CBB5DF8CF9E152D2422D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Operation Note"
+      }
+    }
+  ]
+}

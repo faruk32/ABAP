@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "ENT",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "ENT"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresent.docpresent"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_53CB8648D38ECA15E4F6042DD1E29BB36F0F120E_TM",
+    "semanticObject": "ypres_ent",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_53CB8648D38ECA15E4F6042DD1E29BB36F0F120E_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "ENT"
+      }
+    }
+  ]
+}

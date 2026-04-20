@@ -1,0 +1,46 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Dialysis Information',
+    description :{
+        label: 'Dialysis Information',
+        type: #STANDARD
+    }
+ }
+annotate entity ZYDIALYSIS_C_ORDERS with 
+{
+  @UI.facet: [
+     {
+      id: 'ItemInfo',
+      purpose: #STANDARD,
+      position: 10,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Dialysisinfo',
+      label: 'Dialysis Information'
+     }]
+
+  @UI: {lineItem: [{ position : 10, label: 'Time', importance: #HIGH  }],
+  fieldGroup: [{ position: 10, qualifier: 'Dialysisinfo', label: 'Time' }]}
+      EntryTime;
+        @UI: {lineItem: [{ position : 20, label: 'BP MM Hg', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Dialysisinfo', label: 'BP MM Hg' }]}
+      Bp;
+        @UI: {lineItem: [{ position : 30, label: 'Pulse/Spo2', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'Dialysisinfo', label: 'Pulse/Spo2' }]}
+      Pulse;
+        @UI: {lineItem: [{ position : 40, label: 'Blood Flow', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'Dialysisinfo', label: 'Blood Flow' }]}
+      Blood;
+        @UI: {lineItem: [{ position : 50, label: 'VP MM Hg', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, qualifier: 'Dialysisinfo', label: 'VP MM Hg' }]}
+      Vp;
+        @UI: {lineItem: [{ position : 60, label: 'TMP mm HG', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, qualifier: 'Dialysisinfo', label: 'TMP mm HG' }]}
+      Tmp;
+        @UI: {lineItem: [{ position : 70, label: 'U.F.', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Dialysisinfo', label: 'U.F.' }]}
+      Uf;
+        @UI: {lineItem: [{ position : 80, label: 'Remarks', importance: #HIGH  }],
+  fieldGroup: [{ position: 80, qualifier: 'Dialysisinfo', label: 'Remarks' }]}
+      Remark;
+    
+}

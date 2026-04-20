@@ -1,0 +1,182 @@
+managed implementation in class ZHIMS_BP_PRESC_GYNO unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_PRESC_GYNO alias ZhimsIPrescGyno
+persistent table zpresc_obst_gyno
+draft table zprsc_obst_gno_d
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( global )
+
+{
+  field ( numbering : managed ) Zuid;
+  field ( mandatory : create )
+  OpdBill;
+  field ( mandatory : create ) predata;
+
+  field ( readonly )
+  Zcreatedby, Zcreatedat, Zchangedby, Zlcllastchanged, Zlastchanged,
+  PhyBp, PhyTemp, PhyResp, PhyPulse, PhyHeight, phynote,
+  PhyWeight, PhyBmi, Patientname, Payername, Gender, Age, AgeUnit, Patientid, Opddate,
+  Doctorname, Doctorid, PainScore, PainScrn, PainManage, PhySpo2, PhyCapillary, PhyHeadcircum, PhyBodysufr;
+
+  field ( readonly : update )
+  OpdBill;
+
+//  field ( mandatory ) ChiefComp, HistPrstIll, PfDiagnosis, HosRequir;
+  field ( features : instance ) FollowReq, FollowDate;
+
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  //added on 08.11***************************************************
+  determination fetchpreviousdata on modify { field predata; create; }
+  mapping for zpresc_obst_gyno
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Patientname     = patientname;
+      Payername       = payername;
+      Gender          = gender;
+      Age             = age;
+      AgeUnit         = age_unit;
+      Patientid       = patientid;
+      Opddate         = opddate;
+      Doctorname      = doctorname;
+      Doctorid        = doctorid;
+      ChiefComp       = chief_comp;
+      HistPrstIll     = hist_prst_ill;
+      Allergy         = allergy;
+      Menarche        = menarche;
+      MenstHist       = menst_hist;
+      Dysmenorrhea    = dysmenorrhea;
+      Lmp             = lmp;
+      PapSmear        = pap_smear;
+      Contraception   = contraception;
+      ObstetricHist   = obstetric_hist;
+      PreviousDelv    = previous_delv;
+      Abortions       = abortions;
+      EctopicPreg     = ectopic_preg;
+      MolarPreg       = molar_preg;
+      Iufd            = iufd;
+      Lcb             = lcb;
+      PainScrn        = pain_scrn;
+      PainScore       = pain_score;
+      PainManage      = pain_manage;
+      PastMedHist     = past_med_hist;
+      FamilyHist      = family_hist;
+      SocialHist      = social_hist;
+      CurrMedi        = curr_medi;
+      PhyBp           = phy_bp;
+      PhyTemp         = phy_temp;
+      PhyResp         = phy_resp;
+      PhyPulse        = phy_pulse;
+      PhyRhythm       = phy_rhythm;
+      PhyCharacter    = phy_character;
+      PhyHeight       = phy_height;
+      PhyWeight       = phy_weight;
+      PhyBmi          = phy_bmi;
+      PhySpo2         = phy_spo2;
+      PhyCapillary    = phy_capillary;
+      PhyHeadcircum   = phy_headcircum;
+      PhyBodysufr     = phy_bodysurf;
+      phynote         = phy_note;
+      GenApper        = gen_apper;
+      Nutrition       = nutition;
+      Prognosis       = prognosis;
+      AbdMass         = abd_mass;
+      AbdHernia       = abd_hernia;
+      AbdOrgano       = abd_organo;
+      AbdScar         = abd_scar;
+      AbdOth          = abd_oth;
+      BrstAppr        = brst_appr;
+      BrstTender      = brst_tender;
+      BrstNipple      = brst_nipple;
+      BrstMass        = brst_mass;
+      ExtGenitalia    = ext_genitalia;
+      UrethralMeatus  = urethral_meatus;
+      Urethra         = urethra;
+      Vagina          = vagina;
+      Cervix          = cervix;
+      Bladder         = bladder;
+      Uterus          = uterus;
+      Adnexa          = adnexa;
+      AnusPerineum    = anus_perineum;
+      DigiRectal      = digi_rectal;
+      PfDiagnosis     = pf_diagnosis;
+      TreatInves      = treat_inves;
+      HosRequir       = hos_requir;
+      HosStay         = hos_stay;
+      TreatMain       = treat_main;
+      Remarks         = remarks;
+      IfOthers        = ifother;
+      FollowReq       = flup_requir;
+      FollowDate      = followdate;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      Attachment      = attachment;
+      Mimetype        = mimetype;
+      Filename        = filename;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchangedby      = zchangedby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  //  action ( features : instance ) Print;
+  association _child { create; with draft; }
+  action ( features : instance ) Print result [1] $self;
+  determination setpredefined_data on modify { create; }
+  determination SYSTEM_DATETIME on save { create; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+
+ side effects
+{
+  field HosRequir affects  field FollowReq, field FollowDate , $self;
+  field FollowReq affects  field FollowDate,$self ;
+}
+}
+define behavior for ZHIMS_I_GYNO_MED //alias <alias_name>
+persistent table zpresc_gyno_med
+draft table zpresc_gynmed_d
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  mapping for zpresc_gyno_med
+    {
+      zuid            = zuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      medcinname      = Medcinname;
+      Productstatus   = productstats;
+      route           = Route;
+      Drup            = drup;
+      dosage          = dosage;
+      value           = value;
+      duration        = duration;
+      zwhen           = zwhen;
+      Dose            = dose;
+      note            = note;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchngdby        = zchngdby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  update;
+  delete;
+  field ( readonly ) OpdBill, Slno, Zuid, zlcllastchanged, zlastchanged;
+  field ( mandatory ) Medcinname;
+  association _parent { with draft; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+
+}

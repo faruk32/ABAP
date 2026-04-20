@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Pre Anaethesia Checkup'
+define service ZSD_PRE_ANAE_CHECKUP {
+  expose ZC_PRE_ANAESTHESIA as main;
+  expose ZC_PRE_ANAE_DRUGS  as drugs;
+}

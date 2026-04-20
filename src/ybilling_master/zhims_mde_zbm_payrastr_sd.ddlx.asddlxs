@@ -1,0 +1,53 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName: 'Slab Details',
+typeNamePlural: 'Slab Details',
+description:{
+type: #STANDARD
+}}
+annotate entity ZHIMS_C_ZBM_PAYRASTR_SD
+    with 
+{
+    @UI.facet: [
+     {
+                    id: 'SdInfo',
+                    purpose: #STANDARD,
+                    position: 10,
+                    targetQualifier: 'SD_INFO',
+                    type: #FIELDGROUP_REFERENCE,
+                    label: 'Slab Details'
+                    }]
+   @UI.lineItem: [{position: 10, label: 'Sl No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Sl No'
+  @UI.fieldGroup: [{ position: 10, label: 'Sl No' , qualifier: 'SD_INFO'}]
+  @UI.identification: [{ position: 10 }]
+   Itemno;
+  @UI.lineItem: [{position: 20, label: 'Low Limit', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Low Limit'
+  @UI.fieldGroup: [{ position: 20, label: 'Low Limit' , qualifier: 'SD_INFO'}]
+  @UI.identification: [{ position: 20 }]
+   Lowlimit;
+   @UI.lineItem: [{position: 30, label: 'Upper Limit', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Upper Limit'
+  @UI.fieldGroup: [{ position: 30, label: 'Upper Limit' , qualifier: 'SD_INFO'}]
+  @UI.identification: [{ position: 30 }]
+   Upperlimit;
+   @UI.lineItem: [{position: 40, label: 'Points', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Points'
+  @UI.fieldGroup: [{ position: 40, label: 'Points' , qualifier: 'SD_INFO'}]
+  @UI.identification: [{ position: 40 }]
+   Points;
+   @UI.lineItem: [{position: 50, label: 'Disc(%)', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Disc(%)'
+  @UI.fieldGroup: [{ position: 50, label: 'Disc(%)' , qualifier: 'SD_INFO'}]
+  @UI.identification: [{ position: 50 }]
+   Disc;
+  
+    
+}

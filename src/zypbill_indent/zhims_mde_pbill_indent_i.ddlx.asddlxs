@@ -1,0 +1,62 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Molecule',
+    typeNamePlural: 'Molecules',
+//    title:{ value: 'concatenated_name'  },
+    description:{
+    label: 'Pharmacy Bill Copy Digital Indentization',
+    type: #STANDARD
+    }
+ }
+ annotate entity ZHIMS_C_ZPBILL_INDENT_I
+    with 
+{
+     @UI.facet: [{
+    id:'ItemInfo',
+    purpose: #STANDARD,
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Table',
+    targetQualifier: 'itemGroup'
+     }]
+   @UI.lineItem: [{ position: 1, label: 'Sl No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Sl No', qualifier: 'itemGroup' }] // Object Page
+    Itemno;
+     @UI.lineItem: [{ position: 2, label: 'Molecule', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 2 }]
+   @UI.fieldGroup: [{ position: 2, label: 'Molecule', qualifier: 'itemGroup' }]
+   Molecule;
+    
+      @UI.lineItem: [{ position: 5, label: 'Material', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 5 }]
+  @UI.fieldGroup: [{ position: 5, label: 'Material', qualifier: 'itemGroup' }] // Object Page
+    Material;
+      @UI.lineItem: [{ position: 10, label: 'Batch', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Batch', qualifier: 'itemGroup' }] // Object Page
+    Batch;
+
+      @UI.lineItem: [{ position: 15, label: 'Expiry Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Expiry Date', qualifier: 'itemGroup' }] // Object Page
+    Expdate;
+      @UI.lineItem: [{ position: 20, label: 'Rate', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Rate', qualifier: 'itemGroup' }] // Object Page
+    Rate; 
+     @UI.lineItem: [{ position: 25, label: 'Qty', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 25 }]
+  @UI.fieldGroup: [{ position: 25, label: 'Qty', qualifier: 'itemGroup' }] // Object Page
+    Zqty; 
+     @UI.lineItem: [{ position: 30, label: 'Discount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Discount', qualifier: 'itemGroup' }] // Object Page
+    Discount;
+      @UI.lineItem: [{ position: 35, label: 'Net Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 35 }]
+  @UI.fieldGroup: [{ position: 35, label: 'Net Amount', qualifier: 'itemGroup' }] // Object Page
+    Netamt;
+    
+}

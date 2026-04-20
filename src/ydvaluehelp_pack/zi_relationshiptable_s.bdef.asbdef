@@ -1,0 +1,65 @@
+managed with additional save implementation in class ZBP_I_RELATIONSHIPTABLE_S unique;
+strict;
+with draft;
+define behavior for ZI_RelationshipTable_S alias RelationshipTablAll
+draft table ZRELATSH_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+//  field ( readonly )
+//   SingletonID;
+
+  field ( notrigger )
+   SingletonID,
+   HideTransport,
+   LastChangedAtMax;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _RelationshipTable { create ( features : instance ); with draft; }
+}
+
+define behavior for ZI_RelationshipTable alias RelationshipTable
+persistent table ZRELATSH
+draft table ZRELATSH_D
+lock dependent by _RelationshipTablAll
+authorization dependent by _RelationshipTablAll
+
+{
+  field ( mandatory : create )
+   Zrelatsh;
+
+  field ( readonly )
+   SingletonID;
+
+  field ( readonly : update )
+   Zrelatsh;
+
+  field ( notrigger )
+   SingletonID;
+
+
+  update( features : global );
+  delete( features : global );
+
+  mapping for ZRELATSH
+  {
+    Zrelatsh = ZRELATSH;
+  }
+
+  association _RelationshipTablAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

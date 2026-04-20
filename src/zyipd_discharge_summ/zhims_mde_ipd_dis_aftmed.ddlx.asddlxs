@@ -1,0 +1,72 @@
+@Metadata.layer: #CORE
+//@UI.headerInfo:{
+//    typeName: 'Medicine At The Time of Discharge',
+//    typeNamePlural: 'Medicine At The Time of Discharge'
+////    description:{
+////        label: 'Medicine At The Time of Discharge',
+////        type: #STANDARD
+////    }
+// }
+annotate entity ZHIMS_C_IPD_DIS_AFTMED with
+{
+  @UI.facet: [{
+  id:'AftmedInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Medicine At The Time of Discharge',
+  targetQualifier: 'aftmedGroup'
+  }]
+  
+  @UI: { lineItem: [{ position: 10, label: 'Drug Form', importance: #HIGH }], 
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'Drug Form', qualifier: 'aftmedGroup' }] }
+//    patient_id;
+//    adm_id;
+//    discharge_id;
+    drug;
+  @UI: { lineItem: [{ position: 20, label: 'Molecule', importance: #HIGH }], 
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Molecule', qualifier: 'aftmedGroup' }] }
+    zmaktx;
+  @UI: { lineItem: [{ position: 30, label: 'Molecule', importance: #HIGH }], 
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Molecule', qualifier: 'aftmedGroup' }] }
+    molecule;
+  @UI: { lineItem: [{ position: 40, label: 'Dose', importance: #HIGH }], 
+         identification: [{ position: 40 }],
+         selectionField: [{ position: 40 }],
+         fieldGroup: [{ position: 40, label: 'Dose', qualifier: 'aftmedGroup' }] }
+    dose;
+  @UI: { lineItem: [{ position: 50, label: 'Route', importance: #HIGH }], 
+         identification: [{ position: 50 }],
+         selectionField: [{ position: 50 }],
+         fieldGroup: [{ position: 50, label: 'Route', qualifier: 'aftmedGroup' }] }
+    route;
+  @UI: { lineItem: [{ position: 60, label: 'Frequency Time', importance: #HIGH }], 
+         identification: [{ position: 60 }],
+         selectionField: [{ position: 60 }],
+         fieldGroup: [{ position: 60, label: 'Frquency Time', qualifier: 'aftmedGroup' }] }
+    freq_time;
+    @UI: { lineItem: [{ position: 70, label: 'Date', importance: #HIGH }], 
+         identification: [{ position: 70 }],
+         selectionField: [{ position: 70 }],
+         fieldGroup: [{ position: 70, label: 'Date', qualifier: 'aftmedGroup' }] }
+  zdate;
+  @UI: { lineItem: [{ position: 80, label: 'Time', importance: #HIGH }], 
+         identification: [{ position: 80 }],
+         selectionField: [{ position: 80 }],
+         fieldGroup: [{ position: 80, label: 'Time', qualifier: 'aftmedGroup' }] }
+  ztime;
+//  zcreatedby;
+//  zcreatedat;
+//  zchngdby;
+//  zlcllastchanged;
+//  zlastchanged;
+  /* Associations */
+//  _summ5;
+
+}

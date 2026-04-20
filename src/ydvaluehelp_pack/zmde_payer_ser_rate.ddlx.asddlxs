@@ -1,0 +1,82 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Payer wise service rate', 
+    typeNamePlural: 'Payer wise service rate' 
+      }
+}
+annotate entity ZC_PAYER_SER_RATE
+    with 
+{
+ @UI.facet: [ {
+    id: 'zc_payer_ser_rate', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Payer wise service rate', 
+//    targetQualifier: 'hdrGroup',
+    position: 20 
+  } ]
+    @UI.identification: [{ position: 10, label: 'Material Code', importance: #HIGH}] 
+    @UI.lineItem: [{ position: 10, label: 'Material Code'}] 
+//  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Material Code'}]
+    Matcode;
+    
+    @UI.identification: [{ position: 20, label: 'Material Description', importance: #HIGH }] 
+    @UI.lineItem: [{ position: 20, label: 'Material Description' }] 
+//  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Material Description', qualifier: 'hdrGroup' }]
+    Matdesc;
+    
+     @UI.identification: [{ position: 30, label: 'Material Group', importance: #HIGH }] 
+     @UI.lineItem: [{ position: 30, label: 'Material Group' }] 
+//  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Material Group', qualifier: 'hdrGroup' }]
+    Matgrp;
+    
+     @UI.identification:[{ position: 40, label: 'Short Form', importance: #HIGH }] 
+     @UI.lineItem:[{ position: 40, label: 'Short Form' }]
+//  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Short Form', qualifier: 'hdrGroup' }]
+    Form;
+    
+    @UI.identification: [{ position: 50, label: 'CGHS', importance: #HIGH }] 
+    @UI.lineItem: [{ position: 50, label: 'CGHS' }]
+//  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'CGHS', qualifier: 'hdrGroup' }]
+    Zcghs;
+    
+    @UI.identification: [{ position: 60, label: 'WBSH', importance: #HIGH }] 
+    @UI.lineItem: [{ position: 60, label: 'WBSH', importance: #HIGH }]
+//  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'WBSH', qualifier: 'hdrGroup' }]
+    Zwbsh;
+    
+    @UI.identification: [{ position: 70, label: 'Aditya Birla', importance: #HIGH }] 
+    @UI.lineItem: [{ position: 70, label: 'Aditya Birla'}]
+//  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Aditya Birla', qualifier: 'hdrGroup' }]
+    Zadbirla;
+    
+    @UI.identification: [{ position: 80, label: 'HDFC ERGO', importance: #HIGH }] 
+    @UI.lineItem: [{ position: 80, label: 'HDFC ERGO'}] 
+//  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'HDFC ERGO', qualifier: 'hdrGroup' }]
+    Zhdfc;
+    
+     @UI.identification:[{ position: 90, label: 'Star Health Insurance', importance: #HIGH }] 
+     @UI.lineItem: [ { position: 90, label: 'Star Health Insurance' } ]
+//  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Star Health Insurance', qualifier: 'hdrGroup' }]
+//    @UI.identification: [ { position: 90 } ]
+//   @UI.lineItem: [ { position: 90, label: 'Star Health Insurance' } ]
+    Zstheins;
+    
+     @UI.identification: [{ position: 100, label: 'Self', importance: #HIGH }]
+     @UI.lineItem: [{ position: 100, label: 'Self'}] 
+//  @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Self', qualifier: 'hdrGroup' }]
+    Zself;
+//    Cuky;
+    
+}

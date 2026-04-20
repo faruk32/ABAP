@@ -1,0 +1,62 @@
+@Metadata.layer: #CORE
+annotate entity ZHIMS_C_zphar_rfndpay_item with
+{
+  @UI.facet: [
+  {
+                 id: 'ItemInfo',
+                 purpose: #STANDARD,
+  //                  parentId: 'Item_Info',
+                 position: 10,
+                 targetQualifier: 'ITEM_INFO',
+                 type: #FIELDGROUP_REFERENCE,
+                 label: 'Refund Pay Details'
+                 }
+                 ]
+
+  @UI.lineItem: [{position: 10, label: 'Item No', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Item No'
+  @UI.fieldGroup: [{ position: 10, label: 'Item No' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  ItemNo;
+  @UI.lineItem: [{position: 15, label: 'Patient Id', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Patient Id'
+  @UI.fieldGroup: [{ position: 15, label: 'Patient Id' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 15 }]
+  ZpatientId;
+  @UI.lineItem: [{position: 20, label: 'Refund Bill No', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Refund Bill No.'
+  @UI.fieldGroup: [{ position: 20, label: 'Refund Bill No' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 20 }]
+  ZrfndBillNo;
+
+  //    ItemNo;
+  @UI.lineItem: [{position: 30, label: 'Refund Pay No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Refund Pay No'
+  @UI.fieldGroup: [{ position: 30, label: 'Refund Pay No' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  ZrfndPayNo;
+  @UI.lineItem: [{position: 40, label: 'Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Amount'
+  @UI.fieldGroup: [{ position: 40, label: 'Amount' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  Amount;
+  //    Cuky;
+  @UI.lineItem: [{position: 50, label: 'Local Last Changed By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Local Last Changed By'
+  @UI.fieldGroup: [{ position: 50, label: 'Local Last Changed By' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 50 }]
+  Zlcllastchanged;
+  @UI.lineItem: [{position: 60, label: 'Last Changed By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Last Changed By'
+  @UI.fieldGroup: [{ position: 60, label: 'Last Changed By' , qualifier: 'ITEM_INFO'}]
+  @UI.identification: [{ position: 60 }]
+  Zlastchanged;
+
+}

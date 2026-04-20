@@ -1,0 +1,310 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'IPD POSTING Bill',
+    typeNamePlural: 'IPD POSTING Bill'
+//    description:{
+//        label: 'Manage IPD POSTING Bill',
+//        type: #STANDARD
+    }
+annotate entity ZHIMS_C_IPD_POBILL_HD_SURGERY
+    with 
+{
+    @UI.facet: [{
+    id:'Collection',
+    purpose: #STANDARD,
+    type: #COLLECTION,
+    label: 'General Information'
+     },
+           {
+    id:'HeaderInfo',
+    purpose: #STANDARD,
+    parentId: 'Collection',
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'General Information',
+    targetQualifier: 'hdrGroup'
+
+     },
+        {
+       id:'Surgery',
+      purpose: #STANDARD,
+      position: 30,
+      type: #LINEITEM_REFERENCE,
+      label: 'Surgery',
+      targetElement: '_surgery'
+       }]
+  //     {
+  //     id:'SurgdrugInfo',
+  //    purpose: #STANDARD,
+  //    position: 60,
+  //    type: #LINEITEM_REFERENCE,
+  //    label: 'Surgery Drug',
+  //
+  //    targetElement: '_SURGDR'
+  //     },
+  //      {
+  //     id:'SurgmatInfo',
+  //    purpose: #STANDARD,
+  //    position: 70,
+  //    type: #LINEITEM_REFERENCE,
+  //    label: 'Surgery Material',
+  //
+  //    targetElement: '_SURGMA'
+  //     },
+  //     {
+  //     id:'SurgroleInfo',
+  //    purpose: #STANDARD,
+  //    position: 80,
+  //    type: #LINEITEM_REFERENCE,
+  //    label: 'Surgery Role',
+  //
+  //    targetElement: '_SURGRO'
+  //     }]
+
+  @UI.lineItem: [{position: 5, label: 'IPD Bill No', importance: #HIGH  }
+  ]
+  @UI.selectionField: [{ position: 5 }]
+  @EndUserText.label: 'IPD Bill No'
+  @UI.fieldGroup: [{ position: 5, label: 'IPD Bill No' , qualifier: 'hdrGroup'}]
+  @UI.identification: [{ position: 5 }
+  ]
+  ipd_bill;
+
+  @UI.lineItem: [{position: 10, label: 'UHID', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'UHID'
+  @UI.fieldGroup: [{ position: 10, label: 'UHID' , qualifier: 'hdrGroup'}]
+  @UI.identification: [{ position: 10 }]
+  patient_id;
+
+  @UI.lineItem: [{position: 15, label: 'Addmission Id', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 15 }]
+  @EndUserText.label: 'Addmission Id'
+  @UI.fieldGroup: [{ position: 15, label: 'Addmission Id' , qualifier: 'hdrGroup'}]
+  //  @UI.identification: [{ position: 15 }]
+  adm_id;
+
+  @UI.lineItem: [{position: 16, label: 'Patient Name', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 16 }]
+  @EndUserText.label: 'Patient Name'
+  @UI.fieldGroup: [{ position: 16, label: 'Patient Name' , qualifier: 'hdrGroup'}]
+  patname;
+
+  @UI.lineItem: [{position: 20, label: 'Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Date'
+  @UI.fieldGroup: [{ position: 20, label: 'Date' , qualifier: 'hdrGroup'}]
+  //  @UI.identification: [{ position: 20 }]
+  zdate;
+
+  @UI.lineItem: [{position: 25, label: 'Time', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 25 }]
+  @EndUserText.label: 'Time'
+  @UI.fieldGroup: [{ position: 25, label: 'Time' , qualifier: 'hdrGroup'}]
+  //  @UI.identification: [{ position: 25 }]
+  ztime;
+  //
+  //  @UI.lineItem: [{position: 30, label: 'Status', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 30 }]
+  //  @EndUserText.label: 'Status'
+  //  @UI.fieldGroup: [{ position: 30, label: 'Status' , qualifier: 'hdrGroup'}]
+  //  status;
+  //
+  //  @UI.lineItem: [{position: 26, label: 'Sanctioned Amount', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 26 }]
+  //  @EndUserText.label: 'Sanctioned Amount'
+  //  @UI.fieldGroup: [{ position: 26, label: 'Sanctioned Amount' , qualifier: 'hdrGroup'}]
+  //  secamt;
+  //
+  //  @UI.lineItem: [{position: 27, label: 'Approved', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 27 }]
+  //  @EndUserText.label: 'Approved'
+  //  @UI.fieldGroup: [{ position: 27, label: 'Approved' , qualifier: 'hdrGroup'}]
+  //  approved;
+  //
+  //  @UI.lineItem: [{position: 28, label: 'TPA Ref No', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 28 }]
+  //  @EndUserText.label: 'TPA Ref No'
+  //  @UI.fieldGroup: [{ position: 28, label: 'TPA Ref No' , qualifier: 'hdrGroup'}]
+  //  tparefno;
+  //  @UI.hidden: true
+  //  @UI.lineItem: [{position: 35, label: 'Either', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 35 }]
+  //  @EndUserText.label: 'Either'
+  //  @UI.fieldGroup: [{ position: 35, label: 'Either' , qualifier: 'hdrGroup'}]
+  //  @UI.identification: [{ position: 35 }]
+  //  Either;
+  //  @UI.lineItem: [{position: 31, label: 'Provisional Bill Print', importance: #HIGH  }]
+  //  //  @UI.selectionField: [{ position: 31 }]
+  //  @EndUserText.label: 'Provisional Bill Print'
+  //  @UI.fieldGroup: [{ position: 31, label: 'Provisional Bill Print' , qualifier: 'hdrGroup'}]
+  //  //  @UI.identification: [{ position: 20 }]
+  //  proattachment;
+  //  @UI.lineItem: [{position: 32, label: 'Final Bill Print', importance: #HIGH  }]
+  //  //  @UI.selectionField: [{ position: 32 }]
+  //  @EndUserText.label: 'Final Bill Print'
+  //  @UI.fieldGroup: [{ position: 32, label: 'Final Bill Print' , qualifier: 'hdrGroup'}]
+  //  //  @UI.identification: [{ position: 20 }]
+  //  finalattachment;
+  //  @UI.lineItem: [{position: 33, label: 'Part2 Bill Print', importance: #HIGH  }]
+  //  //  @UI.selectionField: [{ position: 32 }]
+  //  @EndUserText.label: 'Part2 Bill Print'
+  //  @UI.fieldGroup: [{ position: 33, label: 'Part2 Bill Print' , qualifier: 'hdrGroup'}]
+  //  //  @UI.identification: [{ position: 20 }]
+  //  part2attachment;
+  //  @UI.lineItem: [{position: 35, label: 'Gross Amount', importance: #HIGH  }]
+  //  //  @UI.selectionField: [{ position: 0 }]
+  //  @EndUserText.label: 'Gross Amount'
+  //  @UI.fieldGroup: [{ position: 10, label: 'Gross Amount' , qualifier: 'BILL_INFO'}]
+  //  //  @UI.identification: [{ position: 10 }]
+  //  GrossAmount;
+  //
+  //  //  @UI.lineItem: [{position: 20, label: 'Gross Amount Before Refund', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 50 }]
+  //  @EndUserText.label: 'Gross Amount Before Refund'
+  //  @UI.fieldGroup: [{ position: 20, label: 'Gross Amount Before Refund' , qualifier: 'BILL_INFO'}]
+  //  //  @UI.identification: [{ position: 20 }]
+  //  BefrGrossAmount;
+  //
+  //  @UI.lineItem: [{position: 30, label: 'Package Amount', importance: #HIGH  }]
+  //  //  @UI.selectionField: [{ position: 60 }]
+  //  @EndUserText.label: 'Package Amount'
+  //  @UI.fieldGroup: [{ position: 30, label: 'Package Amount' , qualifier: 'BILL_INFO'}]
+  //  //  @UI.identification: [{ position: 30 }]
+  //  PackageAmount;
+  //
+  //  @UI.lineItem: [{position: 40, label: 'Excess Amount', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Excess Amount'
+  //  @UI.fieldGroup: [{ position: 40, label: 'Excess Amount' , qualifier: 'BILL_INFO'}]
+  //  //  @UI.identification: [{ position: 40 }]
+  //  ExcessAmount;
+  //
+  //  @UI.lineItem: [{position: 50, label: 'Service Charge', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Service Charge'
+  //  @UI.fieldGroup: [{ position: 50, label: 'Service Charge' , qualifier: 'BILL_INFO'}]
+  //  //  @UI.identification: [{ position: 50 }]
+  //  ServiceCharge;
+  //
+  //  @UI.lineItem: [{position: 60, label: 'Discount (%)', importance: #HIGH  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Discount (%)'
+  //  @UI.fieldGroup: [{ position: 60, label: 'Discount (%)' , qualifier: 'AMOUNT_INFO'}]
+  //  //  @UI.identification: [{ position: 60 }]
+  //  DiscPer;
+  //
+  //  @UI.lineItem: [{position: 70, label: 'Discounted Amount', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Discounted Amount'
+  //  @UI.fieldGroup: [{ position: 70, label: 'Discounted Amount' , qualifier: 'AMOUNT_INFO'}]
+  //  //  @UI.identification: [{ position: 70 }]
+  //  ZdiscAmt;
+  //
+  //  @UI.lineItem: [{position: 80, label: 'Net Amount', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Net Amount'
+  //  @UI.fieldGroup: [{ position: 80, label: 'Net Amount' , qualifier: 'AMOUNT_INFO'}]
+  //  //  @UI.identification: [{ position: 80 }]
+  //  ZnetAmt;
+  //
+  //
+  //
+  //  @UI.lineItem: [{position: 90, label: 'Net Amount After Discount', importance: #HIGH  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Net Amount After Discount'
+  //  @UI.fieldGroup: [{ position: 90, label: 'Net Amount After Discount' , qualifier: 'AMOUNT_INFO'}]
+  //  //  @UI.identification: [{ position: 90 }]
+  //  AfterdNetAmount;
+  //  @UI.lineItem: [{position: 100, label: 'Payable Amount', importance: #HIGH  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Payable Amount'
+  //  @UI.fieldGroup: [{ position: 100, label: 'Payable Amount' , qualifier: 'AMOUNT_INFO'}]
+  //  //  @UI.identification: [{ position: 100 }]
+  //  Amount;
+  //
+  //  @UI.lineItem: [{position: 110, label: 'Annexure Gross Amount', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Annexure Gross Amount'
+  //  @UI.fieldGroup: [{ position: 110, label: 'Annexure Gross Amount' , qualifier: 'ANNEX_INFO'}]
+  //  //  @UI.identification: [{ position: 110 }]
+  //  AnnexGrossAmount;
+  //  @UI.hidden: true
+  //  @UI.lineItem: [{position: 120, label: 'Annexure Bill Service Charge', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Annexure Bill Service Charge'
+  //  @UI.fieldGroup: [{ position: 120, label: 'Annexure Bill Service Charge' , qualifier: 'ANNEX_INFO'}]
+  //  //  @UI.identification: [{ position: 120 }]
+  //  AnnexServiceCharge;
+  //
+  //  @UI.lineItem: [{position: 130, label: 'Annexure Bill Net Amount', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Annexure Bill Net Amount'
+  //  @UI.fieldGroup: [{ position: 130, label: 'Annexure Bill Net Amount' , qualifier: 'ANNEX_INFO'}]
+  //  //  @UI.identification: [{ position: 130 }]
+  //  AnnexZnetAmt;
+  //
+  //  @UI.lineItem: [{position: 140, label: 'Inadmissible Items', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Inadmissible Items'
+  //  @UI.fieldGroup: [{ position: 140, label: 'Inadmissible Items' , qualifier: 'TPA_INFO'}]
+  //  //  @UI.identification: [{ position: 140 }]
+  //  InaddItems;
+  //
+  //  @UI.lineItem: [{position: 150, label: 'Non Sanctioned Amount', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Non Sanctioned Amount'
+  //  @UI.fieldGroup: [{ position: 150, label: 'Non Sanctioned Amount' , qualifier: 'TPA_INFO'}]
+  //  //  @UI.identification: [{ position: 150 }]
+  //  NonSecAmt;
+  //  @UI.hidden: true
+  //  @UI.lineItem: [{position: 160, label: 'Co Payment Amount', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Co Payment Amount'
+  //  @UI.fieldGroup: [{ position: 160, label: 'Co Payment Amount' , qualifier: 'TPA_INFO'}]
+  //  @UI.identification: [{ position: 160 }]
+  //  CoPaymentAmt;
+  //
+  //  //  @UI.lineItem: [{position: 170, label: 'Approved?', importance: #HIGH  }]
+  //  //  //  @UI.selectionField: [{ position: 70 }]
+  //  //  @UI.hidden: true
+  //  //  @EndUserText.label: 'Approved?'
+  //  //  @UI.fieldGroup: [{ position: 170, label: 'Approved?' , qualifier: 'TPA_INFO'}]
+  //  //  @UI.identification: [{ position: 170 }]
+  //  //  Approved;
+  //
+  //  @UI.lineItem: [{position: 180, label: 'GST No.?', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'GST No.?'
+  //  @UI.fieldGroup: [{ position: 180, label: 'GST No.?' , qualifier: 'TPA_INFO'}]
+  //  //  @UI.identification: [{ position: 180 }]
+  //
+  //  GstinNo;
+  //
+  //
+  //  @UI.lineItem: [{position: 180, label: 'Created By', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Created By'
+  //  @UI.dataPoint: { title: 'Created By', criticality: 'Zcreatedby', qualifier: 'HeaderInfo' }
+  //  //  @UI.fieldGroup: [{ position: 10, label: 'Created By' , qualifier: 'LOG_INFO'}]
+  //  //  @UI.identification: [{ position: 10 }]
+  //  Zcreatedby;
+  //
+  //  @UI.lineItem: [{position: 190, label: 'Changed By', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Changed By'
+  //  @UI.dataPoint: {  title: 'Changed By', criticality: 'Zchngdby', qualifier: 'HeaderInfo2' }
+  //  //  @UI.fieldGroup: [{ position: 20, label: 'Changed By' , qualifier: 'LOG_INFO'}]
+  //  //  @UI.identification: [{ position: 20 }]
+  //  Zchngdby;
+  //  //  Zlcllastchanged;
+  //
+  //  @UI.lineItem: [{position: 200, label: 'Changed At', importance: #LOW  }]
+  //  //  @UI.selectionField: [{ position: 70 }]
+  //  @EndUserText.label: 'Changed At'
+  //  @UI.dataPoint: { title: 'Changed At', criticality: 'Zlastchanged', qualifier: 'HeaderInfo3' }
+  //  //  @UI.fieldGroup: [{ position: 30, label: 'Changed At' , qualifier: 'LOG_INFO'}]
+  //  //  @UI.identification: [{ position: 30 }]
+  //  Zlastchanged;
+    
+}

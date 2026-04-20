@@ -1,0 +1,53 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Role Play',
+    typeNamePlural: 'Role Play',
+    description:{
+    label: 'Role Play',
+    type: #STANDARD
+    }
+}
+annotate entity ZHIMS_C_IPD_ADM_PKG_ROLE with
+{
+  @UI.facet: [{
+  id:'roleinfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Role Play',
+  targetQualifier: 'Rolegroup'
+  }]
+  //    patient_id;
+  //    item_no;
+    @UI: { lineItem: [{ position: 1, label: 'Role Play', importance: #HIGH }],
+         identification: [{ position: 1 }],
+         selectionField: [{ position: 1 }],
+         fieldGroup: [{ position: 1, label: 'Role Play', qualifier: 'Rolegroup' }] }
+         rolepl;
+  @UI: { lineItem: [{ position: 10, label: 'Hospital Doctor', importance: #HIGH }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'Hospital Doctor', qualifier: 'Rolegroup' }] }
+         hosdoc;
+//  doctorid;
+//  rolepl;
+//  cuky_field;
+  @UI: { lineItem: [{ position: 15, label: 'Fees', importance: #HIGH }],
+         identification: [{ position: 15 }],
+         selectionField: [{ position: 15 }],
+         fieldGroup: [{ position: 15, label: 'Fees', qualifier: 'Rolegroup' }] }
+  fees;
+//  cancel_rsn;
+//  remarks;
+//  cancel;
+//  candt;
+//  cancelby;
+//  zcreatedby;
+//  zcreatedat;
+//  zchngdby;
+//  zlcllastchanged;
+//  zlastchanged;
+  /* Associations */
+//  _hdr;
+
+}

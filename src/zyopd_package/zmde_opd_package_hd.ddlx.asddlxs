@@ -1,0 +1,64 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'OPD PACKAGE',
+    typeNamePlural: 'OPD PACKAGE'
+      }
+ }
+annotate entity ZC_OPD_PACKAGE_HD with
+{
+  @UI.facet: [{
+     id:'Collection',
+     purpose: #STANDARD,
+     type: #COLLECTION,
+     label: 'OPD PACKAGE'
+      },
+            {
+     id:'HeaderInfo',
+     purpose: #STANDARD,
+     parentId: 'Collection',
+     position: 20,
+     type: #FIELDGROUP_REFERENCE,
+     label: 'OPD PACKAGE',
+     targetQualifier: 'hdrGroup'
+
+      },
+      {
+     id:'ItemInfo',
+     purpose: #STANDARD,
+     position: 20,
+     label:'OPD PACKAGE ITEM',
+     type: #LINEITEM_REFERENCE,
+
+     targetElement: '_item'
+
+      }]
+  @UI.identification: [{ position: 30, label: 'Material Code', importance: #HIGH}]
+//    @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Material Code'
+  @UI.lineItem: [{ position: 30, label: 'Material Code',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 30, label: 'Material Code', qualifier: 'hdrGroup'}]
+  material;
+
+  @UI.identification: [{ position: 30, label: 'Material Description', importance: #HIGH}]
+  //    @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 30, label: 'Material Description',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 30, label: 'Material Description', qualifier: 'hdrGroup'}]
+  materialdes;
+  @UI.identification: [{ position: 35, label: 'Department', importance: #HIGH}]
+  //    @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 35, label: 'Department',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 35, label: 'Department', qualifier: 'hdrGroup'}]
+  department;
+  @UI.identification: [{ position: 40, label: 'Location', importance: #HIGH}]
+  //    @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 40, label: 'Location',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 40, label: 'Location', qualifier: 'hdrGroup'}]
+  location;
+  @UI.identification: [{ position: 45, label: 'Doctor Fees Applied', importance: #HIGH}]
+  //    @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 45, label: 'Doctor Fees Applied',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 45, label: 'Doctor Fees Applied', qualifier: 'hdrGroup'}]
+  docfee_appl;
+
+}

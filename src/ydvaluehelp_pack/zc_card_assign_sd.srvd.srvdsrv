@@ -1,0 +1,4 @@
+@EndUserText.label: 'service defination for card assign'
+define service ZC_CARD_ASSIGN_SD {
+  expose ZC_card_assign;
+}

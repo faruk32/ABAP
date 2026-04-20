@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Consumable Receipt Acknowledgement",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Consumable Receipt Acknowledgement"
+  },
+  "ui5AppDetails": {
+    "appId": "ipdpharconrcv.ipdpharconrcv"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_63219BE891E1F6208208B2A68F25AE1FAFC63718_TM",
+    "semanticObject": "yipdphar_conrcv",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_63219BE891E1F6208208B2A68F25AE1FAFC63718_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Consumable Receipt Acknowledgement"
+      }
+    }
+  ]
+}

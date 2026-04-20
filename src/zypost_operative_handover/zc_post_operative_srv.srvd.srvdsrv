@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Post Operative'
+define service ZC_POST_OPERATIVE_SRV {
+  expose ZC_POST_OPERATIVE as PostOperative;
+}

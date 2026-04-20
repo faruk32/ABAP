@@ -1,0 +1,142 @@
+managed implementation in class zbp_hims_i_cafeteria_hd unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZHIMS_I_CAFETERIA_HD //alias <alias_name>
+persistent table zcafe_hd
+extensible
+draft table zcafe_hd_d
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( global )
+early numbering
+{
+  create;
+  update;
+  delete;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare { validation check_rcpt_amount; }
+  field ( readonly )
+  Cupon,
+  systemdate,
+  Systemtime,
+  Cukyfield,
+  Totalamount,
+  grossamount,
+  discount,
+  rcptamount,
+  Zcreatedby,
+  Zcreatedat,
+  Zchangedby,
+  Zlcllastchanged,
+  Zlastchanged;
+
+  mapping for zcafe_hd corresponding extensible
+    {
+      cupon           = cupon;
+      systemdate      = systemdate;
+      systemtime      = systemtime;
+      cukyfield       = cuky_field;
+      totalamount     = totalamount;
+      grossamount     = grossamount;
+      discount        = discount;
+      attachment      = attachment;
+      mtype           = mtype;
+      filename        = filename;
+      rcptamount      = rcptamount;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  association _item { create; with draft; }
+  association _rcpt { create; with draft; }
+  internal action calculate_net_amount;
+  validation check_rcpt_amount on save { create; update; }
+  action printcupon;
+  determination sys_date_time on modify { create; }
+}
+
+define behavior for ZHIMS_I_CAFETERIA_ITEM //alias <alias_name>
+persistent table zcafe_item
+extensible
+draft table zcafe_item_d
+lock dependent by _hd
+authorization dependent by _hd
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Cupon, Itemno, Systime, Zcreatedby, Zcreatedat, Zchangedby, Zlcllastchanged, Zlastchanged;
+  mapping for zcafe_item corresponding extensible
+    {
+      cupon           = cupon;
+      itemno          = itemno;
+      systime         = systime;
+      productname     = productname;
+      unitfield       = unitfield;
+      qty             = qty;
+      cukyfield       = cukyfield;
+      rate            = rate;
+      disc            = disc;
+      price           = price;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  association _hd { with draft; }
+  determination rateclassify on modify { field Productname; }
+  determination calculateNetAmt on modify { delete; field disc, rate, Qty; }
+  determination netamount on modify { field disc, rate, Qty; }
+  side effects
+  {
+
+    field Productname affects field qty, field Rate, field Systime, field _hd.Totalamount, field _hd.grossamount, field _hd.discount, $self;
+    field qty affects field Price, field _hd.Totalamount, field _hd.grossamount, field _hd.discount, $self;
+    field Disc affects field Price, field _hd.Totalamount, field _hd.grossamount, field _hd.discount, $self;
+    field Rate affects field Price, field _hd.Totalamount, field _hd.grossamount, field _hd.discount, $self;
+  }
+}
+
+define behavior for ZHIMS_I_CAFETERIA_RCPT //alias <alias_name>
+persistent table zcafe_rcpt
+extensible
+draft table zcafe_rcpt_d
+lock dependent by _hd
+authorization dependent by _hd
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Cupon, Itemno, Zcreatedby, Zcreatedat, Zchangedby, Zlcllastchanged, Zlastchanged;
+  field ( features : instance ) Docno;
+  mapping for zcafe_rcpt corresponding extensible
+    {
+      cupon           = cupon;
+      itemno          = itemno;
+      paymentmode     = paymentmode;
+      cukyfield       = cukyfield;
+      payamount       = payamount;
+      docno           = docno;
+      rcptdate        = rcptdate;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  association _hd { with draft; }
+  determination calculateReceptAmt on modify { delete; field Payamount; }
+  determination systemdate on modify { create; field Payamount; }
+  side effects
+  {
+    field Payamount affects field Rcptdate, field _hd.Totalamount, field _hd.grossamount, field _hd.discount, field _HD.rcptamount, $self;
+    field Paymentmode affects field Docno, $self;
+  }
+}

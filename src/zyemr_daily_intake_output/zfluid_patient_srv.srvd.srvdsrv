@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Intake Output'
+define service ZFLUID_PATIENT_SRV {
+  expose zfluid_c_patient as patientinfo;
+  expose zfluid_c_entry   as fluidentry;
+}

@@ -1,0 +1,54 @@
+managed implementation in class zbp_hims_i_opd_refund unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_OPD_REFUND //alias <alias_name>
+persistent table zopd_refund
+draft table zopd_refunddt
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+early numbering
+{
+  create;
+  update;
+  delete;
+  field ( readonly:update )  Zbillno;
+  field (readonly) Zrefundno, Zlastchanged;
+//  field ( readonly : update )  Zrefundno;
+  field ( mandatory ) Zpaymentmode;
+  determination ReturnInvoice on save {create;}
+
+//  field ( mandatory: create ) Zpaymentmode;
+//  field ( mandatory :update ) ;
+//determination createRefundNo on modify{create;}
+  determination sys_fields on modify { create;  }
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  association _item {create; with draft;}
+}
+define behavior for ZHIMS_I_OPD_REFUND_ITEM //alias <alias_name>
+persistent table zopd_refund_item
+draft table zopd_refund_itdt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+
+{
+  update;
+  delete;
+  field ( readonly ) Zrefundno, Zbillno, Itemno;
+
+  mapping for zopd_refund_item corresponding;
+  //  factory action Create5booking [1];
+  association _parent { with draft; }
+
+  //  side effects { action Create5booking affects $self; }
+
+
+
+
+}

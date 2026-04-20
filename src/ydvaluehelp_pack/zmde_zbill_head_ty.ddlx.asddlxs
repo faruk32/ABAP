@@ -1,0 +1,30 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Bill Head', 
+    typeNamePlural: 'Bill Head' 
+      }
+}
+annotate entity ZC_ZBILL_HEAD_TY
+    with 
+{
+  @UI.facet: [ {
+    id: 'ZC_ZBILL_HEAD_TY', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Bill Head', 
+    position: 1 
+  } ]
+   @UI.identification: [ { position: 1 } ]
+ @UI.lineItem: [ { position: 1, label: 'Bill Head Id' } ]
+
+    Billheadid;
+      @UI.identification: [ { position: 2 } ]
+ @UI.lineItem: [ { position: 2, label: 'Bill Head' } ]
+ Billhead;
+       @UI.identification: [ { position: 3 } ]
+ @UI.lineItem: [ { position: 3, label: 'Bill Sub Head' } ]
+ Billsubhead;
+ 
+    
+}

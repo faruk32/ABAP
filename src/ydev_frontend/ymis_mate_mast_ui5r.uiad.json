@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Material Master",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Material Master"
+  },
+  "ui5AppDetails": {
+    "appId": "ymismatemast.ymismatemast"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_A94A170AC1072C704C630F2890EA5E32732F0340_TM",
+    "semanticObject": "ymis_mate_mast",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_A94A170AC1072C704C630F2890EA5E32732F0340_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Material Master"
+      }
+    }
+  ]
+}

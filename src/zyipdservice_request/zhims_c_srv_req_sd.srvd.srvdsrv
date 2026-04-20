@@ -1,0 +1,4 @@
+@EndUserText.label: 'Servce package SD'
+define service ZHIMS_C_SRV_REQ_SD {
+  expose ZHIMS_C_SRV_REQ;
+}

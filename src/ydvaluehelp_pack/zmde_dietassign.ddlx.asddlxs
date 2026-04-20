@@ -1,0 +1,26 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Diet Assign Table', 
+    typeNamePlural: 'Diet Assign Tables' 
+      }
+}
+annotate entity ZC_DIETASSIGN
+    with 
+{
+@UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'ZC_DIETASSIGN', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Diet Assign Table', 
+    position: 1 
+  } ]
+    DietAsgd;
+    
+}

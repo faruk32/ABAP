@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_SCO2" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <SCO2>
+    <IBS_ID>ZSAPBILLING_DOCUMENT_REQUEST_IN_WEBI</IBS_ID>
+    <IBS_TYPE>WEBI</IBS_TYPE>
+    <SOAP_INTERFACE_NAME>ZSAP</SOAP_INTERFACE_NAME>
+    <SOAP_OPERATION_NAME>BILLING_DOCUMENT_REQUEST_IN</SOAP_OPERATION_NAME>
+    <REL_FOR_CUST_CSCN>X</REL_FOR_CUST_CSCN>
+    <ABAP_LANGUAGE_VERSION>5</ABAP_LANGUAGE_VERSION>
+    <IBS_APP_TYPE>WEBI</IBS_APP_TYPE>
+    <NAME>ZSAPBILLING_DOCUMENT_REQUEST_IN_WEBI</NAME>
+    <DESCRIPTION>ZSAP -&gt; BILLING_DOCUMENT_REQUEST_IN</DESCRIPTION>
+    <ABAP_LANGU_VERSION>5</ABAP_LANGU_VERSION>
+   </SCO2>
+  </asx:values>
+ </asx:abap>
+</abapGit>

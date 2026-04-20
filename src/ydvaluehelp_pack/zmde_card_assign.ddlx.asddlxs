@@ -1,0 +1,25 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Card Assign', 
+    typeNamePlural: 'Card Assign' 
+      }
+}
+annotate entity ZC_card_assign
+    with 
+{
+  @UI.facet: [ {
+    id: 'zc_religion', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Card Assign Table', 
+    position: 1 
+  } ]
+   @UI.identification: [ { position: 1 } ]
+ @UI.lineItem: [ { position: 1, label: 'Serial No.' } ]
+ sl_no;
+ @UI.identification: [ { position: 2 } ]
+ @UI.lineItem: [ { position: 2, label: 'Card Type' } ]
+    card_type;
+    
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Paediatric",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Paediatric"
+  },
+  "ui5AppDetails": {
+    "appId": "docprespaediatrics.docprespaediatrics"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_F99C23809139FF2A5F0AC33F4FCBE4775925AD4F_TM",
+    "semanticObject": "ypres_paediatri",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_F99C23809139FF2A5F0AC33F4FCBE4775925AD4F_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Paediatric"
+      }
+    }
+  ]
+}

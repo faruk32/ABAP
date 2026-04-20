@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for OPD Doctor Scheduling Item Dashboar'
+define service ZHIMS_SD_OPD_DOC_SCH_ITEM_DASH {
+  expose ZHIMS_C_OPD_DOC_SCH_ITEM_DASH;
+}

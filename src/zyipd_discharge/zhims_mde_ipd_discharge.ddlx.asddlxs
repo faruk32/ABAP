@@ -1,0 +1,89 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'IPD Discharge',
+    typeNamePlural: 'IPD Discharge',
+//    title:{ value: 'Zdoctorname'  },
+    description:{
+    label: 'IPD Discharge',
+    type: #STANDARD
+    }
+}
+annotate entity ZHIMS_C_IPD_DISCHARGE with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'IPD Discharge'
+   },
+         {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'IPD Discharge',
+  targetQualifier: 'hdrGroup'
+
+   }]
+
+
+  @UI.lineItem: [{ position: 10, label: 'UHID' }] //List Report
+//  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'hdrGroup' }]  //Object Page
+  @Consumption.filter.hidden: true
+  Zpatientid;
+  @UI.lineItem: [{ position: 20, label: 'Admission Id' }] //List Report
+//  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Admission Id', qualifier: 'hdrGroup' }]  //Object Page
+  @Consumption.filter.hidden: true
+  Zadmissionid;
+  @UI.lineItem: [{ position: 30, label: 'Discharge Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Discharge Id', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Discharge Id'
+  Zdischargeid;
+//  @UI.lineItem: [{ position: 40, label: 'Patient Name', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 40 }]
+//  @UI.fieldGroup: [{ position: 40, label: 'Patient Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Patient Name'
+  @Consumption.filter.hidden: true
+  Zpatientname;
+  @UI.lineItem: [{ position: 50, label: 'Gender'}] //List Report
+//  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Gender', qualifier: 'hdrGroup' }]  //Object Page
+  @Consumption.filter.hidden: true
+  Zgender;
+  @UI.lineItem: [{ position: 60, label: 'Discharge Type', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Discharge Type', qualifier: 'hdrGroup' }]  //Object Page
+  @Consumption.filter.hidden: true
+  Zdischargedesc;
+  @UI.lineItem: [{ position: 70, label: 'Date', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Date', qualifier: 'hdrGroup' }]  //Object Page
+  Zdate;
+  @UI.lineItem: [{ position: 80, label: 'Time', importance: #LOW }] //List Report
+//  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Time', qualifier: 'hdrGroup' }]  //Object Page
+  Ztime;
+  @UI.lineItem: [{ position: 90, label: 'Effective Date' }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Effective Date', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Effective Date'
+  Zeffectdt;
+  @UI.lineItem: [{ position: 100, label: 'Effective Time'}] //List Report
+//  @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Effective Time', qualifier: 'hdrGroup' }]  //Object Page
+  Zeffecttime;
+  @UI.lineItem: [{ position: 110, label: 'Local Last Changed' }] //List Report
+//  @UI.selectionField: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Local Last Changed', qualifier: 'hdrGroup' }]  //Object Page
+  Zlcllastchanged;
+  @UI.lineItem: [{ position: 120, label: 'Last Changed' }] //List Report
+//  @UI.selectionField: [{ position: 120 }]
+  @UI.fieldGroup: [{ position: 120, label: 'Last Changed', qualifier: 'hdrGroup' }]  //Object Page
+  Zlastchanged;
+
+}

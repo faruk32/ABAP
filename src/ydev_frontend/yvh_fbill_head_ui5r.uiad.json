@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Final Bill Head",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Final Bill Head"
+  },
+  "ui5AppDetails": {
+    "appId": "zvhfbillhead.zvhfbillhead"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_9E7DB7A2331C95DC7B7AB0F725109606BADE0759_TM",
+    "semanticObject": "yvh_fbill_head",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_9E7DB7A2331C95DC7B7AB0F725109606BADE0759_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Final Bill Head"
+      }
+    }
+  ]
+}

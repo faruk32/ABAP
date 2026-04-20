@@ -1,0 +1,4 @@
+@EndUserText.label: 'ZC_PAYER_BED_HDR'
+define service ZC_PAYER_BED_HDR {
+  expose ZC_PAYER_BED_HDR;
+}

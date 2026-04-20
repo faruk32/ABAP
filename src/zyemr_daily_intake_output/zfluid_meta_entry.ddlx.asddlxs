@@ -1,0 +1,84 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Daily Intake Output Chart',
+    description :{
+        label: 'Daily Intake Output Chart',
+        type: #STANDARD
+    }
+ }
+annotate entity zfluid_c_entry with
+{
+  @UI.facet: [{
+  id: 'Patient',
+  purpose: #STANDARD,
+    position: 10,
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Daily Intake Ouput Chart'
+     },
+    {
+     id: 'Intake',
+     purpose: #STANDARD,
+     position: 30,
+     targetQualifier: 'Intake',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Intake details'
+     },
+     {
+     id: 'Output',
+     purpose: #STANDARD,
+     position: 40,
+     targetQualifier: 'Output',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Output details'
+           } ]
+
+  @UI.lineItem: [{ position: 10, label: 'Time' }]
+  @UI.identification: [{ position: 10 }]
+  time;
+  @UI.lineItem: [{ position: 20, label: 'Oral/RT' }]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Intake'  }]
+  oral_rt;
+  @UI.lineItem: [{ position: 30, label: 'Blood' }]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Intake'  }]
+  blood;
+  @UI.lineItem: [{ position : 40, label: 'Medicine' }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Intake'  }]
+  medicine;
+  @UI.lineItem: [{ position: 50, label: 'Medicing Amount' }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Intake'  }]
+  medicine_amt;
+  @UI.lineItem: [{ position: 60, label: 'I/V Fluid' }]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Intake'  }]
+  iv_fluid;
+  @UI.lineItem: [{ position: 70, label: 'I/V Fluid Amount' }]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Intake'  }]
+  iv_fluid_amt;
+  @UI.lineItem: [{ position: 35, label: 'T.P.N' }]
+  @UI.fieldGroup: [{ position: 65, qualifier: 'Intake'  }]
+  tpn;
+  @UI.lineItem: [{ position: 80, label: 'Total Intake' }]
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Intake'  }]
+  intake_total;
+  @UI.lineItem: [{ position: 90, label: 'Urine' }]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Output'  }]
+  urine;
+  @UI.lineItem: [{ position: 100, label: 'R.T ASP' }]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Output'  }]
+  rt_asp;
+  @UI.lineItem: [{ position: 110, label: 'Stool' }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Output'  }]
+  stool;
+  @UI.lineItem: [{ position: 120, label: 'Vomit' }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Output'  }]
+  vomit;
+  @UI.lineItem: [{ position: 130, label: 'Drain 1' }]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Output'  }]
+  drain1;
+  @UI.lineItem: [{ position: 140, label: 'Drain 2' }]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Output'  }]
+  drain2;
+  @UI.lineItem: [{ position: 150, label: 'Total Output'}]
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Output'  }]
+  output_total;
+
+}

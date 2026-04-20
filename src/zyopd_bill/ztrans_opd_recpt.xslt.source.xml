@@ -1,0 +1,69 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+      <Billno>
+        <tt:value ref="ROOT.BILLNO"/>
+      </Billno>
+      <Pat_name>
+        <tt:value ref="ROOT.PAT_NAME"/>
+      </Pat_name>
+      <rec_date>
+        <tt:value ref="ROOT.REC_DATE"/>
+      </rec_date>
+      <Pat_code>
+        <tt:value ref="ROOT.PAT_CODE"/>
+      </Pat_code>
+      <rec_time>
+        <tt:value ref="ROOT.REC_TIME"/>
+      </rec_time>
+      <rec_by>
+        <tt:value ref="ROOT.REC_BY"/>
+      </rec_by>
+      <time>
+        <tt:value ref="ROOT.TIME"/>
+      </time>
+      <total_rcv_amt>
+        <tt:value ref="ROOT.TOTAL_RCV_AMT"/>
+      </total_rcv_amt>
+      <due_amt>
+        <tt:value ref="ROOT.DUE_AMT"/>
+      </due_amt>
+      <bill_nof>
+        <tt:value ref="ROOT.BILLNOF"/>
+      </bill_nof>
+      <Note_tab>
+        <tt:loop ref=".ROOT.Row1">
+          <Row1>
+            <Rcv_frm>
+              <tt:value ref="RCV_FRM"/>
+            </Rcv_frm>
+            <Amt_word>
+              <tt:value ref="AMT_WORD"/>
+            </Amt_word>
+            <Pay_mode>
+              <tt:value ref="PAY_MODE"/>
+            </Pay_mode>
+            <Amt>
+              <tt:value ref="AMT"/>
+            </Amt>
+            <Doc_no>
+              <tt:value ref="DOC_NO"/>
+            </Doc_no>
+            <Bank>
+              <tt:value ref="BANK"/>
+            </Bank>
+            <Date>
+              <tt:value ref="DATE"/>
+            </Date>
+          </Row1>
+        </tt:loop>
+      </Note_tab>
+
+    </form1>
+  </tt:template>
+
+</tt:transform>

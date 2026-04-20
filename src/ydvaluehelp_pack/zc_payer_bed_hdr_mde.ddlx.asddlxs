@@ -1,0 +1,53 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Payer wise bed rate',
+    typeNamePlural: 'Payer wise bed rate'
+      }
+ }
+annotate entity ZC_PAYER_BED_HDR with
+{
+  @UI.facet: [{
+   id:'Collection',
+   purpose: #STANDARD,
+   type: #COLLECTION,
+   label: 'Payer wise bed rate'
+    },
+          {
+   id:'HeaderInfo',
+   purpose: #STANDARD,
+   parentId: 'Collection',
+   position: 20,
+   type: #FIELDGROUP_REFERENCE,
+   label: 'Payer wise bed rate',
+   targetQualifier: 'hdrGroup'
+
+    }]
+//          {
+//   id:'ItemInfo',
+//   purpose: #STANDARD,
+//   position: 20,
+//   label:'Payer wise bed rate',
+//   type: #LINEITEM_REFERENCE,
+//
+////   targetElement: '_child'
+//
+//    }]
+  @UI.identification: [{ position: 30, label: 'Payer', importance: #HIGH}]
+  //    @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 30, label: 'Payer',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 30, label: 'Payer', qualifier: 'hdrGroup'}]
+  Payer;
+  @UI.identification: [{ position: 10, label: 'UHID', importance: #HIGH}]
+  //    @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 10, label: 'UHID',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'hdrGroup'}]
+  Uhid;
+  @UI.identification: [{ position: 20, label: 'Name', importance: #HIGH}]
+  //    @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 20, label: 'Name',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 20, label: 'Name', qualifier: 'hdrGroup'}]
+  Name;
+
+
+}

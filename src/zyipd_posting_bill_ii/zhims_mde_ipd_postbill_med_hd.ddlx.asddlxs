@@ -1,0 +1,354 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+typeName: 'Pharmacy Bill',
+typeNamePlural: 'Pharmacy Bills'
+//description:{
+//label : 'Manage Pharmacy Bill',
+//type: #STANDARD
+//}
+}
+annotate entity ZHIMS_C_IPD_POSTBILL_MED_HD with
+{
+  @UI.facet: [
+                     {
+                     id: 'Gen_INFO',          // Tab for General Information
+                     purpose: #STANDARD,
+                     type:#COLLECTION,
+                     position: 10,
+                     label: 'General Information'
+                     },
+                     {
+                     id: 'GenInfo',
+                     purpose: #STANDARD,
+                     parentId: 'Gen_INFO',
+                     position: 10,
+                     targetQualifier: 'Gen_INFO',
+                     type: #FIELDGROUP_REFERENCE,
+                     label: 'General Information'
+                     },
+                     {
+                     id: 'PATIENT_INFO',          // Tab for Patient Information
+                     purpose: #STANDARD,
+                     type:#COLLECTION,
+                     position: 20,
+                     label: 'Patient Information'
+                     },
+                     {
+                     id: 'PATIENTINFO',
+                     purpose: #STANDARD,
+                     parentId: 'PATIENT_INFO',
+                     position: 20,
+                     targetQualifier: 'PATIENT_INFO',
+                     type: #FIELDGROUP_REFERENCE,
+                     label: 'Patient Information'
+                     }
+                     ,
+                     {
+                     id: 'BILLING_INFO',          // Tab for Billing Information
+                     purpose: #STANDARD,
+                     type:#COLLECTION,
+                     position: 40,
+                     label: 'Billing Information'
+                     },
+                     {
+                     id: 'BILLINGINFO',
+                     purpose: #STANDARD,
+                     parentId: 'BILLING_INFO',
+                     position: 40,
+                     targetQualifier: 'BILLING_INFO',
+                     type: #FIELDGROUP_REFERENCE,
+                     label: 'Billing Information'
+                     }
+                     ,
+                     {
+                     id: 'LOG_INFO',          // Tab for Log Information
+                     purpose: #STANDARD,
+                     type:#COLLECTION,
+                     position: 50,
+                     label: 'LOG Information'
+                     },
+                     {
+                     id: 'LOGINFO',
+                     purpose: #STANDARD,
+                     parentId: 'LOG_INFO',
+                     position: 40,
+                     targetQualifier: 'LOG_INFO',
+                     type: #FIELDGROUP_REFERENCE,
+                     label: 'LOG Information'
+                     },
+
+                     {
+                     id: 'DRUGINFO',
+                     purpose: #STANDARD,
+                     position: 30,
+                     targetElement: '_MED',
+                     type: #LINEITEM_REFERENCE,
+                     label: 'Drug Information'
+                     }
+
+                     ]
+
+//  @UI.lineItem: [{position: 10, label: 'Sales Order No', importance: #HIGH  }]
+//  //  @UI.selectionField: [{ position: 10 }]
+//  @EndUserText.label: 'Sales Order No'
+//  @UI.fieldGroup: [{ position: 10, label: 'Sales Order No'  , qualifier: 'Gen_INFO' } ]
+//  @UI.identification: [{ position: 10 }]
+//  so;
+//  @UI.lineItem: [{position: 10, label: 'Medicine Movment No', importance: #HIGH  }]
+//  //  @UI.selectionField: [{ position: 10 }]
+//  @EndUserText.label: 'Medicine Movment No'
+//  @UI.fieldGroup: [{ position: 10, label: 'Medicine Movment No' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 10 }]
+//  med_mov_doc;
+
+  @UI.lineItem: [{position: 10, label: 'Pharmacy Bill No.', importance: #HIGH } ]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Pharmacy Bill No.'
+  @UI.fieldGroup: [{ position: 10, label: 'Pharmacy Bill No.' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  zphar_bill_no;
+
+  @UI.lineItem: [{position: 30, label: 'Patient Name', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Patient Name'
+  @UI.fieldGroup: [{ position: 30, label: 'Patient Name' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  pat_name;
+  //  @UI.lineItem: [{position: 30, label: 'Mobile No.', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Mobile No.'
+  @UI.fieldGroup: [{ position: 30, label: 'Mobile No.' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 30 }]
+  mobile;
+  //  @UI.lineItem: [{position: 30, label: 'Address', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Address'
+  @UI.fieldGroup: [{ position: 30, label: 'Address' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 30 }]
+  address;
+  //  @UI.lineItem: [{position: 30, label: 'Pincode', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Pincode'
+  @UI.fieldGroup: [{ position: 30, label: 'Pincode' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 30 }]
+  pincode;
+  @UI.lineItem: [{position: 30, label: 'Payer', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Payer'
+  @UI.fieldGroup: [{ position: 30, label: 'Payer' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  payername;
+  @UI.lineItem: [{position: 31, label: 'Present Bed', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 31 }]
+  @EndUserText.label: 'Present Bed'
+  @UI.fieldGroup: [{ position: 31, label: 'Present Bed' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 31 }]
+  bedid;
+//  @UI.lineItem: [{position: 32, label: 'Package Details', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 32 }]
+  @EndUserText.label: 'Package Details'
+  @UI.fieldGroup: [{ position: 32, label: 'Package Details' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 32 }]
+  packagedets;
+
+//  @UI.lineItem: [{position: 20, label: 'Date', importance: #LOW }]
+  //  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Date'
+  @UI.fieldGroup: [{ position: 20, label: 'Date' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 20 }]
+  zdate;
+
+  @UI.lineItem: [{position: 39, label: 'Effective Date' }]
+  @UI.selectionField: [{ position: 39 }]
+  @EndUserText.label: 'Effective Date'
+  @UI.fieldGroup: [{ position: 39, label: 'Effective Date' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 39 }]
+  zeff_date;
+
+  @UI.lineItem: [{position: 40, label: 'Effective Time'}]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Effective Time'
+  @UI.fieldGroup: [{ position: 40, label: 'Effective Time' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  zeff_time;
+
+//  @UI.lineItem: [{position: 50, label: 'Remarks' }]
+  //  @UI.selectionField: [{ position:70 }]
+  @EndUserText.label: 'Remarks'
+  @UI.fieldGroup: [{ position: 50, label: 'Remarks' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 50 }]
+  zprv_bill_desc;
+
+//  @UI.lineItem: [{position: 60, label: 'Customer Status', importance: #HIGH}]
+//  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Customer Status'
+  @UI.fieldGroup: [{ position: 60, label: 'Customer Status' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 60 }]
+  zcust_status;
+
+//  @UI.lineItem: [{position: 61, label: 'Indent Details', importance: #HIGH}]
+  //  @UI.selectionField: [{ position: 61 }]
+  @EndUserText.label: 'Indent Details'
+  @UI.fieldGroup: [{ position: 61, label: 'Indent Details' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 61 }]
+  customer_status;
+//  @UI.lineItem: [{position: 62, label: 'Indent No', importance: #HIGH}]
+//  @UI.selectionField: [{ position: 62 }]
+  @EndUserText.label: 'Indent No'
+  @UI.fieldGroup: [{ position: 62, label: 'Indent No' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 62 }]
+  indentno;
+//  @UI.lineItem: [{position: 63, label: 'Indent Floor Details', importance: #HIGH}]
+  //  @UI.selectionField: [{ position: 63 }]
+  @EndUserText.label: 'Indent Floor Details'
+  @UI.fieldGroup: [{ position: 63, label: 'Indent Floor Details' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 63 }]
+  indentfloor;
+//  @UI.lineItem: [{position: 64, label: 'Indent Status', importance: #HIGH}]
+//  @UI.selectionField: [{ position: 64 }]
+  @EndUserText.label: 'Indent Status'
+  @UI.fieldGroup: [{ position: 64, label: 'Indent Status' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 64 }]
+  indentstatus;
+//  @UI.lineItem: [{position: 65, label: 'Indent Condition', importance: #HIGH}]
+//  @UI.selectionField: [{ position: 65 }]
+  @EndUserText.label: 'Indent Condition'
+  @UI.fieldGroup: [{ position: 65, label: 'Indent Condition' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 65 }]
+  indentcond;
+
+//  @UI.lineItem: [{position: 55, label: 'Pharmacy Print', importance: #HIGH}]
+//  //    @UI.selectionField: [{ position: 55 }]
+//  @EndUserText.label: 'Pharmacy Print'
+//  @UI.fieldGroup: [{ position: 55, label: 'Pharmacy Print' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 55 }]
+//  attachment;
+
+
+  @UI.lineItem: [{position: 70, label: 'IPD Admission ID', importance: #LOW  }]
+  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'IPD Admission ID'
+  @UI.fieldGroup: [{ position: 10, label: 'IPD Admission ID' , qualifier: 'PATIENT_INFO'}]
+  @UI.identification: [{ position: 70 }]
+
+  //  @UI.identification: [{hidden:#(ipdflag) }]
+  //  @UI.hidden: #(  ipdflag )
+  zipd_patient_id;
+
+//  @UI.lineItem: [{position: 80, label: 'OPD ID', importance: #LOW  }]
+//  @UI.selectionField: [{ position: 80 }]
+//  @EndUserText.label: 'OPD Patient ID'
+//  @UI.fieldGroup: [{ position: 20, label: 'OPD ID' , qualifier: 'PATIENT_INFO'}]
+//  @UI.identification: [{ position: 80 }]
+//  //  @UI.identification: [{hidden:#(opdflag) }]
+//  //  @UI.hidden: #( opdflag )
+//  zopd_patient_id;
+//
+//  @UI.lineItem: [{position: 90, label: 'Registered Patient ID', importance: #LOW  }]
+//  @UI.selectionField: [{ position: 90 }]
+//  @EndUserText.label: 'Registered Patient ID'
+//  @UI.fieldGroup: [{ position: 30, label: 'Registered Patient ID' , qualifier: 'PATIENT_INFO'}]
+//  @UI.identification: [{ position: 90 }]
+//  //  @UI.identification: [{hidden:#(regflag) }]
+//  //  @UI.hidden: #( regflag )
+//  zreg_patient_id;
+//
+//  @UI.lineItem: [{position: 100, label: 'External Customer', importance: #LOW  }]
+//  @UI.selectionField: [{ position: 100 }]
+//  @EndUserText.label: 'External Customer'
+//  @UI.fieldGroup: [{ position: 40, label: 'External Customer' , qualifier: 'PATIENT_INFO'}]
+//  @UI.identification: [{ position: 100 }]
+//  //  @UI.identification: [{hidden:#(extflag) }]
+//  //  @UI.hidden: #( extflag )
+//  zext_cust;
+
+//  @UI.lineItem: [{position: 110, label: 'Referring Dr.', importance: #HIGH  }]
+//  //  @UI.selectionField: [{ position: 110 }]
+//  @EndUserText.label: 'Referring Dr.'
+//  @UI.fieldGroup: [{ position: 50, label: 'Referring Dr.' , qualifier: 'PATIENT_INFO'}]
+//  @UI.identification: [{ position: 110 }]
+//  zref_dr;
+//
+//  @UI.lineItem: [{position: 120, label: 'Hospital Dr.', importance: #HIGH  }]
+//  //  @UI.selectionField: [{ position: 120 }]
+//  @EndUserText.label: 'Hospital Dr.'
+//  @UI.fieldGroup: [{ position: 60, label: 'Hospital Dr.' , qualifier: 'PATIENT_INFO'}]
+//  @UI.identification: [{ position: 120 }]
+//  zhosp_dr;
+
+//  @UI.lineItem: [{position: 130, label: 'Bill Settlement', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 130 }]
+  @EndUserText.label: 'Bill Settlement'
+  @UI.fieldGroup: [{ position: 10, label: 'Bill Settlement' , qualifier: 'BILLING_INFO'}]
+  zbill_setlmnt;
+
+  @UI.lineItem: [{position: 140, label: 'Based On', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 140 }]
+  @EndUserText.label: 'Based On'
+  @UI.fieldGroup: [{ position: 50, label: 'Based On' , qualifier: 'BILLING_INFO'}]
+
+  zbased_on;
+
+//  @UI.lineItem: [{position: 150, label: 'Manual Bill No.', importance: #LOW  }]
+//  @UI.selectionField: [{ position: 150 }]
+  @EndUserText.label: 'Manual Bill No.'
+  @UI.fieldGroup: [{ position: 60, label: 'Manual Bill No.' , qualifier: 'BILLING_INFO'}]
+  zmanual_bill_no;
+  //@UI.lineItem: [{position: 160, label: 'Patient ID'  }]
+  //    CukyField;
+
+  @UI.lineItem: [{position: 160, label: 'Gross Amount', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 170 }]
+  @EndUserText.label: 'Gross Amount'
+  @UI.fieldGroup: [{ position: 20, label: 'Gross Amount' , qualifier: 'BILLING_INFO'}]
+  zgross_amt;
+
+  @UI.lineItem: [{position: 170, label: 'Discount (%)', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 170 }]
+  @EndUserText.label: 'Discount (%)'
+  @UI.fieldGroup: [{ position: 30, label: 'Discount (%)' , qualifier: 'BILLING_INFO'}]
+  zdisc_amt;
+
+  @UI.lineItem: [{position: 180, label: 'Net Amount', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 170 }]
+  @EndUserText.label: 'Net Amount'
+  @UI.fieldGroup: [{ position: 40, label: 'Net Amount' , qualifier: 'BILLING_INFO'}]
+  znet_amt;
+
+  //  @UI.lineItem: [{position: 185, label: 'Due Amount', importance: #HIGH  }]
+  //  //  @UI.selectionField: [{ position: 170 }]
+  //  @EndUserText.label: 'Due Amount'
+  //  @UI.fieldGroup: [{ position: 45, label: 'Due Amount' , qualifier: 'BILLING_INFO'}]
+  //  zdueamt;
+//
+//  @UI.lineItem: [{position: 185, label: 'Cancel Amount', importance: #HIGH  }]
+//  //  @UI.selectionField: [{ position: 170 }]
+//  @EndUserText.label: 'Cancel Amount'
+//  @UI.fieldGroup: [{ position: 45, label: 'Cancel Amount' , qualifier: 'BILLING_INFO'}]
+//  zcancel_amt;
+
+  @UI.lineItem: [{position: 190, label: 'Created By', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ position: 10, label: 'Created By' , qualifier: 'LOG_INFO'}]
+  zcreatedby;
+
+  @UI.lineItem: [{position: 200, label: 'Created At', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Created At'
+  @UI.fieldGroup: [{ position: 20, label: 'Created At' , qualifier: 'LOG_INFO'}]
+  zcreatedat;
+
+  @UI.lineItem: [{position: 210, label: 'Changed By', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Changed By'
+  @UI.fieldGroup: [{ position: 30, label: 'Changed By' , qualifier: 'LOG_INFO'}]
+  zchngdby;
+
+  @UI.lineItem: [{position: 220, label: 'Changed At', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Changed At'
+  @UI.fieldGroup: [{ position: 40, label: 'Changed At' , qualifier: 'LOG_INFO'}]
+  zlastchanged;
+
+}

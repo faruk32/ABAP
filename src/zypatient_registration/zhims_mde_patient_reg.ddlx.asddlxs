@@ -1,0 +1,346 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+//    imageUrl: 'img_url',
+    typeName: 'Patient',
+    typeNamePlural: 'Patients',
+//    title:{ value: 'concatenated_name'  },
+    description:{
+    label: 'Patient Registration',
+    type: #STANDARD
+    }
+}
+annotate entity ZHIMS_C_PATIENT_REG with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'Patient Details'
+  },
+  {
+  id:'BasicInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 10,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Patient Information',
+  targetQualifier: 'BasicGroup'
+
+  },
+  {
+  id:'PersonalInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Personal Details',
+  targetQualifier: 'PersonalGroup'
+
+  },
+  {
+  id:'Address',
+  purpose: #STANDARD,
+  // parentId: 'Collection',
+  position: 15,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Permanent Address',
+  targetQualifier: 'addrGroup'
+
+  // },
+  // {
+  // id:'Contact',
+  // purpose: #STANDARD,
+  // parentId: 'Address',
+  // position: 20,
+  // type: #FIELDGROUP_REFERENCE,
+  // label: 'Contact',
+  // targetQualifier: 'contGroup'
+  //
+  },
+  // Contact Person Details
+  {
+  id:'Collection2',
+  purpose: #STANDARD,
+  // parentId: 'Collection',
+  type: #FIELDGROUP_REFERENCE,
+  position: 20,
+  targetQualifier: 'CDetailsGroup',
+  label: 'Contact Address'
+  },
+  // Official Details
+  {
+  id:'Collection3',
+  purpose: #STANDARD,
+  // parentId: 'Collection',
+  type: #FIELDGROUP_REFERENCE,
+  position: 30,
+  targetQualifier: 'ODetailsGroup',
+  label: 'Office Address'
+  },
+  // Header Info
+  {
+  id:'HeaderInfo',
+  purpose: #HEADER,
+  // parentId: 'Collection',
+  type: #DATAPOINT_REFERENCE,
+  position: 10,
+  targetQualifier: 'HeaderInfo'
+  // label: 'Header Details'
+  }
+  ]
+  @UI.lineItem: [{position: 5, label: 'External Customer', importance: #HIGH  }, // Button in the Front page
+  //  { type: #FOR_ACTION, dataAction: 'gen_salesorder', label: 'Post Sales Order', emphasized: true },
+  { type: #FOR_ACTION, dataAction: 'print_striker', label: 'Print Striker', emphasized: true },
+  { type: #FOR_ACTION, dataAction: 'pat_lab_api', label: 'Create E-Medicine Card', emphasized: true },
+  { type: #FOR_ACTION, dataAction: 'patientprofile', label: 'Patient Profile', emphasized: true }
+  ]
+  @UI.selectionField: [{ position: 5 }]
+  @EndUserText.label: 'External Customer'
+  @UI.fieldGroup: [{ position: 5, label: 'External Customer' , qualifier: 'BasicGroup'}]
+  @UI.identification: [{ position: 5 }, // Button Inside Lineitem
+  //  { type: #FOR_ACTION, dataAction: 'gen_salesorder', label: 'Post Sales Order', emphasized: true },
+  { type: #FOR_ACTION, dataAction: 'print_striker', label: 'Print Striker', emphasized: true },
+  { type: #FOR_ACTION, dataAction: 'pat_lab_api', label: 'Create E-Medicine Card', emphasized: true },
+  { type: #FOR_ACTION, dataAction: 'patientprofile', label: 'Patient Profile', emphasized: true }
+  ]
+
+  //  @UI.lineItem: [{ position: 5, label: 'External Customer', importance: #LOW }]
+  //  // @UI.selectionField: [{ position: 10}]
+  //  @UI.fieldGroup: [{ position: 5, label: 'External Customer', qualifier: 'BasicGroup' }]
+  //  // { dataAction: 'ExtendCustomerbtn',label: 'Post',type: #FOR_ACTION, position: 10 }]
+  //  // @UI.identification: [{ dataAction: 'ExtendCustomerbtn',label: 'Post',type: #FOR_ACTION, position: 10 }]
+  //  // zpatient_id;
+  externalcustomer;
+  @UI.lineItem: [{ position: 10, label: 'UHID', importance: #HIGH }]
+  // @UI.identification: [{ dataAction: 'ExtendCustomerbtn',label: 'Post',type: #FOR_ACTION, position: 10 }]
+  @UI.selectionField: [{ position: 10}]
+  @UI.fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'BasicGroup' }]
+  @EndUserText.label: 'UHID'
+  // zpatient_id;
+  customerid;
+  @UI.lineItem: [{ position: 15, label: 'Location', importance: #LOW }]
+   @UI.selectionField: [{ position: 15}]
+  @UI.fieldGroup: [{ position: 15, label: 'Location', qualifier: 'BasicGroup' }]
+  // zpatient_id;
+  zloc_detl;
+  @UI: { lineItem: [{ position: 20 , label: 'Valid From', importance: #HIGH}],
+  // identification: [{ position: 20 }],
+  selectionField: [{ position: 20 }],
+  fieldGroup: [{ position: 20, label: 'Valid From', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Valid From'
+  zvalid_from;
+  @UI.lineItem: [{ position: 30, label: 'Valid To', importance: #HIGH }]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Valid To', qualifier: 'BasicGroup' }]
+  @EndUserText.label: 'Valid To'
+  zvalid_to;
+@UI.selectionField: [{ position: 31 }]
+@EndUserText.label: 'Patient Name'
+  concatenated_name;
+  @UI.lineItem: [{ position: 31, label: 'Striker PDF', importance: #HIGH }]
+//  @UI.selectionField: [{ position: 31 }]
+  @UI.fieldGroup: [{ position: 31, label: 'Striker PDF', qualifier: 'BasicGroup' }]
+  @EndUserText.label: 'Striker PDF'
+  attachment;
+  @UI: { lineItem: [{ position: 40 , label: 'Title', importance: #LOW}],
+  identification: [{ position: 40 }],
+  fieldGroup: [{ position: 10, label: 'Title', qualifier: 'PersonalGroup' }] }
+  ztitle;
+  @UI: { lineItem: [{ position: 50 , label: 'First Name', importance: #HIGH}],
+  identification: [{ position: 50 }],
+  fieldGroup: [{ position: 20, label: 'First Name', qualifier: 'PersonalGroup' }] }
+  zfname;
+  @UI: { lineItem: [{ position: 60 , label: 'Middle Name', importance: #LOW}],
+  identification: [{ position: 60 }],
+  fieldGroup: [{ position: 30, label: 'Middle Name', qualifier: 'PersonalGroup' }] }
+  zmname;
+  @UI: { lineItem: [{ position: 70 , label: 'Last Name', importance: #HIGH}],
+  identification: [{ position: 70 }],
+  fieldGroup: [{ position: 40, label: 'Last Name', qualifier: 'PersonalGroup' }] }
+  zlname;
+  @UI: { lineItem: [{ position: 80 , label: 'Marital Status', importance: #LOW}],
+  identification: [{ position: 80 }],
+  fieldGroup: [{ position: 50, label: 'Marital Status', qualifier: 'PersonalGroup' }] }
+  zmarital_status;
+  @UI: { lineItem: [{ position: 90 , label: 'Religion', importance: #LOW}],
+  identification: [{ position: 90 }],
+  fieldGroup: [{ position: 60, label: 'Religion', qualifier: 'PersonalGroup' }] }
+  zreligion;
+  // @UI.lineItem: [{ position: 100, label: 'Date of Birth', importance: #LOW }]
+  // @UI.fieldGroup: [{ position: 60, label: 'Date of Birth', qualifier: 'BasicGroup' }]
+  @UI: { lineItem: [{ position: 100 , label: 'Date of Birth', importance: #HIGH}],
+  identification: [{ position: 100 }],
+  fieldGroup: [{ position: 70, label: 'Date of Birth', qualifier: 'BasicGroup' }] }
+  zdob;
+  // @UI.lineItem: [{ position: 110, label: 'Actual DOB' }]
+  @UI: { lineItem: [{ position: 110 , label: 'Actual DOB', importance: #LOW}],
+  identification: [{ position: 110 }],
+  fieldGroup: [{ position: 80, label: 'Actual DOB', qualifier: 'BasicGroup' }] }
+  zaccu_dob;
+  // @UI.lineItem: [{ position: 120, label: 'Age' }]
+  // @UI.fieldGroup: [{ position: 70, label: 'Age', qualifier: 'BasicGroup' }]
+  @UI: { lineItem: [{ position: 120 , label: 'Age', importance: #LOW}],
+  identification: [{ position: 120 }],
+  fieldGroup: [{ position: 90, label: 'Age', qualifier: 'BasicGroup' }] }
+  zage;
+  // @UI.lineItem: [{ position: 130, label: 'Age Unit' }]
+  @UI: { lineItem: [{ position: 130 , label: 'Age Unit', importance: #LOW}],
+  identification: [{ position: 130 }],
+  fieldGroup: [{ position: 100, label: 'Age Unit', qualifier: 'BasicGroup' }] }
+  zage_unit;
+  // @UI.lineItem: [{ position: 140, label: 'Ethnicity' }]
+  // @UI.fieldGroup: [{ position: 80, label: 'Ethnicity', qualifier: 'BasicGroup' }]
+  @UI: { lineItem: [{ position: 140 , label: 'Ethnicity', importance: #LOW}],
+  identification: [{ position: 140 }],
+  fieldGroup: [{ position: 110, label: 'Ethnicity', qualifier: 'PersonalGroup' }] }
+  zethnicity;
+  // @UI.lineItem: [{ position: 150, label: 'Blood Group' }]
+  // @UI.fieldGroup: [{ position: 90, label: 'Blood Group', qualifier: 'PersonalGroup' }]
+  @UI: { lineItem: [{ position: 150 , label: 'Blood Group', importance: #LOW}],
+  identification: [{ position: 150 }],
+  fieldGroup: [{ position: 120, label: 'Blood Group', qualifier: 'PersonalGroup' }] }
+  zblood_grp;
+  @UI: { lineItem: [{ position: 160 , label: 'Gender', importance: #HIGH}],
+  identification: [{ position: 160 }],
+  fieldGroup: [{ position: 130, label: 'Gender', qualifier: 'PersonalGroup' }] }
+  zgender;
+  @UI: { lineItem: [{ position: 165 , label: 'Patient Type', importance: #MEDIUM}],
+  identification: [{ position: 165 }],
+  fieldGroup: [{ position: 135, label: 'Patient Type', qualifier: 'PersonalGroup' }] }
+  zpattype;
+  @UI: { lineItem: [{ position: 166 , label: 'Country', importance: #MEDIUM}],
+  identification: [{ position: 166 }],
+  fieldGroup: [{ position: 136, label: 'Country', qualifier: 'PersonalGroup' }] }
+  zcountry;
+  @UI: { lineItem: [{ position: 170 , label: 'Aadhar No', importance: #LOW}],
+  identification: [{ position: 170 }],
+  fieldGroup: [{ position: 140, label: 'Aadhar No', qualifier: 'PersonalGroup' }] }
+  zaadhar_no;
+  @UI: { lineItem: [{ position: 175 , label: 'Passport No', importance: #LOW}],
+  identification: [{ position: 175 }],
+  fieldGroup: [{ position: 145, label: 'Passport No', qualifier: 'PersonalGroup' }] }
+  zpassport;
+  @UI: { lineItem: [{ position: 180 , label: 'Card Assign', importance: #LOW}],
+  identification: [{ position: 180 }],
+  fieldGroup: [{ position: 150, label: 'Card Assign', qualifier: 'PersonalGroup' }] }
+  zcard_assgn;
+  @UI: { lineItem: [{ position: 190 , label: 'Registration Type', importance: #LOW}],
+  identification: [{ position: 190 }],
+  fieldGroup: [{ position: 160, label: 'Registration Type', qualifier: 'PersonalGroup' }] }
+  zreg_typ;
+  @UI.lineItem: [{ position: 200, label: 'Street Address' }]
+  @UI.fieldGroup: [{ position: 10, label: 'Street', qualifier: 'addrGroup' }]
+  zstr_adr;
+  @UI.lineItem: [{ position: 210, label: 'Locality' }]
+  @UI.fieldGroup: [{ position: 20, label: 'Locality', qualifier: 'addrGroup' }]
+  zlocality;
+  @UI.lineItem: [{ position: 220, label: 'City/District' }]
+  @UI.fieldGroup: [{ position: 30, label: 'City/District', qualifier: 'addrGroup' }]
+  zcity;
+  @UI.lineItem: [{ position: 230, label: 'Post Office' }]
+  @UI.fieldGroup: [{ position: 40, label: 'Post Office', qualifier: 'addrGroup' }]
+  zpoofice;
+  @UI.lineItem: [{ position: 235, label: 'Police Station' }]
+  @UI.fieldGroup: [{ position: 45, label: 'Police Station', qualifier: 'addrGroup' }]
+  zps;
+  @UI.lineItem: [{ position: 215, label: 'Pin Code' }]
+  @UI.fieldGroup: [{ position: 25, label: 'Pin Code', qualifier: 'addrGroup' }]
+  zpin_code;
+  @UI.lineItem: [{ position: 250, label: 'Mobile' , importance: #HIGH }]
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Mobile', qualifier: 'addrGroup' }]
+  @EndUserText.label: 'Mobile'
+  zmob;
+  @UI.lineItem: [{ position: 250, label: 'Alternative Mobile No' , importance: #HIGH }]
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Alternative Mobile No', qualifier: 'addrGroup' }]
+  @EndUserText.label: 'Alternative Mobile No'
+  zmob2;
+  @UI.lineItem: [{ position: 270, label: 'Email' }]
+
+  @UI.fieldGroup: [{ position: 70, label: 'Email', qualifier: 'addrGroup' }]
+  zemail;
+
+  @UI.lineItem: [{ position: 275, label: 'Want to copy from Permanent Address' }]
+  @UI.fieldGroup: [{ position: 5, label: 'Want to copy from Permanent Address', qualifier: 'CDetailsGroup' }]
+  ziscontaddr;
+  @UI.lineItem: [{ position: 280, label: 'C Street Address' }]
+  @UI.fieldGroup: [{ position: 10, label: 'Street', qualifier: 'CDetailsGroup' }]
+  zcstr_adr;
+  @UI.lineItem: [{ position: 290, label: 'C Locality' }]
+  @UI.fieldGroup: [{ position: 20, label: 'Locality', qualifier: 'CDetailsGroup' }]
+  zclocality;
+  @UI.lineItem: [{ position: 300, label: 'C City/State' }]
+  @UI.fieldGroup: [{ position: 30, label: 'City/District', qualifier: 'CDetailsGroup' }]
+  zccity;
+  @UI.lineItem: [{ position: 320, label: 'C Police Station' }]
+  @UI.fieldGroup: [{ position: 40, label: 'Police Station', qualifier: 'CDetailsGroup' }]
+  zcps;
+  @UI.lineItem: [{ position: 325, label: 'C Post Office' }]
+  @UI.fieldGroup: [{ position: 45, label: 'Post Office', qualifier: 'CDetailsGroup' }]
+  zcpoofice;
+  @UI.lineItem: [{ position: 330, label: 'C Pin Code' }]
+  @UI.fieldGroup: [{ position: 50, label: 'Pin Code', qualifier: 'CDetailsGroup' }]
+  zcpin_code;
+  @UI.lineItem: [{ position: 330, label: 'Moblie' }]
+  @UI.fieldGroup: [{ position: 60, label: 'Moblie', qualifier: 'CDetailsGroup' }]
+  zcphone_no;
+  @UI.lineItem: [{ position: 335, label: 'Email' }]
+  @UI.fieldGroup: [{ position: 65, label: 'Email', qualifier: 'CDetailsGroup' }]
+  zcemail;
+
+
+  @UI.lineItem: [{ position: 235, label: 'Want to copy from Permanent Address' }]
+  @UI.fieldGroup: [{ position: 5, label: 'Want to copy from Permanent Address', qualifier: 'ODetailsGroup' }]
+  zisofcaddr;
+  @UI.lineItem: [{ position: 340, label: 'O Street Address' }]
+  @UI.fieldGroup: [{ position: 10, label: 'Street', qualifier: 'ODetailsGroup' }]
+  zostr_adr;
+  @UI.lineItem: [{ position: 350, label: 'O Locality' }]
+  @UI.fieldGroup: [{ position: 20, label: 'Locality', qualifier: 'ODetailsGroup' }]
+  zolocality;
+  @UI.lineItem: [{ position: 360, label: 'O City/State' }]
+  @UI.fieldGroup: [{ position: 30, label: 'City/District', qualifier: 'ODetailsGroup' }]
+  zocity;
+  @UI.lineItem: [{ position: 370, label: 'O Police Station' }]
+  @UI.fieldGroup: [{ position: 40, label: 'Police Station', qualifier: 'ODetailsGroup' }]
+  zops;
+  @UI.lineItem: [{ position: 375, label: 'O Post Office' }]
+  @UI.fieldGroup: [{ position: 45, label: 'Post Office', qualifier: 'ODetailsGroup' }]
+  zopoofice;
+  @UI.lineItem: [{ position: 380, label: 'O Pin Code' }]
+  @UI.fieldGroup: [{ position: 50, label: 'Pin Code', qualifier: 'ODetailsGroup' }]
+  zopin_code;
+  @UI.lineItem: [{ position: 390, label: 'Moblie' }]
+  @UI.fieldGroup: [{ position: 60, label: 'Moblie', qualifier: 'ODetailsGroup' }]
+  zophone_no;
+  @UI.lineItem: [{ position: 395, label: 'Email' }]
+  @UI.fieldGroup: [{ position: 65, label: 'Email', qualifier: 'ODetailsGroup' }]
+  zoemail;
+  @UI.lineItem: [{ position: 400, label: 'Created By' }]
+  @UI.dataPoint: { title: 'Created By',  qualifier: 'HeaderInfo' }
+  zernam;
+  @UI.lineItem: [{ position: 410, label: 'Created On' }]
+  // @UI.dataPoint: { position:20, title: 'Created on', criticality: 'Zerdat', qualifier: 'HeaderInfo' }
+  zerdat;
+  @UI.lineItem: [{ position: 420, label: 'At Time' }]
+  ztime;
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 175, label: 'Post Status', importance: #HIGH }]
+  //   @UI.statusInfo: [ { position: 175, criticality: 'PostStatus' } ]
+
+
+  zpoststatus;
+  @UI.lineItem: [{ position: 425, label: 'Email' }]
+  @UI.fieldGroup: [{ position: 32, label: 'Patient Profile', qualifier: 'BasicGroup' }]
+  ppattachment;
+@UI: { lineItem: [{ position: 430 , label: 'New UHID', importance: #HIGH}],
+  identification: [{ position: 430, hidden: #(is_newuhid_hidden) }],
+  fieldGroup: [{ position: 430, label: 'New UHID', qualifier: 'PersonalGroup', hidden: #(is_newuhid_hidden) }] }
+  newuhid;
+   @UI.lineItem: [{ position: 435, label: 'Lcl Last Changed' }]
+  zlcllastchanged;
+  @UI.lineItem: [{ position: 440, label: 'Last Changed' }]
+  zlastchanged;
+
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination of OPD Doctor account'
+define service ZHIMS_SD_DOC_ACCO_OPD {
+  expose ZHIMS_C_DOC_ACCO_OPD;
+}

@@ -1,0 +1,28 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'DELETE ITEM',
+    typeNamePlural: 'DELETE ITEM'
+ }
+annotate entity ZHIMS_C_IPD_POSTBILL_DEL_ITEM with
+{
+  @UI.facet: [{
+   id:'DelInfo',
+   purpose: #STANDARD,
+   position: 20,
+   type: #FIELDGROUP_REFERENCE,
+   label: 'Delete Item' ,
+   targetQualifier: 'itemGroup'
+    }]
+  @UI: { lineItem: [{ position: 10, label: 'Bill Type', importance: #HIGH }],
+     identification: [{ position: 10 }],
+     selectionField: [{ position: 10 }],
+     fieldGroup: [{ position: 10, label: 'Bill Type', qualifier: 'itemGroup' }] }
+  bill_type;
+
+  @UI: { lineItem: [{ position: 20, label: 'Material Description', importance: #HIGH }],
+    identification: [{ position: 20 }],
+    selectionField: [{ position: 20 }],
+    fieldGroup: [{ position: 20, label: 'Material Description', qualifier: 'itemGroup' }] }
+  mat_des;
+
+}

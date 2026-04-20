@@ -1,0 +1,13 @@
+managed implementation in class zbp_vh_relationship unique;
+strict ( 2 );
+
+define behavior for ZVH_RELATIONSHIP //alias <alias_name>
+persistent table zrelatsh
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+}

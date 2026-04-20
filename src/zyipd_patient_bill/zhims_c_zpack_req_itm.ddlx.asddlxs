@@ -1,0 +1,57 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Service Package Request',
+    typeNamePlural: 'Service Package Request',
+    description:{
+        label: 'Service Package Request',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_ZPACK_REQ_ITM with
+{
+  @UI.facet: [
+     {
+                    id: 'SrvPackReq',
+                    purpose: #STANDARD,
+    //                  parentId: 'Item_Info',
+                    position: 10,
+                    targetQualifier: 'SRV_PACK_REQ',
+                    type: #FIELDGROUP_REFERENCE,
+                    label: 'Included Service Package Request Details'
+                    }
+                    ]
+
+  @UI.lineItem: [{position: 10, label: 'Patient ID', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Patient ID'
+  @UI.fieldGroup: [{ position: 10, label: 'Patient ID' , qualifier: 'SRV_PACK_REQ'}]
+  @UI.identification: [{ position: 10 }]
+  PatientId;
+  //    ItmNo;
+
+  @UI.lineItem: [{position: 20, label: 'Service Request', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Service Request'
+  @UI.fieldGroup: [{ position: 20, label: 'Service Request' , qualifier: 'SRV_PACK_REQ'}]
+  @UI.identification: [{ position: 20 }]
+  ServiceReq;
+
+  @UI.lineItem: [{position: 30, label: 'Created By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ position: 30, label: 'Created By' , qualifier: 'SRV_PACK_REQ'}]
+  @UI.identification: [{ position: 30 }]
+  Zcreatedby;
+
+  @UI.lineItem: [{position: 40, label: 'Changed By', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Changed By'
+  @UI.fieldGroup: [{ position: 40, label: 'Changed By' , qualifier: 'SRV_PACK_REQ'}]
+  @UI.identification: [{ position: 40 }]
+  Zchngdby;
+  //    Zlcllastchanged;
+  //    Zlastchanged;
+  /* Associations */
+  //    _FBILL_HDR;;
+
+}

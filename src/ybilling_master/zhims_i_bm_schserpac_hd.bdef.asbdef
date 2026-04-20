@@ -1,0 +1,41 @@
+managed implementation in class zbp_hims_i_bm_schserpac_hd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_BM_SCHSERPAC_HD //alias <alias_name>
+persistent table zbm_schserpac_hd
+draft table zbm_schser_hd_dt
+lock master
+total etag zlcllastchanged
+authorization master ( instance )
+etag master zlastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field( readonly ) Zlastchanged, Fromdt, Todt;
+  field ( readonly:update ) Serpack, Schrtty;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  association _child { create; with draft;}
+  determination set_valid_date on modify { create;}
+  mapping for zbm_schserpac_hd corresponding;
+}
+
+define behavior for ZHIMS_I_BM_SCHSERPAC_ITEM //alias <alias_name>
+persistent table zbm_schserpac_i
+draft table zbm_schser_i_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Serpack, Schrtty, Item;
+  association _parent {with draft;}
+  mapping for zbm_schserpac_i corresponding;
+}

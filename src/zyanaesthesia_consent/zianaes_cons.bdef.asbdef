@@ -1,0 +1,100 @@
+managed implementation in class zbp_ianaes_cons unique;
+strict ( 2 );
+with draft;
+
+define behavior for zianaes_cons alias AnaesthesiaConsent
+persistent table zanaes_cons
+draft table zanaes_cons_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+{
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  field ( numbering : managed ) zuuid;
+  field ( mandatory : create ) AdmId;
+  field ( readonly : update ) AdmId;
+  field ( readonly ) Zuuid, PatientName, Age, Sex, Consultant;
+
+  mapping for zanaes_cons
+    {
+      zuuid                  = zuuid;
+      admid                  = adm_id;
+      patientname            = patient_name;
+      age                    = age;
+      sex                    = sex;
+      consultant             = consultant;
+      interservice           = inter_service;
+      name                   = name;
+      admunder               = adm_under;
+      authdoc                = auth_doc;
+      generalanaethesia      = general_anaethesia;
+      spinal                 = spinal;
+      nerveblock             = nerve_block;
+      intravenous            = intravenous;
+      withsedation           = withsedation;
+      withoutsedation        = withoutsedation;
+      asa1                   = asa1;
+      asa2                   = asa2;
+      asa3                   = asa3;
+      asa4                   = asa4;
+      asa5                   = asa5;
+      asa6                   = asa6;
+      asa1e                  = asa1e;
+      asa2e                  = asa2e;
+      asa3e                  = asa3e;
+      asa4e                  = asa4e;
+      asa5e                  = asa5e;
+      patrisk                = pat_risk;
+      highrisk               = high_risk;
+      possiblecomplications  = possible_complications;
+      procnotes              = proc_notes;
+      actionpoints           = action_points;
+      identitynotrevealed    = identity_not_revealed;
+      observers              = observers;
+      patientname2           = patient_name2;
+      patsign                = pat_sign;
+      patdate                = pat_date;
+      pattime                = pat_time;
+      subdecision            = sub_decision;
+      subrelation            = sub_relation;
+      subreason              = sub_reason;
+      subsign                = sub_sign;
+      subdate                = sub_date;
+      subtime                = sub_time;
+      witnessdecision        = witness_decision;
+      witnessrelation        = witness_relation;
+      witnesssign            = witness_sign;
+      witnessdate            = witness_date;
+      witnesstime            = witness_time;
+      interpreterdecision    = interpreter_decision;
+      interpretertranslation = interpreter_translation;
+      interpretersign        = interpreter_sign;
+      interpreterdate        = interpreter_date;
+      interpretertime        = interpreter_time;
+      docname                = doc_name;
+      docsign                = doc_sign;
+      docdate                = doc_date;
+      doctime                = doc_time;
+      attachment             = attachment;
+      mimetype               = mimetype;
+      filename               = filename;
+      zcreatedby             = zcreatedby;
+      zcreatedat             = zcreatedat;
+      zchangedby             = zchangedby;
+      zlcllastchanged        = zlcllastchanged;
+      zlastchanged           = zlastchanged;
+    }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}

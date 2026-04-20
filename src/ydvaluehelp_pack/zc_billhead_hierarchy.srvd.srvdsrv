@@ -1,0 +1,5 @@
+@EndUserText.label: 'SD for bill head hierarchy'
+define service ZC_BILLHEAD_HIERARCHY {
+  expose ZC_BILLHEAD_HIERARCHY_HD;
+  expose ZVH_IPD_CORDIA;
+}

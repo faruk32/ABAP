@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Emergency Medicine Initial Assessment",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Emergency Medicine Initial Assessment"
+  },
+  "ui5AppDetails": {
+    "appId": "emrassess.emrassess"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0E1CBC81B04161FCA3916FD3768FB69FD8A6AC10_TM",
+    "semanticObject": "yemr_assess",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0E1CBC81B04161FCA3916FD3768FB69FD8A6AC10_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Emergency Medicine Initial Assessment"
+      }
+    }
+  ]
+}

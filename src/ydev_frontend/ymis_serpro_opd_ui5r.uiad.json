@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Service Provided OPD",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Service Provided OPD"
+  },
+  "ui5AppDetails": {
+    "appId": "ymisserproopd"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_DC96622C8095C7E48352FE6589D4A6C1879DD3DB_TM",
+    "semanticObject": "ymis_serpro_opd",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_DC96622C8095C7E48352FE6589D4A6C1879DD3DB_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Service Provided OPD"
+      }
+    }
+  ]
+}

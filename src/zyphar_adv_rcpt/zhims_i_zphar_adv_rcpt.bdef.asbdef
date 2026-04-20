@@ -1,0 +1,85 @@
+managed implementation in class zbp_hims_i_zphar_adv_rcpt unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZPHAR_ADV_RCPT //alias <alias_name>
+persistent table zphar_adv_rcpt
+draft table zphar_adv_rcptdt
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+//etag master <field_name>
+early numbering
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Advrcptno;
+  field ( readonly : update ) BillNo, ZpatientId;
+  mapping for zphar_adv_rcpt
+    {
+      Advrcptno  = advrcptno;
+      ZpatientId = zpatient_id;
+      BillNo     = bill_no;
+      RecptAmt   = recpt_amt;
+      Zdate      = zdate;
+      Zfname     = zfname;
+      Zlname     = zlname;
+      Zmname     = zmname;
+      Ztime      = ztime;
+      attachment = attachment;
+      mimetype   = mimetype ;
+      filename   = filename;
+      ZrevslResn = zrevsl_resn;
+    }
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  //  side effects { field ZpatientId affects field Zfname , field Zmname, field Zlname; }
+  association _ph_adv_rcpt_itm { create; with draft; }
+  //  determination earlynumbering on save { create;}
+  determination setsysdateheader on modify
+  { create;
+  }
+  action ( features : instance ) Print result [1] $self;
+
+
+}
+
+define behavior for ZHIMS_I_ZPHAR_ADV_RCPT_ITEM //alias <alias_name>
+persistent table zphar_adv_rcpt_i
+draft table zphar_adv_rcptid
+lock dependent by _adv_rcpt
+authorization dependent by _adv_rcpt
+early numbering
+//e master <field_name>
+
+{
+  update;
+  delete;
+  field ( readonly ) BillNo, ZpatientId, ItemNo, Advrcptno;
+  mapping for zphar_adv_rcpt_i
+    {
+      BillNo          = bill_no;
+      ZpatientId      = zpatient_id;
+      Advrcptno       = advrcptno;
+      ItemNo          = item_no;
+      ZpaymntMode     = zpaymnt_mode;
+      Zamt            = zamt;
+      ZmerchantBank   = zmerchant_bank;
+      TraceNo         = trace_no;
+      ApprvlCode      = apprvl_code;
+      EcsNo           = ecs_no;
+      ChequeDdNo      = cheque_dd_no;
+      Zdate           = zdate;
+      Zbank           = zbank;
+      Cuky            = cuky;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _adv_rcpt { with draft; }
+  determination SYSDATECHILD on modify { create; }
+  determination Phar_adv_receipt on save { create; update; field Zamt; }
+}

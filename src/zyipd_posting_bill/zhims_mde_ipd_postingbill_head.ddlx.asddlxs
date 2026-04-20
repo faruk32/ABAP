@@ -1,0 +1,134 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Package',
+    typeNamePlural: 'Packages',
+    description:{
+    label: 'IPD Final Bill Items',
+    type: #STANDARD
+    }
+    }
+annotate entity ZHIMS_C_IPD_POSTINGBILL_HEAD with
+{
+  @UI.facet: [
+  {
+                id: 'BillHeadInfo',
+                purpose: #STANDARD,
+                position: 10,
+                targetQualifier: 'BILL_HEAD_DTLS',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'Package Details'
+                },
+                {
+                  id: 'BILL_HEAD_DTLS',          // Tab for Bill Head Details
+                  purpose: #STANDARD,
+                  type:#COLLECTION,
+                  position: 20
+//                  label: 'Service Requested'
+                  }
+
+
+              ]
+
+  @UI.hidden: true
+  @UI.lineItem: [{position: 5, label: 'IPD Bill No', importance: #LOW  }]
+  @EndUserText.label: 'IPD Bill No'
+  @UI.fieldGroup: [{ position: 10, label: 'IPD Bill No' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 10 }]
+  IpdBill;
+  @UI.hidden: true
+  @UI.lineItem: [{position: 10, label: 'Patient ID', importance: #LOW  }]
+  @EndUserText.label: 'Patient ID'
+  @UI.fieldGroup: [{ position: 10, label: 'Patient ID' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 10 }]
+  PatientId;
+  //  ItmNo;
+
+  @UI.lineItem: [{position: 20, label: 'IPD Package', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'IPD Package'
+  @UI.fieldGroup: [{ position: 20, label: 'IPD Package' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 20 }]
+  IpdPack;
+
+  @UI.lineItem: [{position: 30, label: 'Bill Head', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Bill Head'
+  @UI.fieldGroup: [{ position: 30, label: 'Bill Head' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 30 }]
+  BillHead;
+
+  @UI.lineItem: [{position: 40, label: 'Bill Sub Head', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Bill Sub Head'
+  @UI.fieldGroup: [{ position: 40, label: 'Bill Sub Head' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 40 }]
+  BillSubhead;
+
+  @UI.lineItem: [{position: 50, label: 'Amount', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Amount'
+  @UI.fieldGroup: [{ position: 50, label: 'Amount' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 50 }]
+  Amount;
+
+  @UI.lineItem: [{position: 60, label: 'Package Limit', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Package Limit'
+  @UI.fieldGroup: [{ position: 60, label: 'Package Limit' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 60 }]
+  PackageLimit;
+
+  @UI.lineItem: [{position: 70, label: 'Limit', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Limit'
+  @UI.fieldGroup: [{ position: 70, label: 'Limit' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 70 }]
+  Limit;
+
+  @UI.lineItem: [{position: 80, label: 'Discount(%)', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Discount(%)'
+  @UI.fieldGroup: [{ position: 80, label: 'Discount(%)' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 80 }]
+  DiscountPer;
+
+  @UI.lineItem: [{position: 90, label: 'Discount(Rs.)', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Discount(Rs.)'
+  @UI.fieldGroup: [{ position: 90, label: 'Discount(Rs.)' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 90 }]
+  DiscountRs;
+
+  @UI.lineItem: [{position: 100, label: 'Net Amount', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Net Amount'
+  @UI.fieldGroup: [{ position: 100, label: 'Net Amount' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 100 }]
+  NetAmount;
+  //  Cuky;
+  @UI.hidden: true
+  @UI.lineItem: [{position: 110, label: 'Service Charge', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Service Charge'
+  @UI.fieldGroup: [{ position: 110, label: 'Service Charge' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 110 }]
+  ServiceCharge;
+
+//  @UI.lineItem: [{position: 120, label: 'Created By', importance: #LOW  }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ position: 120, label: 'Created By' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 120 }]
+  Zcreatedby;
+
+//  @UI.lineItem: [{position: 130, label: 'Changed By', importance: #LOW  }]
+  @EndUserText.label: 'Changed By'
+  @UI.fieldGroup: [{ position: 130, label: 'Changed By' , qualifier: 'BILL_HEAD_DTLS'}]
+  @UI.identification: [{ position: 130 }]
+  Zchngdby;
+  //    Zlcllastchanged;
+  //    Zlastchanged;
+  /* Associations */
+  //    _FBILL_HDR;
+
+}

@@ -1,0 +1,70 @@
+managed implementation in class zbp_clear_i_slip unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZCLEAR_I_SLIP alias Clearslip
+persistent table zclear_slip
+draft table zclear_slip_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( numbering : managed ) Zuid;
+  field ( mandatory : create ) Patientid;
+  field ( readonly : update ) Zuid, Patientid;
+  field ( readonly ) Patientname, AllocBed, Consultant, payer, zdate, ztime;
+  mapping for zclear_slip
+    {
+      zuid            = Zuid;
+      patientid       = Patientid;
+      patientname     = Patientname;
+      consultant      = Consultant;
+      allocbed        = Alloc_Bed;
+      payer           = payer;
+      discharge       = discharge;
+      zdate           = zdate;
+      ztime           = ztime;
+      pathsig         = Path_Sig;
+      pathdate        = Path_Date;
+      pathtime        = Path_Time;
+      radiosig        = Radio_Sig;
+      radiodate       = Radio_Date;
+      radiotime       = Radio_Time;
+      cadiosig        = Cadio_Sig;
+      cadiodate       = Cadio_Date;
+      cadiotime       = Cadio_Time;
+      phamsig         = Pham_Sig;
+      phamdate        = Pham_Date;
+      phamtime        = Pham_Time;
+      othersig        = Other_Sig;
+      otherdate       = Other_Date;
+      othertime       = Other_Time;
+      billingsig      = billing_sig;
+      billingdate     = billing_date;
+      billingtime     = billing_time;
+      ward            = ward;
+      billdept        = bill_dept;
+      attachment      = Attachment;
+      mimetype        = Mimetype;
+      filename        = Filename;
+      zcreatedby      = Zcreatedby;
+      zcreatedat      = Zcreatedat;
+      zchangedby      = Zchangedby;
+      zlcllastchanged = Zlcllastchanged;
+      zlastchanged    = Zlastchanged;
+    }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}

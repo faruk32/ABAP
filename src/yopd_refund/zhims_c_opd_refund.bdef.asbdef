@@ -1,0 +1,23 @@
+projection;
+strict ( 2 );
+use draft;
+define behavior for ZHIMS_C_OPD_REFUND //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Resume;
+  use action Discard;
+  use action Activate;
+  use action Prepare;
+  use association _item {create; with draft;}
+}
+define behavior for ZHIMS_C_OPD_REFUND_ITEM //alias <alias_name>
+{
+  use update;
+  use delete;
+//  use action Create5booking;
+  use association _parent{with draft;}
+}

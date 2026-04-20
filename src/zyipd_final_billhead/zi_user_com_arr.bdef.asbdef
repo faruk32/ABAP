@@ -1,0 +1,25 @@
+managed implementation in class zbp_i_user_com_arr unique;
+strict ( 2 );
+with draft;
+define behavior for zi_user_com_arr //alias <alias_name>
+persistent table zuser_com_arr
+draft table zuser_com_arrdt
+lock master
+total etag Zlastchanged
+authorization master ( instance )
+etag master Zlcllastchanged
+//etag master <field_name>
+early numbering
+{
+  mapping for zuser_com_arr corresponding;
+  create;
+  update;
+  delete;
+  field ( readonly ) slno, zlcllastchanged, zlastchanged, zchngdby, zcreatedat, zcreatedby;
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+
+}

@@ -1,0 +1,16 @@
+managed implementation in class zbp_i_scheme_rttyp unique;
+strict ( 2 );
+
+define behavior for ZI_SCHEME_RTTYP //alias <alias_name>
+persistent table zscheme_rttyp_ty
+lock master
+authorization master ( instance )
+early numbering
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Sid;
+  field ( readonly : update ) Scheme;
+}

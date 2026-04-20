@@ -1,0 +1,72 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'User location Entry',
+    typeNamePlural: 'User location Entry',
+    description:{
+        label: 'User location Entry',
+        type: #STANDARD
+    }
+ }
+annotate entity ZUSER_C_LOCATION with
+{
+  @UI.facet: [{
+    id: 'UserId',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'User Information',
+    position: 10
+    },
+  {
+    id: 'UserInfo',
+    purpose: #STANDARD,
+    parentId: 'UserId',
+    position: 10,
+    targetQualifier: 'UserInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'User Information'
+    }]
+
+  @UI: { lineItem: [{ position: 10, label: 'User ID',importance: #HIGH }],
+  selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 10, label: 'User ID', qualifier: 'UserInfo' }] }
+  UserId;
+
+  @UI: { lineItem: [{ position: 20, label: 'User Name',importance: #HIGH }],
+    selectionField: [{ position: 20 }],
+  fieldGroup: [{ position: 20, label: 'User Name', qualifier: 'UserInfo' }] }
+  Name;
+
+  @UI: { lineItem: [{ position: 30, label: 'User Location',importance: #HIGH }],
+    selectionField: [{ position: 30 }],
+  fieldGroup: [{ position: 30, label: 'User Location', qualifier: 'UserInfo' }] }
+  Location;
+
+  @UI: { lineItem: [{ position: 40, label: 'Created By',importance: #HIGH }],
+  //  selectionField: [{ position: 20 }],
+    fieldGroup: [{ position: 40, label: 'Created By', qualifier: 'UserInfo' }] }
+  Zcreatedby;
+
+  //@UI.hidden: true
+  @UI: { lineItem: [{ position: 50, label: 'Created At',importance: #HIGH }],
+  //  selectionField: [{ position: 20 }],
+    fieldGroup: [{ position: 50, label: 'Created At', qualifier: 'UserInfo' }] }
+  Zcreatedat;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 60, label: 'Changed By' }],
+  //  selectionField: [{ position: 20 }],
+    fieldGroup: [{ position: 60, label: 'Changed By', qualifier: 'UserInfo' }] }
+  Zchangedby;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 70, label: 'Last Changed' }],
+  //  selectionField: [{ position: 20 }],
+    fieldGroup: [{ position: 70, label: 'Last Changed', qualifier: 'UserInfo' }] }
+  Zlcllastchanged;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 80, label: 'Last Changed At' }],
+  //  selectionField: [{ position: 20 }],
+    fieldGroup: [{ position: 80, label: 'Last Changed At', qualifier: 'UserInfo' }] }
+  Zlastchanged;
+}

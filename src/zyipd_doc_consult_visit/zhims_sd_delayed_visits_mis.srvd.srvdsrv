@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for DELAYED_VISITS_MIS'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZHIMS_I_DELAYED_VISITS'
+  }
+}
+define service ZHIMS_SD_DELAYED_VISITS_MIS {
+  expose ZHIMS_I_DELAYED_VISITS;
+}

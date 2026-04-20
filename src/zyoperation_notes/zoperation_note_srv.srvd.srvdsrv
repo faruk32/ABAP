@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Operation Note'
+define service ZOPERATION_NOTE_SRV {
+  expose ZC_OPERATION_NOTE as OperationNote;
+}

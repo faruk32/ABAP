@@ -1,0 +1,28 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZYCAUTI_C_BUNDLE alias bundle
+{
+  use create;
+  use update;
+  use delete;
+
+  use action print_form;
+
+  use action Activate;
+  use action Discard;
+  use action Edit;
+  use action Resume;
+  use action Prepare;
+
+  use association _Orders { create; with draft; }
+}
+
+define behavior for ZYCAUTI_C_ORDER alias orders
+{
+  use update;
+  use delete;
+
+  use association _bundle { with draft; }
+}

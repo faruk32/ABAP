@@ -1,0 +1,31 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Paitent Source Table', 
+    typeNamePlural: 'Paitent Source Tables' 
+//    title: {
+//      type: #STANDARD, 
+//      label: 'Paitent Source table', 
+//      value: 'Zpatsrc'
+//    }
+  }
+}
+annotate entity ZC_PAT_SRC
+    with 
+{
+ @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'ZC_PAT_SRC', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Paitent Source table', 
+    position: 1 
+  } ]
+    Zpatsrc;
+    
+}

@@ -1,0 +1,28 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+//with managed instance filter;
+define behavior for ZHIMS_C_IPD_DOC_VISIT //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Resume;
+  use action Discard;
+  use action Activate;
+  use action Prepare;
+
+  use association _item { create; with draft; }
+}
+
+define behavior for ZHIMS_C_IPD_DOC_VISIT_ITM //alias <alias_name>
+{
+  use update;
+  use delete;
+  use action canceldoctor;
+
+  use association _hdr { with draft; }
+}

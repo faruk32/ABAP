@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZC_SCH_RATE_TYPE'
+define service ZC_SCH_RATE_TYPE_SD {
+  expose ZC_SCH_RATE_TYPE;
+}

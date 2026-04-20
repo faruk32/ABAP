@@ -1,0 +1,136 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+//imageUrl: 'img_url',
+typeName: 'BED Master',
+typeNamePlural: 'BED Masters',
+description:{
+//lebel:'Manage Pharmacy Bills',
+//valueQualifier: 'LOG_INFO',
+type: #STANDARD
+}
+}
+annotate entity ZHIMS_C_ZBED_MASTER_DTLD with
+{
+
+  @UI.facet: [
+                        {
+                        id: 'Bed_INFO',          // Tab for Bed Information
+                        purpose: #STANDARD,
+                        type:#COLLECTION,
+                        position: 10,
+                        label: 'Bed Information'
+                        },
+                        {
+                        id: 'BedInfo',
+                        purpose: #STANDARD,
+                        parentId: 'Bed_INFO',
+                        position: 10,
+                        targetQualifier: 'Bed_INFO',
+                        type: #FIELDGROUP_REFERENCE,
+                        label: 'Bed Information'
+                        },
+
+                        {
+                        id: 'Log_INFO',          // Tab for Log Information
+                        purpose: #STANDARD,
+                        type:#COLLECTION,
+                        position: 20,
+                        label: 'Log Information'
+                        },
+                        {
+                        id: 'LogInfo',
+                        purpose: #STANDARD,
+                        parentId: 'Log_INFO',
+                        position: 20,
+                        targetQualifier: 'Log_INFO',
+                        type: #FIELDGROUP_REFERENCE,
+                        label: 'Log Information'
+                        }
+                        ]
+
+  @UI.lineItem: [{position: 10, label: 'Bed ID/Bed No.', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Bed ID/Bed No.'
+  @UI.fieldGroup: [{ position: 10, label: 'Bed ID/Bed No.' , qualifier: 'Bed_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  Bedid;
+
+  @UI.lineItem: [{position: 20, label: 'Bed Type', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Bed Type'
+  @UI.fieldGroup: [{ position: 20, label: 'Bed Type' , qualifier: 'Bed_INFO'}]
+  @UI.identification: [{ position: 20 }]
+  BedType;
+
+  @UI.lineItem: [{position: 21, label: 'Location', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 21 }]
+  @EndUserText.label: 'Location'
+  @UI.fieldGroup: [{ position: 21, label: 'Location' , qualifier: 'Bed_INFO'}]
+  @UI.identification: [{ position: 21 }]
+  Location;
+
+  @UI.lineItem: [{position: 30, label: 'Floor', importance: #LOW  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Floor'
+  @UI.fieldGroup: [{ position: 30, label: 'Floor' , qualifier: 'Bed_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  Floor;
+
+  @UI.lineItem: [{position: 40, label: 'Ward No.', importance: #LOW  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Ward No.'
+  @UI.fieldGroup: [{ position: 40, label: 'Ward No.' , qualifier: 'Bed_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  WardNo;
+
+  @UI.lineItem: [{position: 50, label: 'Ward Description', importance: #LOW  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Ward Description'
+  @UI.fieldGroup: [{ position: 50, label: 'Ward Description' , qualifier: 'Bed_INFO'}]
+  @UI.identification: [{ position: 50 }]
+  WardDesc;
+
+  @UI.lineItem: [{position: 60, label: 'Availability', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Availability'
+  @UI.fieldGroup: [{ position: 60, label: 'Availability' , qualifier: 'Bed_INFO'}]
+  @UI.identification: [{ position: 60 }]
+  Availability;
+  
+  @UI.lineItem: [{position: 65, label: 'Dummy Bed Status', importance: #LOW  }]
+//  @UI.selectionField: [{ position: 65 }]
+  @EndUserText.label: 'Dummy Bed Status'
+  @UI.fieldGroup: [{ position: 65, label: 'Dummy Bed Status' , qualifier: 'Bed_INFO'}]
+  @UI.identification: [{ position: 65}]
+  Dummystatus;
+
+  @UI.lineItem: [{position: 70, label: 'Created By', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ position: 70, label: 'Created By' , qualifier: 'Log_INFO'}]
+  @UI.identification: [{ position: 70 }]
+  Zcreatedby;
+
+  @UI.lineItem: [{position: 80, label: 'Created At', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Created At'
+  @UI.fieldGroup: [{ position: 80, label: 'Created At' , qualifier: 'Log_INFO'}]
+  @UI.identification: [{ position: 80 }]
+  Zcreatedat;
+
+  @UI.lineItem: [{position: 90, label: 'Changed By', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 90 }]
+  @EndUserText.label: 'Changed By'
+  @UI.fieldGroup: [{ position: 90, label: 'Changed By' , qualifier: 'Log_INFO'}]
+  @UI.identification: [{ position: 90 }]
+  Zchngdby;
+
+  @UI.lineItem: [{position: 100, label: 'Changed At', importance: #LOW  }]
+  //  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Changed At'
+  @UI.fieldGroup: [{ position: 100, label: 'Changed At' , qualifier: 'Log_INFO'}]
+  @UI.identification: [{ position: 100 }]
+  Zlcllastchanged;
+  //  Zlastchanged;
+
+}

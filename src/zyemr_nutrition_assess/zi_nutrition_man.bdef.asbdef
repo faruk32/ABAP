@@ -1,0 +1,147 @@
+managed implementation in class zbp_i_nutrition_man unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_NUTRITION_MAN alias nutritionmain
+persistent table znutrition_man
+draft table znutr_main_dt
+lock master total etag zlcllastchanged
+authorization master ( instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update;
+  delete;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( mandatory : create ) patient_code;
+  field ( readonly : update ) patient_code;
+  field ( readonly ) patient_name, age, sex, uhid, adm_date, adm_time, bmi;
+  association _nutritable { create; with draft; }
+
+  mapping for znutrition_man
+    {
+      patient_code          = patient_code;
+      uhid                  = uhid;
+      inp_no                = inp_no ;
+      patient_name          = patient_name;
+      age                   = age;
+      sex                   = sex;
+      adm_date              = adm_date;
+      adm_time              = adm_time;
+      normal_cb             = normal_cb;
+      diabetic_cb           = diabetic_cb;
+      renal_cb              = renal_cb;
+      rt_cb                 = rt_cb;
+      liquid_cb             = liquid_cb;
+      diagnosis             = diagnosis;
+      comorbid              = comorbid;
+      past_medical_history  = past_medical_history;
+      past_surgical_history = past_surgical_history;
+      veg_cb                = veg_cb;
+      lacto_veg_cb          = lacto_veg_cb;
+      ovo_veg_cb            = ovo_veg_cb;
+      non_veg_cb            = non_veg_cb;
+      food_intolerance      = food_intolerance;
+      social_habit          = social_habit;
+      height                = height;
+      weight                = weight;
+      diet                  = diet;
+      bmi                   = bmi;
+      acitrom_cb            = acitrom_cb;
+      warfarin_cb           = warfarin_cb;
+      ace_cb                = ace_cb;
+      food_allergy          = food_allergy;
+      weight_loss           = weight_loss;
+      diet_intake           = diet_intake;
+      gastro                = gastro;
+      func_cap              = func_cap;
+      phy_exam              = phy_exam;
+      oedema                = oedema;
+      stress                = stress;
+      bmi_check             = bmi_check;
+      albumin               = albumin;
+      hb_pregnant           = hb_pregnant;
+      wt_age                = wt_age;
+      wt_bmi                = wt_bmi;
+      low_risk_cb           = low_risk_cb;
+      med_risk_cb           = med_risk_cb;
+      high_risk_cb          = high_risk_cb;
+      well_nourish_cb       = well_nourish_cb;
+      mod_nourish_cb        = mod_nourish_cb;
+      sev_nourish_cb        = sev_nourish_cb;
+      risk_level_low_cb     = risk_level_low_cb;
+      risk_level_mod_cb     = risk_level_mod_cb;
+      risk_level_high_cb    = risk_level_high_cb;
+      supplement            = supplement;
+      name_sign             = name_sign;
+      diet_date             = diet_date;
+      diet_time             = diet_time;
+      energy_req            = energy_req;
+      protein_req           = protein_req;
+      fluid_req             = fluid_req;
+      nutri_en_cb           = nutri_en_cb;
+      nutri_tpn_cb          = nutri_tpn_cb;
+      nutri_ppn_cb          = nutri_ppn_cb;
+      nutri_ppnen_cb        = nutri_ppnen_cb;
+      nutri_oral_cb         = nutri_oral_cb;
+      nutri_ng_cb           = nutri_ng_cb;
+      nutri_nj_cb           = nutri_nj_cb;
+      nutri_peg_cb          = nutri_peg_cb;
+      nutri_pej_cb          = nutri_pej_cb;
+      diet_type             = diet_type;
+      total_calorie         = total_calorie;
+      total_protein         = total_protein;
+      fluid_restrict        = fluid_restrict;
+      nutri_supplement      = nutri_supplement;
+      doc_sign              = doc_sign;
+      doc_date              = doc_date;
+      doc_time              = doc_time;
+      attachment            = attachment;
+      mimetype              = mimetype;
+      filename              = filename;
+      zcreatedby            = zcreatedby;
+      zcreatedat            = zcreatedat;
+      zchangedby            = zchangedby;
+      zlcllastchanged       = zlcllastchanged;
+      zlastchanged          = zlastchanged;
+    }
+
+  determination setpredefined_data on modify { create; }
+        action ( features : instance ) print_form result [1] $self;
+ side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+
+}
+
+define behavior for ZI_NUTRI_TAB alias nutritab
+persistent table znutrition_tab
+draft table znutri_tab_dt
+lock dependent by _nutrimain
+authorization dependent by _nutrimain
+etag master zlcllastchanged
+{
+  update;
+  delete;
+  field ( readonly ) patient_code, entry_date, entry_time;
+  association _nutrimain { with draft; }
+
+  mapping for znutrition_tab
+    {
+      patient_code    = patient_code;
+      entry_date      = entry_date;
+      entry_time      = entry_time;
+      remarks         = remarks;
+      signature       = signature;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+}

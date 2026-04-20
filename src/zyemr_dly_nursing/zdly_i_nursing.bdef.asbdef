@@ -1,0 +1,292 @@
+managed implementation in class zbp_dly_i_nursing unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZDLY_I_NURSING alias DailyNursing
+persistent table zdly_nursing
+draft table zdly_nurs_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+{
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) ZUID, PatientName, Age, Gender, EntryDate, EntryTime;
+  field ( numbering : managed ) ZUID;
+  field ( mandatory : create ) PatientId;
+  field ( readonly : update ) Patientid;
+
+  mapping for zdly_nursing
+{
+  Zuid           = zuid;
+  Patientid      = patientid;
+  Patientname    = patientname;
+  Age            = age;
+  Gender         = gender;
+  EntryDate      = entry_date;
+  EntryTime      = entry_time;
+
+  EmStateM       = em_state_m;
+  EmStateE       = em_state_e;
+  EmStateN       = em_state_n;
+
+  LevelM         = level_m;
+  LevelE         = level_e;
+  LevelN         = level_n;
+
+  OrientM        = orient_m;
+  OrientE        = orient_e;
+  OrientN        = orient_n;
+
+  SpeechM        = speech_m;
+  SpeechE        = speech_e;
+  SpeechN        = speech_n;
+
+  LimbM          = limb_m;
+  LimbE          = limb_e;
+  LimbN          = limb_n;
+
+  ChestM         = chest_m;
+  ChestE         = chest_e;
+  ChestN         = chest_n;
+
+  RespiratoryM   = respiratory_m;
+  RespiratoryE   = respiratory_e;
+  RespiratoryN   = respiratory_n;
+
+  CoughM         = cough_m;
+  CoughE         = cough_e;
+  CoughN         = cough_n;
+
+  OxygenM        = oxygen_m;
+  OxygenE        = oxygen_e;
+  OxygenN        = oxygen_n;
+
+  ChestdrainM    = chestdrain_m;
+  ChestdrainE    = chestdrain_e;
+  ChestdrainN    = chestdrain_n;
+
+  CardioM        = cardio_m;
+  CardioE        = cardio_e;
+  CardioN        = cardio_n;
+
+  BpM            = bp_m;
+  BpE            = bp_e;
+  BpN            = bp_n;
+
+  PulseM         = pulse_m;
+  PulseE         = pulse_e;
+  PulseN         = pulse_n;
+
+  PacemekerM     = pacemeker_m;
+  PacemekerE     = pacemeker_e;
+  PacemekerN     = pacemeker_n;
+
+  MouthM         = mouth_m;
+  MouthE         = mouth_e;
+  MouthN         = mouth_n;
+
+  TeethM         = teeth_m;
+  TeethE         = teeth_e;
+  TeethN         = teeth_n;
+
+  TongueM        = tongue_m;
+  TongueE        = tongue_e;
+  TongueN        = tongue_n;
+
+  OralM          = oral_m;
+  OralE          = oral_e;
+  OralN          = oral_n;
+
+  AbdomonalM     = abdomonal_m;
+  AbdomonalE     = abdomonal_e;
+  AbdomonalN     = abdomonal_n;
+
+  NauseaM        = nausea_m;
+  NauseaE        = nausea_e;
+  NauseaN        = nausea_n;
+
+  VomitingM      = vomiting_m;
+  VomitingE      = vomiting_e;
+  VomitingN      = vomiting_n;
+
+  NbmM           = nbm_m;
+  NbmE           = nbm_e;
+  NbmN           = nbm_n;
+
+  NutritionM     = nutrition_m;
+  NutritionE     = nutrition_e;
+  NutritionN     = nutrition_n;
+
+  BowelM         = bowel_m;
+  BowelE         = bowel_e;
+  BowelN         = bowel_n;
+
+  ConstiM        = consti_m;
+  ConstiE        = consti_e;
+  ConstiN        = consti_n;
+
+  DiarrhM        = diarrh_m;
+  DiarrhE        = diarrh_e;
+  DiarrhN        = diarrh_n;
+
+  MelenaM        = melena_m;
+  MelenaE        = melena_e;
+  MelenaN        = melena_n;
+
+  GenitourM      = genitour_m;
+  GenitourE      = genitour_e;
+  GenitourN      = genitour_n;
+
+  UrcolM         = urcol_m;
+  UrcolE         = urcol_e;
+  UrcolN         = urcol_n;
+
+  SedimentM      = sediment_m;
+  SedimentE      = sediment_e;
+  SedimentN      = sediment_n;
+
+  HematM         = hemat_m;
+  HematE         = hemat_e;
+  HematN         = hemat_n;
+
+  GenitoreteM    = genitorete_m;
+  GenitoreteE    = genitorete_e;
+  GenitoreteN    = genitorete_n;
+
+  IntegumentaryM = integumentary_m;
+  IntegumentaryE = integumentary_e;
+  IntegumentaryN = integumentary_n;
+
+  CyanosisM      = cyanosis_m;
+  CyanosisE      = cyanosis_e;
+  CyanosisN      = cyanosis_n;
+
+  OedemaM        = oedema_m;
+  OedemaE        = oedema_e;
+  OedemaN        = oedema_n;
+
+  IcterusM       = icterus_m;
+  IcterusE       = icterus_e;
+  IcterusN       = icterus_n;
+
+  TemperatureM   = temperature_m;
+  TemperatureE   = temperature_e;
+  TemperatureN   = temperature_n;
+
+  EyesNoseM      = eyes_nose_m;
+  EyesNoseE      = eyes_nose_e;
+  EyesNoseN      = eyes_nose_n;
+
+  SleepM         = sleep_m;
+  SleepE         = sleep_e;
+  SleepN         = sleep_n;
+
+  FallRiskM      = fall_risk_m;
+  FallRiskE      = fall_risk_e;
+  FallRiskN      = fall_risk_n;
+
+  CentralSiteM   = central_site_m;
+  CentralSiteE   = central_site_e;
+  CentralSiteN   = central_site_n;
+
+  CentralCondM   = central_cond_m;
+  CentralCondE   = central_cond_e;
+  CentralCondN   = central_cond_n;
+
+  PeripheralSiteM = peripheral_site_m;
+  PeripheralSiteE = peripheral_site_e;
+  PeripheralSiteN = peripheral_site_n;
+
+  PeripheralCondM = peripheral_cond_m;
+  PeripheralCondE = peripheral_cond_e;
+  PeripheralCondN = peripheral_cond_n;
+
+  ArterialSiteM  = arterial_site_m;
+  ArterialSiteE  = arterial_site_e;
+  ArterialSiteN  = arterial_site_n;
+
+  ArterialCondM  = arterial_cond_m;
+  ArterialCondE  = arterial_cond_e;
+  ArterialCondN  = arterial_cond_n;
+
+  AnyOtherSiteM  = any_other_site_m;
+  AnyOtherSiteE  = any_other_site_e;
+  AnyOtherSiteN  = any_other_site_n;
+
+  AnyOtherCondM  = any_other_cond_m;
+  AnyOtherCondE  = any_other_cond_e;
+  AnyOtherCondN  = any_other_cond_n;
+
+  IncisionalM    = incisional_m;
+  IncisionalE    = incisional_e;
+  IncisionalN    = incisional_n;
+
+  HealthyM       = healthy_m;
+  HealthyE       = healthy_e;
+  HealthyN       = healthy_n;
+
+  OozingM        = oozing_m;
+  OozingE        = oozing_e;
+  OozingN        = oozing_n;
+
+  DressingM      = dressing_m;
+  DressingE      = dressing_e;
+  DressingN      = dressing_n;
+
+  BleedingM      = bleeding_m;
+  BleedingE      = bleeding_e;
+  BleedingN      = bleeding_n;
+
+  VagDischargeM  = vag_discharge_m;
+  VagDischargeE  = vag_discharge_e;
+  VagDischargeN  = vag_discharge_n;
+
+  HeightM        = height_m;
+  HeightE        = height_e;
+  HeightN        = height_n;
+
+  FetalMovM      = fetal_mov_m;
+  FetalMovE      = fetal_mov_e;
+  FetalMovN      = fetal_mov_n;
+
+  FhsM           = fhs_m;
+  FhsE           = fhs_e;
+  FhsN           = fhs_n;
+
+  DribblingM     = dribbling_m;
+  DribblingE     = dribbling_e;
+  DribblingN     = dribbling_n;
+
+  AbPainM        = ab_pain_m;
+  AbPainE        = ab_pain_e;
+  AbPainN        = ab_pain_n;
+
+  ContractionM   = contraction_m;
+  ContractionE   = contraction_e;
+  ContractionN   = contraction_n;
+
+  Attachment     = attachment;
+  Mimetype       = mimetype;
+  Filename       = filename;
+
+  Zcreatedby     = zcreatedby;
+  Zcreatedat     = zcreatedat;
+  Zchangedby     = zchangedby;
+  Zlcllastchanged = zlcllastchanged;
+  Zlastchanged   = zlastchanged;
+}
+
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+   action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}

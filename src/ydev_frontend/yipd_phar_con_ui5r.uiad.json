@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Consumable Dispatch Marking",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Consumable Dispatch Marking"
+  },
+  "ui5AppDetails": {
+    "appId": "ipdpharcon.ipdpharcon"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_B8B94CAFED4EE5104C27A5B3D916A14231438BB4_TM",
+    "semanticObject": "yipd_phar_con",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_B8B94CAFED4EE5104C27A5B3D916A14231438BB4_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Consumable Dispatch Marking"
+      }
+    }
+  ]
+}

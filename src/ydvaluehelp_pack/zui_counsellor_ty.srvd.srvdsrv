@@ -1,0 +1,4 @@
+@EndUserText.label: 'Servise for ZC_COUNSELLOR_TY'
+define service ZUI_COUNSELLOR_TY {
+  expose ZC_COUNSELLOR_TY;
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "OPD Receipt",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "OPD Receipt"
+  },
+  "ui5AppDetails": {
+    "appId": "zopdrcpt.zopdrcpt"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_9249E12CB04BAC7B2DAB6B80A10D6FB4C9F17BEF_TM",
+    "semanticObject": "yopd_rcpt",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_9249E12CB04BAC7B2DAB6B80A10D6FB4C9F17BEF_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "OPD Receipt"
+      }
+    }
+  ]
+}

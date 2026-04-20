@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Transfer Order'
+define service ZTRANSFER_ORDER_SRV {
+  expose ZTRANSFER_C_ORDER as TransferOrder;
+}

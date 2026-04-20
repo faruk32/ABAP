@@ -1,0 +1,55 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Package Details',
+    typeNamePlural: 'Package Details',
+    description:{
+    label: 'Package Details',
+    type: #STANDARD
+    }
+}
+annotate entity ZHIMS_C_IPD_POBILLADM_PKG_DT
+    with 
+{
+  @UI.facet: [{
+  id:'DTInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Package Details',
+  targetQualifier: 'DTGroup'
+   }]
+  @UI: { lineItem: [{ position: 10, label: 'Bill Head', importance: #HIGH }], 
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'Bill Head', qualifier: 'DTGroup' }] }
+//    patient_id;
+//    item_no;
+    bill_head;
+  @UI: { lineItem: [{ position: 20, label: 'Include First Day', importance: #HIGH }], 
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Include First Day', qualifier: 'DTGroup' }] }
+    first_day;
+  @UI: { lineItem: [{ position: 30, label: 'Include Last Day', importance: #HIGH }], 
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Include Last Day', qualifier: 'DTGroup' }] }
+    last_day;
+  @UI: { lineItem: [{ position: 40, label: 'Limit', importance: #HIGH }], 
+         identification: [{ position: 40 }],
+         selectionField: [{ position: 40 }],
+         fieldGroup: [{ position: 40, label: 'Limit', qualifier: 'DTGroup' }] }
+    limit;
+  @UI: { lineItem: [{ position: 50, label: 'Local changes on', importance: #HIGH,hidden: true }], 
+         identification: [{ position: 50 }],
+         
+         fieldGroup: [{ position: 50, label: 'Local changes on', qualifier: 'DTGroup' }] }
+    zlcllastchanged;
+  @UI: { lineItem: [{ position: 60, label: 'Last Changes on', importance: #HIGH, hidden: true }], 
+         identification: [{ position: 60 }],
+         fieldGroup: [{ position: 60, label: 'Last Changes on', qualifier: 'DTGroup' }] }
+    zlastchanged;
+
+    
+}

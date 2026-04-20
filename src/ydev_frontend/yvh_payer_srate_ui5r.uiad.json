@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Payer Wise Service Rate",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Payer Wise Service Rate"
+  },
+  "ui5AppDetails": {
+    "appId": "zpayerserrate.zpayerserrate"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_ACD0AD415654487645FC7D6C6F0823F359F0B27B_TM",
+    "semanticObject": "yvh_payer_srate",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_ACD0AD415654487645FC7D6C6F0823F359F0B27B_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Payer Wise Service Rate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service For Surgical Safety Checklist'
+define service ZSURG_CHECKLIST_UI4 {
+  expose ZSURG_C_CHECKLIST;
+}

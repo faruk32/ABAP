@@ -1,0 +1,369 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Nutritional Assessment',
+        typeNamePlural: 'Nutritional Assessments',
+        title: {
+            type: #STANDARD, label: 'Patient', value: 'patient_code'
+        }
+    }
+    }
+
+annotate entity ZC_NUTRITION_MAIN with
+{
+
+  @UI.facet: [
+      {
+      id: 'PatientDetails',
+      purpose: #STANDARD,
+      position: 10,
+      targetQualifier: 'PatientDetails',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Patient Details'
+      },
+        {
+      id: 'PresentMedical',
+      purpose: #STANDARD,
+      position: 20,
+      targetQualifier: 'PresentMedical',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Current Medical details'
+      },
+          {
+      id: 'PastMedical',
+      purpose: #STANDARD,
+      position: 30,
+      targetQualifier: 'PastMedical',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Past Medical Details'
+      },
+        {
+      id: 'FoodPref',
+      purpose: #STANDARD,
+      position: 40,
+      targetQualifier: 'FoodPref',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Food Preferences & Habits'
+      } ,
+          {
+      id: 'Vitals',
+      purpose: #STANDARD,
+      position: 50,
+      targetQualifier: 'Vitals',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Vitals'
+      },
+        {
+      id: 'OnMedicine',
+      purpose: #STANDARD,
+      position: 60,
+      targetQualifier: 'OnMedicine',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Patient on any Medicine'
+      },
+          {
+      id: 'Evaluation',
+      purpose: #STANDARD,
+      position: 70,
+      targetQualifier: 'Evaluation',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Evaluation Details'
+      },
+        {
+      id: 'RiskDetails',
+      purpose: #STANDARD,
+      position: 80,
+      targetQualifier: 'RiskDetails',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Risk Details'
+      } ,
+            {
+      id: 'NourishDetails',
+      purpose: #STANDARD,
+      position: 90,
+      targetQualifier: 'NourishDetails',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Nourishment Details'
+      } ,
+      {
+      id: 'RiskLevel',
+      purpose: #STANDARD,
+      position: 100,
+      targetQualifier: 'RiskLevel',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Risk Level Details'
+      } ,
+          {
+      id: 'SupplementDetail',
+      purpose: #STANDARD,
+      position: 110,
+      targetQualifier: 'SupplementDetail',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Supplement Details'
+      },
+              {
+      id: 'Dietician',
+      purpose: #STANDARD,
+      position: 120,
+      targetQualifier: 'Dietician',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Dietician Signature'
+      },
+              {
+      id: 'DailyNutritionalReview',
+      purpose: #STANDARD,
+      position: 130,
+      type: #LINEITEM_REFERENCE,
+      label: 'Daily Nutritional Review',
+      targetElement: '_nutritable'
+      },
+              {
+      id: 'DietRequirement',
+      purpose: #STANDARD,
+      position: 140,
+      targetQualifier: 'DietRequirement',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Diet Requirements'
+      },
+                  {
+      id: 'DietSupportMethod',
+      purpose: #STANDARD,
+      position: 150,
+      targetQualifier: 'DietSupportMethod',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Method of Nutrition Support'
+      },
+                     {
+      id: 'DietPrescribed',
+      purpose: #STANDARD,
+      position: 160,
+      targetQualifier: 'DietPrescribed',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Diet Prescribed'
+      },
+                         {
+      id: 'Signature',
+      purpose: #STANDARD,
+      position: 160,
+      targetQualifier: 'Signature',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Doctor Signature'
+      }
+
+  ]
+
+
+  @UI.identification: [{ type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+
+  @UI.lineItem: [{ position: 10, label: 'Inp No. :' },
+  { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+
+  //patient details
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PatientDetails' }]
+  patient_code;
+  @UI.lineItem: [{ position: 20, label: 'Patient Name :' }]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PatientDetails' }]
+  patient_name;
+  @UI.lineItem: [{ position: 30, label: 'Age :' }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'PatientDetails' }]
+  age;
+  @UI.lineItem: [{ position: 40, label: 'Sex :' }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientDetails' }]
+  sex;
+  @UI.lineItem: [{ position: 50, label: 'Admission Date :' }]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'PatientDetails' }]
+  adm_date;
+  @UI.lineItem: [{ position: 60, label: 'Admission Time :' }]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'PatientDetails' }]
+  adm_time;
+  @UI: { lineItem: [{ position: 70, label: 'Attachment', importance: #HIGH }],
+  fieldGroup: [{ position: 70, qualifier: 'PatientDetails' }] }
+  attachment;
+
+
+  //Present Medical
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PresentMedical' }]
+  normal_cb;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PresentMedical' }]
+  diabetic_cb;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'PresentMedical' }]
+  renal_cb;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PresentMedical' }]
+  rt_cb;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'PresentMedical' }]
+  liquid_cb;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'PresentMedical' }]
+  @UI.multiLineText: true
+  comorbid;
+  @UI.fieldGroup: [{ position: 70, label : 'Diagnosis', qualifier: 'PresentMedical' }]
+  @UI.multiLineText: true
+  diagnosis;
+
+  //Past medical
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PastMedical' }]
+  @UI.multiLineText: true
+  past_medical_history;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PastMedical' }]
+  @UI.multiLineText: true
+  past_surgical_history;
+
+  //food pref and habits
+  @UI.fieldGroup: [{ position: 10, qualifier: 'FoodPref' }]
+  @UI.multiLineText: true
+  veg_cb;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'FoodPref' }]
+  lacto_veg_cb;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'FoodPref' }]
+  ovo_veg_cb;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'FoodPref' }]
+  non_veg_cb;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'FoodPref' }]
+  @UI.multiLineText: true
+  food_intolerance;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'FoodPref' }]
+  @UI.multiLineText: true
+  social_habit;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'FoodPref' }]
+  @UI.multiLineText: true
+  food_allergy;
+
+
+  //vitals
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Vitals' }]
+  height;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Vitals' }]
+  weight;
+  //  @UI.fieldGroup: [{ position: 30, qualifier: 'Vitals' }]
+  //  bmi;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Vitals' }]
+  @UI.multiLineText: true
+  diet;
+
+
+  //OnMedicine
+  @UI.fieldGroup: [{ position: 10, qualifier: 'OnMedicine' }]
+  acitrom_cb;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'OnMedicine' }]
+  warfarin_cb;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'OnMedicine' }]
+  ace_cb;
+
+
+  //Evaluation
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Evaluation' }]
+  weight_loss;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Evaluation' }]
+  diet_intake;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Evaluation' }]
+  gastro;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Evaluation' }]
+  func_cap;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Evaluation' }]
+  phy_exam;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Evaluation' }]
+  oedema;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Evaluation' }]
+  stress;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Evaluation' }]
+  bmi_check;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Evaluation' }]
+  albumin;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'Evaluation' }]
+  hb_pregnant;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'Evaluation' }]
+  wt_age;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'Evaluation' }]
+  wt_bmi;
+
+
+  //RiskDetails
+  @UI.fieldGroup: [{ position: 10, qualifier: 'RiskDetails' }]
+  low_risk_cb;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'RiskDetails' }]
+  med_risk_cb;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'RiskDetails' }]
+  high_risk_cb;
+
+  //NourishDetails
+  @UI.fieldGroup: [{ position: 10, qualifier: 'NourishDetails' }]
+  well_nourish_cb;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'NourishDetails' }]
+  mod_nourish_cb;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'NourishDetails' }]
+  sev_nourish_cb;
+
+
+  //RiskLevel
+  @UI.fieldGroup: [{ position: 10, qualifier: 'RiskLevel' }]
+  risk_level_low_cb;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'RiskLevel' }]
+  risk_level_mod_cb;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'RiskLevel' }]
+  risk_level_high_cb;
+
+  //SupplementDetail
+  @UI.fieldGroup: [{ position: 10, qualifier: 'SupplementDetail' }]
+  supplement;
+
+  //Dietician
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Dietician' }]
+  name_sign;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Dietician' }]
+  diet_date;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Dietician' }]
+  diet_time;
+
+
+  //Nutritional review
+
+
+
+  //DietRequirement
+  @UI.fieldGroup: [{ position: 10, qualifier: 'DietRequirement' }]
+  energy_req;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'DietRequirement' }]
+  protein_req;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'DietRequirement' }]
+  fluid_req;
+
+  //DietSupportMethod
+  @UI.fieldGroup: [{ position: 10, qualifier: 'DietSupportMethod' }]
+  nutri_en_cb;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'DietSupportMethod' }]
+  nutri_tpn_cb;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'DietSupportMethod' }]
+  nutri_ppn_cb;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'DietSupportMethod' }]
+  nutri_ppnen_cb;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'DietSupportMethod' }]
+  nutri_oral_cb;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'DietSupportMethod' }]
+  nutri_ng_cb;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'DietSupportMethod' }]
+  nutri_nj_cb;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'DietSupportMethod' }]
+  nutri_peg_cb;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'DietSupportMethod' }]
+  nutri_pej_cb;
+
+  //DietPrescribed
+  @UI.fieldGroup: [{ position: 10, qualifier: 'DietPrescribed' }]
+  diet_type;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'DietPrescribed' }]
+  total_calorie;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'DietPrescribed' }]
+  total_protein;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'DietPrescribed' }]
+  fluid_restrict;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'DietPrescribed' }]
+  nutri_supplement;
+
+  //Signature
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Signature' }]
+  doc_sign;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Signature' }]
+  doc_date;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Signature' }]
+  doc_time;
+
+}

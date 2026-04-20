@@ -1,0 +1,51 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'Material Master',
+typeNamePlural: 'Material Master'
+
+}
+annotate entity ZMIS_MATERIAL_MASTER with
+{
+  @UI.facet: [{
+     id:'HdrInfo',
+     purpose: #STANDARD,
+     position: 20,
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Material Master' ,
+     targetQualifier: 'GenGroup'
+      }]
+  @UI: { lineItem: [{ position: 1 }],
+    selectionField: [{ position: 1 }],
+    fieldGroup: [{ position: 1, label: 'Location', qualifier: 'GenGroup', importance: #HIGH }] }
+  @EndUserText.label: 'Location'
+  Location;
+  @UI: { lineItem: [{ position: 5 }],
+    selectionField: [{ position: 5 }],
+    fieldGroup: [{ position: 5, label: 'Service Id', qualifier: 'GenGroup', importance: #HIGH }] }
+  @EndUserText.label: 'Service Id'
+  ProductExternalID;
+  @UI: { lineItem: [{ position: 10 }],
+   selectionField: [{ position: 10 }],
+   fieldGroup: [{ position: 10, label: 'Service Name', qualifier: 'GenGroup', importance: #HIGH }] }
+  @EndUserText.label: 'Service Name'
+  description;
+  @UI: { lineItem: [{ position: 15 }],
+   selectionField: [{ position: 15 }],
+   fieldGroup: [{ position: 15, label: 'Department', qualifier: 'GenGroup', importance: #HIGH }] }
+  @EndUserText.label: 'Department'
+  Department;
+  @UI: { lineItem: [{ position: 20 }],
+   selectionField: [{ position: 20 }],
+   fieldGroup: [{ position: 20, label: 'Sub Department', qualifier: 'GenGroup', importance: #HIGH }] }
+  @EndUserText.label: 'Sub Department'
+  Subdepartment;
+  @UI: { lineItem: [{ position: 25 }],
+   selectionField: [{ position: 25 }],
+   fieldGroup: [{ position: 25, label: 'Type', qualifier: 'GenGroup', importance: #HIGH }] }
+  @EndUserText.label: 'Type'
+  Type;
+
+
+
+}

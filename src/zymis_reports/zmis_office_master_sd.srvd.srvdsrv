@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_OFFICE_MASTER'
+define service ZMIS_OFFICE_MASTER_SD {
+  expose ZMIS_OFFICE_MASTER;
+}

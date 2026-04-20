@@ -1,0 +1,39 @@
+managed implementation in class zbp_hims_i_zphar_advrfnd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZPHAR_ADVRFND //alias <alias_name>
+persistent table zphar_advrfnd
+draft table zphar_advrfnd_dt
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+//etag master <field_name>
+//early numbering
+{
+  create;
+  update;
+  delete;
+  field ( readonly )  ZadvRfndNo, Zlcllastchanged, Zlastchanged;
+//  field ( readonly : update ) ZadvRfndNo, ZpatientId;
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  mapping for zphar_advrfnd
+    {
+      ZpatientId      = zpatient_id;
+      ZadvRfndNo      = zadv_rfnd_no;
+      ZpatientName    = zpatient_name;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      NetAmount       = net_amount;
+      Cuky            = cuky;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+     determination sys_fields on modify { create;  }
+
+//     validation date on
+}

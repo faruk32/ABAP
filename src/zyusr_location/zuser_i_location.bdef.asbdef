@@ -1,0 +1,38 @@
+managed implementation in class zbp_user_i_location unique;
+strict ( 2 );
+with draft;
+
+
+define behavior for ZUSER_I_LOCATION alias Userlocation
+persistent table zuser_location
+draft table zuser_loc_dt
+lock master total etag zlcllastchanged
+authorization master ( global , instance )
+etag master Zlastchanged
+{
+  create;
+  update;
+  delete;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare { }
+  field ( readonly : update ) UserId;
+  field ( readonly ) Name,Zcreatedby,zcreatedat;
+  field ( readonly ) zchangedby;
+  field ( readonly ) zlcllastchanged;
+  field ( readonly ) zlastchanged;
+  determination username on modify{create;}
+  mapping for zuser_location
+    {
+      userid          = User_Id;
+      name            = Name;
+      location        = Location;
+      zcreatedby      = Zcreatedby;
+      zcreatedat      = Zcreatedat;
+      zchangedby      = Zchangedby;
+      zlcllastchanged = Zlcllastchanged;
+      zlastchanged    = Zlastchanged;
+    }
+}

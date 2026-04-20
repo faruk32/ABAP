@@ -1,0 +1,6 @@
+@EndUserText.label: 'SD for OPD Doctor Scheduling'
+define service ZHIMS_C_OPD_DOC_SCH_HD_SD {
+  expose ZHIMS_C_OPD_DOC_SCH_HD;
+  expose ZHIMS_C_OPD_DOC_SCH_ITEM;
+  expose ZHIMS_C_OPD_DOC_LEAVE;
+}

@@ -1,0 +1,56 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <!-- Define the root name used in the CALL TRANSFORMATION statement -->
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+
+      <!-- Individual Fields mapped directly under form1, removing Subform references -->
+      <inp_no tt:value-ref="ROOT.INP_NO"/>
+      <pat_id tt:value-ref="ROOT.PAT_ID"/>
+      <adm_date tt:value-ref="ROOT.ADM_DATE"/>
+
+      <adm_id tt:value-ref="ROOT.ADM_ID"/>
+      <pat_name tt:value-ref="ROOT.PAT_NAME"/>
+      <adm_time tt:value-ref="ROOT.ADM_TIME"/>
+
+      <!-- Visit Table -->
+      <Visit_table>
+        <Header_Text/>
+        <HeaderRow/>
+
+        <!-- Loop for Visit Rows -->
+        <tt:loop ref="ROOT.VISIT_TAB">
+          <Visit_row>
+            <date tt:value-ref="DATE"/>
+            <time tt:value-ref="TIME"/>
+            <name tt:value-ref="NAME"/>
+            <signature tt:value-ref="SIGNATURE"/>
+            <remarks tt:value-ref="REMARKS"/>
+          </Visit_row>
+        </tt:loop>
+      </Visit_table>
+
+      <!-- Visit Delay Table -->
+      <Visit_table_d>
+        <Header_Text_d/>
+        <HeaderRow_d/>
+
+        <!-- Loop for Visit Delay Rows -->
+        <tt:loop ref="ROOT.VISIT_DELAY_TAB">
+          <Visit_row_d>
+            <date_d tt:value-ref="DATE_D"/>
+            <time_d tt:value-ref="TIME_D"/>
+            <delaytime tt:value-ref="DELAYTIME"/>
+            <name_d tt:value-ref="NAME_D"/>
+            <signature_d tt:value-ref="SIGNATURE_D"/>
+            <remarks_d tt:value-ref="REMARKS_D"/>
+          </Visit_row_d>
+        </tt:loop>
+      </Visit_table_d>
+
+    </form1>
+  </tt:template>
+</tt:transform>

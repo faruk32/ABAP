@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_PHARMACY_SALE'
+define service ZMIS_PHARMACY_SALE_SD {
+  expose ZMIS_PHARMACY_SALE;
+}

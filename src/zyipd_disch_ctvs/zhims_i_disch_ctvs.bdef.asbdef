@@ -1,0 +1,58 @@
+managed implementation in class zbp_hims_i_disch_ctvs unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZHIMS_I_DISCH_CTVS //alias <alias_name>
+persistent table zipd_disch_ctvs with additional save
+draft table zipd_disch_ctvdt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+//etag master <field_name>
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( mandatory:create, readonly:update ) paitentid, adm_id;
+  field (readonly) zlastchanged, zlcllastchanged;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance ) Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  association _child { create; with draft; }
+  determination sys_fields_item on modify { create; }
+  action ( features : instance ) disch_print;
+  validation mandatory_field on save { create; update; }
+  side effects
+  { action disch_print affects field attachment, field mimetype,
+        field filename, $self; }
+  //        , permissions ( action disch_print ); }
+
+}
+
+define behavior for ZHIMS_I_DISCH_CTVSTY_ITEM //alias <alias_name>
+persistent table zipd_dis_ctvsty
+draft table zipd_dis_ctvtydt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Paitentid, AdmId, DischargeId, Item;
+  association _parent { with draft; }
+  mapping for zipd_dis_ctvsty
+    {
+      Paitentid       = paitentid;
+      AdmId           = adm_id;
+      DischargeId     = discharge_id;
+      Item            = item;
+      Doctor          = doctor;
+      Discipline      = discipline;
+      Zlastchanged    = zlastchanged;
+      Zlcllastchanged = zlcllastchanged;
+    }
+}

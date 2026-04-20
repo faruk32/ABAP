@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Blood Product Record",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Blood Product Record"
+  },
+  "ui5AppDetails": {
+    "appId": "bloodproduct.bloodproduct"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0C13407DFBBEB1E5AE50B21480FF622AEF96FD76_TM",
+    "semanticObject": "zblood_product",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0C13407DFBBEB1E5AE50B21480FF622AEF96FD76_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Blood Product Record"
+      }
+    }
+  ]
+}

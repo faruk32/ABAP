@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Incident Reporting'
+define service ZINCIDENT_REPORT_SRV {
+  expose ZINCIDENT_C_REPORTING as IncidentReporting;
+}

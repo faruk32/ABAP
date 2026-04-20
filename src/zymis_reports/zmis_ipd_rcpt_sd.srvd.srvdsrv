@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for MIS report IPD receipt'
+define service ZMIS_IPD_RCPT_SD {
+  expose ZMIS_IPD_RCPT;
+}

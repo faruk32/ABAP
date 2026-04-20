@@ -1,0 +1,111 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'Pharmacy Sale Register',
+typeNamePlural: 'Pharmacy Sale Register'
+
+}
+annotate entity ZPHAR_SALES_REG with
+{
+  @UI.facet: [{
+  id:'HdrInfo',
+  purpose: #STANDARD,
+  position: 10,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Pharmacy Sale Register' ,
+  targetQualifier: 'hdrGroup'
+   }]
+  @UI.lineItem: [{ position: 1, label: 'Location', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.identification: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Location', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Location'
+  location;
+  @UI.lineItem: [{ position: 10, label: 'Pharmacy Sales Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Pharmacy Sales Date', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Pharmacy Sales Date'
+  ZeffDate;
+  @UI.lineItem: [{ position: 20, label: 'Pharmacy Sales Bill no', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Pharmacy Sales Bill no', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Pharmacy Sales Bill no'
+  ZpharBillNo;
+  @UI.lineItem: [{ position: 30, label: 'Time', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Time', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Time'
+  ZeffTime;
+  @UI.lineItem: [{ position: 39, label: 'Patient Code', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 39 }]
+  @UI.fieldGroup: [{ position: 39, label: 'Patient Code', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Patient Code'
+  ZpatientId;
+  @UI.lineItem: [{ position: 40, label: 'Patient Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Patient Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Patient Name'
+  PatName;
+  @UI.lineItem: [{ position: 45, label: 'Payer Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 45 }]
+  @UI.identification: [{ position: 45 }]
+  @UI.fieldGroup: [{ position: 45, label: 'Payer Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Payer Name'
+  Payername;
+  @UI.lineItem: [{ position: 50, label: 'IPD/OPD Code', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.identification: [{ position: 50, label: 'IPD/OPD Code' }]
+  @UI.fieldGroup: [{ position: 50, label: 'IPD/OPD Code', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'IPD/OPD Code'
+  IPDOPDCode;
+  @Consumption.valueHelpDefinition: [{ entity.name: 'YVH_PHAR_SALEREG_CUST_STATUS', entity.element: 'value_low', distinctValues: true,useForValidation: true }]
+  @Consumption.filter:{multipleSelections: true, selectionType: #SINGLE}
+  @UI.lineItem: [{ position: 60, label: 'Customer Status', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.identification: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Customer Status', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Customer Status'
+  zcust_status;
+  @UI.lineItem: [{ position: 70, label: 'Doctor Name', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Doctor Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Doctor Name'
+  doctor_name;
+  @UI.lineItem: [{ position: 71, label: 'Doctor Department', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 71 }]
+  @UI.fieldGroup: [{ position: 71, label: 'Doctor Department', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Doctor Department'
+  doctor_dept;
+  @UI.lineItem: [{ position: 80, label: 'Settlement', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Settlement', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Settlement'
+  ZbillSetlmnt;
+  @UI.lineItem: [{ position: 90, label: 'Bill Amt(Rs.)', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Bill Amt(Rs.)', qualifier: 'hdrGroup' }]  //Object Page
+
+  net_amt;
+  @UI.lineItem: [{ position: 100, label: 'Rcpt Amt(Rs.)', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Rcpt Amt(Rs.)', qualifier: 'hdrGroup' }]  //Object Page
+  RecptAmt;
+  @UI.lineItem: [{ position: 101, label: 'Due Amt(Rs.)', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 101 }]
+  @UI.fieldGroup: [{ position: 101, label: 'Due Amt(Rs.)', qualifier: 'hdrGroup' }]  //Object Page
+  dueamt;
+  @UI.lineItem: [{ position: 102, label: 'Created By', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 102 }]
+  @UI.fieldGroup: [{ position: 102, label: 'Created By', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Created By'
+  createdby;
+  @UI.lineItem: [{ position: 103, label: 'Changed By', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 103 }]
+  @UI.fieldGroup: [{ position: 103, label: 'Changed By', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Changed By'
+  changedby;
+
+}

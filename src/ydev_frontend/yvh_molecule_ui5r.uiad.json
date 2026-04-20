@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Material Wise Molecule",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Material Wise Molecule"
+  },
+  "ui5AppDetails": {
+    "appId": "zvhmolecule.zvhmolecule"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_CD2049B9BDA3B0CEA3964A6F25C9D7BE2BEDD9D4_TM",
+    "semanticObject": "VhMolecule",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_CD2049B9BDA3B0CEA3964A6F25C9D7BE2BEDD9D4_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Material Wise Molecule"
+      }
+    }
+  ]
+}

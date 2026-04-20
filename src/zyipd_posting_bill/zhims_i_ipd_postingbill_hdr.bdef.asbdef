@@ -1,0 +1,293 @@
+managed implementation in class zbp_hims_i_ipd_postingbill_hdr unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZHIMS_I_IPD_POSTINGBILL_HDR //alias <alias_name>
+persistent table zipd_postingbill with additional save
+draft table zipd_pobill_dt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+//etag master <field_name>
+early numbering
+{
+  create;
+  update ( features : instance );
+  delete;
+  field ( readonly ) IpdBill, Amount, Zdate, Patname, Ztime, Salesorder, Zcreatedby, Zchngdby, Zlcllastchanged, Zlastchanged;
+  field ( readonly : update ) PatientId, AdmId;
+  field ( mandatory : create ) PatientId;
+  field ( mandatory ) Approved;
+  mapping for zipd_postingbill
+    {
+      PatientId          = patient_id;
+      IpdBill            = ipd_bill;
+      Either             = either;
+      AdmId              = adm_id;
+      Patname            = patname;
+      Zdate              = zdate;
+      Ztime              = ztime;
+      Salesorder         = salesorder;
+      GrossAmount        = gross_amount;
+      BefrGrossAmount    = befr_gross_amount;
+      PackageAmount      = package_amount;
+      ExcessAmount       = excess_amount;
+      ServiceCharge      = service_charge;
+      DiscPer            = disc_per;
+      ZdiscAmt           = zdisc_amt;
+      ZnetAmt            = znet_amt;
+      Amount             = amount;
+      AfterdNetAmount    = afterd_net_amount;
+      AnnexGrossAmount   = annex_gross_amount;
+      AnnexServiceCharge = annex_service_charge;
+      AnnexZnetAmt       = annex_znet_amt;
+      InaddItems         = inadd_items;
+      NonSecAmt          = non_sec_amt;
+      CoPaymentAmt       = co_payment_amt;
+      Approved           = approved;
+      GstinNo            = gstin_no;
+      Cuky               = cuky;
+      attachment         = attachment;
+      mimetype           = mimetype;
+      filename           = filename;
+      Zcreatedby         = zcreatedby;
+      Zchngdby           = zchngdby;
+      Zlcllastchanged    = zlcllastchanged;
+      Zlastchanged       = zlastchanged;
+    }
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance ) Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  association _BED { create; with draft; }
+  association _BILL_HEAD { create; with draft; }
+  association _SPR { create; with draft; }
+  association _DOC { create; with draft; }
+  association _OT { create; with draft; }
+  association _PHARMA { create; with draft; }
+  association _PHARRFND { create; with draft; }
+  association _EXCLUDE { create; with draft; }
+  determination sys_fields on modify { create; }
+  determination det_discount on modify { create; field DiscPer, GrossAmount; }
+  determination det_discount_amt on modify { create; field ZdiscAmt, GrossAmount; }
+  action ( features : instance ) gen_salesorder;
+  internal action recalnetamount;
+  action ( features : instance ) print_posting_bill;
+  side effects
+  {
+    field AnnexGrossAmount affects field AnnexZnetAmt, field GrossAmount, field BefrGrossAmount;
+    //    field AnnexZnetAmt affects field GrossAmount;
+    field DiscPer affects field ZdiscAmt, field ZnetAmt, field Amount, field AfterdNetAmount;
+    field ZdiscAmt affects field ZnetAmt, field Amount, field AfterdNetAmount;
+    field GrossAmount affects field ZdiscAmt, field ZnetAmt, field Amount, field AfterdNetAmount;
+    field ZnetAmt affects field PackageAmount;
+    action print_posting_bill affects field attachment, field mimetype, field filename;
+  }
+
+}
+
+
+define behavior for ZHIMS_I_IPD_POSTINGBILL_HEAD //alias <alias_name>
+persistent table zipd_pobill_head
+draft table zipd_pbil_headdt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) PatientId, IpdPack, IpdBill, ItmNo, DiscountRs, NetAmount;
+  mapping for zipd_pobill_head
+    {
+      PatientId       = patient_id;
+      IpdBill         = ipd_bill;
+      ItmNo           = itm_no;
+      IpdPack         = ipd_pack;
+      BillHead        = bill_head;
+      BillSubhead     = bill_subhead;
+      Amount          = amount;
+      PackageLimit    = package_limit;
+      Limit           = limit;
+      DiscountPer     = discount_per;
+      DiscountRs      = discount_rs;
+      NetAmount       = net_amount;
+      Cuky            = cuky;
+      ServiceCharge   = service_charge;
+      Zcreatedby      = zcreatedby;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _FBILL_HDR { with draft; }
+
+}
+
+define behavior for ZHIMS_I_PO_BH_SPR //alias billhead_spr
+persistent table zpobh_spr with additional save
+draft table zpobh_spr_dt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update ) Matnr, Currentdate;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+  determination cal_Amt on modify { create; delete; field Rate; }
+  determination fetch_info on modify { create; field Matnr; }
+  side effects
+  {
+    field Rate affects field _FBILL_HDR.GrossAmount, field _FBILL_HDR.BefrGrossAmount, field _FBILL_HDR.ZnetAmt;
+    field Matdesc affects field Matgrp, field Rate;
+  }
+}
+
+
+define behavior for ZHIMS_I_PO_BH_BED
+persistent table zpobh_bed with additional save
+draft table zpobh_bed_dt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update )  Currentdate;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+  determination bed_details on modify { create; field Noofdays; }
+  determination cal_Amt_bed on modify { create; delete; field Amount; }
+  side effects
+  {
+    field Currentdate affects field Matnr, field Matdesc;
+    field rate affects field Amount;
+    field Noofdays affects field Amount;
+    field Amount affects field _FBILL_HDR.GrossAmount, field _FBILL_HDR.BefrGrossAmount;
+  }
+
+}
+
+define behavior for ZHIMS_I_PO_BH_DOC alias billhead_doc
+persistent table zpobh_doc with additional save
+draft table zpobh_doc_dt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update )  Currentdate;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+  determination cal_Amt_doc on modify { create; delete; field Rate; }
+  determination fetch_amount on modify { create; }
+  side effects
+  {
+    field Rate affects field _FBILL_HDR.GrossAmount, field _FBILL_HDR.BefrGrossAmount;
+  }
+}
+
+define behavior for zhims_i_po_bh_pharma alias billhead_pharma
+persistent table zpobh_pharma with additional save
+draft table zpobh_pharmadt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update ) Matnr, Matdesc, Currentdate;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+  determination cal_Amt_phar on modify { create; delete; field Amount; }
+  determination fetch_info on modify { create; field Matnr; field rate; field Zqty; }
+  side effects
+  {
+    field Amount affects field _FBILL_HDR.GrossAmount, field _FBILL_HDR.BefrGrossAmount;
+    field rate affects field Amount, field Cukyfield;
+    field Zqty affects field Amount, field Cukyfield;
+  }
+}
+
+define behavior for ZHIMS_I_PO_BH_PHARRFND alias billhead_pharrfnd
+persistent table zpobh_pharrfnd
+draft table zpobh_pharrfndt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update ) Matnr, Matdesc, Currentdate;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+  determination cal_Amt_rfnd on modify { create; delete; field Amount; }
+  side effects
+  {
+    field Amount affects field _FBILL_HDR.GrossAmount, field _FBILL_HDR.BefrGrossAmount;
+  }
+}
+
+define behavior for ZHIMS_I_PO_BH_ot alias billhead_ot
+persistent table zpobh_ot with additional save
+draft table zpobh_ot_dt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update ) Matnr, Currentdate;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+  determination cal_Amt_ot on modify { create; delete; field Rate; }
+  side effects
+  {
+    field Rate affects field _FBILL_HDR.GrossAmount, field _FBILL_HDR.BefrGrossAmount;
+  }
+  mapping for zpobh_ot
+    {
+      Patientid     = Patientid;
+      Ipdbill       = Ipdbill;
+      Itmno         = Itmno;
+      Currentdate   = Currentdate;
+      Matnr         = Matnr;
+      Admid         = Admid;
+      Admissiondate = admissiondate;
+      Matdesc       = Matdesc;
+      Matgrp        = Matgrp;
+      Billhead      = Billhead;
+      Subbillhead   = Subbillhead;
+      Payercat      = Payercat;
+      Payeruhid     = Payeruhid;
+      Payername     = Payername;
+      Cukyfield     = Cukyfield;
+      Rate          = rate;
+      //      amount = amount;
+    }
+
+}
+
+define behavior for ZHIMS_I_PO_EXCLUDE alias billhead_exclude
+persistent table zpobh_exclude
+draft table zpobh_excl_dt
+lock dependent by _FBILL_HDR
+authorization dependent by _FBILL_HDR
+//early numbering
+{
+  field ( readonly ) Ipdbill, Patientid, Itmno, Admid, Admissiondate, Subbillhead, Billhead;
+  field ( readonly : update ) Matnr, Matdesc, Currentdate;
+  update;
+  delete;
+  association _FBILL_HDR { with draft; }
+  determination cal_Amt_exclude on modify { create; delete; field Amount; }
+  side effects
+  {
+    field Amount affects field _FBILL_HDR.GrossAmount, field _FBILL_HDR.BefrGrossAmount;
+  }
+
+}

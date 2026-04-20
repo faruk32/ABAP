@@ -1,0 +1,228 @@
+managed implementation in class ZHIMS_BP_I_PRESC_PAEDIA unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_PRESC_PAEDIA alias ZhimsIPrescPaedia
+persistent table zpresc_paedia
+draft table zpresc_pdia_dt
+etag master Zlcllastchanged
+lock master total etag Zlastchanged
+authorization master ( instance, global  )
+{
+  field ( numbering : managed ) Zuid;
+  field ( readonly ) Zuid;
+  field ( mandatory : create ) OpdBill;
+
+  field (mandatory : create) prevdata;
+
+  field ( readonly )
+  Zcreatedby, Zcreatedat, Zchangedby, Zlcllastchanged, Zlastchanged,
+//  PhyHr, PhyBp, PhyResp, PhySpo2, PhyHeight, PhyWeight, PhyTemp,
+  Patientname, Payername, Gender, Age, AgeUnit, Patientid, Opddate,
+  Doctorname, Doctorid;
+
+  field ( readonly : update )
+  OpdBill;
+  field ( features : instance )
+  AppSickAb, AppDysAb, AppHydAb, AppPallorAb, AppNutriStAb, GasAbdoAb,
+  GasHerniasAb, GasEnlaLiveAb, GasBowelSoAb, EnmtEarsAb, EnmtNoseAb,
+  EnmtMouthAb, EnmtLipsAb, EnmtHearAb, CardPulseAb, CardCvsAb, CardOedemaAb,
+  CardClubbAb, SkinRashAb, SkinPalpatAb, RespEffortAb, RespAusculAb,
+  RespPercusAb, BirthHisOth, InfromOth, PainScore, PainManage, HosStay, PreWeeks;
+
+//  field ( mandatory ) ChiefComp, HistPrstIll, allergy, Diagnosis, TreatInves, followdate;
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  association _med { create ( features : instance ); with draft; }
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zpresc_paedia
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      prevdata        = prevdata;
+      Patientname     = patientname;
+      Payername       = payername;
+      Gender          = gender;
+      Age             = age;
+      AgeUnit         = age_unit;
+      Patientid       = patientid;
+      Opddate         = opddate;
+      Doctorname      = doctorname;
+      Doctorid        = doctorid;
+      ChiefComp       = chief_comp;
+      HistPrstIll     = hist_prst_ill;
+      Zdate           = zdate;
+      Infromant       = infromant;
+      InfromOth       = infrom_oth;
+      BirthHis        = birth_his;
+      PreWeeks        = pre_weeks;
+      BirthHisOth     = birth_his_oth;
+      immunization    = immunization;
+      develop_his     = develop_his;
+      prognosis       = prognosis;
+      nutition        = nutition;
+      PainScrn        = pain_scrn;
+      PainScore       = pain_score;
+      PainManage      = pain_manage;
+      PastMedHist     = past_med_hist;
+      FamilyHist      = family_hist;
+      SocialHist      = social_hist;
+      CurrMedi        = curr_medi;
+      PhyHr           = phy_hr;
+      PhyBp           = phy_bp;
+      PhyResp         = phy_resp;
+      PhySpo2         = phy_spo2;
+      PhyHeight       = phy_height;
+      PhyWeight       = phy_weight;
+      PhyTemp         = phy_temp;
+      phynote         = phynote;
+      Nutrition       = nutrition;
+      allergy         = allergy;
+      AppSick         = app_sick;
+      AppSickAb       = app_sick_ab;
+      AppDys          = app_dys;
+      AppDysAb        = app_dys_ab;
+      AppHyd          = app_hyd;
+      AppHydAb        = app_hyd_ab;
+      AppPallor       = app_pallor;
+      AppPallorAb     = app_pallor_ab;
+      AppNutriSt      = app_nutri_st;
+      AppNutriStAb    = app_nutri_st_ab;
+      GasAbdo         = gas_abdo;
+      GasAbdoAb       = gas_abdo_ab;
+      GasHernias      = gas_hernias;
+      GasHerniasAb    = gas_hernias_ab;
+      GasEnlaLive     = gas_enla_live;
+      GasEnlaLiveAb   = gas_enla_live_ab;
+      GasBowelSo      = gas_bowel_so;
+      GasBowelSoAb    = gas_bowel_so_ab;
+      EnmtEars        = enmt_ears;
+      EnmtEarsAb      = enmt_ears_ab;
+      EnmtNose        = enmt_nose;
+      EnmtNoseAb      = enmt_nose_ab;
+      EnmtMouth       = enmt_mouth;
+      EnmtMouthAb     = enmt_mouth_ab;
+      EnmtLips        = enmt_lips;
+      EnmtLipsAb      = enmt_lips_ab;
+      EnmtHear        = enmt_hear;
+      EnmtHearAb      = enmt_hear_ab;
+      CardPulse       = card_pulse;
+      CardPulseAb     = card_pulse_ab;
+      CardCvs         = card_cvs;
+      CardCvsAb       = card_cvs_ab;
+      CardOedema      = card_oedema;
+      CardOedemaAb    = card_oedema_ab;
+      CardClubb       = card_clubb;
+      CardClubbAb     = card_clubb_ab;
+      SkinRash        = skin_rash;
+      SkinRashAb      = skin_rash_ab;
+      SkinPalpat      = skin_palpat;
+      SkinPalpatAb    = skin_palpat_ab;
+      RespEffort      = resp_effort;
+      RespEffortAb    = resp_effort_ab;
+      RespAuscul      = resp_auscul;
+      RespAusculAb    = resp_auscul_ab;
+      RespPercus      = resp_percus;
+      RespPercusAb    = resp_percus_ab;
+      OtherFind       = other_find;
+      Diagnosis       = diagnosis;
+      TreatInves      = treat_inves;
+      TreatMain       = treat_main;
+      HosRequir       = hos_requir;
+      HosStay         = hos_stay;
+      Ztime           = ztime;
+      followdate      = followdate;
+      remarks         = remarks;
+      Attachment      = attachment;
+      Mimetype        = mimetype;
+      Filename        = filename;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchangedby      = zchangedby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+
+  action ( features : instance ) Print;
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+  determination setpredefined_data on modify { create; }
+  // Created by Ravi
+  determination fetchdata on modify { field prevdata ; create; }
+// End by Ravi
+
+  determination SYSTEM_DATETIME on save { create; }
+  side effects
+  {
+    field appsick affects field appsickab, $self;
+    field appdys affects field appdysab, $self;
+    field apphyd affects field apphydab, $self;
+    field apppallor affects field apppallorab, $self;
+    field appnutrist affects field appnutristab, $self;
+    field gasabdo affects field gasabdoab, $self;
+    field gashernias affects field gasherniasab, $self;
+    field gasenlalive affects field gasenlaliveab, $self;
+    field gasbowelso affects field gasbowelsoab, $self;
+    field enmtears affects field enmtearsab, $self;
+    field enmtnose affects field enmtnoseab, $self;
+    field enmtmouth affects field enmtmouthab, $self;
+    field enmtlips affects field enmtlipsab, $self;
+    field enmthear affects field enmthearab, $self;
+    field cardpulse affects field cardpulseab, $self;
+    field cardcvs affects field cardcvsab, $self;
+    field cardoedema affects field cardoedemaab, $self;
+    field cardclubb affects field cardclubbab, $self;
+    field skinrash affects field skinrashab, $self;
+    field skinpalpat affects field skinpalpatab, $self;
+    field respeffort affects field respeffortab, $self;
+    field respauscul affects field respausculab, $self;
+    field resppercus affects field resppercusab, $self;
+    field painscrn affects field painscore, field painmanage, $self;
+    field hosrequir affects field hosstay, $self;
+    field BirthHis affects field PreWeeks, field BirthHisOth, $self;
+    field Infromant affects field InfromOth, $self;
+    action Print affects field attachment, $self;
+
+  }
+}
+
+define behavior for ZHIMS_I_PRESC_PAEDIA_DOC_MEDC //alias <alias_name>
+persistent table zpaediat_medc
+draft table zpaediat_medc_dt
+lock dependent by _presc
+authorization dependent by _presc
+early numbering
+//etag master <field_name>
+{
+
+  update;
+  delete;
+  field ( readonly ) Opdbill, Slno, ZUID;
+  field (mandatory) Medcinname;
+  mapping for zpaediat_medc
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      Medcinname      = medcinname;
+      Route           = route;
+      Dosage          = dosage;
+      Value           = value;
+      Duration        = duration;
+      Zwhen           = zwhen;
+      Note            = note;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _presc { with draft; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+}

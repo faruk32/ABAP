@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Service Package Approval",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Service Package Approval"
+  },
+  "ui5AppDetails": {
+    "appId": "servicepackageapproval"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_7D4B32CB439963D384DFA5279600D9353245905A_TM",
+    "semanticObject": "ysrv_pkg_apprv",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_7D4B32CB439963D384DFA5279600D9353245905A_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Service Package Approval"
+      }
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <Patientinfo>
+        <Pname>
+          <tt:value ref="ROOT.PNAME"/>
+        </Pname>
+        <age>
+          <tt:value ref="ROOT.AGE"/>
+        </age>
+        <sex>
+          <tt:value ref="ROOT.SEX"/>
+        </sex>
+        <uhid>
+          <tt:value ref="ROOT.UHID"/>
+        </uhid>
+        <inpno>
+          <tt:value ref="ROOT.INPNO"/>
+        </inpno>
+        <wrap1>
+          <norm_cb>
+            <tt:value ref="ROOT.NORM_CB"/>
+          </norm_cb>
+          <diabetic_cb>
+            <tt:value ref="ROOT.DIABETIC_CB"/>
+          </diabetic_cb>
+          <renal_cb>
+            <tt:value ref="ROOT.RENAL_CB"/>
+          </renal_cb>
+          <rt_cb>
+            <tt:value ref="ROOT.RT_CB"/>
+          </rt_cb>
+          <liquid_cb>
+            <tt:value ref="ROOT.LIQUID_CB"/>
+          </liquid_cb>
+          <adm_date>
+            <tt:value ref="ROOT.ADM_DATE"/>
+          </adm_date>
+        </wrap1>
+        <wrap2>
+          <diagnosis>
+            <tt:value ref="ROOT.DIAGNOSIS"/>
+          </diagnosis>
+          <adm_time>
+            <tt:value ref="ROOT.ADM_TIME"/>
+          </adm_time>
+        </wrap2>
+        <comorbid>
+          <tt:value ref="ROOT.COMORBID"/>
+        </comorbid>
+        <past_medical>
+          <tt:value ref="ROOT.PAST_MEDICAL"/>
+        </past_medical>
+        <past_surgical>
+          <tt:value ref="ROOT.PAST_SURGICAL"/>
+        </past_surgical>
+        <wrap3>
+          <veg_cb>
+            <tt:value ref="ROOT.VEG_CB"/>
+          </veg_cb>
+          <lacto_veg_cb>
+            <tt:value ref="ROOT.LACTO_VEG_CB"/>
+          </lacto_veg_cb>
+          <ovo_veg_cb>
+            <tt:value ref="ROOT.OVO_VEG_CB"/>
+          </ovo_veg_cb>
+          <non_veg_cb>
+            <tt:value ref="ROOT.NON_VEG_CB"/>
+          </non_veg_cb>
+        </wrap3>
+        <food_allergies>
+          <tt:value ref="ROOT.FOOD_ALLERGIES"/>
+        </food_allergies>
+        <habits>
+          <tt:value ref="ROOT.HABITS"/>
+        </habits>
+        <wrap4>
+          <height>
+            <tt:value ref="ROOT.HEIGHT"/>
+          </height>
+          <weight_val>
+            <tt:value ref="ROOT.WEIGHT_VAL"/>
+          </weight_val>
+          <diet>
+            <tt:value ref="ROOT.DIET"/>
+          </diet>
+          <bmi>
+            <tt:value ref="ROOT.BMI"/>
+          </bmi>
+        </wrap4>
+        <wrap5>
+          <acitrom_cb>
+            <tt:value ref="ROOT.ACITROM_CB"/>
+          </acitrom_cb>
+          <warfarin_cb>
+            <tt:value ref="ROOT.WARFARIN_CB"/>
+          </warfarin_cb>
+          <ace_cb>
+            <tt:value ref="ROOT.ACE_CB"/>
+          </ace_cb>
+        </wrap5>
+        <any_food_allergy>
+          <tt:value ref="ROOT.ANY_FOOD_ALLERGY"/>
+        </any_food_allergy>
+      </Patientinfo>
+      <Criteria>
+        <header_label/>
+        <weight_line>
+          <wrap_weight1>
+            <weight_nochange_cb>
+              <tt:value ref="ROOT.WEIGHT_NOCHANGE_CB"/>
+            </weight_nochange_cb>
+          </wrap_weight1>
+          <wrap_weight2>
+            <weight_l5_cb>
+              <tt:value ref="ROOT.WEIGHT_L5_CB"/>
+            </weight_l5_cb>
+          </wrap_weight2>
+          <wrap_weight3>
+            <weight_eq5_cb>
+              <tt:value ref="ROOT.WEIGHT_EQ5_CB"/>
+            </weight_eq5_cb>
+          </wrap_weight3>
+          <wrap_weight4>
+            <eight_g10_cb>
+              <tt:value ref="ROOT.EIGHT_G10_CB"/>
+            </eight_g10_cb>
+          </wrap_weight4>
+          <wrap_weight5>
+            <weight_g15_cb>
+              <tt:value ref="ROOT.WEIGHT_G15_CB"/>
+            </weight_g15_cb>
+          </wrap_weight5>
+        </weight_line>
+        <ditary_line>
+          <wrap_diet1>
+            <diet_nochange_cb>
+              <tt:value ref="ROOT.DIET_NOCHANGE_CB"/>
+            </diet_nochange_cb>
+          </wrap_diet1>
+          <wrap_diet2>
+            <diet_semi_cb>
+              <tt:value ref="ROOT.DIET_SEMI_CB"/>
+            </diet_semi_cb>
+          </wrap_diet2>
+          <wrap_diet3>
+            <diet_liquid_cb>
+              <tt:value ref="ROOT.DIET_LIQUID_CB"/>
+            </diet_liquid_cb>
+          </wrap_diet3>
+          <wrap_diet4>
+            <diet_rt_cb>
+              <tt:value ref="ROOT.DIET_RT_CB"/>
+            </diet_rt_cb>
+          </wrap_diet4>
+          <wrap_diet5>
+            <diet_starve_cb>
+              <tt:value ref="ROOT.DIET_STARVE_CB"/>
+            </diet_starve_cb>
+          </wrap_diet5>
+        </ditary_line>
+        <gastro_line>
+          <wrap_gastro1>
+            <gastro_nosymp_cb>
+              <tt:value ref="ROOT.GASTRO_NOSYMP_CB"/>
+            </gastro_nosymp_cb>
+          </wrap_gastro1>
+          <wrap_gastro2>
+            <gastro_nausea_cb>
+              <tt:value ref="ROOT.GASTRO_NAUSEA_CB"/>
+            </gastro_nausea_cb>
+          </wrap_gastro2>
+          <wrap_gastro3>
+            <gastro_vomit_cb>
+              <tt:value ref="ROOT.GASTRO_VOMIT_CB"/>
+            </gastro_vomit_cb>
+          </wrap_gastro3>
+          <wrap_gastro4>
+            <gastro_diarr_cb>
+              <tt:value ref="ROOT.GASTRO_DIARR_CB"/>
+            </gastro_diarr_cb>
+          </wrap_gastro4>
+          <wrap_gastro5>
+            <gastro_anorex_cb>
+              <tt:value ref="ROOT.GASTRO_ANOREX_CB"/>
+            </gastro_anorex_cb>
+          </wrap_gastro5>
+        </gastro_line>
+        <cap_line>
+          <wrap_cap1>
+            <cap_nodynf>
+              <tt:value ref="ROOT.CAP_NODYNF"/>
+            </cap_nodynf>
+          </wrap_cap1>
+          <wrap_cap2>
+            <cap_diff_ambu_cb>
+              <tt:value ref="ROOT.CAP_DIFF_AMBU_CB"/>
+            </cap_diff_ambu_cb>
+          </wrap_cap2>
+          <wrap_cap3>
+            <cap_subopti_cb>
+              <tt:value ref="ROOT.CAP_SUBOPTI_CB"/>
+            </cap_subopti_cb>
+          </wrap_cap3>
+          <wrap_cap4>
+            <cap_bedridden_cb>
+              <tt:value ref="ROOT.CAP_BEDRIDDEN_CB"/>
+            </cap_bedridden_cb>
+          </wrap_cap4>
+          <wrap_cap5>
+            <cap_chair_cb>
+              <tt:value ref="ROOT.CAP_CHAIR_CB"/>
+            </cap_chair_cb>
+          </wrap_cap5>
+        </cap_line>
+        <exam_line>
+          <wrap_exam1>
+            <exam_well_def_cb>
+              <tt:value ref="ROOT.EXAM_WELL_DEF_CB"/>
+            </exam_well_def_cb>
+          </wrap_exam1>
+          <wrap_exam2>
+            <exam_slight_cb>
+              <tt:value ref="ROOT.EXAM_SLIGHT_CB"/>
+            </exam_slight_cb>
+          </wrap_exam2>
+          <wrap_exam3>
+            <exam_moderate_cb>
+              <tt:value ref="ROOT.EXAM_MODERATE_CB"/>
+            </exam_moderate_cb>
+          </wrap_exam3>
+          <wrap_exam4>
+            <exam_severe_cb>
+              <tt:value ref="ROOT.EXAM_SEVERE_CB"/>
+            </exam_severe_cb>
+          </wrap_exam4>
+          <wrap_exam5>
+            <exam_subcutan_cb>
+              <tt:value ref="ROOT.EXAM_SUBCUTAN_CB"/>
+            </exam_subcutan_cb>
+          </wrap_exam5>
+        </exam_line>
+        <oed_line>
+          <wrap_oed1>
+            <oed_none_cb>
+              <tt:value ref="ROOT.OED_NONE_CB"/>
+            </oed_none_cb>
+          </wrap_oed1>
+          <wrap_oed2>
+            <oed_mild_cb>
+              <tt:value ref="ROOT.OED_MILD_CB"/>
+            </oed_mild_cb>
+          </wrap_oed2>
+          <wrap_oed3>
+            <oed_moderate_cb>
+              <tt:value ref="ROOT.OED_MODERATE_CB"/>
+            </oed_moderate_cb>
+          </wrap_oed3>
+          <wrap_oed4>
+            <oed_severe_cb>
+              <tt:value ref="ROOT.OED_SEVERE_CB"/>
+            </oed_severe_cb>
+          </wrap_oed4>
+          <wrap_oed5>
+            <oed_very_sev_cb>
+              <tt:value ref="ROOT.OED_VERY_SEV_CB"/>
+            </oed_very_sev_cb>
+          </wrap_oed5>
+        </oed_line>
+        <stress_line>
+          <wrap_stress1>
+            <stress_none_cb>
+              <tt:value ref="ROOT.STRESS_NONE_CB"/>
+            </stress_none_cb>
+          </wrap_stress1>
+          <wrap_stress2>
+            <stress_mild_cb>
+              <tt:value ref="ROOT.STRESS_MILD_CB"/>
+            </stress_mild_cb>
+          </wrap_stress2>
+          <wrap_stress3>
+            <stress_moderate_cb>
+              <tt:value ref="ROOT.STRESS_MODERATE_CB"/>
+            </stress_moderate_cb>
+          </wrap_stress3>
+          <wrap_stress4>
+            <stress_high_cb>
+              <tt:value ref="ROOT.STRESS_HIGH_CB"/>
+            </stress_high_cb>
+          </wrap_stress4>
+          <wrap_stress5>
+            <stress_very_high_cb>
+              <tt:value ref="ROOT.STRESS_VERY_HIGH_CB"/>
+            </stress_very_high_cb>
+          </wrap_stress5>
+        </stress_line>
+        <Blank/>
+        <header_label2/>
+        <bmi_line>
+          <wrap_bmi1>
+            <bmi_ge_24_cb>
+              <tt:value ref="ROOT.BMI_GE_24_CB"/>
+            </bmi_ge_24_cb>
+          </wrap_bmi1>
+          <wrap_bmi2>
+            <bmi_eq_24_cb>
+              <tt:value ref="ROOT.BMI_EQ_24_CB"/>
+            </bmi_eq_24_cb>
+          </wrap_bmi2>
+          <wrap_bm>
+            <bmi_le_18_cb>
+              <tt:value ref="ROOT.BMI_LE_18_CB"/>
+            </bmi_le_18_cb>
+          </wrap_bm>
+        </bmi_line>
+        <albumin_line>
+          <wrap_albu1>
+            <albu_ge3_cb>
+              <tt:value ref="ROOT.ALBU_GE3_CB"/>
+            </albu_ge3_cb>
+          </wrap_albu1>
+          <wrap_albu2>
+            <albu_2_cb>
+              <tt:value ref="ROOT.ALBU_2_CB"/>
+            </albu_2_cb>
+          </wrap_albu2>
+          <wrap_albi3>
+            <albu_le2_cb>
+              <tt:value ref="ROOT.ALBU_LE2_CB"/>
+            </albu_le2_cb>
+          </wrap_albi3>
+        </albumin_line>
+        <hb_line>
+          <wrap_hb1>
+            <hb_ge11_cb>
+              <tt:value ref="ROOT.HB_GE11_CB"/>
+            </hb_ge11_cb>
+          </wrap_hb1>
+          <wrap_hb2>
+            <hb_11_cb>
+              <tt:value ref="ROOT.HB_11_CB"/>
+            </hb_11_cb>
+          </wrap_hb2>
+          <wrap_hb3>
+            <hb_le9_cb>
+              <tt:value ref="ROOT.HB_LE9_CB"/>
+            </hb_le9_cb>
+          </wrap_hb3>
+        </hb_line>
+        <wt_line>
+          <wrap_wt1>
+            <wt_over_cb>
+              <tt:value ref="ROOT.WT_OVER_CB"/>
+            </wt_over_cb>
+          </wrap_wt1>
+          <wrap_wt2>
+            <wt_normal_cb>
+              <tt:value ref="ROOT.WT_NORMAL_CB"/>
+            </wt_normal_cb>
+          </wrap_wt2>
+          <wrap_wt3>
+            <wt_under_cb>
+              <tt:value ref="ROOT.WT_UNDER_CB"/>
+            </wt_under_cb>
+          </wrap_wt3>
+        </wt_line>
+        <bmi_growth_line>
+          <wrap_bmi_grow1>
+            <bmi_grow_over_cb>
+              <tt:value ref="ROOT.BMI_GROW_OVER_CB"/>
+            </bmi_grow_over_cb>
+          </wrap_bmi_grow1>
+          <wrap_bmi_grow2>
+            <bmi_grow_normal_cb>
+              <tt:value ref="ROOT.BMI_GROW_NORMAL_CB"/>
+            </bmi_grow_normal_cb>
+          </wrap_bmi_grow2>
+          <wrap_bmi_grow3>
+            <bmi_grow_under_cb>
+              <tt:value ref="ROOT.BMI_GROW_UNDER_CB"/>
+            </bmi_grow_under_cb>
+          </wrap_bmi_grow3>
+        </bmi_growth_line>
+      </Criteria>
+      <eval_criteria>
+        <eval_wrap1/>
+        <eval_wrap2>
+          <eval_low_cb>
+            <tt:value ref="ROOT.EVAL_LOW_CB"/>
+          </eval_low_cb>
+          <eval_well_cb>
+            <tt:value ref="ROOT.EVAL_WELL_CB"/>
+          </eval_well_cb>
+        </eval_wrap2>
+        <eval_wrap3>
+          <eval_medium_cb>
+            <tt:value ref="ROOT.EVAL_MEDIUM_CB"/>
+          </eval_medium_cb>
+          <eval_moderate_vb>
+            <tt:value ref="ROOT.EVAL_MODERATE_CB"/>
+          </eval_moderate_vb>
+        </eval_wrap3>
+        <eval_wrap4>
+          <eval_high_cb>
+            <tt:value ref="ROOT.EVAL_HIGH_CB"/>
+          </eval_high_cb>
+          <eval_severe_cb>
+            <tt:value ref="ROOT.EVAL_SEVERE_CB"/>
+          </eval_severe_cb>
+        </eval_wrap4>
+      </eval_criteria>
+      <risk_level>
+        <risk_wrap1/>
+        <risk_wrap2>
+          <risk_low_cb>
+            <tt:value ref="ROOT.RISK_LOW_CB"/>
+          </risk_low_cb>
+          <risk_medium_cb>
+            <tt:value ref="ROOT.RISK_MEDIUM_CB"/>
+          </risk_medium_cb>
+          <risk_high_cb>
+            <tt:value ref="ROOT.RISK_HIGH_CB"/>
+          </risk_high_cb>
+        </risk_wrap2>
+        <risk_wrap3/>
+      </risk_level>
+      <supplement>
+        <tt:value ref="ROOT.SUPPLEMENT"/>
+      </supplement>
+      <name_sign>
+        <tt:value ref="ROOT.NAME_SIGN"/>
+      </name_sign>
+      <blank/>
+      <Table1>
+        <tt:loop ref="ROOT.ROW1">
+          <Row1>
+            <TAB_DATE>
+              <tt:value ref="TAB_DATE"/>
+            </TAB_DATE>
+            <TAB_TIME>
+              <tt:value ref="TAB_TIME"/>
+            </TAB_TIME>
+            <table_remarks>
+              <tt:value ref="TABLE_REMARKS"/>
+            </table_remarks>
+            <table_sign>
+              <tt:value ref="TABLE_SIGN"/>
+            </table_sign>
+          </Row1>
+        </tt:loop>
+      </Table1>
+      <blank/>
+      <wrap1>
+        <energy_req>
+          <tt:value ref="ROOT.ENERGY_REQ"/>
+        </energy_req>
+      </wrap1>
+      <wrap2>
+        <prot_req>
+          <tt:value ref="ROOT.PROT_REQ"/>
+        </prot_req>
+      </wrap2>
+      <wrap3>
+        <fluid_req>
+          <tt:value ref="ROOT.FLUID_REQ"/>
+        </fluid_req>
+      </wrap3>
+      <blank/>
+      <checkbox_line1>
+        <en_cb>
+          <tt:value ref="ROOT.EN_CB"/>
+        </en_cb>
+        <tpn_cb>
+          <tt:value ref="ROOT.TPN_CB"/>
+        </tpn_cb>
+        <ppn_cb>
+          <tt:value ref="ROOT.PPN_CB"/>
+        </ppn_cb>
+        <pn_en_cb>
+          <tt:value ref="ROOT.PN_EN_CB"/>
+        </pn_en_cb>
+      </checkbox_line1>
+      <blank/>
+      <checkbox_line2>
+        <oral_cb>
+          <tt:value ref="ROOT.ORAL_CB"/>
+        </oral_cb>
+        <ng_cb>
+          <tt:value ref="ROOT.NG_CB"/>
+        </ng_cb>
+        <nj_cb>
+          <tt:value ref="ROOT.NJ_CB"/>
+        </nj_cb>
+        <peg_cb>
+          <tt:value ref="ROOT.PEG_CB"/>
+        </peg_cb>
+        <pej_cb>
+          <tt:value ref="ROOT.PEJ_CB"/>
+        </pej_cb>
+      </checkbox_line2>
+      <blank/>
+      <wrap4>
+        <diet_pres>
+          <tt:value ref="ROOT.DIET_PRES"/>
+        </diet_pres>
+      </wrap4>
+      <wrap5>
+        <cal_pres>
+          <tt:value ref="ROOT.CAL_PRES"/>
+        </cal_pres>
+      </wrap5>
+      <wrap6>
+        <protein_pres>
+          <tt:value ref="ROOT.PROTEIN_PRES"/>
+        </protein_pres>
+      </wrap6>
+      <wrap7>
+        <fluid_res>
+          <tt:value ref="ROOT.FLUID_RES"/>
+        </fluid_res>
+      </wrap7>
+      <wrap8>
+        <nutri_suppl>
+          <tt:value ref="ROOT.NUTRI_SUPPL"/>
+        </nutri_suppl>
+      </wrap8>
+      <blank/>
+      <bottom>
+        <bottom_sign>
+          <tt:value ref="ROOT.BOTTOM_SIGN"/>
+        </bottom_sign>
+      </bottom>
+      <sysdate>
+        <tt:value ref="ROOT.SYSDATE"/>
+      </sysdate>
+      <systime>
+        <tt:value ref="ROOT.SYSTIME"/>
+      </systime>
+    </form1>
+  </tt:template>
+
+</tt:transform>

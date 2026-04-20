@@ -1,0 +1,145 @@
+ managed implementation in class zbp_hims_i_zemr_trauma_sheet unique;
+ strict ( 2 );
+ with draft;
+ define behavior for ZHIMS_I_ZEMR_TRAUMA_SHEET //alias <alias_name>
+ persistent table zemr_trauma_sht with additional save
+ draft table zemr_trauma_dt
+ lock master
+ total etag zlcllastchanged
+ authorization master ( global, instance )
+ etag master zlastchanged
+ //etag master <field_name>
+ early numbering
+ {
+   create;
+   update ( features : instance );
+   delete ( features : instance );
+   field ( readonly ) Emrno;
+   field ( readonly : update ) Zfname, Zmname, Zlname, Age, Gender;
+   field ( mandatory : create, readonly : update ) Patientid;
+   draft action Resume;
+   draft action Activate optimized;
+   draft action ( features : instance ) Edit;
+   draft action Discard;
+   draft determine action Prepare { }
+   determination print on save { create; }
+   action ( features : instance ) print_truma;
+   mapping for zemr_trauma_sht
+     {
+       Patientid       = patientid;
+       Emrno           = emrno;
+       Admid           = admid;
+       Zfname          = zfname;
+       Zmname          = zmname;
+       Zlname          = zlname;
+       Age             = age;
+       Gender          = gender;
+       Bedno           = bedno;
+       Admdoc          = admdoc;
+       Admdate         = admdate;
+       Admtime         = admtime;
+       Priority        = priority;
+       Methodarriv     = methodarriv;
+       Mechinjury      = mechinjury;
+       Allgdate        = allgdate;
+       Allgtime        = allgtime;
+       Plcincident     = plcincident;
+       Detmechinjury   = detmechinjury;
+       Othertreat      = othertreat;
+       Allergies       = allergies;
+       Lmp             = lmp;
+       Lastmeal        = lastmeal;
+       Lasttetanus     = lasttetanus;
+       Pastmedhis      = pastmedhis;
+       Medications     = medications;
+       Pulse           = pulse;
+       Zbp             = zbp;
+       O2satra         = o2satra;
+       Cbglucose       = cbglucose;
+       Ztemp           = ztemp;
+       Painscore       = painscore;
+       Heartsound      = heartsound;
+       PlsRCarcodit    = pls_r_carcodit;
+       PlsLCarcodit    = pls_l_carcodit;
+       PlsRRadial      = pls_r_radial;
+       PlsLRadial      = pls_l_radial;
+       PlsRFemoral     = pls_r_femoral;
+       PlsLFemoral     = pls_l_femoral;
+       PlsRBracial     = pls_r_bracial;
+       PlsLBracial     = pls_l_bracial;
+       PlsRFoot        = pls_r_foot;
+       PlsLFoot        = pls_l_foot;
+       PlsRPupils      = pls_r_pupils;
+       PlsLPupils      = pls_l_pupils;
+       Airpatent       = airpatent;
+       Airprob         = airprob;
+       Artiair         = artiair;
+       Spinecola       = spinecola;
+       Consalert       = consalert;
+       Consverbal      = consverbal;
+       Conspain        = conspain;
+       Consunrespons   = consunrespons;
+       Geye            = geye;
+       Gbstverbal      = gbstverbal;
+       Gbstmotorrspn   = gbstmotorrspn;
+       Caprefill       = caprefill;
+       Breathing       = breathing;
+       Extinjury       = extinjury;
+       Logroll         = logroll;
+       BldCbc          = bld_cbc;
+       BldUrea         = bld_urea;
+       BldCretin       = bld_cretin;
+       BldAbg          = bld_abg;
+       BldSopo         = bld_sopo;
+       BldGrp          = bld_grp;
+       BldClot         = bld_clot;
+       BldAmy          = bld_amy;
+       XrayChestap     = xray_chestap;
+       XrayCspineap    = xray_cspineap;
+       XrayPelvisap    = xray_pelvisap;
+       ProvDiagon      = prov_diagon;
+       OtherInv        = other_inv;
+       IvCannula       = iv_cannula;
+       FoleyCathe      = foley_cathe;
+       CvLine          = cv_line;
+       ChestDrain      = chest_drain;
+       EtIntrubation   = et_intrubation;
+       NgTube          = ng_tube;
+       NedleDeco       = nedle_deco;
+       Plaster         = plaster;
+       Thoracotomy     = thoracotomy;
+       Cpr             = cpr;
+       Mlc             = mlc;
+       Name1           = name1;
+       Name2           = name2;
+       Name3           = name3;
+       Name4           = name4;
+       Name5           = name5;
+       Name6           = name6;
+       Disposal        = disposal;
+       Dis1            = dis1;
+       Dis2            = dis2;
+       Dis3            = dis3;
+       Dis4            = dis4;
+       Member1         = member1;
+       Member2         = member2;
+       Member3         = member3;
+       Member1time     = member1time;
+       Member2time     = member2time;
+       Member3time     = member3time;
+       SeconderySurv   = secondery_surv;
+       attachment      = attachment;
+       mimetype        = mimetype;
+       filename        = filename;
+       Zcreatedby      = zcreatedby;
+       Zcreatedat      = zcreatedat;
+       Zchngdby        = zchngdby;
+       Zlcllastchanged = zlcllastchanged;
+       Zlastchanged    = zlastchanged;
+     }
+   validation MANDATORY_FIELD_CHECK on save { create; update; }
+   side effects
+   {
+     action print_truma affects field attachment, field mimetype, field filename, $self;
+   }
+ }

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination for ZSER_PACK_APP'
+define service ZHIMS_C_BM_SERPAPP_SD {
+  expose ZHIMS_C_BM_SERPAPP;
+}

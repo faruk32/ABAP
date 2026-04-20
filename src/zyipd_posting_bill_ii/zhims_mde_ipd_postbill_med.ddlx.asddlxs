@@ -1,0 +1,134 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'PHARMACY',
+    typeNamePlural: 'PHARMACY'
+ }
+annotate entity ZHIMS_C_IPD_POSTBILL_MED with
+{
+  @UI.facet: [{
+  id:'MedInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'SERVICE' ,
+  targetQualifier: 'itemGroup'
+  }]
+   @UI.lineItem: [{position: 40, label: 'Bill no', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Bill no'
+  @UI.fieldGroup: [{ position: 40, label: 'Bill no' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 40 }]
+  zphar_bill_no; 
+  @UI.lineItem: [{position: 45, label: 'Molecule Description', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 45 }]
+  @EndUserText.label: 'Molecule Description'
+  @UI.fieldGroup: [{ position: 45, label: 'Molecule Description' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 45 }]
+  matkl;
+
+  @UI.lineItem: [{position: 50, label: 'Medicine', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Medicine'
+  @UI.fieldGroup: [{ position: 50, label: 'Medicine' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 50 }]
+  drug_des;
+  //@UI.lineItem: [{position: 50, label: 'Medicine no', importance: #HIGH  }]
+  //  @UI.selectionField: [{ position: 50 }]
+  //  @EndUserText.label: 'Medicine no'
+  //  @UI.fieldGroup: [{ position: 50, label: 'Medicine no' , qualifier: 'itemGroup'}]
+  //  @UI.identification: [{ position: 50 }]
+  //  DrugBatch;
+  @UI.lineItem: [{position: 60, label: 'Batch', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Batch'
+  @UI.fieldGroup: [{ position: 60, label: 'Batch' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 60 }]
+  batch;
+
+  @UI.lineItem: [{position: 70, label: 'Exp Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Exp Date'
+  @UI.identification: [{ position: 70 }]
+  exp_dt;
+
+  @UI.lineItem: [{position: 80, label: 'Rate', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Rate'
+  @UI.fieldGroup: [{ position: 80, label: 'Rate' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 80 }]
+  zrate;
+
+  @UI.lineItem: [{position: 90, label: 'Quantity', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 90 }]
+  @EndUserText.label: 'Quantity'
+  @UI.fieldGroup: [{ position: 90, label: 'Quantity' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 90 }]
+  zqty;
+
+  @UI.lineItem: [{position: 100, label: 'Discount(%)', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Discount(%)'
+  @UI.fieldGroup: [{ position: 100, label: 'Discount(%)' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 100 }]
+  zdisc_per;
+
+  @UI.lineItem: [{position: 110, label: 'Discount Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 110 }]
+  @EndUserText.label: 'Discount Amount'
+  @UI.fieldGroup: [{ position: 110, label: 'Discount Amount' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 110 }]
+  zdisc_amt;
+
+  @UI.lineItem: [{position: 120, label: 'Net Amount', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 120 }]
+  @EndUserText.label: 'Net Amount'
+  @UI.fieldGroup: [{ position: 120, label: 'Net Amount' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 120 }]
+  znet_amt;
+  @UI.lineItem: [{position: 121, label: 'Cancel Reason', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 121 }]
+  @EndUserText.label: 'Cancel Reason'
+  @UI.fieldGroup: [{ position: 121, label: 'Cancel Reason' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 121 }]
+  cancel_rsn;
+
+  @UI.lineItem: [{position: 122, label: 'Remarks', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 122 }]
+  @EndUserText.label: 'Remarks'
+  @UI.fieldGroup: [{ position: 122, label: 'Remarks' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 122 }]
+  remarks;
+  @UI.lineItem: [{position: 123, label: 'Add', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 123 }]
+  @EndUserText.label: 'Add'
+  @UI.fieldGroup: [{ position: 123, label: 'Add' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 123 }]
+  zadd;
+  @UI.lineItem: [{position: 124, label: 'ND', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 124 }]
+  @EndUserText.label: 'ND'
+  @UI.fieldGroup: [{ position: 124, label: 'ND' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 124 }]
+  display;
+  @UI.lineItem: [{position: 130, label: 'Created By', importance: #LOW  }]
+  @UI.selectionField: [{ position: 130 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ position: 130, label: 'Created By' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 130 }]
+  zcreatedby;
+
+  @UI.lineItem: [{position: 140, label: 'Created At', importance: #LOW  }]
+  @UI.selectionField: [{ position: 140 }]
+  @EndUserText.label: 'Created At'
+  @UI.fieldGroup: [{ position: 140, label: 'Created At' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 140 }]
+  zcreatedat;
+
+  @UI.lineItem: [{position: 150, label: 'Changed By', importance: #LOW  }]
+  @UI.selectionField: [{ position: 150 }]
+  @EndUserText.label: 'Changed By'
+  @UI.fieldGroup: [{ position: 150, label: 'Changed By' , qualifier: 'itemGroup'}]
+  @UI.identification: [{ position: 150 }]
+  zchngdby;
+
+}

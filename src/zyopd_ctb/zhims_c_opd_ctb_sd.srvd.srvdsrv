@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service for ZOPD_CTB'
+define service ZHIMS_C_OPD_CTB_SD {
+  expose ZHIMS_C_OPD_CTB;
+  expose ZHIMS_C_OPD_CTB_SLOTS;
+}

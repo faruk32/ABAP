@@ -1,0 +1,8 @@
+@EndUserText.label: 'Service Defination for Admission Package'
+define service ZHIMS_C_IPD_ADM_PKG_HDR_SD {
+  expose ZHIMS_C_IPD_ADM_PKG_HDR;
+  expose ZHIMS_C_IPD_ADM_PKG_DT;
+  expose ZHIMS_C_IPD_BILL_SUB;
+  expose ZHIMS_C_IPD_PKG_SRV;
+  expose ZHIMS_C_IPD_ADM_PKG_ROLE;
+}

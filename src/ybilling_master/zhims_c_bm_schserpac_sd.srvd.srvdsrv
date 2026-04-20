@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service defination for ZBM_SCHSERPAC'
+define service ZHIMS_C_BM_SCHSERPAC_SD {
+  expose ZHIMS_C_BM_SCHSERPAC_HD;
+  expose ZHIMS_C_BM_SCHSERPAC_ITEM;
+}

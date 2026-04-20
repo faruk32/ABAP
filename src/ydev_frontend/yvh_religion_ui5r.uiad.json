@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Religion",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Religion"
+  },
+  "ui5AppDetails": {
+    "appId": "religion.zreligion"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_A02F2B01B0087914C2E02079A2D846CAC0481152_TM",
+    "semanticObject": "yvh_religion",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_A02F2B01B0087914C2E02079A2D846CAC0481152_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Religion"
+      }
+    }
+  ]
+}

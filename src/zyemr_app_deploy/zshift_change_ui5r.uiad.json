@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Shift Change Handoff",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Shift Change handoff"
+  },
+  "ui5AppDetails": {
+    "appId": "shiftchange.shiftchange"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_3506C3FA7BBCE047CB699D423C2EE4AFE5E3F1A2_TM",
+    "semanticObject": "zshift_change",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_3506C3FA7BBCE047CB699D423C2EE4AFE5E3F1A2_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Shift Change handoff"
+      }
+    }
+  ]
+}

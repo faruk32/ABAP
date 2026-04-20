@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_TOTAL_AMOUNT'
+define service ZMIS_SD_TOTAL_AMOUNT {
+  expose ZMIS_TOTAL_AMOUNT;
+}

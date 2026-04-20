@@ -1,0 +1,87 @@
+managed implementation in class zbp_hims_i_bm_ipack_hd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_BM_IPACK_HD //alias <alias_name>
+persistent table zbm_ipack_hd
+draft table zbm_ipack_hd_dt
+lock master
+total etag zlcllastchanged
+authorization master ( instance )
+etag master zlastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field (readonly) Zlastchanged, Vfrom, Vto;
+  field ( readonly:update ) Ipdpack;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  association _child1 { create; with draft;}
+  association _child2 { create; with draft;}
+  association _child3 { create; with draft;}
+  association _child4 { create; with draft;}
+  mapping for zbm_ipack_hd corresponding;
+  determination set_valid_date on modify { create;}
+}
+
+define behavior for ZHIMS_I_BM_IPACK_ITEM1 //alias <alias_name>
+persistent table zbm_ipack_item1
+draft table zipack_item1_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Ipdpack, Itemno;
+  association _parent {with draft;}
+  mapping for zbm_ipack_item1 corresponding;
+}
+
+define behavior for ZHIMS_I_BM_IPACK_ITEM2 //alias <alias_name>
+persistent table zbm_ipack_item2
+draft table zipack_item2_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Ipdpack, Itemno;
+  association _parent {with draft;}
+}
+
+define behavior for ZHIMS_I_BM_IPACK_ITEM3 //alias <alias_name>
+persistent table zbm_ipack_item3
+draft table zipack_item3_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Ipdpack, Itemno;
+  association _parent {with draft;}
+}
+
+define behavior for ZHIMS_I_BM_IPACK_ITEM4 //alias <alias_name>
+persistent table zbm_ipack_item4
+draft table zipack_item4_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Ipdpack, Itemno;
+  association _parent {with draft;}
+  mapping for zbm_ipack_item4 corresponding;
+}

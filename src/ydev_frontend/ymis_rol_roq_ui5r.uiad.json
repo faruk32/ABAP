@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "ROQ ROL MIS Report",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "ROL & ROQ MIS"
+  },
+  "ui5AppDetails": {
+    "appId": "zrolroqmis.zrolroqmis"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_A226004EEE89C2B69F621FE3F62CC0F82B01F717_TM",
+    "semanticObject": "ymis_rol_roq",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_A226004EEE89C2B69F621FE3F62CC0F82B01F717_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "ROL & ROQ MIS"
+      }
+    }
+  ]
+}

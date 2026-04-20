@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_DOMA" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DD01V>
+    <DOMNAME>ZBM_CLINIC_TYPE</DOMNAME>
+    <DDLANGUAGE>E</DDLANGUAGE>
+    <DATATYPE>CHAR</DATATYPE>
+    <LENG>000040</LENG>
+    <OUTPUTLEN>000040</OUTPUTLEN>
+    <VALEXI>X</VALEXI>
+    <DDTEXT>Billing master clinic type</DDTEXT>
+    <DOMMASTER>E</DOMMASTER>
+   </DD01V>
+   <DD07V_TAB>
+    <DD07V>
+     <DOMNAME>ZBM_CLINIC_TYPE</DOMNAME>
+     <VALPOS>0001</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>GENERAL</DOMVALUE_L>
+     <DDTEXT>General Clinic</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZBM_CLINIC_TYPE</DOMNAME>
+     <VALPOS>0002</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>SUNDAY</DOMVALUE_L>
+     <DDTEXT>Sunday Clinic</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZBM_CLINIC_TYPE</DOMNAME>
+     <VALPOS>0003</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>SPECIAL</DOMVALUE_L>
+     <DDTEXT>Special Clinic</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZBM_CLINIC_TYPE</DOMNAME>
+     <VALPOS>0004</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>TELE</DOMVALUE_L>
+     <DDTEXT>Tele Medicine</DDTEXT>
+    </DD07V>
+    <DD07V>
+     <DOMNAME>ZBM_CLINIC_TYPE</DOMNAME>
+     <VALPOS>0005</VALPOS>
+     <DDLANGUAGE>E</DDLANGUAGE>
+     <DOMVALUE_L>PAED</DOMVALUE_L>
+     <DDTEXT>Paed Nephro Uro Clinic</DDTEXT>
+    </DD07V>
+   </DD07V_TAB>
+  </asx:values>
+ </asx:abap>
+</abapGit>

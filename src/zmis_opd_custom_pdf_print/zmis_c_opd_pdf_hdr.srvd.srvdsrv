@@ -1,0 +1,6 @@
+@EndUserText.label: 'Srv Def: MIS OPD Receipt & Refund (PDF)'
+define service ZMIS_C_OPD_PDF_HDR {
+  expose ZMIS_C_OPD_PDF_HDR;
+  expose ZMIS_C_OPD_PDF_RCPT_ITM;
+  expose ZMIS_C_OPD_PDF_RFND_ITM;
+}

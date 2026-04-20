@@ -1,0 +1,53 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Final bill head',
+    typeNamePlural: 'Final bill head'
+      }
+ }
+annotate entity ZC_FBILL_HEAD with
+{
+
+  @UI.facet: [{
+            id: 'patient_Id',          // Tab for General Information
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            label: 'Bill head Information'
+            },
+            {
+            id: 'GenData',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 10,
+            targetQualifier: 'GenGroup',
+            type: #FIELDGROUP_REFERENCE
+//            label: 'Bill head Information'
+            },
+            {
+            id:'ItemInfo',
+            purpose: #STANDARD,
+            position: 20,
+            type: #LINEITEM_REFERENCE,
+            targetElement: '_child',
+            label: 'Payer wise Discount'
+            }
+            ]
+
+
+  @UI.fieldGroup: [{ position: 5, label: 'Material Group' , qualifier: 'GenGroup' }]
+  @UI.lineItem: [ { position: 30, label: 'Material Group' } ]
+  Mtart;
+
+
+  @UI.fieldGroup: [{ position: 10, label: 'Bill Head' , qualifier: 'GenGroup' }]
+  @UI.lineItem: [ { position: 50, label: 'Bill Head' } ]
+  @EndUserText.label:'Bill Head'
+  Billhead;
+
+   @UI.fieldGroup: [{ position: 20, label: 'Sub Bill Head' , qualifier: 'GenGroup' }]
+  @UI.lineItem: [ { position: 40, label: 'Sub Bill Head' } ]
+  @EndUserText.label:'Sub Bill Head'
+  Subbillhead;
+
+
+}

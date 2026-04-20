@@ -1,0 +1,59 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+<tt:root name="ROOT"/>
+
+<tt:template>
+
+<form1>
+<Patientinfo>
+<Pname>  <tt:value ref="ROOT.PNAME"/> </Pname>
+<age>  <tt:value ref="ROOT.AGE"/> </age>
+<sex>  <tt:value ref="ROOT.SEX"/> </sex>
+<uhid> <tt:value ref="ROOT.UHID"/> </uhid>
+<inpno> <tt:value ref="ROOT.INPNO"/> </inpno>
+<consultant> <tt:value ref="ROOT.CONSULTANT"/> </consultant>
+</Patientinfo>
+<diagnosis> <tt:value ref="ROOT.DIAGNOSIS"/> .</diagnosis>
+<reftosub>
+<refto>  <tt:value ref="ROOT.REFTO"/> </refto>
+<department> <tt:value ref="ROOT.DEPARTMENT"/>  </department>
+<opinion_cb> <tt:value ref="ROOT.OPINION_CB"/> </opinion_cb>
+<continuous_cb> <tt:value ref="ROOT.CONTINUOUS_CB"/> </continuous_cb>
+<transfer_cb> <tt:value ref="ROOT.TRANSFER_CB"/> </transfer_cb>
+<emergency_cb> <tt:value ref="ROOT.EMERGENCY_CB"/> </emergency_cb>
+<priority_cb> <tt:value ref="ROOT.PRIORITY_CB"/> </priority_cb>
+<routine_cb> <tt:value ref="ROOT.ROUTINE_CB"/> </routine_cb>
+</reftosub>
+<reasonsub>
+<refreason> <tt:value ref="ROOT.REF_REASON"/> </refreason>
+<reason_sign> <tt:value ref="ROOT.REASON_SIGN"/> </reason_sign>
+<reasondate> <tt:value ref="ROOT.REASONDATE"/> </reasondate>
+<reasontime> <tt:value ref="ROOT.REASONTIME"/> </reasontime>
+</reasonsub>
+<findings_sub>
+<findings> <tt:value ref="ROOT.FINDINGS"/></findings>
+</findings_sub>
+<otherfind_sub>
+<other_findings> <tt:value ref="ROOT.OTHER_FINDINGS"/></other_findings>
+</otherfind_sub>
+<remarks>
+<remarks><tt:value ref="ROOT.REMARKS"/></remarks>
+</remarks>
+<declaration>
+<cons_name> <tt:value ref="ROOT.CONS_NAME"/></cons_name>
+<consdate> <tt:value ref="ROOT.CONSDATE"/> </consdate>
+<constime> <tt:value ref="ROOT.CONSTIME"/> </constime>
+<cons_sign> <tt:value ref="ROOT.CONS_SIGN"/></cons_sign>
+<cons_cb> <tt:value ref="ROOT.CONS_CB"/></cons_cb>
+<rmo_cb> <tt:value ref="ROOT.RMO_CB"/></rmo_cb>
+</declaration>
+<sys_date> <tt:value ref="ROOT.SYS_DATE"/></sys_date>
+<sys_time> <tt:value ref="ROOT.SYS_TIME"/></sys_time>
+</form1>
+
+
+
+</tt:template>
+
+</tt:transform>

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Daily Intake",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Daily Intake"
+  },
+  "ui5AppDetails": {
+    "appId": "dailyintake.dailyintake"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_5A17DC4628FB945A2A5EBF578BE452F0302E69E7_TM",
+    "semanticObject": "zdaily_intake",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_5A17DC4628FB945A2A5EBF578BE452F0302E69E7_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Daily Intake"
+      }
+    }
+  ]
+}

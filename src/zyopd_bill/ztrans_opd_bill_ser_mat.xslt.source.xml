@@ -1,0 +1,107 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+      <sarvice_item>
+        <HeaderRow/>
+        <tt:loop ref="ROOT.SERVICE_ITEM_1">
+          <service_item_1>
+            <Sl_no>
+              <tt:value ref="SL_NO"/>
+            </Sl_no>
+            <Pack_name>
+              <tt:value ref="PACK_NAME"/>
+            </Pack_name>
+            <Remarks>
+              <tt:value ref="REMARKS"/>
+            </Remarks>
+            <Qty>
+              <tt:value ref="QTY"/>
+            </Qty>
+            <charge>
+              <tt:value ref="CHARGE"/>
+            </charge>
+            <Disc>
+              <tt:value ref="DISC"/>
+            </Disc>
+            <Dis_amt>
+              <tt:value ref="DIS_AMT"/>
+            </Dis_amt>
+            <Amt>
+              <tt:value ref="AMT"/>
+            </Amt>
+          </service_item_1>
+        </tt:loop>
+        <tt:loop ref="ROOT.FOOTER">
+          <footer>
+            <Gross_amt>
+              <tt:value ref="GROSS_AMT"/>
+            </Gross_amt>
+            <Net_amt>
+              <tt:value ref="NET_AMT"/>
+            </Net_amt>
+            <Paid>
+              <tt:value ref="PAID"/>
+            </Paid>
+            <discount>
+              <tt:value ref="DISCOUNT"/>
+            </discount>
+            <Due_amt>
+              <tt:value ref="DUE_AMT"/>
+            </Due_amt>
+          </footer>
+        </tt:loop>
+        <tt:loop ref="ROOT.PRE">
+          <pre>
+            <Pre_by>
+              <tt:value ref="PRE_BY"/>
+            </Pre_by>
+            <Time>
+              <tt:value ref="TIME"/>
+            </Time>
+          </pre>
+        </tt:loop>
+
+        <txt/>
+      </sarvice_item>
+
+      <Billno>
+        <tt:value ref="ROOT.BILLNO"/>
+      </Billno>
+      <Pat_name>
+        <tt:value ref="ROOT.PAT_NAME"/>
+      </Pat_name>
+      <Pat_add>
+        <tt:value ref="ROOT.PAT_ADD"/>
+      </Pat_add>
+      <Ref_no>
+        <tt:value ref="ROOT.REF_NO"/>
+      </Ref_no>
+      <Bill_date>
+        <tt:value ref="ROOT.BILL_DATE"/>
+      </Bill_date>
+      <Sex>
+        <tt:value ref="ROOT.SEX"/>
+      </Sex>
+      <Age>
+        <tt:value ref="ROOT.AGE"/>
+      </Age>
+      <Pat_code>
+        <tt:value ref="ROOT.PAT_CODE"/>
+      </Pat_code>
+      <Val_date>
+        <tt:value ref="ROOT.VAL_DATE"/>
+      </Val_date>
+      <Payer>
+        <tt:value ref="ROOT.PAYER"/>
+      </Payer>
+      <Doctor>
+        <tt:value ref="ROOT.DOCTOR"/>
+      </Doctor>
+    </form1>
+  </tt:template>
+
+</tt:transform>

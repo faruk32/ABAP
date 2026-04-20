@@ -1,0 +1,461 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Post Surical',
+        typeNamePlural: 'Post Surical',
+        title: {
+            type: #STANDARD, value: 'Patienid'
+        },
+        description.targetElement: 'Patiennm'
+    }
+    }
+annotate entity ZBLOOD_C_PRODUCT with
+{
+  @UI.facet: [
+     {
+    id: 'Patientid',
+    purpose: #STANDARD,
+    position: 10,
+    type: #COLLECTION,
+    label: 'Patient Information'
+     },
+     {
+      id: 'Patientinfo',
+      purpose: #STANDARD,
+      parentId: 'Patientid',
+      position: 10,
+      targetQualifier: 'Patientinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Patient Information'
+    },
+    {
+    id: 'Unitid',
+    purpose: #STANDARD,
+    position: 20,
+    type: #COLLECTION,
+    label: 'Blood Group and Unit Details'
+     },
+     {
+      id: 'Unitinfo',
+      purpose: #STANDARD,
+      parentId: 'Unitid',
+      position: 10,
+      targetQualifier: 'Unitinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Blood Group and Unit Details'
+    },
+      {
+    id: 'Bloodid',
+    purpose: #STANDARD,
+    position: 30,
+    type: #COLLECTION,
+    label: 'Blood Product Details'
+     },
+     {
+      id: 'Bloodinfo',
+      purpose: #STANDARD,
+      parentId: 'Bloodid',
+      position: 10,
+      targetQualifier: 'Bloodinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Blood Product Details'
+    },
+     {
+    id: 'Baseid',
+    purpose: #STANDARD,
+    position: 40,
+    type: #COLLECTION,
+    label: 'Baseline Vitals'
+     },
+     {
+      id: 'Baseinfo',
+      purpose: #STANDARD,
+      parentId: 'Baseid',
+      position: 10,
+      targetQualifier: 'Baseinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Baseline Vitals'
+    },
+     {
+    id: 'Transfusion',
+    purpose: #STANDARD,
+    position: 50,
+    type: #COLLECTION,
+    label: 'Transfusion Details'
+     },
+     {
+      id: 'Transfusioninfo',
+      purpose: #STANDARD,
+      parentId: 'Transfusion',
+      position: 10,
+      targetQualifier: 'Transfusioninfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Transfusion Details'
+    },
+         {
+    id: 'Postid',
+    purpose: #STANDARD,
+    position: 60,
+    type: #COLLECTION,
+    label: 'Post Transfusion Signs'
+     },
+     {
+      id: 'Postinfo',
+      purpose: #STANDARD,
+      parentId: 'Postid',
+      position: 10,
+      targetQualifier: 'Postinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Post Transfusion Signs'
+    },
+             {
+    id: 'Nurseid',
+    purpose: #STANDARD,
+    position: 70,
+    type: #COLLECTION,
+    label: 'Nurse Signature'
+     },
+     {
+      id: 'Nurseinfo',
+      purpose: #STANDARD,
+      parentId: 'Nurseid',
+      position: 10,
+      targetQualifier: 'Nurseinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Nurse Signature'
+    },
+            {
+    id: 'Chartid',
+    purpose: #STANDARD,
+    position: 80,
+    type: #COLLECTION,
+    label: 'Transfusion Observation Chart'
+     },
+     {
+      id: 'Chartinfo',
+      purpose: #STANDARD,
+      parentId: 'Chartid',
+      position: 10,
+      targetQualifier: 'Chartinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Transfusion Observation Chart'
+    },
+           {
+    id: 'Signid',
+    purpose: #STANDARD,
+    position: 90,
+    type: #COLLECTION,
+    label: 'Signature Area'
+     },
+     {
+      id: 'Signinfo',
+      purpose: #STANDARD,
+      parentId: 'Signid',
+      position: 10,
+      targetQualifier: 'Signinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Signature Area'
+    }]
+
+  @UI: {lineItem: [{ position : 10, label: 'UHID No', importance: #HIGH  },
+  { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+  selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 10, qualifier: 'Patientinfo', label: 'UHID No' }],
+  identification: [{ position: 10 },
+               { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH } ] }
+  Patienid;
+  @UI: {lineItem: [{ position : 20, label: 'Patient Name', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Patientinfo', label: 'Patient Name' }]}
+  Patiennm;
+  @UI: {lineItem: [{ position : 30, label: 'Age', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'Patientinfo', label: 'Age' }]}
+  Age;
+  @UI.hidden: true
+  @UI: {lineItem: [{ position : 40, label: 'Gender', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'Patientinfo', label: 'Gender' }]}
+  Gender;
+  @UI: {lineItem: [{ position : 50, label: 'Consultant', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, qualifier: 'Patientinfo', label: 'Consultant' }]}
+  Consultant;
+  @UI: {lineItem: [{ position : 60, label: 'Date', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, qualifier: 'Patientinfo', label: 'Date' }]}
+  Zdate;
+  @UI: {lineItem: [{ position : 70, label: 'Time', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Patientinfo', label: 'Time' }]}
+  Ztime;
+  @UI: {lineItem: [{ position : 80, label: 'Attachment', importance: #HIGH  }],
+  fieldGroup: [{ position: 80, qualifier: 'Patientinfo', label: 'Attachment' }]}
+  Attachment;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Unitinfo', label: 'Date' }]
+  Date2;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Unitinfo', label: 'Blood Group' }]
+  BlGrp;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Unitinfo', label: 'Comment' }]
+  Component;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Unitinfo', label: 'Amount' }]
+  Amount;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Unitinfo', label: 'Number of Unit/s' }]
+  NmUnit;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Unitinfo', label: 'Blood Unit Serial' }]
+  BlUnit;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Unitinfo', label: 'Collection Date' }]
+  ClDate;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Unitinfo', label: 'Expiry Date' }]
+  ExDate;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Bloodinfo', label: 'Physician Order 1st Check' }]
+  Phy1strn;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Bloodinfo', label: 'Physician Order 2nd Check' }]
+  Phy2ndrn;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Bloodinfo', label: 'Consent Signed 1st Check' }]
+  Con2strn;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Bloodinfo', label: 'Consent Signed 2nd Check' }]
+  Con2ndrn;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Bloodinfo', label: 'Patient Identified 1st Check' }]
+  Patient1strn;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Bloodinfo', label: 'Patient Identified 2nd Check' }]
+  Patient2ndrn;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Bloodinfo', label: 'Blood Component 1st Check' }]
+  Blood1strn;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Bloodinfo', label: 'Blood Component 2nd Check' }]
+  Blood2ndrn;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Bloodinfo', label: 'ABO Type 1st Check' }]
+  Abo1strn;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'Bloodinfo', label: 'ABO Type 2nd Check' }]
+  Abo2ndrn;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'Bloodinfo', label: 'Patient advised to report 1st Check' }]
+  Padvise1strn;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'Bloodinfo', label: 'Patient advised to report 2nd Check' }]
+  Padvise2ndrn;
+  @UI.fieldGroup: [{ position: 130, qualifier: 'Bloodinfo', label: 'Administer Pre Medication' }]
+  AdminCheck;
+  @UI.fieldGroup: [{ position: 140, qualifier: 'Bloodinfo', label: 'Medication (If Orderd)' }]
+  AdminLn;
+  @UI.fieldGroup: [{ position: 150, qualifier: 'Bloodinfo', label: 'Baseline Vital Sign' }]
+  Baseline;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Baseinfo', label: 'Baseline 5min Time' }]
+  B5minTime;
+  @UI.fieldGroup: [{ position: 15, qualifier: 'Baseinfo', label: 'Baseline 5min Pulse' }]
+  B5minPulse;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Baseinfo', label: 'Baseline 5min Temperature' }]
+  B5minTem;
+  @UI.fieldGroup: [{ position: 25, qualifier: 'Baseinfo', label: 'Baseline 5min Resp Rate' }]
+  B5minRate;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Baseinfo', label: 'Baseline 5min Blood Presure' }]
+  B5minBlood;
+  @UI.fieldGroup: [{ position: 35, qualifier: 'Baseinfo', label: 'Baseline 5min Blood Remarks' }]
+  B5minRemark;
+
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Baseinfo', label: 'Baseline 10min Time' }]
+  B10minTime;
+  @UI.fieldGroup: [{ position: 45, qualifier: 'Baseinfo', label: 'Baseline 10min Pulse' }]
+  B10minPulse;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Baseinfo', label: 'Baseline 10min Temperature' }]
+  B10minTem;
+  @UI.fieldGroup: [{ position: 55, qualifier: 'Baseinfo', label: 'Baseline 10min Resp Rate' }]
+  B10minRate;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Baseinfo', label: 'Baseline 10min Blood Presure' }]
+  B10minBlood;
+  @UI.fieldGroup: [{ position: 65, qualifier: 'Baseinfo', label: 'Baseline 10min Blood Remarks' }]
+  B10minRemark;
+
+
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Baseinfo', label: 'Baseline 15min Time' }]
+  B15minTime;
+  @UI.fieldGroup: [{ position: 75, qualifier: 'Baseinfo', label: 'Baseline 15min Pulse' }]
+  B15minPulse;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Baseinfo', label: 'Baseline 15min Temperature' }]
+  B15minTem;
+  @UI.fieldGroup: [{ position: 85, qualifier: 'Baseinfo', label: 'Baseline 15min Resp Rate' }]
+  B15minRate;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Baseinfo', label: 'Baseline 15min Blood Presure' }]
+  B15minBlood;
+  @UI.fieldGroup: [{ position: 95, qualifier: 'Baseinfo', label: 'Baseline 15min Blood Remarks' }]
+  B15minRemark;
+
+
+  @UI.fieldGroup: [{ position: 100, qualifier: 'Baseinfo', label: 'Baseline 30min Time' }]
+  B30minTime;
+  @UI.fieldGroup: [{ position: 105, qualifier: 'Baseinfo', label: 'Baseline 30min Pulse' }]
+  B30minPulse;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'Baseinfo', label: 'Baseline 30min Temperature' }]
+  B30minTem;
+  @UI.fieldGroup: [{ position: 115, qualifier: 'Baseinfo', label: 'Baseline 30min Resp Rate' }]
+  B30minRate;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'Baseinfo', label: 'Baseline 30min Blood Presure' }]
+  B30minBlood;
+  @UI.fieldGroup: [{ position: 125, qualifier: 'Baseinfo', label: 'Baseline 30min Blood Remarks' }]
+  B30minRemark;
+
+
+  @UI.fieldGroup: [{ position: 130, qualifier: 'Baseinfo', label: 'Baseline 45min Time' }]
+  B45minTime;
+  @UI.fieldGroup: [{ position: 135, qualifier: 'Baseinfo', label: 'Baseline 45min Pulse' }]
+  B45minPulse;
+  @UI.fieldGroup: [{ position: 140, qualifier: 'Baseinfo', label: 'Baseline 45min Temperature' }]
+  B45minTem;
+  @UI.fieldGroup: [{ position: 145, qualifier: 'Baseinfo', label: 'Baseline 45min Resp Rate' }]
+  B45minRate;
+  @UI.fieldGroup: [{ position: 150, qualifier: 'Baseinfo', label: 'Baseline 45min Blood Presure' }]
+  B45minBlood;
+  @UI.fieldGroup: [{ position: 155, qualifier: 'Baseinfo', label: 'Baseline 45min Blood Remarks' }]
+  B45minRemark;
+
+
+  @UI.fieldGroup: [{ position: 160, qualifier: 'Baseinfo', label: 'Baseline 60min Time' }]
+  B60minTime;
+  @UI.fieldGroup: [{ position: 165, qualifier: 'Baseinfo', label: 'Baseline 60min Pulse' }]
+  B60minPulse;
+  @UI.fieldGroup: [{ position: 170, qualifier: 'Baseinfo', label: 'Baseline 60min Temperature' }]
+  B60minTem;
+  @UI.fieldGroup: [{ position: 175, qualifier: 'Baseinfo', label: 'Baseline 60min Resp Rate' }]
+  B60minRate;
+  @UI.fieldGroup: [{ position: 180, qualifier: 'Baseinfo', label: 'Baseline 60min Blood Presure' }]
+  B60minBlood;
+  @UI.fieldGroup: [{ position: 185, qualifier: 'Baseinfo', label: 'Baseline 60min Blood Remarks' }]
+  B60minRemark;
+
+
+  @UI.fieldGroup: [{ position: 190, qualifier: 'Baseinfo', label: 'Baseline 90min Time' }]
+  B90minTime;
+  @UI.fieldGroup: [{ position: 195, qualifier: 'Baseinfo', label: 'Baseline 90min Pulse' }]
+  B90minPulse;
+  @UI.fieldGroup: [{ position: 200, qualifier: 'Baseinfo', label: 'Baseline 90min Temperature' }]
+  B90minTem;
+  @UI.fieldGroup: [{ position: 205, qualifier: 'Baseinfo', label: 'Baseline 90min Resp Rate' }]
+  B90minRate;
+  @UI.fieldGroup: [{ position: 210, qualifier: 'Baseinfo', label: 'Baseline 90min Blood Presure' }]
+  B90minBlood;
+  @UI.fieldGroup: [{ position: 215, qualifier: 'Baseinfo', label: 'Baseline 90min Blood Remarks' }]
+  B90minRemark;
+
+
+  @UI.fieldGroup: [{ position: 220, qualifier: 'Baseinfo', label: 'Baseline 120min Time' }]
+  B120minTime;
+  @UI.fieldGroup: [{ position: 225, qualifier: 'Baseinfo', label: 'Baseline 120min Pulse' }]
+  B120minPulse;
+  @UI.fieldGroup: [{ position: 230, qualifier: 'Baseinfo', label: 'Baseline 120min Temperature' }]
+  B120minTem;
+  @UI.fieldGroup: [{ position: 235, qualifier: 'Baseinfo', label: 'Baseline 120min Resp Rate' }]
+  B120minRate;
+  @UI.fieldGroup: [{ position: 240, qualifier: 'Baseinfo', label: 'Baseline 120min Blood Presure' }]
+  B120minBlood;
+  @UI.fieldGroup: [{ position: 245, qualifier: 'Baseinfo', label: 'Baseline 120min Blood Remarks' }]
+  B120minRemark;
+
+
+  @UI.fieldGroup: [{ position: 250, qualifier: 'Baseinfo', label: 'BBaseline 180min Time' }]
+  B180minTime;
+  @UI.fieldGroup: [{ position: 255, qualifier: 'Baseinfo', label: 'Baseline 180min Pulse' }]
+  B180minPulse;
+  @UI.fieldGroup: [{ position: 260, qualifier: 'Baseinfo', label: 'Baseline 180min Temperature' }]
+  B180minTem;
+  @UI.fieldGroup: [{ position: 265, qualifier: 'Baseinfo', label: 'Baseline 180min Resp Rate' }]
+  B180minRate;
+  @UI.fieldGroup: [{ position: 270, qualifier: 'Baseinfo', label: 'Baseline 180min Blood Presure' }]
+  B180minBlood;
+  @UI.fieldGroup: [{ position: 275, qualifier: 'Baseinfo', label: 'Baseline 180min Blood Remarks' }]
+  B180minRemark;
+
+
+  @UI.fieldGroup: [{ position: 280, qualifier: 'Baseinfo', label: 'Baseline 240min Time' }]
+  B240minTime;
+  @UI.fieldGroup: [{ position: 285, qualifier: 'Baseinfo', label: 'Baseline 240min Pulse' }]
+  B240minPulse;
+  @UI.fieldGroup: [{ position: 290, qualifier: 'Baseinfo', label: 'Baseline 240min Temperature' }]
+  B240minTem;
+  @UI.fieldGroup: [{ position: 295, qualifier: 'Baseinfo', label: 'Baseline 240min Resp Rate' }]
+  B240minRate;
+  @UI.fieldGroup: [{ position: 300, qualifier: 'Baseinfo', label: 'Baseline 240min Blood Presure' }]
+  B240minBlood;
+  @UI.fieldGroup: [{ position: 305, qualifier: 'Baseinfo', label: 'Baseline 240min Blood Remarks' }]
+  B240minRemark;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Transfusioninfo', label: 'Action Taken' }]
+  Action;
+  @UI.fieldGroup: [{ position: 15, qualifier: 'Transfusioninfo', label: 'Transfusion Stopped Date' }]
+  TransDate;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Transfusioninfo', label: 'Transfusion Stopped Time' }]
+  TransTime;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Postinfo', label: 'Post Transfusion Time' }]
+  PostTime;
+  @UI.fieldGroup: [{ position: 15, qualifier: 'Postinfo', label: 'Post Transfusion Pulse' }]
+  PostPulse;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Postinfo', label: 'Post Transfusion Temperature' }]
+  PostTem;
+  @UI.fieldGroup: [{ position: 25, qualifier: 'Postinfo', label: 'Post Transfusion Rate' }]
+  PostRate;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Postinfo', label: 'Post Transfusion Blood Presure' }]
+  PostBlood;
+  @UI.fieldGroup: [{ position: 35, qualifier: 'Postinfo', label: 'Post Transfusion Total Amount' }]
+  PostTotal;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Nurseinfo', label: '1st Nurse Name' }]
+  Nurse1;
+  @UI.fieldGroup: [{ position: 15, qualifier: 'Nurseinfo', label: '2nd Nurse Name' }]
+  Nurse2;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Nurseinfo', label: 'Date' }]
+  NurseDate;
+  @UI.fieldGroup: [{ position: 25, qualifier: 'Nurseinfo', label: 'Full Name' }]
+  ReviewNm;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Nurseinfo', label: 'Date' }]
+  ReviewDate;
+  @UI.fieldGroup: [{ position: 35, qualifier: 'Nurseinfo', label: 'Time' }]
+  ReviewTime;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Chartinfo', label: 'None' }]
+  None;
+  @UI.fieldGroup: [{ position: 15, qualifier: 'Chartinfo', label: 'Pain or Burning Sensation' }]
+  HemPain;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Chartinfo', label: 'Facial Flushing' }]
+  HemFacial;
+  @UI.fieldGroup: [{ position: 25, qualifier: 'Chartinfo', label: 'Increasing Pulse Rate' }]
+  HemPulse;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Chartinfo', label: 'Increasing Temperature' }]
+  HemTem;
+  @UI.fieldGroup: [{ position: 35, qualifier: 'Chartinfo', label: 'BP Falling' }]
+  HemBp;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Chartinfo', label: 'Decreasing Urin Output' }]
+  HemUrine;
+  @UI.fieldGroup: [{ position: 45, qualifier: 'Chartinfo', label: 'Itcting Rash' }]
+  AllerRash;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Chartinfo', label: 'Facial Edema' }]
+  AllerFacial;
+  @UI.fieldGroup: [{ position: 55, qualifier: 'Chartinfo', label: 'Slight Rise In Temperature' }]
+  AllerRise;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Chartinfo', label: 'Temperature Raise by 1.5 C' }]
+  FebrileRaise;
+  @UI.fieldGroup: [{ position: 65, qualifier: 'Chartinfo', label: 'Rigors' }]
+  BacRigor;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Chartinfo', label: 'Abdominal/Chest Pain' }]
+  BacChest;
+  @UI.fieldGroup: [{ position: 75, qualifier: 'Chartinfo', label: 'Pyrexia' }]
+  BacPyrexia;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Chartinfo', label: 'Hypotention' }]
+  BacHypo;
+  @UI.fieldGroup: [{ position: 85, qualifier: 'Chartinfo', label: 'General Malaise' }]
+  BacGen;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Chartinfo', label: 'Dyspnoea' }]
+  CirculatDysp;
+  @UI.fieldGroup: [{ position: 95, qualifier: 'Chartinfo', label: 'Tachycardia' }]
+  CircularTachy;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'Chartinfo', label: 'Hypertention' }]
+  CircularHyper;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Signinfo', label: 'Signature of Doctor' }]
+  DocSig;
+  @UI.fieldGroup: [{ position: 15, qualifier: 'Signinfo', label: 'Date' }]
+  DocDate;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Signinfo', label: 'Time' }]
+  DocTime;
+  @UI.fieldGroup: [{ position: 25, qualifier: 'Signinfo', label: 'Signature of Nurse' }]
+  NurSig;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Signinfo', label: 'Date' }]
+  NurDate;
+  @UI.fieldGroup: [{ position: 35, qualifier: 'Signinfo', label: 'Time' }]
+  NurTime;
+
+}

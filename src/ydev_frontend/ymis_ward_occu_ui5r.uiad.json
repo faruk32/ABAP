@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Ward Bed Occupancy",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Ward Bed Occupancy"
+  },
+  "ui5AppDetails": {
+    "appId": "ymiswardoccu.ymiswardoccu"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_10555525A380FDBB6D2CADB7FF93FF1B185FEFBE_TM",
+    "semanticObject": "ymis_ward_occu",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_10555525A380FDBB6D2CADB7FF93FF1B185FEFBE_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Ward Bed Occupancy"
+      }
+    }
+  ]
+}

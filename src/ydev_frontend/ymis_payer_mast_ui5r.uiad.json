@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Payer Master",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Payer Master"
+  },
+  "ui5AppDetails": {
+    "appId": "ymispayerdetail.ymispayerdetail"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_8DE33093749121EA9BCD3A5E9E05F87E7806B857_TM",
+    "semanticObject": "ymis_payer_mast",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_8DE33093749121EA9BCD3A5E9E05F87E7806B857_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Payer Master"
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'IPD Receipt',
+typeNamePlural: 'IPD Receipt'
+
+}
+annotate entity ZMIS_IPD_RCPT with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'IPD Receipt'
+  },
+       {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'IPD Receipt',
+  targetQualifier: 'hdrGroup'
+
+  }]
+  @UI.lineItem: [{ position: 1, label: 'Location', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Location', qualifier: 'hdrGroup' }]  //Object Page
+  location;
+  @UI.lineItem: [{ position: 40, label: 'Payment Type', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Payment Type', qualifier: 'hdrGroup' }]  //Object Page
+  Paymenttype;
+  @UI.lineItem: [{ position: 10, label: 'Receipt No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Receipt No', qualifier: 'hdrGroup' }]  //Object Page
+  Receiptid;
+  @UI.lineItem: [{ position: 20, label: 'Receipt Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Receipt Date', qualifier: 'hdrGroup' }]  //Object Page
+  Paydate;
+  @UI.lineItem: [{ position: 25, label: 'Receipt Time', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 25 }]
+  @UI.fieldGroup: [{ position: 25, label: 'Receipt Time', qualifier: 'hdrGroup' }]  //Object Page
+  Paytime;
+  @UI.lineItem: [{ position: 32, label: 'Patient Before Admission', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 32 }]
+  @UI.fieldGroup: [{ position: 32, label: 'Patient Before Admission', qualifier: 'hdrGroup' }]  //Object Page
+  Patientid;
+  @UI.lineItem: [{ position: 31, label: 'Final Patient', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 31 }]
+  @UI.fieldGroup: [{ position: 31, label: 'Fina Patient', qualifier: 'hdrGroup' }]  //Object Page
+  Finalpid;
+  @UI.lineItem: [{ position: 30, label: 'Advance Patient', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Advance Patient', qualifier: 'hdrGroup' }]  //Object Page
+  Advpatid;
+  @UI.lineItem: [{ position: 35, label: 'INP No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 35 }]
+  @UI.fieldGroup: [{ position: 35, label: 'INP No', qualifier: 'hdrGroup' }]  //Object Page
+  Admissionno;
+  @UI.lineItem: [{ position: 40, label: 'Payer Category', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Payer Category', qualifier: 'hdrGroup' }]  //Object Page
+  Payercat;
+  @UI.lineItem: [{ position: 50, label: 'Document No', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Document No', qualifier: 'hdrGroup' }]  //Object Page
+  Docno;
+  @UI.lineItem: [{ position: 60, label: 'Remarks', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Remarks', qualifier: 'hdrGroup' }]  //Object Page
+  Remarks;
+  @UI.lineItem: [{ position: 70, label: 'Mode', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Mode', qualifier: 'hdrGroup' }]  //Object Page
+  Paymode;
+  @UI.lineItem: [{ position: 80, label: 'Receipt Amt', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Receipt Amt', qualifier: 'hdrGroup' }]  //Object Page
+  Recamt;
+  @UI.lineItem: [{ position: 85, label: 'Refund Amt', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 85 }]
+  @UI.fieldGroup: [{ position: 85, label: 'Refund Amt', qualifier: 'hdrGroup' }]  //Object Page
+  RfndAmt;
+  @UI.lineItem: [{ position: 90, label: 'Login Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Login Id', qualifier: 'hdrGroup' }]  //Object Page
+  Createdby;
+  //   Cuky;
+  @UI.lineItem: [{ position: 100, label: 'Status', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Status', qualifier: 'hdrGroup' }]  //Object Page
+  Payer;
+  @UI.lineItem: [{ position: 110, label: 'Name', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Name', qualifier: 'hdrGroup' }]  //Object Page
+  Patname;
+
+
+}

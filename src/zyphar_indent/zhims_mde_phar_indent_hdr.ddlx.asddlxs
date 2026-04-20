@@ -1,0 +1,135 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+typeName: 'Molecule Pharmacy Indent',
+typeNamePlural: 'Molecule Pharmacy Indents'
+}
+annotate entity ZHIMS_C_PHAR_INDENT_HDR with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'Pharmacy Indent'
+   },
+         {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Pharmacy Indent',
+  targetQualifier: 'hdrGroup'
+
+   },
+         {
+  id:'ItemInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #LINEITEM_REFERENCE,
+   targetElement: '_child'
+
+   }]
+
+  @UI.lineItem: [{ position: 10, label: 'Patient Id', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 10, type: #FOR_ACTION, dataAction: 'Print_indent', label: 'Print' }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Id', qualifier: 'hdrGroup' }]  //Object Page
+  Paitentid;
+
+  @UI.lineItem: [{ position: 20, label: 'Indent No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Indent No', qualifier: 'hdrGroup' }]  //Object Page
+  Indno;
+
+  @UI.lineItem: [{ position: 30, label: 'Admission Id', importance: #HIGH }]     //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Admission Id', qualifier: 'hdrGroup' }]  //Object Page
+  Admid;
+
+  @UI.lineItem: [{ position: 40, label: 'Patient Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Patient Name', qualifier: 'hdrGroup' }]  //Object Page
+  Patname;
+
+  @UI.lineItem: [{ position: 50, label: 'Indent Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Indent Date', qualifier: 'hdrGroup' }]  //Object Page
+  Inddat;
+
+  @UI.lineItem: [{ position: 60, label: 'Indent Time', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Indent Time', qualifier: 'hdrGroup' }]  //Object Page
+  Indtime;
+
+  @UI.lineItem: [{ position: 70, label: 'Payer Category', importance: #HIGH }]     //List Report
+  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Payer Category', qualifier: 'hdrGroup' }]  //Object Page
+  Paycat;
+
+  @UI.lineItem: [{ position: 80, label: 'Doctor Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Doctor Name', qualifier: 'hdrGroup' }]  //Object Page
+  Doctor;
+
+  @UI.lineItem: [{ position: 90, label: 'Nurse Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Nurse Name', qualifier: 'hdrGroup' }]  //Object Page
+  Nurse;
+  @UI.lineItem: [{ position: 99, label: 'Cross-checked between the E-Medicine card and Doctor advice?', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 99 }]
+  @UI.fieldGroup: [{ position: 99, label: 'Cross-checked between the E-Medicine card and Doctor advice?', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Cross-checked between the E-Medicine card and Doctor advice?'
+  authcheck;
+  @UI.lineItem: [{ position: 100, label: 'Remarks', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Remarks', qualifier: 'hdrGroup' }]  //Object Page
+  Remarks;
+  @UI.lineItem: [{ position: 101, label: 'Bed No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 101 }]
+  @UI.fieldGroup: [{ position: 101, label: 'Bed No', qualifier: 'hdrGroup' }]  //Object Page
+  bedno;
+  @UI.lineItem: [{ position: 110, label: 'Department', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Department', qualifier: 'hdrGroup' }]  //Object Page
+  Dept;
+
+  @UI.lineItem: [{ position: 120, label: 'Status', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 120 }]
+  @UI.fieldGroup: [{ position: 120, label: 'Status', qualifier: 'hdrGroup' }]  //Object Page
+  Status;
+  @UI.lineItem: [{ position: 120, label: 'Medicine Required', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 120 }]
+  @UI.fieldGroup: [{ position: 120, label: 'Medicine Required', qualifier: 'hdrGroup' }]  //Object Page
+  Medrequired;
+
+  //      @UI.lineItem: [{ position: 10, label: 'Patient Id', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 10 }]
+  //  @UI.fieldGroup: [{ position: 10, label: 'Patient Id', qualifier: 'hdrGroup' }]  //Object Page
+  //    Dat;Cross-checked between the E-Medicine card and Doctor advice?
+
+  @UI.lineItem: [{position: 121, label: 'Print', importance: #HIGH  }]
+  //  @UI.hidden: true
+  @EndUserText.label: 'Print'
+  @UI.fieldGroup: [{ position: 121, label: 'Print' , qualifier: 'hdrGroup'}]
+  @UI.identification: [{ position: 121 }]
+  Attachment;
+  @UI.hidden: true
+  @UI.fieldGroup: [{ position: 122, label: 'Print' , qualifier: 'hdrGroup'}]
+  Mimetype;
+  @UI.hidden: true
+  @UI.fieldGroup: [{ position: 123, label: 'Print' , qualifier: 'hdrGroup'}]
+  Filename;
+
+  @UI.lineItem: [{ position: 130, label: 'Local Last Changed', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 130 }]
+  @UI.fieldGroup: [{ position: 130, label: 'Local Last Changed', qualifier: 'hdrGroup' }]  //Object Page
+  Zlcllastchanged;
+
+  @UI.lineItem: [{ position: 140, label: 'Last changed', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 140 }]
+  @UI.fieldGroup: [{ position: 140, label: 'Last changed', qualifier: 'hdrGroup' }]  //Object Page
+  Zlastchanged;
+  /* Associations */
+  //    _child;
+
+}

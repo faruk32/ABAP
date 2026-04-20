@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service for ZHIMS_C_IPD_DISWARD'
+define service ZHIMS_C_IPD_DISWARD_SD {
+  expose ZHIMS_C_IPD_DISWARD;
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Definition: Pharmacy Refund'
+define service ZHIMS_C_ZPHAR_RFND_PRJ_SD {
+  expose ZHIMS_C_ZPHAR_RFND_PRJ;
+  expose ZHIMS_C_ZPHAR_RFND_ITEM_PRJ;
+  expose ZHIMS_C_PHAR_REFUND_PARTIAL;
+}

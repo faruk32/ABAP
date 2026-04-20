@@ -1,0 +1,28 @@
+managed implementation in class zbp_hims_i_diet_asgmt unique;
+strict ( 2 );
+
+define behavior for ZHIMS_I_DIET_ASGMT //alias <alias_name>
+persistent table zdiet_asgmt_hdr
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  association _item { create; }
+
+  determination zbp_create on save { create; }
+}
+
+define behavior for ZHIMS_I_DIET_ASGMT_item //alias <alias_name>
+persistent table zdiet_asgmt_item
+lock dependent by _hdr
+authorization dependent by _hdr
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) patient_id, ipd_id;
+  association _hdr;
+}

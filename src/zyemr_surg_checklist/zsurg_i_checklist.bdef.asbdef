@@ -1,0 +1,99 @@
+managed implementation in class zbp_surg_i_checklist unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZSURG_I_CHECKLIST alias SurgicalCheckList
+persistent table zsurg_checklist
+draft table zsurg_checklistd
+lock master total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlcllastchanged
+//lock master
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  field ( features : instance ) identity_ok;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  field ( numbering : managed ) Zuid;
+  field ( readonly : update ) Zuid;
+  field ( readonly ) Uhid_no, Name, Zage, Zgender, Inp_No;
+  field ( mandatory : create ) zpatient_id;
+
+  mapping for zsurg_checklist
+    {
+      Zuid                    = zuid;
+      zpatient_id             = zpatient_id;
+      Name                    = name;
+      predata                 = predata;
+      Zdate                   = zdate;
+      Ztime                   = ztime;
+      Zage                    = zage;
+      Zgender                 = zgender;
+      Nconsultant             = nconsultant;
+      Uhid_no                 = uhid_no;
+      Inp_No                  = inp_no;
+      Nprocedure              = nprocedure;
+      Identity_Ok             = identity_ok;
+      Site_Ok                 = site_ok;
+      Procedure_Ok            = procedure_ok;
+      Consent_Ok              = consent_ok;
+      Site_Marked             = site_marked;
+      Anesthesia_Check        = anesthesia_check;
+      Pulse_Oximeter          = pulse_oximeter;
+      Allergy                 = allergy;
+      Difficult_Airway        = difficult_airway;
+      Blood_Loss_Risk         = blood_loss_risk;
+      Iv_Access_Planned       = iv_access_planned;
+      Blood_Reserved          = blood_reserved;
+      Implant_Available       = implant_available;
+      Special_Equipment       = special_equipment;
+      Imaging_Available       = imaging_available;
+      Nurse_Signature         = nurse_signature;
+      Anesthetist_Signature   = anesthetist_signature;
+      Team_Introduced         = team_introduced;
+      Correct_Patient         = correct_patient;
+      Correct_Site            = correct_site;
+      Correct_Procedure       = correct_procedure;
+      Antibiotic_Given        = antibiotic_given;
+      Antibiotic_Name         = antibiotic_name;
+      Surgeon_Review          = surgeon_review;
+      Has_Sterlity            = has_sterlity;
+      Issue_Concenrn          = issue_concenrn;
+      Anthesia_Review         = anthesia_review;
+      Procedure_Recorded      = procedure_recorded;
+      Instrument_Count_Ok     = instrument_count_ok;
+      Specimen_Labelled       = specimen_labelled;
+      Equipment_Problems      = equipment_problems;
+      Recovery_Concerns       = recovery_concerns;
+      Recovery_Concernsdtl    = recovery_concernsdtl;
+      Attachment              = attachment;
+      Mimetype                = mimetype;
+      Filename                = filename;
+      Zlcllastchanged         = zlcllastchanged;
+      Zlastchanged            = zlastchanged;
+      Sintime                 = sintime;
+      Touttime                = touttime;
+      Souttime                = souttime;
+      Nurse_signature_t       = nurse_signature_t;
+      Anesthetist_signature_t = anesthetist_signature_t;
+      Nurse_signature_s       = nurse_signature_s;
+      Anesthetist_signature_s = anesthetist_signature_s;
+      Surgeon_signature_s     = surgeon_signature_s;
+    }
+
+  determination set_predefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+  determination sysdate on modify { create; }
+}

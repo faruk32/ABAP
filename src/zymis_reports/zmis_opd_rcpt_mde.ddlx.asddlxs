@@ -1,0 +1,173 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'OPD Receipt MIS',
+    typeNamePlural: 'OPD Receipt MIS',
+    description:{
+        label: 'OPD Receipt MIS',
+        type: #STANDARD
+    }
+ }
+annotate entity ZMIS_OPD_RCPT_C with
+{
+  @UI.facet: [{
+              id: 'patient_Id',
+              purpose: #STANDARD,
+              type:#COLLECTION,
+              label: 'General Information'
+              },
+              {
+              id: 'BasicData',
+              purpose: #STANDARD,
+              parentId: 'patient_Id',
+              position: 10,
+              targetQualifier: 'BasicGroup',
+              type: #FIELDGROUP_REFERENCE,
+              label: 'Bill Details'
+              }
+  //              {
+  //              id: 'PAYMENTDATA',
+  //              purpose: #STANDARD,
+  //              parentId: 'patient_Id',
+  //              position: 20,
+  //              targetQualifier: 'PAYMENTDATA',
+  //              type: #FIELDGROUP_REFERENCE,
+  //              label: 'Payment Details'
+  //              },
+  //              {
+  //              id: 'REFUND',
+  //              purpose: #STANDARD,
+  //              parentId: 'patient_Id',
+  //              position: 30,
+  //              targetQualifier: 'REFUND',
+  //              type: #FIELDGROUP_REFERENCE,
+  //              label: 'Refund Details'
+  //              },
+  //
+  //
+  //          { id: 'Bill',      // For Bill Settlement Bar
+  //          purpose: #STANDARD,
+  //          type:#COLLECTION,
+  //          label: 'Log Information',
+  //          position: 40
+  //          },
+  //          {
+  //          id: 'BillSettle',
+  //          purpose: #STANDARD,
+  //          parentId: 'Bill',
+  //          position: 40,
+  //          targetQualifier: 'Log',
+  //          type: #FIELDGROUP_REFERENCE,
+  //          label: 'Log Information'
+  //          }
+          ]
+
+@UI: { lineItem: [{ position: 1 , label: 'Location'}],
+       identification: [{ position: 1 }],
+       selectionField: [{ position: 1 }],
+       fieldGroup: [{ position: 1, label: 'Location', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Location'
+  Location;
+
+  @UI: { lineItem: [{ position: 15 , label: 'Bill No'}],
+       identification: [{ position: 15 }],
+       selectionField: [{ position: 15 }],
+       fieldGroup: [{ position: 15, label: 'Bill No', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'OPD Bill no'
+  billno;
+  @UI: { lineItem: [{ position: 5 , label: 'Receipt NO'}],
+      identification: [{ position: 5 }],
+      selectionField: [{ position: 5 }],
+      fieldGroup: [{ position: 5, label: 'Receipt NO', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Receipt NO'
+  rcptno;
+  @UI: { lineItem: [{ position: 10 , label: 'Receipt Date & Time'}],
+  identification: [{ position: 10 }],
+  selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 10, label: 'Receipt Date & Time', qualifier: 'BasicGroup' }] }
+  zcreatedat;
+  @UI: { lineItem: [{ position: 20 , label: 'Bill Date'}],
+   identification: [{ position: 20 }],
+   selectionField: [{ position: 20 }],
+   fieldGroup: [{ position: 20, label: 'Bill Date', qualifier: 'BasicGroup' }] }
+
+  billdate;
+
+  @UI: { lineItem: [{ position: 25 , label: 'Bill Type'}],
+  identification: [{ position: 25 }],
+  selectionField: [{ position: 25 }],
+  fieldGroup: [{ position: 25, label: 'Bill Type', qualifier: 'BasicGroup' }] }
+  billtype;
+  //  @UI: { lineItem: [{ position: 20 , label: 'Payer Category'}],
+  //      identification: [{ position: 20 }],
+  //      selectionField: [{ position: 20 }],
+  //      fieldGroup: [{ position: 20, label: 'Payer Category', qualifier: 'BasicGroup' }] }
+  // @EndUserText.label: 'Payer Category'
+  //  payer;
+  @UI: { lineItem: [{ position: 30 , label: 'Mode of Payment'}],
+      identification: [{ position: 30 }],
+      selectionField: [{ position: 30 }],
+      fieldGroup: [{ position: 30, label: 'Mode of Payment', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Mode of Payment'
+  paymentmode;
+  @UI: { lineItem: [{ position: 35 , label: 'Document No'}],
+  //  identification: [{ position: 100 }],
+  //  selectionField: [{ position: 100 }],
+  fieldGroup: [{ position: 35, label: 'Document No', qualifier: 'BasicGroup' }] }
+  documentsno;
+
+  @UI: {
+  lineItem: [{ position: 35 , label: 'Receipt Amount'}],
+  //    identification: [{ position: 35 }],
+  //    selectionField: [{ position: 35 }],
+    fieldGroup: [{ position: 35, label: 'Receipt Amount', qualifier: 'BasicGroup' }] }
+  rcpt_amnt;
+  @UI: {
+  lineItem: [{ position: 45 , label: 'Bill Amount'}],
+  //  identification: [{ position: 45 }],
+  //  selectionField: [{ position: 45 }],
+  fieldGroup: [{ position: 45, label: 'Bill Amount', qualifier: 'BasicGroup' }] }
+  total_billamt;
+    @UI: {
+  lineItem: [{ position: 46 , label: 'Refund Amount'}],
+  //  identification: [{ position: 45 }],
+  //  selectionField: [{ position: 45 }],
+  fieldGroup: [{ position: 46, label: 'Refund Amount', qualifier: 'BasicGroup' }] }
+  total_rfndamt;
+  
+
+  @UI: { lineItem: [{ position: 125 , label: 'Created By'}],
+     identification: [{ position: 125 }],
+     selectionField: [{ position: 125 }],
+   fieldGroup: [{ position: 125, label: 'Created By', qualifier: 'BasicGroup' }] }
+   @EndUserText.label: 'Created By'
+  createdby;
+
+  @UI: { lineItem: [{ position: 135 , label: 'Changed By'}],
+    identification: [{ position: 135 }],
+    selectionField: [{ position: 135 }],
+  fieldGroup: [{ position: 135, label: 'Changed By', qualifier: 'BasicGroup' }] }
+     @EndUserText.label: 'Changed By'
+  changedby;
+
+  @UI: { lineItem: [{ position: 140 , label: 'Payment Done By'}],
+    identification: [{ position: 140 }],
+    selectionField: [{ position: 140 }],
+    fieldGroup: [{ position: 140, label: 'Payment Done By', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Payment Done By'
+  paymentdoneby;
+    @UI: { lineItem: [{ position: 141 , label: 'Patient Name'}],
+    identification: [{ position: 141}],
+    selectionField: [{ position: 141 }],
+    fieldGroup: [{ position: 141, label: 'Patient Name', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Patient Name'
+  pat_name;
+      @UI: { lineItem: [{ position: 142 , label: 'Patient Code'}],
+    identification: [{ position: 142}],
+    selectionField: [{ position: 142 }],
+    fieldGroup: [{ position: 142, label: 'Patient Code', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Patient Code'
+  pat_code;
+  
+
+
+}

@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_ENHO" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <TOOL>BADI_IMPL</TOOL>
+   <SHORTTEXT>OPD BILL no</SHORTTEXT>
+   <SPOT_NAME>LOSN_SERIAL_NUMBER_ASSIGNMENT</SPOT_NAME>
+   <IMPL>
+    <ENH_BADI_IMPL_DATA>
+     <SPOT_NAME>LOSN_SERIAL_NUMBER_ASSIGNMENT</SPOT_NAME>
+     <BADI_NAME>LOSN_SER_NUM_INT_CREATE</BADI_NAME>
+     <IMPL_NAME>ZBADIOPDBILL</IMPL_NAME>
+     <IMPL_CLASS>ZCL_CUSTOMBADI</IMPL_CLASS>
+     <ACTIVE>X</ACTIVE>
+     <IMPL_SHORTTEXT>OPD BILL BADI</IMPL_SHORTTEXT>
+     <LOCKED_IN_CUSTOMIZING>X</LOCKED_IN_CUSTOMIZING>
+    </ENH_BADI_IMPL_DATA>
+   </IMPL>
+  </asx:values>
+ </asx:abap>
+</abapGit>

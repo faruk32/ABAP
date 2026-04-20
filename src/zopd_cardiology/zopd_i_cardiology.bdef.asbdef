@@ -1,0 +1,164 @@
+managed implementation in class zbp_opd_i_cardiology unique;
+strict ( 2 );
+with draft;
+define behavior for ZOPD_I_CARDIOLOGY //alias <alias_name>
+persistent table zcardiology
+draft table zcardiology_dt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+//etag master <field_name>
+etag master zlcllastchanged
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Zuuid;
+
+  association _parent { create; with draft; }
+
+  field ( numbering : managed ) Zuuid;
+  field ( readonly : update ) OpdBill;
+  field ( mandatory : create )
+  predata;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { validation MANDATORY_FIELD_CHECK; }
+
+  field ( features : instance ) ZpainScrn, ZtreatHosp, ZpainScore, ZtreatExtmLen, PatientName, doctorname,
+  ZpatientId, Gender, Zage, ZageUnit, PayerName, zbilldate;
+//  field ( mandatory ) ZchiefComp, ZhistPrstIll, Zallergy, ZproDia, ZtreatInvPln, Fdate;
+  action ( features : instance ) CARDIO result [1] $self;
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+  side effects
+  {
+
+    field ZpainScrn affects field ZpainScore, $self;
+    field ZtreatHosp affects field ZtreatExtmLen, $self;
+    //    action CARDIO affects field CardAttachment, $self;
+
+  }
+
+  determination setpredefined_data on modify { create; }
+  determination Get_Data on modify { field predata; create; } //added by ashwini
+
+
+  mapping for zcardiology
+    {
+      Zuuid             = zuuid;
+      OpdBill           = opd_bill;
+      predata           = predata;
+      PatientName       = patientname;
+      ZpatientId        = patientid;
+      Gender            = gender;
+      Zage              = zage;
+      ZageUnit          = zage_unit;
+      PayerName         = payername;
+      doctorname        = doctorname;
+      zbilldate         = zbilldate;
+      ZchiefComp        = zchief_comp;
+      ZhistPrstIll      = zhist_prst_ill;
+      ZpainScrn         = zpain_scrn;
+      ZpainScore        = zpain_score;
+      ZpainMngt         = zpain_mngt;
+      ZpainLoc          = zpain_loc;
+      ZpainDura         = zpain_dura;
+      ZpainChar         = zpain_char;
+      ZpainFreq         = zpain_freq;
+      ZpastMedHist      = zpast_med_hist;
+      ZfamilyHist       = zfamily_hist;
+      ZsocialHist       = zsocial_hist;
+      Zallergy          = zallergy;
+      ZcurrMedi         = zcurr_medi;
+      ZphySbp           = zphy_sbp;
+      ZphySubp          = zphy_subp;
+      ZphyPrr           = zphy_prr;
+      ZphyRes           = zphy_res;
+      ZphyTemp          = zphy_temp;
+      ZphyHt            = zphy_ht;
+      ZphyWt            = zphy_wt;
+      zphynote          = zphy_note;
+      ZgapDeve          = zgap_deve;
+      ZgapNutri         = zgap_nutri;
+      zgapprognosis     = zgap_prognosis;
+      ZgapOthers        = zgap_others;
+      ZcardPalHrtNorm   = zcard_pal_hrt_norm;
+      ZcardPalHrtAbnrm  = zcard_pal_hrt_abnrm;
+      ZcadrAusHrtNorm   = zcadr_aus_hrt_norm;
+      ZcadrAusHrtAbnrm  = zcadr_aus_hrt_abnrm;
+      ZcardMeaBpNorm    = zcard_mea_bp_norm;
+      ZcardMeaBpAbnrm   = zcard_mea_bp_abnrm;
+      ZexamCaroArtNorm  = zexam_caro_art_norm;
+      ZexamCaroArtAbnrm = zexam_caro_art_abnrm;
+      ZexamAbdoAorNorm  = zexam_abdo_aor_norm;
+      ZexamAbdoAorAbnrm = zexam_abdo_aor_abnrm;
+      ZexamFemoArtNorm  = zexam_femo_art_norm;
+      ZexamFemoArtAbnrm = zexam_femo_art_abnrm;
+      ZexamPeadPulNorm  = zexam_pead_pul_norm;
+      ZexamPeadPulAbnrm = zexam_pead_pul_abnrm;
+      ZexamExtPeriNorm  = zexam_ext_peri_norm;
+      ZexamExtPeriAbnrm = zexam_ext_peri_abnrm;
+      ZcardAbnrmFnd     = zcard_abnrm_fnd;
+      ZrespAreNorm      = zresp_are_norm;
+      ZrespAreAbnrm     = zresp_are_abnrm;
+      ZrespAolNorm      = zresp_aol_norm;
+      ZrespAolAbnrm     = zresp_aol_abnrm;
+      ZrespAbnrmFnd     = zresp_abnrm_fnd;
+      ZoseF             = zosef;
+      ZproDia           = zpro_dia;
+      ZtreatInvPln      = ztreat_inv_pln;
+      ZtreatMlt         = ztreat_mlt;
+      ZtreatHosp        = ztreat_hosp;
+      ZtreatExtmLen     = ztreat_extm_len;
+      Remarks           = remarks;
+      Others            = others;
+      Fdate             = fdate;
+      CardAttachment    = card_attachment;
+      CardMimeType      = card_mimetype;
+      CardFileName      = card_filename;
+      Zcreatedby        = zcreatedby;
+      Zcreatedat        = zcreatedat;
+      Zchngdby          = zchngdby;
+      Zlcllastchanged   = zlcllastchanged;
+      Zlastchanged      = zlastchanged;
+    }
+
+
+}
+
+define behavior for ZOPD_I_CARDIO_MEDICINE //alias <alias_name>
+persistent table zopd_cardio_med
+draft table zopd_med_dt
+lock dependent by _medi
+authorization dependent by _medi
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Zuuid, opdbill, Slno;
+  field ( mandatory ) medcinname;
+  association _medi { with draft; }
+  mapping for zopd_cardio_med
+    {
+      Opdbill         = opd_bill;
+      zuuid           = zuuid;
+      slno            = slno;
+      medcinname      = medcinname;
+      productstatus   = productstatus;
+      route           = route;
+      dosage          = dosage;
+      value           = value;
+      duration        = duration;
+      zwhen           = zwhen;
+      note            = note;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchngdby        = zchngdby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+}

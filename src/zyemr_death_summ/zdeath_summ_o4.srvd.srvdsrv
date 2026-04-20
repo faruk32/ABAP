@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for Death Summary'
+define service ZDEATH_SUMM_O4 {
+  expose ZDEATH_C_SUMM;
+}

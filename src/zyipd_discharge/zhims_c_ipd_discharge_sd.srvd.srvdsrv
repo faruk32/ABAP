@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service for ZIPD_DISCHARGE'
+define service ZHIMS_C_IPD_DISCHARGE_SD {
+  expose ZHIMS_C_IPD_DISCHARGE;
+}

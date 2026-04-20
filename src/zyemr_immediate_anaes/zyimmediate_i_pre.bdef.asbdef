@@ -1,0 +1,68 @@
+managed implementation in class zbp_yimmediate_i_pre unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZYIMMEDIATE_I_PRE alias immediate
+persistent table zyimmediate_pre
+draft table zypre_eva
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( numbering : managed ) zuuid;
+  field ( readonly ) Zuuid, PatientId, PatientName, Age, Sex, Consultant, AdmDate;
+  field ( readonly : update ) AdmId;
+  field ( mandatory : create ) AdmId;
+
+  mapping for zyimmediate_pre
+    {
+      zuuid           = zuuid;
+      admid           = adm_id;
+      patientid       = patient_id;
+      patientname     = patient_name;
+      age             = age;
+      sex             = sex;
+      consultant      = consultant;
+      admdate         = adm_date;
+      medical         = medical;
+      vital           = vital;
+      bp              = bp;
+      hr              = hr;
+      room            = room;
+      tem             = tem;
+      height          = height;
+      weight          = weight;
+      asa             = asa;
+      allergy         = allergy;
+      premedi         = pre_medi;
+      effect          = effect;
+      invest          = invest;
+      anaesthetic     = anaesthetic;
+      name            = name;
+      sig             = sig;
+      date1           = date1;
+      time1           = time1;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+      determination setpredefined_data on modify { create; }
+      action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}

@@ -1,0 +1,153 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'Clinic Tele Booking',
+typeNamePlural: 'Clinic Tele Booking',
+    description:{
+        label: 'Manage IPD Final Bill',
+        type: #STANDARD
+    }
+
+}
+annotate entity ZHIMS_C_OPD_CTB with
+{
+  @UI.facet: [
+
+
+                  {
+                  id: 'GenInfo',
+                  purpose: #STANDARD,
+  //                  parentId: 'Gen_INFO',
+                  position: 10,
+                  targetQualifier: 'Gen_INFO',
+                  type: #FIELDGROUP_REFERENCE,
+                  label: 'General Information'
+                  },
+
+                  {
+                  id: 'SLOTS',          // Tab for Bill Head Details
+                  purpose: #STANDARD,
+                  type:#COLLECTION,
+                  position: 20,
+                  label: 'Slots'
+                  },
+                  {
+                  id: 'idSLOTS',
+                  purpose: #STANDARD,
+                  parentId: 'SLOTS',
+                  position: 10,
+                  targetElement: '_child',
+                  type: #LINEITEM_REFERENCE,
+                  label: 'Clinic Tele booking slots'
+                  }]
+
+
+//  @UI.hidden: true
+//  @UI.lineItem: [{ position: 10, label: 'External Customer Id', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 10 }]
+//  @UI.fieldGroup: [{ position: 10, label: 'External Customer Id', qualifier: 'Gen_INFO' }]  //Object Page
+//  //  @Consumption.valueHelpDefinition: [{entity: { name: 'ZHIMS_C_PATIENT_REG', element: 'customerid' }}]
+//  //  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+//  Zcustid;
+  @UI.lineItem: [{ position: 12, label: 'Doctor Id', importance: #HIGH }] //List Report
+ 
+  @UI.fieldGroup: [{ position: 12, label: 'Doctor Id', qualifier : 'Gen_INFO' }]  //Object Page
+  Doctorid;
+//  @UI.hidden: true
+//  @UI.lineItem: [{ position: 20, label: 'UHID', importance: #HIGH }]
+//  @UI.selectionField: [{ position: 20 }]
+//  @UI.fieldGroup: [{ position: 20, label: 'UHID', qualifier: 'Gen_INFO' }]
+//  @Consumption.valueHelpDefinition: [{entity: { name: 'ZHIMS_I_PATIENT_REG', element: 'customerid' },
+//  additionalBinding: [{ localElement: 'Zfname', element: 'zfname', usage: #RESULT  },
+//                      { localElement: 'Zmname', element: 'zmname', usage: #RESULT  },
+//                      { localElement: 'Zlname', element: 'zlname', usage: #RESULT  },
+//                      { localElement: 'Zmob', element: 'zmob', usage: #RESULT  }]}]
+//  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+//  Zpatientid;
+//  @UI.lineItem: [{ position: 30, label: 'Clinic Type', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 30 }]
+//  @UI.fieldGroup: [{ position: 30, label: 'Clinic Type', qualifier: 'Gen_INFO' }]  //Object Page
+//  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_CLINICTYPE', element: 'value_low' }}]
+//  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+//  Zclinictype;
+
+  @UI.lineItem: [{ position: 15, label: 'Location', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Location', qualifier: 'Gen_INFO' }]  //Object Page
+  Location;
+//  @UI.lineItem: [{ position: 60 , label: 'Middle Name', importance: #HIGH}]
+//  //     identification: [{ position: 60 }],
+//  @UI.fieldGroup: [{ position: 60, label: 'Middle Name', qualifier: 'Gen_INFO' }]
+//  Zmname;
+//  @UI.lineItem: [{ position: 61 , label: 'Last Name', importance: #HIGH}]
+//  @UI.identification: [{ position:61  }]
+//  @UI.fieldGroup: [{ position: 61, label: 'Last Name', qualifier: 'Gen_INFO' }]
+//  Zlname;
+  @UI.lineItem: [{ position: 43 , label: 'Doctor Name', importance: #HIGH}]
+  @UI.identification: [{ position:43  }]
+   @UI.selectionField: [{ position:43  }]
+  @UI.fieldGroup: [{ position: 43, label: 'Doctor Name', qualifier: 'Gen_INFO' }]
+  docname;
+//
+//  @UI.lineItem: [{ position:  21, label: 'Booking Category', importance: #HIGH}]
+//  @UI.identification: [{ position:21  }]
+//  @UI.fieldGroup: [{ position: 21, label: 'Booking Category', qualifier: 'Gen_INFO' }]
+//  book_cat;
+//  @UI.lineItem: [{ position: 41 , label: 'Booking Day', importance: #HIGH}]
+//  @UI.identification: [{ position:41  }]
+//  @UI.fieldGroup: [{ position: 41, label: 'Booking Day', qualifier: 'Gen_INFO' }]
+//  week_days;
+  @UI.lineItem: [{ position: 42 , label: 'Specialization', importance: #HIGH}]
+  @UI.identification: [{ position:42  }]
+   @UI.selectionField: [{ position:42  }]
+  @UI.fieldGroup: [{ position: 42, label: 'Specialization', qualifier: 'Gen_INFO' }]
+  spec;
+//  @UI: { lineItem: [{ position: 44 , label: 'From Time', importance: #HIGH}],
+//     identification: [{ position:44  }],
+//     fieldGroup: [{ position: 44, label: 'From Time', qualifier: 'Gen_INFO' }] }
+//  fromtime;
+//  @UI: { lineItem: [{ position: 45 , label: 'To Time', importance: #HIGH}],
+//     identification: [{ position:45  }],
+//     fieldGroup: [{ position: 45, label: 'To Time', qualifier: 'Gen_INFO' }] }
+//  totime;
+//  @UI: { lineItem: [{ position: 67 , label: 'Telebooking Id', importance: #HIGH}],
+//     identification: [{ position:67  }],
+//     fieldGroup: [{ position: 67, label: 'Telebooking Id', qualifier: 'Gen_INFO' }] }
+//  tele_book_id;
+//  @UI.lineItem: [{ position: 75, label: 'Mobile no', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 75 }]
+//  @UI.fieldGroup: [{ position: 75, label: 'Mobile no', qualifier: 'Gen_INFO' }]  //Object Page
+//  Zmob;
+//  @UI.lineItem: [{ position: 80, label: 'Doctor-Clinic Schedule', importance: #HIGH }] //List Report
+//  //  @UI.selectionField: [{ position: 80 }]
+//  @UI.fieldGroup: [{ position: 80, label: 'Doctor-Clinic Schedule', qualifier: 'Gen_INFO' }]  //Object Page
+//  Zclinicschedule;
+//  @UI.lineItem: [{ position: 85, label: 'Payer', importance: #LOW }] //List Report
+//  //  @UI.selectionField: [{ position: 85 }]
+//  @UI.fieldGroup: [{ position: 85, label: 'Payer', qualifier: 'Gen_INFO' }]  //Object Page
+//  @Consumption.valueHelpDefinition: [{entity: { name: 'ZC_PAYER', element: 'Payer' }}]
+//  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+//  Zpayer;
+//
+  @UI.lineItem: [{ position: 40, label: 'Booking Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Booking Date', qualifier: 'Gen_INFO' }]  //Object Page
+  Zbookdate;
+//
+//  @UI.lineItem: [{ position: 50, label: 'Schedule Time', importance: #LOW }] //List Report
+//  //  @UI.selectionField: [{ position: 50 }]
+//  @UI.fieldGroup: [{ position: 50, label: 'Schedule Time', qualifier: 'Gen_INFO' }]  //Object Page
+//  Zscheduletime;
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 80, label: 'Last Changed At', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 80 }]
+  @UI.identification: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Last Changed At', qualifier: 'Gen_INFO' }]  //Object Page
+  Zlcllastchanged;
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 90, label: 'Created At', importance: #LOW }] //List Report
+  //  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Created At', qualifier: 'Gen_INFO' }]  //Object Page
+  Zlastchanged;
+
+}

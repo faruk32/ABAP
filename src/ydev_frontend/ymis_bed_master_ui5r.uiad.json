@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Bed Master",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Bed Master"
+  },
+  "ui5AppDetails": {
+    "appId": "ymisbedmaster.ymisbedmaster"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_49BFDB4194EB6F56486DE758ACCBA687BFA68819_TM",
+    "semanticObject": "ymis_bed_master",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_49BFDB4194EB6F56486DE758ACCBA687BFA68819_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Bed Master"
+      }
+    }
+  ]
+}

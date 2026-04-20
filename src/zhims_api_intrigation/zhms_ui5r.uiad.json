@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "{{appDescription}}",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "API Configuration"
+  },
+  "ui5AppDetails": {
+    "appId": "zhmsapi"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_11D6F9FBBAB39D45ACD881A089F00506CE12FC58_TM",
+    "semanticObject": "zhmsapi",
+    "action": "browse",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_11D6F9FBBAB39D45ACD881A089F00506CE12FC58_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "API Configuration"
+      }
+    }
+  ]
+}

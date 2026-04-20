@@ -1,0 +1,42 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Service(s)',
+    typeNamePlural: 'Service(s)'
+ }
+annotate entity ZHIMS_C_BM_IPACK_ITEM4
+    with 
+{
+  @UI.facet: [{
+  id:'SerInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Service(s)' ,
+  targetQualifier: 'itemGroup'
+   }]
+//    Ipdpack;
+    
+//    @UI.lineItem: [{ position: 10, label: 'Sl No', importance: #HIGH }] //List Report
+//    @UI.selectionField: [{ position: 10 }]
+//    @UI.fieldGroup: [{ position: 10, label: 'Sl No', qualifier: 'itemGroup' }]  //Object Pag
+//    Itemno;
+    
+    @UI.lineItem: [{ position: 20, label: 'Service Package', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 20 }]
+    @UI.fieldGroup: [{ position: 20, label: 'Service Package', qualifier: 'itemGroup' }]  //Object Pag
+    Ipdser;
+//    UnitField;
+
+    @UI.lineItem: [{ position: 30, label: 'Quantity', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 30 }]
+    @UI.fieldGroup: [{ position: 30, label: 'Quantity', qualifier: 'itemGroup' }]  //Object Pag
+    Squan;
+//    Zcreatedby;
+//    Zcreatedat;
+//    Zchngdby;
+//    Zlcllastchanged;
+//    Zlastchanged;
+    /* Associations */
+//    _parent;
+    
+}

@@ -1,0 +1,23 @@
+projection;
+strict ( 2 );
+use draft;
+define behavior for ZHIMS_C_zphar_hiderfnd //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Prepare;
+  use action Resume;
+  use association _zphar_hiderfnd_I { create; with  draft; }
+}
+
+define behavior for ZHIMS_C_ZPHAR_HIDERFND_I //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _zphar_hiderfnd { with  draft; }
+}

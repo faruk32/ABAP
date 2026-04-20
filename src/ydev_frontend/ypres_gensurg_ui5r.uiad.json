@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "General Surgery",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "General Surgery"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresgensurg.docpresgensurg"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_492138BCCD1CA7B3E0FFEE609DFBF0EF0492BAAA_TM",
+    "semanticObject": "ypres_gensurg",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_492138BCCD1CA7B3E0FFEE609DFBF0EF0492BAAA_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "General Surgery"
+      }
+    }
+  ]
+}

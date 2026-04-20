@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "OPD Clinical Schedule",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "OPD Clinical Schedule"
+  },
+  "ui5AppDetails": {
+    "appId": "opdclinicalschedule"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_2BE368F59043F3445C4285B87A2958E91FFE331E_TM",
+    "semanticObject": "ZOPD_CS",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_2BE368F59043F3445C4285B87A2958E91FFE331E_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "OPD Clinical Schedule"
+      }
+    }
+  ]
+}

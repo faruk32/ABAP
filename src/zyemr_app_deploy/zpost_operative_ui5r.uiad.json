@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Post Operative",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Post Operative"
+  },
+  "ui5AppDetails": {
+    "appId": "postoperative.postoperative"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_CDF587A7F531BFAFFEE3EF50F9899112BCB98238_TM",
+    "semanticObject": "zpost_operative",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_CDF587A7F531BFAFFEE3EF50F9899112BCB98238_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Post Operative"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for MIS report IPD Admission Master'
+define service ZMIS_IPD_ADMISSION_SD {
+  expose ZMIS_IPD_ADMISSION;
+}

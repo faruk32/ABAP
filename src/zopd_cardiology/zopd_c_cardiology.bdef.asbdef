@@ -1,0 +1,30 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+define behavior for ZOPD_C_CARDIOLOGY //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action CARDIO;
+
+  use action Edit;
+  use action Resume;
+  use action Discard;
+  use action Activate;
+  use action Prepare;
+
+
+
+  use association _parent { create; with draft; }
+}
+
+define behavior for ZOPD_C_CARDIO_MEDICINE //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _medi { with draft; }
+}

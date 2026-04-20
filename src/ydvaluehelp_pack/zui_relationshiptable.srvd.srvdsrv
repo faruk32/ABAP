@@ -1,0 +1,5 @@
+@ObjectModel.leadingEntity.name: 'ZI_RelationshipTable_S'
+define service ZUI_RELATIONSHIPTABLE {
+  expose ZI_RELATIONSHIPTABLE_S as RelationshipTablAll;
+  expose ZI_RELATIONSHIPTABLE as RelationshipTable;
+}

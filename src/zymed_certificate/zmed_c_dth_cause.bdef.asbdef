@@ -1,0 +1,18 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZMED_C_DTH_CAUSE alias CertDeathCause
+{
+  use create;
+  use update;
+  use delete;
+
+  use action print_form;
+
+  use action Activate;
+  use action Discard;
+  use action Edit;
+  use action Resume;
+  use action Prepare;
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for Ophthalmology'
+define service ZOPD_C_OPHTHALMOLOGY_SD {
+  expose ZOPD_C_OPHTHALMOLOGY;
+  expose ZHIMS_C_OPTHALMOLOGY_MED;
+}

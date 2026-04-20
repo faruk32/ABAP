@@ -1,0 +1,22 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <Pat_full_name>
+        <tt:value ref="ROOT.PAT_FULL_NAME"/>
+      </Pat_full_name>
+      <Pat_Title>
+        <tt:value ref="ROOT.PAT_TITLE"/>
+      </Pat_Title>
+      <adm_id>
+        <tt:value ref="ROOT.ADM_ID"/>
+      </adm_id>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

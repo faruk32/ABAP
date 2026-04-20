@@ -1,0 +1,5 @@
+@EndUserText.label: 'Servise for ZHIMS_C_OPD_RCPT_HD'
+define service ZHIMS_C_OPD_RCPT_SD {
+  expose ZHIMS_C_OPD_RCPT_HD;
+  expose ZHIMS_C_OPD_RCPT_ITEM;
+}

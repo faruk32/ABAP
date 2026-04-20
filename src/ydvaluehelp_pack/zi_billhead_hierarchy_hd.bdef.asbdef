@@ -1,0 +1,43 @@
+managed implementation in class zbp_i_billhead_hierarchy_hd unique;
+strict ( 2 );
+
+define behavior for ZI_BILLHEAD_HIERARCHY_HD //alias <alias_name>
+persistent table zbhead_hierar_hd
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Payername;
+  field ( readonly : update ) Matcode, Payercat, Payeruhid, Plant, Bedty;
+  mapping for zbhead_hierar_hd
+    {
+      Matcode         = matcode;
+      Plant           = plant;
+      Bedty           = bedty;
+      Matdes          = matdes;
+      matdes_dtl      = matdes_dtl;
+      Serid           = serid;
+      CukyField       = cuky_field;
+      Netprice        = netprice;
+      Vfrom           = vfrom;
+      Vto             = vto;
+      Nodaysstay      = nodays_stay;
+      Department      = department;
+      Payercat        = payercat;
+      Payeruhid       = payeruhid;
+      Payername       = payername;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  determination det_days_calc on save { create; }
+  determination det_cukyfield on modify { create; field Payercat, Payeruhid; }
+  side effects
+  {
+    field Payercat affects field CukyField, field Payername;
+    field Payeruhid affects field CukyField, field Payername;
+  }
+
+}

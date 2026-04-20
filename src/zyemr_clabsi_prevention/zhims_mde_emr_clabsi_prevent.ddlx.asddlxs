@@ -1,0 +1,108 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo:{
+typeName: 'CLABSI Prevention Bundle Checklist',
+typeNamePlural: 'CLABSI Prevention Bundle Checklist',
+description:{
+    label: 'CLABSI Prevention Bundle Checklist',
+    type: #STANDARD
+}
+ }
+annotate view ZHIMS_C_EMR_CLABSI_PREVENT with
+{
+  @UI.facet: [
+   {
+   id: 'Patientid',
+   purpose: #STANDARD,
+   position: 10,
+   type: #COLLECTION,
+   label: 'Patient Information'
+   },
+   {
+   id: 'Patientinfo',
+   purpose: #STANDARD,
+   parentId: 'Patientid',
+   position: 10,
+   targetQualifier: 'Patientinfo',
+   type: #FIELDGROUP_REFERENCE,
+   label: 'Patient Information'
+   },
+
+     {
+   id: 'Insertid',
+   purpose: #STANDARD,
+   position: 30,
+   type: #COLLECTION,
+   label: 'Insertion Checklist'
+   },
+   {
+   id: 'Insertinfo',
+   purpose: #STANDARD,
+   parentId: 'Insertid',
+   position: 10,
+   targetQualifier: 'Insertinfo',
+   type: #FIELDGROUP_REFERENCE,
+   label: 'Insertion Checklist'
+   },
+            {
+         id: 'RcptInfo',    // for Item Details
+         purpose: #STANDARD,
+         type: #LINEITEM_REFERENCE,
+         position: 70,
+      //   parentId: 'Item',
+         targetElement: '_MainBundle',
+         label: 'MAINTENANCE BUNDLE'} ]
+
+  @UI: { lineItem: [{ position : 10, label: 'Admission ID', importance: #HIGH  },
+  { type: #FOR_ACTION, dataAction: 'Print', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+  selectionField: [{ position: 10 }],
+  identification: [{ position: 10 },
+                 { type: #FOR_ACTION, dataAction: 'Print', label: 'Print', emphasized: true , position: 30, importance: #HIGH } ],
+                   fieldGroup: [{ position: 10, qualifier: 'Patientinfo', label: 'Admission ID' }]}
+  admissionid;
+  @UI: {lineItem: [{ position : 20, label: 'Patient ID', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Patientinfo', label: 'Patient ID' }]}
+  patient_id;
+  @UI: {lineItem: [{ position : 30, label: 'Patient Name', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'Patientinfo', label: 'Patient Name' }]}
+  patient_name;
+  @UI: {lineItem: [{ position : 40, label: 'Age', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'Patientinfo', label: 'Age' }]}
+  age;
+  @UI: {lineItem: [{ position : 50, label: 'Sex', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, qualifier: 'Patientinfo', label: 'Sex' }]}
+  sex;
+  @UI: {lineItem: [{ position : 60, label: 'Consultant', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, qualifier: 'Patientinfo', label: 'Consultant' }]}
+  consultant;
+  @UI: {lineItem: [{ position : 70, label: 'Date', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Patientinfo', label: 'Date' }]}
+  zdate;
+  @UI: {lineItem: [{ position : 70, label: 'Time', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Patientinfo', label: 'Time' }]}
+  ztime;
+  @UI: {lineItem: [{ position : 80, label: 'Attachment', importance: #HIGH  }],
+  fieldGroup: [{ position: 80, qualifier: 'Patientinfo', label: 'Attachment' }]}
+  attachment;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Insertinfo', label: 'Date' }]
+  dateinsert;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Insertinfo', label: 'Shift' }]
+  shiftinsert;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Insertinfo', label: 'No of Days' }]
+  no_days;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Insertinfo', label: 'Surgical Hand Wash' }]
+  surg_hand;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Insertinfo', label: 'Use of Maximal Barrier' }]
+  maimal_barrier;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Insertinfo', label: 'Chlorhexidine Skin Preparation' }]
+  chlor_skin;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Insertinfo', label: 'Proper Site Selection' }]
+  proper_site;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Insertinfo', label: 'Proper Drapping '}]
+  proper_drap;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Insertinfo', label: 'Doctor Name who insert central line' }]
+  docname;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'Insertinfo', label: 'Number of attempt to insert central line' }]
+  number_attempts;
+
+}

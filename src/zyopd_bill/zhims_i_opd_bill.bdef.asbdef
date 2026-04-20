@@ -1,0 +1,430 @@
+managed implementation in class zbp_hims_i_opd_bill unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_OPD_BILL //alias <alias_name>
+persistent table zopd_bill with additional save
+
+draft table zopd_bill_dt
+lock master
+total etag zlastchanged
+//authorization master ( global,instance )
+authorization master ( instance, global )
+
+etag master zlastchanged
+early numbering
+{
+  mapping for zopd_bill
+    {
+      opd_bill        = opd_bill;
+      payer           = payer;
+      payeruhid       = payeruhid;
+      opd_bill_no     = opd_bill_no;
+      payername       = payername;
+      so              = so;
+      patient_id      = patient_id;
+      pat_name        = pat_name;
+      scheme          = scheme;
+      ref             = ref;
+      vdate           = vdate;
+      zdate           = zdate;
+      ztime           = ztime;
+      tpa_cor         = tpa_cor;
+      pat_src         = pat_src;
+      ext_doctor      = ext_doctor;
+      int_doctor      = int_doctor;
+      either          = either;
+      bill_settle     = bill_settle;
+      typeofcase      = typeofcase;
+      cuky_field      = cuky_field;
+      rcpt_flag       = rcpt_flag;
+      srdiscount      = srdiscount;
+      gross_amount    = gross_amount;
+      discount        = discount;
+      amount          = amount;
+      bill_ref        = bill_ref;
+      other_amount    = other_amount;
+      oref            = oref;
+      net_amount      = net_amount;
+      refund_amount   = refund_amount;
+      refundedby      = refundedby;
+      refunddate      = refunddate;
+      cancel_amount   = cancel_amount;
+      due_amount      = due_amount;
+      rcpt_amount     = rcpt_amount;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      pres_attachment = pres_attachment;
+      pres_mimetype   = pres_mimetype;
+      pres_filename   = pres_filename;
+      rcpt_attachment = rcpt_attachment;
+      rcpt_mimetype   = rcpt_mimetype;
+      rcpt_filename   = rcpt_filename;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchngdby        = zchngdby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  create ( precheck );
+  update ( features : instance );
+  delete;
+
+  //  field ( readonly ) opd_bill, amount, gross_amount, net_amount, cuky_field; " comment By Rajib solving: cuky_field cannot be read only
+  field ( readonly ) opd_bill, amount, gross_amount, net_amount, refund_amount, due_amount, opd_bill_no, cancel_amount,
+  discount, pat_name, rcpt_amount, zdate, refunddate, ztime, zcreatedby, zchngdby;
+  field ( mandatory : create, readonly : update ) payer, payeruhid, patient_id, either, payername, typeofcase;
+  field ( features : instance ) ext_doctor, int_doctor, srdiscount;
+  //  determination amountcal on save { create; }
+
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance ) Edit;
+  draft action Discard;
+  draft determine action Prepare
+  {
+    validation checkrcptamt;
+    validation OPD_BILL_ID;
+    validation ZHIM_I_SERVICES~Mandatory_fieldcheck;
+    validation ZHIM_I_SERVICES~service_ratecheck;
+    validation zhims_i_clinicz_book~telebooking;
+    validation ZHIMS_I_OPD_RCPT~MANDATORY_FIELD_CHECK;
+  }
+  association _child { create ( features : instance ); with draft; }
+  association _child1 { create ( precheck, features : instance ); with draft; }
+  association _rcpt { create ( features : instance ); with draft; }
+  association _lab { create; with draft; }
+  association _refund_log { create; with draft; }
+
+  validation checkrcptamt on save { field rcpt_amount; create; update; }
+  validation OPD_BILL_ID on save { field opd_bill_no; create; }
+
+  action ( features : instance ) submitInvoice;
+  action ( features : instance ) receipt;
+  action ( features : instance ) Print result [1] $self;
+  action Prescription;
+  action refundmode parameter ZOPD_REFUND_MODE;
+  action ( features : instance ) PathLabAPI; //__________31-12-2025 Anannya Halder
+  internal action refcancelnetAmt result [1] $self;
+  internal action recalcNetAmt;
+  internal action refundNetAmt result [1] $self;
+  internal action recaldue;
+  //  internal action print_bill;
+  internal action updateCTB;
+  determination generate_opdbillno on save { create; }
+  determination checkrcptamount on modify { field rcpt_amount, net_amount; }
+  determination calculateNetAmt on modify { field srdiscount; }
+  determination sysdate on modify { create; }
+  determination generateInvoice on save { create; }
+  determination path_lab_api on save { create; }
+  determination PostSaveMessage on save { create; update; } //__________________________31.12.2025
+determination default_values on modify { create; update;}
+  side effects
+  {
+
+    action receipt affects field rcpt_attachment, field rcpt_filename, field rcpt_mimetype, $self;
+    action submitInvoice affects $self;
+    action PathLabAPI affects field _lab.Flag, $self;
+    action Prescription affects field pres_attachment, field pres_filename, field pres_mimetype, $self;
+    action Print affects field attachment, field filename, field mimetype, $self;
+    field either affects entity _child, entity _child1, field int_doctor, field ext_doctor, $self;
+    field int_doctor affects field ext_doctor, $self;
+    field ext_doctor affects field int_doctor, $self;
+    field srdiscount affects field amount, field net_amount, field gross_amount, field discount,
+        field rcpt_amount, field due_amount, field _child1.disc, field _child1.amount;
+    field net_amount affects entity _rcpt, $self;
+  }
+
+}
+
+define behavior for zhims_i_clinicz_book //alias <alias_name>
+persistent table zclinic_book with additional save
+draft table zclinic_book_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) payer, slno, opd_id, refundstatus, refundtime, canceltime,
+  payeruhid, refunddate, refundedby, cancel_rsn, cancelby, canceldate, doctor_pymt, amount;
+  field ( features : instance ) clinic_type, disc, spec;
+  field ( mandatory ) docname, spec;
+  mapping for zclinic_book
+    {
+      opd_id       = opd_id;
+      payer        = payer;
+      slno         = slno;
+      payeruhid    = payeruhid;
+      docmatnr     = docmatnr;
+      so           = so;
+      soitem       = soitem;
+      patient_id   = patient_id;
+      patlocation  = patlocation;
+      booking_type = booking_type;
+      book_cat     = book_cat;
+      book_date    = book_date;
+      week_days    = week_days;
+      spec         = spec;
+      doctype      = doctype;
+      docname      = docname;
+      doctorid     = doctorid;
+      clinic_type  = clinic_type;
+      doctor_slot  = doctor_slot;
+      tele_book_id = tele_book_id;
+      cuky_field   = cuky_field;
+      amount       = amount;
+      charge       = charge;
+      disc         = disc;
+      doctor_pymt  = doctor_pymt;
+      cancel_rsn   = cancel_rsn;
+      remarks      = remarks;
+      refundstatus = refundstatus;
+      refundedby   = refundedby;
+      refunddate   = refunddate;
+      refundtime   = refundtime;
+      refundmode   = refundmode;
+      refundrefno  = refundrefno;
+      cancelby     = cancelby;
+      canceldate   = canceldate;
+      canceltime   = canceltime;
+      llastchanged = llastchanged;
+      zlastchanged = zlastchanged;
+    }
+  association _parent { with draft; }
+  validation telebooking on save { create; update; }
+
+  //  validation refund_amount on save { field
+  action ( features : instance ) refundClinic parameter ZOPD_REFUND_MODE result [1] $self;
+  action ( features : instance ) cancelclinic parameter ZCANCEL_POPUP_ABSTRACT result [1] $self;
+  determination docmatnr on modify { field doctorid; }
+  determination netamountclinic on modify { field book_cat, docname, CLINIC_TYPE; }
+  determination calculateNetAmt on modify { delete; field doctor_pymt, disc, amount; }
+  determination weekdayscal on modify { field book_date; }
+  determination updateCTBslot on save { create; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+  //  determination OPD_BILL_CLINIC_Print on save { create; update; field amount; }
+  side effects
+  {
+    action refundClinic affects entity _parent, field refundedby, field refundtime,
+        field refunddate, field refundstatus, field refundmode, field refundrefno;
+
+    action cancelclinic affects entity _parent, field cancelby, field cancel_rsn, field canceldate, field canceltime;
+
+    field docname affects field doctorid, field doctor_pymt, field amount, field spec,
+        field _parent.amount, field _parent.net_amount,
+        field _parent.gross_amount, field _parent.discount, field _parent.due_amount , $self;
+
+    field book_cat affects field doctor_pymt, field amount, field _parent.amount,
+        field _parent.net_amount, field _parent.gross_amount,
+        field _parent.discount, field _parent.due_amount;
+
+    field clinic_type affects field doctor_pymt, field amount, field _parent.amount,
+        field _parent.net_amount, field _parent.gross_amount,
+        field _parent.discount, field _parent.due_amount;
+
+    field disc affects field amount, field _parent.amount, field _parent.net_amount,
+        field _parent.gross_amount, field _parent.discount, field _parent.due_amount;
+
+    field book_date affects field week_days;
+
+    field payeruhid affects field clinic_type;
+
+  }
+
+
+}
+
+define behavior for ZHIM_I_SERVICES //alias <alias_name>
+persistent table zservices with additional save
+draft table zservices_dt
+lock dependent by _parent
+authorization dependent by _parent
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) payer, slno, opd_id, amount, refundstatus, refundtime,
+  payeruhid, charge, refunddate, refundedby, cancel_rsn, cancelby, canceldate, canceltime;
+  field ( mandatory ) book_dt;
+  field ( features : instance ) disc;
+
+  association _parent { with draft; }
+
+  mapping for zservices
+    {
+      opd_id        = opd_id;
+      payer         = payer;
+      slno          = slno;
+      payeruhid     = payeruhid;
+      so            = so;
+      soitem        = soitem;
+      patient_id    = patient_id;
+      patlocation   = patlocation;
+      ser_pack      = ser_pack;
+      sermatnr      = sermatnr;
+      sermtart      = sermtart;
+      book_dt       = book_dt;
+      cuky_field    = cuky_field;
+      quanty        = quanty;
+      quan          = quan;
+      charge        = charge;
+      disc          = disc;
+      amount        = amount;
+      doctor_pymt   = doctor_pymt;
+      totaldoc_pymt = totaldoc_pymt;
+      doctorname    = doctorname;
+      doctorid      = doctorid;
+      remarks       = remarks;
+      cancel_rsn    = cancel_rsn;
+      refundstatus  = refundstatus;
+      refundedby    = refundedby;
+      refunddate    = refunddate;
+      refundtime    = refundtime;
+      refundmode    = refundmode;
+      refundrefno   = refundrefno;
+      sendtolab     = sendtolab;
+      cancelby      = cancelby;
+      canceldate    = canceldate;
+      canceltime    = canceltime;
+      zllastchanged = zllastchanged;
+      zlastchanged  = zlastchanged;
+    }
+  validation Mandatory_fieldcheck on save { create; update; field book_dt; }
+  validation service_ratecheck on save { create; update; field amount, quanty; }
+  action ( features : instance ) refundService parameter ZOPD_REFUND_MODE result [1] $self;
+  action ( features : instance ) cancelservice parameter ZCANCEL_POPUP_ABSTRACT result [1] $self;
+  determination payeruhid on save { create; }
+  determination bookdate on modify { create; }
+  determination netamount on modify { field charge, quanty, disc; }
+  determination chargeclassify on modify { field ser_pack, book_dt; }
+  determination calculateNetAmt on modify { delete; field charge, quanty, amount, disc, cuky_field; }
+  //  determination OPD_BILL_Print on save { create; update; field amount; }
+  side effects
+  {
+    action refundService affects entity _parent, field refundedby, field refundtime,
+        field refunddate, field refundstatus, field refundmode, field refundrefno;
+    action cancelservice affects entity _parent, field cancelby, field cancel_rsn, field canceldate, field canceltime;
+    field charge affects field amount, field _parent.amount, field _parent.net_amount,
+        field _parent.gross_amount, field _parent.discount, field _parent.due_amount, field _parent.attachment;
+    field quanty affects field amount, field _parent.amount, field _parent.net_amount,
+        field _parent.gross_amount, field _parent.discount, field _parent.due_amount, field _parent.attachment;
+    field disc affects field amount, field _parent.amount, field _parent.net_amount,
+        field _parent.gross_amount, field _parent.discount, field _parent.due_amount, field _parent.attachment;
+    field ser_pack affects field charge, field disc, field cuky_field, field quan,
+        field quanty, field amount, field _parent.amount, field _parent.net_amount, field _parent.gross_amount,
+        field _parent.discount, field _parent.due_amount;
+    field book_dt affects field charge, field disc, field cuky_field, field quan,
+        field quanty, field amount, field _parent.amount, field _parent.net_amount, field _parent.gross_amount,
+        field _parent.discount, field _parent.due_amount;
+  }
+}
+
+define behavior for ZHIMS_I_OPD_RCPT //alias <alias_name>
+persistent table zopd_rcpt_bill with additional save
+draft table zopd_rcpt_billdt
+lock dependent by _parent
+authorization dependent by _parent
+
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) payer, slno, opd_bill, payeruhid ;//, marchantbank, TraceNo, approvalcode, EcsNo, documentsno;
+  field ( features : instance ) paymentmode,opdamount, chequeno,cuky,  opddate, bank ,marchantbank, TraceNo, approvalcode, EcsNo, documentsno ;
+
+  association _parent { with draft; }
+  mapping for zopd_rcpt_bill corresponding;
+  determination calculateNetAmt on modify { create; delete; field Opdamount; }
+  determination AUTOPULATE on modify { field paymentmode; }
+  determination OPD_rcpt_Print on save { create; field opdamount; field paymentmode; }
+  determination Receiptdate on save { create; update; }
+  side effects
+  {
+    field opdamount affects field _parent.amount, field _parent.net_amount, field _parent.gross_amount,
+        field _parent.discount, field _parent.due_amount, field _parent.rcpt_amount;
+    field paymentmode affects field opdamount, field marchantbank, field TraceNo, field approvalcode,
+        field EcsNo, field chequeno, field documentsno, field opddate, field bank, $self; }
+  field ( mandatory ) opdamount, opddate, paymentmode;
+
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+  determination check_paymentMode on modify { field paymentmode; } // ADDED BY JAI(YGK) ON 09.03.2026
+
+}
+// Added for API Log Table
+define behavior for ZHIMS_I_OPD_LAB_LOG //alias <alias_name>
+persistent table zspr_api_log with additional save
+draft table zspr_apilog_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+//early numbering
+{
+
+  update;
+  delete;
+  field ( readonly ) Patientid, AdmId, Zdate, Sprno, Ztime, Url, Json, Flag, SystemDate, SystemTime;
+
+  mapping for zspr_api_log
+    {
+      Patientid       = patientid;
+      AdmId           = adm_id;
+      Sprno           = sprno;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      Url             = url;
+      Json            = json;
+      Flag            = flag;
+      statuscode      = statuscode;
+      responsetext    = responsetext;
+      SystemDate      = system_date;
+      SystemTime      = system_time;
+      Zcreatedby      = Zcreatedby;
+      Zcreatedat      = Zcreatedat;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  association _parent { with draft; }
+
+}
+
+
+// Added Refund Service API Log Table
+define behavior for ZHIMS_I_OPD_REF_LOG //alias <alias_name>
+persistent table zspr_can_api_log with additional save
+draft table zopd_ser_refdt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+//early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Patientid, AdmId, Zdate, Sprno, Ztime, Url, Json, Flag, SystemDate, SystemTime, Logid, Status;
+
+  mapping for zspr_can_api_log
+    {
+      Patientid       = patientid;
+      Status          = status;
+      Logid           = logid;
+      AdmId           = adm_id;
+      Sprno           = sprno;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      Url             = url;
+      Json            = json;
+      Flag            = flag;
+      Statuscode      = statuscode;
+      Responsetext    = responsetext;
+      SystemDate      = system_date;
+      SystemTime      = system_time;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+    }
+  association _parent { with draft; }
+
+}

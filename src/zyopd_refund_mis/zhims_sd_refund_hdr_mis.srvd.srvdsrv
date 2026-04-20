@@ -1,0 +1,6 @@
+@EndUserText.label: 'SD FOR REFUND MIS'
+define service ZHIMS_SD_REFUND_HDR_MIS {
+  expose ZHIMS_C_REFUND_HDR_MIS;
+  expose ZHIMS_C_REFUND_CLINICZ_MIS;
+  expose ZHIMS_C_REFUND_SERVICE_MIS;
+}

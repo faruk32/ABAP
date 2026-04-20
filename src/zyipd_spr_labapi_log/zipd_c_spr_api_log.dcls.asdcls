@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZIPD_C_SPR_API_LOG'
+@MappingRole: true
+define role ZIPD_C_SPR_API_LOG {
+  grant select on ZIPD_C_SPR_API_LOG
+  where INHERITING CONDITIONS FROM ENTITY ZIPD_I_SPR_API_LOG REPLACING { ROOT WITH _BaseEntity };
+}

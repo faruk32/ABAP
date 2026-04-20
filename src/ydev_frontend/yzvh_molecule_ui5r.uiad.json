@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Molecule wise Material",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Molecule wise Material"
+  },
+  "ui5AppDetails": {
+    "appId": "yzvhmolecule"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1919DB8E0DC13AC16E96384370DE95D0D937E262_TM",
+    "semanticObject": "yzvh_molecule",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1919DB8E0DC13AC16E96384370DE95D0D937E262_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Molecule wise Material"
+      }
+    }
+  ]
+}

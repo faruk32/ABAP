@@ -1,0 +1,14 @@
+managed implementation in class zbp_i_counsellor_ty unique;
+strict ( 2 );
+
+define behavior for ZI_COUNSELLOR_TY //alias <alias_name>
+persistent table zcounsellor_ty
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field (readonly:update) Cnslrty;
+}

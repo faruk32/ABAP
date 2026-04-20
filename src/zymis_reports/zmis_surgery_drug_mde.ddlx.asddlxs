@@ -1,0 +1,108 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'MIS Surgery Drug',
+typeNamePlural: 'MIS Surgery Drug'
+
+}
+annotate entity ZMIS_SURGERY_DRUG with
+{
+  @UI.facet: [{
+    id:'Collection',
+    purpose: #STANDARD,
+    type: #COLLECTION,
+    position: 10,
+    label: 'MIS Surgery Drug'
+    },
+         {
+    id:'HeaderInfo',
+    purpose: #STANDARD,
+    parentId: 'Collection',
+    position: 10,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'MIS Surgery Drug',
+    targetQualifier: 'hdrGroup'
+
+    }]
+  @UI.lineItem: [{ position: 10, label: 'Location', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Location', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Location'
+  zloc_detl;
+  @UI.lineItem: [{ position: 10, label: 'Drug Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Drug Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Drug Name'
+  drug;
+  @UI.lineItem: [{ position: 20, label: 'Batch', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Batch', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Batch'
+  batch;
+  @UI.lineItem: [{ position: 30, label: 'Admission Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Admission Id', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Admission Id'
+  admid;
+  @UI.lineItem: [{ position: 40, label: 'Patient Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Patient Id', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Patient Id'
+  patientid;
+  @UI.lineItem: [{ position: 50, label: 'Surgery Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Surgery Date', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Surgery Date'
+  sydate;
+  @UI.lineItem: [{ position: 60, label: 'Patient Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.identification: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Patient Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Patient Name'
+  full_name;
+  @UI.lineItem: [{ position: 70, label: 'Under Doctor', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 70 }]
+  @UI.identification: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Under Doctor', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Under Doctor'
+  @Consumption.filter.hidden: true
+  adm_under;
+  @UI.lineItem: [{ position: 80, label: 'Quantity', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 80 }]
+  @UI.identification: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Quantity', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Quantity'
+  @Consumption.filter.hidden: true
+  quan;
+  //    expdate;
+  //    cuky_field;
+  @UI.lineItem: [{ position: 90, label: 'Rate', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.identification: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Rate', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Rate'
+  @Consumption.filter.hidden: true
+  rate;
+  @UI.lineItem: [{ position: 100, label: 'Total Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 100 }]
+  @UI.identification: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Total Amount', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Amount'
+  @Consumption.filter.hidden: true
+  amount;
+  //    unit_field;
+  //    quan;
+  //    uom;
+  //    cancel_rsn;
+  //    remarks;
+  //    cancel;
+  //    candt;
+  //    cancelby;
+
+}

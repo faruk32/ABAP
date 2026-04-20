@@ -1,0 +1,5 @@
+@EndUserText.label: 'SRVD for Patient Registration'
+define service ZHIMS_C_PATIENT_REG_SD {
+  expose ZHIMS_C_PATIENT_REG;
+  expose ZHIMS_I_PATIENT_REG;
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Def for ZHIMS_C_PRESC_GYNO_O4'
+define service ZHIMS_C_PRESC_GYNO_O4 {
+  expose ZHIMS_C_PRESC_GYNO;
+  expose ZHIMS_C_GYNO_MED;
+}

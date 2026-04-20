@@ -1,0 +1,99 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Doctor Fees',
+    typeNamePlural: 'Doctor Fees',
+    description:{
+        label: 'Doctor Fees',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_DOC_FEES_HD with
+{
+  @UI.facet: [{
+
+                        id: 'DATE_INFO',          // Tab for Date Information
+                        purpose: #STANDARD,
+                        type:#COLLECTION,
+                        position: 10,
+                        label: 'Date Range'
+                        },
+                        {
+                        id: 'DateInfo',
+                        purpose: #STANDARD,
+                        parentId: 'DATE_INFO',
+                        position: 10,
+                        targetQualifier: 'DATE_INFO',
+                        type: #FIELDGROUP_REFERENCE,
+                        label: 'Date Range'
+                        },
+                         {
+                        id: 'FeesInfo',    // for Item Details
+                        purpose: #STANDARD,
+                        type: #LINEITEM_REFERENCE,
+                        position: 20,
+                        targetElement: '_feesitem',
+                        label: 'Doctor Fees per Date'
+                        },
+                        {
+                        id: 'Log_INFO',          // Tab for Log Information
+                        purpose: #STANDARD,
+                        type:#COLLECTION,
+                        position: 30,
+                        label: 'Log Information'
+                        },
+                        {
+                        id: 'LogInfo',
+                        purpose: #STANDARD,
+                        parentId: 'Log_INFO',
+                        position: 30,
+                        targetQualifier: 'Log_INFO',
+                        type: #FIELDGROUP_REFERENCE,
+                        label: 'Log Information'
+                        }]
+  @UI.lineItem: [{position: 10, label: 'From Date' }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'From Date'
+  @UI.fieldGroup: [{ position: 10, label: 'From Date' , qualifier: 'DATE_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  fromdate;
+  @UI.lineItem: [{position: 15, label: 'To Date' }]
+  @UI.selectionField: [{ position: 15 }]
+  @EndUserText.label: 'To Date'
+  @UI.fieldGroup: [{ position: 15, label: 'To Date' , qualifier: 'DATE_INFO'}]
+  @UI.identification: [{ position: 15 }]
+  todate;
+   @UI.lineItem: [{position: 16, label: 'From OPD' }]
+  @UI.selectionField: [{ position: 16 }]
+  @EndUserText.label: 'From OPD'
+  @UI.fieldGroup: [{ position: 16, label: 'From OPD' , qualifier: 'DATE_INFO'}]
+  @UI.identification: [{ position: 16 }]
+  opdflag;
+   @UI.lineItem: [{position: 17, label: 'From IPD' }]
+  @UI.selectionField: [{ position: 17 }]
+  @EndUserText.label: 'From IPD'
+  @UI.fieldGroup: [{ position: 17, label: 'From IPD' , qualifier: 'DATE_INFO'}]
+  @UI.identification: [{ position: 17 }]
+  ipdflag;
+  @UI.lineItem: [{position: 20, label: 'Created By' }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ position: 20, label: 'Created By' , qualifier: 'Log_INFO'}]
+  @UI.identification: [{ position: 20 }]
+  zcreatedby;
+  @UI.lineItem: [{position: 30, label: 'Created at' }]
+  @EndUserText.label: 'Created at'
+  @UI.fieldGroup: [{ position: 30, label: 'Created at' , qualifier: 'Log_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  zcreatedat;
+  @UI.lineItem: [{position: 35, label: 'Changed By' }]
+  @EndUserText.label: 'Created at'
+  @UI.fieldGroup: [{ position: 35, label: 'Changed By' , qualifier: 'Log_INFO'}]
+  @UI.identification: [{ position: 35 }]
+  zchangedby;
+  //  zlcllastchanged;
+  @UI.lineItem: [{position: 40, label: 'Changed At' }]
+  @EndUserText.label: 'Changed At'
+  @UI.fieldGroup: [{ position: 40, label: 'Changed At' , qualifier: 'Log_INFO'}]
+  @UI.identification: [{ position: 40 }]
+  zlastchanged;
+  //  _feesitem;
+}

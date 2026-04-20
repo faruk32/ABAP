@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Scheme",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Scheme"
+  },
+  "ui5AppDetails": {
+    "appId": "scheme"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_10F4486F5933AC48E9CFC75DCA3810534CE3FE22_TM",
+    "semanticObject": "yscheme",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_10F4486F5933AC48E9CFC75DCA3810534CE3FE22_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Scheme"
+      }
+    }
+  ]
+}

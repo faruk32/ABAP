@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Registration",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Registration"
+  },
+  "ui5AppDetails": {
+    "appId": "zmisregistration"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_FA6DD3E735AED8A1FF12D5844445A5114C7CAAC1_TM",
+    "semanticObject": "zmis_reg",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_FA6DD3E735AED8A1FF12D5844445A5114C7CAAC1_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Registration"
+      }
+    }
+  ]
+}

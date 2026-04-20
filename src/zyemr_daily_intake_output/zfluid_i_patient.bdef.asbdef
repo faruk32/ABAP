@@ -1,0 +1,102 @@
+managed implementation in class zbp_fluid_i_patient unique;
+strict ( 2 );
+with draft;
+define behavior for zfluid_i_patient alias patientinfo
+persistent table zpatient_date
+draft table zpatient_date_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( mandatory : create ) PatientID, EntryDate;
+  field ( readonly : update ) PatientID, EntryDate;
+  field ( readonly ) Name, Age, Sex, UnderDr, uhid,adm_id,attachment;
+  association _fluidentry { create; with draft; }
+
+  mapping for zpatient_date
+    {
+      PatientID       = patientid;
+      EntryDate       = entrydate;
+      adm_id          = adm_id;
+      Age             = zage;
+      Name            = full_name;
+      Sex             = zgender;
+      uhid            = uhid;
+      UnderDr         = adm_under;
+      SpecialNote     = special_note;
+      NurseSignM      = nurse_sign_m;
+      NurseSignE      = nurse_sign_e;
+      NurseSignN      = nurse_sign_n;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      Zcreatedby      = Zcreatedby;
+      Zcreatedat      = Zcreatedat;
+      Zchangedby      = zchangedby;
+      Zlcllastchanged = Zlcllastchanged;
+      Zlastchanged    = Zlastchanged;
+    }
+
+  determination setpredefined_data on modify { create; }
+        action ( features : instance ) print_form result [1] $self;
+ side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}
+
+define behavior for zfluid_i_entry alias fluidentry
+persistent table zfluid_entry
+draft table zfluid_entry_dt
+lock dependent by _patientinfo
+authorization dependent by _patientinfo
+etag master zlcllastchanged
+{
+
+  update;
+  delete;
+  field ( readonly ) patientid, entrydate,zuuid;
+  field (numbering : managed) zuuid;
+//  field ( mandatory : create ) time;
+
+  field ( readonly ) time;
+  association _patientinfo { with draft; }
+
+  mapping for zfluid_entry
+    {
+      patientid       = patientid;
+      entrydate       = entrydate;
+      zuuid           = zuuid;
+      time            = time;
+      oral_rt         = oral_rt;
+      blood           = blood;
+      tpn             = tpn;
+      medicine        = medicine;
+      medicine_amt    = medicine_amt;
+      iv_fluid        = iv_fluid;
+      iv_fluid_amt    = iv_fluid_amt;
+      intake_total    = intake_total;
+      urine           = urine;
+      rt_asp           = rt_asp;
+      stool           = stool;
+      vomit           = vomit;
+      drain1          = drain1;
+      drain2          = drain2;
+      output_total    = output_total;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+
+  determination set_current_time on modify { create  ; }
+}

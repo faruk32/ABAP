@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Scheme Service Package",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Scheme Service Package"
+  },
+  "ui5AppDetails": {
+    "appId": "schemesrvpkg"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_C5F717DE4EDD472ED725C0FB892A613C7C8338A8_TM",
+    "semanticObject": "ysch_srv_pkg",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_C5F717DE4EDD472ED725C0FB892A613C7C8338A8_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Scheme Service Package"
+      }
+    }
+  ]
+}

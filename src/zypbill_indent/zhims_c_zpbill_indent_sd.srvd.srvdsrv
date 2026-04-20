@@ -1,0 +1,5 @@
+@EndUserText.label: 'SD for ZPBILL_INDENT'
+define service ZHIMS_C_ZPBILL_INDENT_SD {
+  expose ZHIMS_C_ZPBILL_INDENT;
+  expose ZHIMS_C_ZPBILL_INDENT_I;
+}

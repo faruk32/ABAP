@@ -1,0 +1,6 @@
+@EndUserText: {
+  label: 'Service Definition for ZDOC_ACCO_IPD'
+}
+define service ZHIMS_SD_DOC_ACCO_IPD_O4 {
+  expose ZHIMS_C_DOC_ACCO_IPD;
+}

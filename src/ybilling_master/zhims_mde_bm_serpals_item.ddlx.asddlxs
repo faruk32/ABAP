@@ -1,0 +1,72 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+typeName: 'Service Package Alias',
+typeNamePlural: 'Service Package Alias'
+}
+annotate entity ZHIMS_C_BM_SERPALS_ITEM with
+{
+  @UI.facet: [{
+  id:'ItemInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Service Package Alias' ,
+  targetQualifier: 'itemGroup'
+   }]
+
+  @UI.lineItem: [{ position: 30, label: 'Payer', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Payer', qualifier: 'itemGroup' }]  //Object Page
+  Payer;
+
+  @UI.lineItem: [{ position: 10, label: 'Service Package', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Service Package', qualifier: 'itemGroup' }]  //Object Page
+  Serpack;
+  @UI.lineItem: [{ position: 5, label: 'Item No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position:5 }]
+  @UI.fieldGroup: [{ position: 5, label: 'Item No', qualifier: 'itemGroup' }]  //Object Page
+  Item;
+  @UI.lineItem: [{ position: 12, label: 'Material Code', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position:12 }]
+  @UI.fieldGroup: [{ position: 12, label: 'Material Code', qualifier: 'itemGroup' }]  //Object Page
+  Matnr;
+
+  @UI.lineItem: [{ position: 20, label: 'Rate', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Rate', qualifier: 'itemGroup' }]  //Object Page
+  Rate;
+
+  @UI.lineItem: [{ position: 15, label: 'Alias', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Alias', qualifier: 'itemGroup' }]  //Object Page
+  Spalias;
+
+  @UI.lineItem: [{ position: 16, label: 'Consumables', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 16 }]
+  @UI.fieldGroup: [{ position: 16, label: 'Consumables', qualifier: 'itemGroup' }]  //Object Page
+  Consumables;
+  
+  @UI.lineItem: [{ position: 30, label: 'Valid From', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Valid From', qualifier: 'itemGroup' }]  //Object Page
+  Validfo;
+  
+  @UI.lineItem: [{ position: 40, label: 'Valid To', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Valid To', qualifier: 'itemGroup' }]  //Object Page
+  Validto;
+
+  @UI.lineItem: [{ position: 50, label: 'Local Last Changed', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Local Last Changed', qualifier: 'itemGroup' }]  //Object Page
+  Zlcllastchanged;
+
+  @UI.lineItem: [{ position: 60, label: 'Last Changed', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Last Changed', qualifier: 'itemGroup' }]  //Object Page
+  Zlastchanged;
+  /* Associations */
+  //    _parent;
+
+}

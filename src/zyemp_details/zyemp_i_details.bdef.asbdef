@@ -1,0 +1,35 @@
+managed implementation in class zbp_yemp_i_details unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZYEMP_I_DETAILS alias EMP
+persistent table zemp_table
+draft table zemp_detailes_dt
+lock master total etag empjoiningdate
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( readonly ) EmpId;
+  mapping for zemp_table
+    {
+      empid          = emp_id;
+      empname        = emp_name;
+      empdep         = emp_dep;
+      empsalary      = emp_salary;
+      empjoiningdate = emp_joining_date;
+      empcontact     = emp_contact;
+      empgender      = Emp_Gender;
+      companyname    = Company_Name;
+      companyaddress = Company_Address;
+      companyemail   = company_email;
+    }
+
+}

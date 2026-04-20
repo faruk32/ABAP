@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Payer Category Limit",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Payer Category Limit"
+  },
+  "ui5AppDetails": {
+    "appId": "payercatelimit"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_FC10C124A0F598ECFC8B573CBC71B23B04A0E834_TM",
+    "semanticObject": "YPayer_CateLimit",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_FC10C124A0F598ECFC8B573CBC71B23B04A0E834_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Payer Category Limit"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Discharge CTVS",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Discharge CTVS"
+  },
+  "ui5AppDetails": {
+    "appId": "yipddisctvs.yipddisctvs"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_CE0198476D5C478880E692BA97E6BD31135C9D4B_TM",
+    "semanticObject": "yipd_disch_ctvs",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_CE0198476D5C478880E692BA97E6BD31135C9D4B_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Discharge CTVS"
+      }
+    }
+  ]
+}

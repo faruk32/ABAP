@@ -1,0 +1,128 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'OPD Refund Details',
+    typeNamePlural: 'OPD Refunds',
+    description:{
+        label: 'OPD Refund Details',
+        type: #STANDARD
+    }
+ }
+annotate entity ZMIS_C_OPD_PDF_RFND_ITM with
+{
+  @UI.facet: [{
+      id:'OPDRefund',
+      purpose: #STANDARD,
+      position: 30,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Table',
+      targetQualifier: 'OPDRefundGroup'
+       }]
+
+  @UI.lineItem: [{ position: 10, label: 'OPD Bill No.', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'OPD Bill No.', qualifier: 'OPDRefundGroup' }]  //Object Page
+  opdbill;
+
+  @UI.lineItem: [{ position: 20, label: 'Refund No.', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Refund No.', qualifier: 'OPDRefundGroup' }]  //Object Page
+  RFNDNO;
+
+  @UI.lineItem: [{ position: 30, label: 'Payer', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Payer', qualifier: 'OPDRefundGroup' }]  //Object Page
+  payer;
+
+  @UI.lineItem: [{ position: 40, label: 'Payer UHID', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Payer UHID', qualifier: 'OPDRefundGroup' }]  //Object Page
+  payeruhid;
+
+  @UI.lineItem: [{ position: 50, label: 'Payer Name', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Payer Name', qualifier: 'OPDRefundGroup' }]  //Object Page
+  payername;
+
+  @UI.lineItem: [{ position: 60, label: 'Patient UHID', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Patient UHID', qualifier: 'OPDRefundGroup' }]  //Object Page
+  patient_id;
+
+  @UI.lineItem: [{ position: 70, label: 'Patient Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Patient Name', qualifier: 'OPDRefundGroup' }]  //Object Page
+  pat_name;
+
+  @UI.lineItem: [{ position: 80, label: 'Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Date', qualifier: 'OPDRefundGroup' }]  //Object Page
+  zdate;
+
+  @UI.lineItem: [{ position: 90, label: 'Time', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Time', qualifier: 'OPDRefundGroup' }]  //Object Page
+  ztime;
+
+  @UI.lineItem: [{ position: 100, label: 'Srv. Type', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Srv. Type', qualifier: 'OPDRefundGroup' }]  //Object Page
+  either;
+
+  @UI.lineItem: [{ position: 110, label: 'Payment Mode', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Payment Mode', qualifier: 'OPDRefundGroup' }]  //Object Page
+  paymentmode;
+
+  @UI.lineItem: [{ position: 120, label: 'Currency', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 120 }]
+  @UI.fieldGroup: [{ position: 120, label: 'Currency', qualifier: 'OPDRefundGroup' }]  //Object Page
+  cuky;
+
+  @UI.lineItem: [{ position: 130, label: 'Gross Amount', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 130 }]
+  @UI.fieldGroup: [{ position: 130, label: 'Gross Amount', qualifier: 'OPDRefundGroup' }]  //Object Page
+  gross_amount;
+
+  @UI.lineItem: [{ position: 140, label: 'Discount', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 140 }]
+  @UI.fieldGroup: [{ position: 140, label: 'Discount', qualifier: 'OPDRefundGroup' }]  //Object Page
+  discount;
+
+  @UI.lineItem: [{ position: 150, label: 'Amount', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 150 }]
+  @UI.fieldGroup: [{ position: 150, label: 'Amount', qualifier: 'OPDRefundGroup' }]  //Object Page
+  amount;
+
+  @UI.lineItem: [{ position: 150, label: 'Net Amount', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 150 }]
+  @UI.fieldGroup: [{ position: 150, label: 'Net Amount', qualifier: 'OPDRefundGroup' }]  //Object Page
+  net_amount;
+
+  @UI.lineItem: [{ position: 160, label: 'Refund Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 160 }]
+  @UI.fieldGroup: [{ position: 160, label: 'Refund Amount', qualifier: 'OPDRefundGroup' }]  //Object Page
+  refund_amount;
+
+  @UI.lineItem: [{ position: 170, label: 'Refund Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 170 }]
+  @UI.fieldGroup: [{ position: 170, label: 'Refund Date', qualifier: 'OPDRefundGroup' }]  //Object Page
+  refunddate;
+
+  @UI.lineItem: [{ position: 180, label: 'Refund By', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 180 }]
+  @UI.fieldGroup: [{ position: 180, label: 'Refund By', qualifier: 'OPDRefundGroup' }]  //Object Page
+  refundedby;
+
+  @UI.lineItem: [{ position: 190, label: 'Due Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 190 }]
+  @UI.fieldGroup: [{ position: 190, label: 'Due Amount', qualifier: 'OPDRefundGroup' }]  //Object Page
+  due_amount;
+
+  @UI.lineItem: [{ position: 200, label: 'Receipt Amount', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 200 }]
+  @UI.fieldGroup: [{ position: 200, label: 'Receipt Amount', qualifier: 'OPDRefundGroup' }]  //Object Page
+  rcpt_amount;
+  /* Associations */
+//  _parent;
+
+}

@@ -1,0 +1,8 @@
+@EndUserText.label: 'SD for Payer wise serice rate'
+define service ZC_PAYER_RATE_SD {
+  expose ZC_PAYER_RATE_HD;
+  expose ZC_PAYER_RATE_ITEM;
+  expose ZC_PAYER_BED_ITEM;
+  expose ZC_PAYER_DOC_ITEM;
+  expose ZC_PAYER_OT_ITEM;
+}

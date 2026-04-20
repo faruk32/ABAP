@@ -1,0 +1,134 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <bill_no>
+        <tt:value ref=".ROOT.BILL_NO"/>
+      </bill_no>
+      <inp_no>
+        <tt:value ref=".ROOT.INP_NO"/>
+      </inp_no>
+      <pat_name>
+        <tt:value ref=".ROOT.PAT_NAME"/>
+      </pat_name>
+      <pat_add>
+        <tt:value ref=".ROOT.PAT_ADD"/>
+      </pat_add>
+      <polica_sta>
+        <tt:value ref=".ROOT.POLICA_STA"/>
+      </polica_sta>
+      <adm_date>
+        <tt:value ref=".ROOT.ADM_DATE"/>
+      </adm_date>
+      <dis_date>
+        <tt:value ref=".ROOT.DIS_DATE"/>
+      </dis_date>
+      <bed_type>
+        <tt:value ref=".ROOT.BED_TYPE"/>
+      </bed_type>
+      <bed_no>
+        <tt:value ref=".ROOT.BED_NO"/>
+      </bed_no>
+      <type>
+        <tt:value ref=".ROOT.TYPE"/>
+      </type>
+      <doctor_name>
+        <tt:value ref=".ROOT.DOCTOR_NAME"/>
+      </doctor_name>
+      <bill_date>
+        <tt:value ref=".ROOT.BILL_DATE"/>
+      </bill_date>
+      <pat_code>
+        <tt:value ref=".ROOT.PAT_CODE"/>
+      </pat_code>
+      <sex>
+        <tt:value ref=".ROOT.SEX"/>
+      </sex>
+      <age>
+        <tt:value ref=".ROOT.AGE"/>
+      </age>
+      <insuarance>
+        <tt:value ref=".ROOT.INSUARANCE"/>
+      </insuarance>
+      <status>
+        <tt:value ref=".ROOT.STATUS"/>
+      </status>
+      <adm_time>
+        <tt:value ref=".ROOT.ADM_TIME"/>
+      </adm_time>
+      <nature>
+        <tt:value ref=".ROOT.NATURE"/>
+      </nature>
+      <sanc_amt>
+        <tt:value ref=".ROOT.SANC_AMT"/>
+      </sanc_amt>
+      <tra_ref_no>
+        <tt:value ref=".ROOT.TRA_REF_NO"/>
+      </tra_ref_no>
+      <Med_tab>
+        <tt:loop ref=".ROOT.MED_ITEM">
+          <Med_item>
+            <Med_date>
+              <tt:value ref="MED_DATE"/>
+            </Med_date>
+            <Med_to>
+              <tt:value ref="MED_DATE"/>
+            </Med_to>
+            <Med_perticular>
+              <tt:value ref="MED_PERTICULAR"/>
+            </Med_perticular>
+            <Med_batch>
+              <tt:value ref="MED_BATCH"/>
+            </Med_batch>
+            <Med_qty>
+              <tt:value ref="MED_QTY"/>
+            </Med_qty>
+            <Med_rate>
+              <tt:value ref="MED_RATE"/>
+            </Med_rate>
+            <Med_amt>
+              <tt:value ref="MED_AMT"/>
+            </Med_amt>
+          </Med_item>
+        </tt:loop>
+
+        <tt:loop ref=".ROOT.MED_FOOTER">
+          <Med_footer>
+            <Gross_amt>
+              <tt:value ref="GROSS_AMT"/>
+            </Gross_amt>
+            <Net_amt>
+              <tt:value ref="NET_AMT"/>
+            </Net_amt>
+            <Net_pay_amt>
+              <tt:value ref="NET_PAY_AMT"/>
+            </Net_pay_amt>
+          </Med_footer>
+        </tt:loop>
+      </Med_tab>
+
+
+      <refund_tab>
+        <tt:loop ref=".ROOT.REFUND_ITEM">
+          <refund_item>
+            <ref_date>
+              <tt:value ref="REF_DATE"/>
+            </ref_date>
+            <refund_no>
+              <tt:value ref="REFUND_NO"/>
+            </refund_no>
+            <refund_amt>
+              <tt:value ref="REFUND_AMT"/>
+            </refund_amt>
+          </refund_item>
+        </tt:loop>
+      </refund_tab>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

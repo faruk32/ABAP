@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Pharmacy Sale Register",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Pharmacy Sale Register"
+  },
+  "ui5AppDetails": {
+    "appId": "ymispharsalereg.ymispharsalereg"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_41A25F83180D9055B2E6E2F2E1657374771586C6_TM",
+    "semanticObject": "ymis_ph_salereg",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_41A25F83180D9055B2E6E2F2E1657374771586C6_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Pharmacy Sale Register"
+      }
+    }
+  ]
+}

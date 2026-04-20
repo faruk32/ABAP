@@ -1,0 +1,26 @@
+managed implementation in class zbp_hims_i_hsn_code unique;
+strict ( 2 );
+with draft;
+define behavior for zhims_i_hsn_code //alias <alias_name>
+persistent table zhsn
+draft table zhsn_dt
+lock master
+total etag zlcllastchanged
+authorization master ( instance )
+etag master zlastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  field ( readonly:update ) hsn,matnr;
+  static action UploadExcel parameter ZMU_PATIENT_REG_ABSTRACT;
+
+//  action preview parameter ztest_preview result [1] $self;
+
+}

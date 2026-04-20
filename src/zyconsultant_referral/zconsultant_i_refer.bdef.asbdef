@@ -1,0 +1,70 @@
+managed implementation in class zbp_consultant_i_refer unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZCONSULTANT_I_REFER alias ConsultantReferral
+persistent table zconsult_refer
+draft table zcons_refer_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+{
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Zuuid, uhid, PatientName, age, sex, ConsultantName, ConsName;
+  field ( readonly : update ) InpNum;
+  field ( numbering : managed ) zuuid;
+  field ( mandatory : create ) InpNum;
+  field ( features : instance ) ReferDr, Purpose, ReferralIntensity, Reason, Signature;
+
+  mapping for zconsult_refer
+    {
+      Zuuid             = ZUUID;
+      Uhid              = UHID;
+      InpNum            = INP_NUM;
+      PatientName       = PATIENT_NAME;
+      Age               = AGE;
+      Sex               = SEX;
+      ConsultantName    = CONSULTANT_NAME;
+      Diagnosis         = DIAGNOSIS;
+      ReferDr           = REFER_DR;
+      Department        = DEPARTMENT;
+      Purpose           = PURPOSE;
+      ReferralIntensity = REFERRAL_INTENSITY;
+      Reason            = REASON;
+      Signature         = SIGNATURE;
+      ReasonDate        = REASON_DATE;
+      ReasonTime        = REASON_TIME;
+      Findings          = FINDINGS;
+      OtherFinding      = OTHER_FINDING;
+      remarks           = remarks;
+      ConsName          = CONS_NAME;
+      ConsDate          = CONS_DATE;
+      ConsTime          = CONS_TIME;
+      ConsSign          = CONS_SIGN;
+      Type              = TYPE;
+      Attachment        = ATTACHMENT;
+      Mimetype          = MIMETYPE;
+      Filename          = FILENAME;
+      Zcreatedby        = ZCREATEDBY;
+      Zcreatedat        = ZCREATEDAT;
+      Zchangedby        = ZCHANGEDBY;
+      Zlcllastchanged   = ZLCLLASTCHANGED;
+      Zlastchanged      = ZLASTCHANGED;
+    }
+
+  determination setpredefined_data on modify { create; }
+  validation validatemandatory on save { create; update; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}

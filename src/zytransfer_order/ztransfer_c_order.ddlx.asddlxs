@@ -1,0 +1,150 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Transfer Order',
+        typeNamePlural: 'Transfer Orders',
+        title: {
+            type: #STANDARD, value: 'PatientCode'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZTRANSFER_C_ORDER with
+{
+  @UI.facet: [
+     {
+    id: 'PatientDetails',
+    purpose: #STANDARD,
+    position: 10,
+    targetQualifier: 'PatientDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Patient Details'
+    },
+    {
+    id: 'Present',
+    purpose: #STANDARD,
+    position: 20,
+    targetQualifier: 'Present',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Present'
+    },
+    {
+    id: 'TransferTo',
+    purpose: #STANDARD,
+    position: 30,
+    targetQualifier: 'TransferTo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Transfer To'
+    },
+    {
+    id: 'ProvisionalDiagnosis',
+    purpose: #STANDARD,
+    position: 40,
+    targetQualifier: 'ProvisionalDiagnosis',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Provisional Diagnosis'
+    },
+    {
+    id: 'CurrentStatus',
+    purpose: #STANDARD,
+    position: 50,
+    targetQualifier: 'CurrentStatus',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Current Status'
+    },
+    {
+    id: 'ReasonForShifting',
+    purpose: #STANDARD,
+    position: 60,
+    targetQualifier: 'ReasonForShifting',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Reason For Shifting'
+    },
+    {
+    id: 'FurtherPlan',
+    purpose: #STANDARD,
+    position: 70,
+    targetQualifier: 'FurtherPlan',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Further Plan and Recommendations'
+    },
+    {
+    id: 'Medication',
+    purpose: #STANDARD,
+    position: 80,
+    targetQualifier: 'Medication',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Medication'
+    },
+    {
+    id: 'TransferredBy',
+    purpose: #STANDARD,
+    position: 90,
+    targetQualifier: 'TransferredBy',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Transferred By'
+    },
+    {
+    id: 'ReceivedBy',
+    purpose: #STANDARD,
+    position: 100,
+    targetQualifier: 'ReceivedBy',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Received By'
+    }]
+  Zuuid;
+  @UI.identification: [{ type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.lineItem: [{ position: 10, label: 'Patient Code' },
+   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PatientDetails', label: 'PatientCode' }]
+  PatientCode;
+  @UI.lineItem: [{ position: 20, label: 'Patient Name' }]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PatientDetails', label: 'Patient Name' }]
+  PatientName;
+  @UI.lineItem: [{ position: 30, label: 'Age' }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'PatientDetails', label: 'Age' }]
+  Age;
+  @UI.lineItem: [{ position: 40, label: 'Sex' }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientDetails', label: 'Sex' }]
+  Sex;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Present', label: 'Doctor' }]
+  FromDr;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Present', label: 'Bed No.' }]
+  FromBed;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'TransferTo', label: 'Doctor' }]
+  ToDr;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'TransferTo', label: 'Bed No.' }]
+  ToBed;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ProvisionalDiagnosis', label: 'Provisional Diagnosis' }]
+  @UI.multiLineText: true
+  ProvDiagnosis;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'CurrentStatus', label: 'Current Status' }]
+  @UI.multiLineText: true
+  CurrentStatus;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ReasonForShifting', label: 'Reason For Shifting' }]
+  @UI.multiLineText: true
+  ShiftingReason;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'FurtherPlan', label: 'Further Plan' }]
+  @UI.multiLineText: true
+  FurtherPan;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Medication', label: 'Medication' }]
+  @UI.multiLineText: true
+  Medication;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'TransferredBy', label: 'Full Signature of MO' }]
+  FromSignature;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'TransferredBy', label: 'Date & Time' }]
+  FromTimestamp;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'TransferredBy', label: 'Registration No.' }]
+  FromRegistration;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ReceivedBy', label: 'Full Signature of MO' }]
+  ToSignature;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'ReceivedBy', label: 'Date' }]
+  zdate;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'ReceivedBy', label: 'Time' }]
+  ztime;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'ReceivedBy', label: 'Registration No.' }]
+  ToRegistration;
+  @UI.lineItem: [{ position: 50, label: 'Attachment' }]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'PatientDetails', label: 'Attachment' }]
+  Attachment;
+}

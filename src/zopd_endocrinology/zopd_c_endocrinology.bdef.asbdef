@@ -1,0 +1,26 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+define behavior for ZOPD_C_ENDOCRINOLOGY //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Resume;
+  use action Discard;
+  use action Activate;
+  use action Prepare;
+  use action ENDOCRI;
+  use association _med { create; with draft; }
+}
+
+define behavior for ZOPD_C_ENDOCRN_MED
+{
+ use update;
+ use delete;
+
+ use association _presc { with draft; }
+}

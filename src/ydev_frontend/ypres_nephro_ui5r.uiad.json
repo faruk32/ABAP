@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Nephrology",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Nephrology"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresnephrology.docpresnephrology"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_6CBFD08C972713930077A10E969D3E95AF627180_TM",
+    "semanticObject": "ypres_nephro",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_6CBFD08C972713930077A10E969D3E95AF627180_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Nephrology"
+      }
+    }
+  ]
+}

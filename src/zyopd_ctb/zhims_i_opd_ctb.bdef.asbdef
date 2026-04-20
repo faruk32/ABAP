@@ -1,0 +1,94 @@
+managed implementation in class zbp_hims_i_opd_ctb unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_OPD_CTB //alias <alias_name>
+persistent table zopd_ctb with additional save
+draft table zopd_ctb_dt
+lock master
+total etag zlastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+//early numbering
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Zlastchanged, Zlcllastchanged;
+  field ( readonly : update ) Zcustid, Zbookdate, Doctorid, Location;
+  association _child { create; with draft; }
+  //  field (mandatory: create) Zfname, Zmob;
+  //  field ( mandatory : create ) Zbookdate, Zscheduletime, Zclinictype, Zclinicschedule;
+  mapping for zopd_ctb
+    {
+      Zcustid         = zcustid;
+      tele_book_id    = tele_book_id;
+      Zpatientid      = zpatientid;
+      book_cat        = book_cat;
+      Location        = location;
+      Zclinicschedule = zclinicschedule;
+      Zfname          = zfname;
+      Zmname          = zmname;
+      Zlname          = zlname;
+      docname         = docname;
+      booking_type    = booking_type;
+      week_days       = week_days;
+      spec            = spec;
+      doctype         = doctype;
+      doctorid        = doctorid;
+      fromtime        = fromtime;
+      totime          = totime;
+      Zmob            = zmob;
+      Zpayer          = zpayer;
+      Zbookdate       = zbookdate;
+      Zscheduletime   = zscheduletime;
+      Zclinictype     = zclinictype;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  determination weekdayscal on modify { field Zbookdate; }
+
+  side effects
+  {
+    field Zbookdate affects field week_days;
+  }
+}
+define behavior for ZHIMS_I_OPD_CTB_SLOTS //alias <alias_name>
+persistent table zopd_ctb_slots with additional save
+draft table zopd_ctb_slot_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master zlastchanged
+early numbering
+{
+
+  update;
+  delete;
+  field ( readonly ) Slno, Doctorid, bookdate, Location;
+  field ( readonly : update ) Slot, Telebookingid;
+  mapping for zopd_ctb_slots
+    {
+      Doctorid      = doctorid;
+      Slno          = slno;
+      Bookdate      = bookdate;
+      Slot          = slot;
+      Location      = location;
+      Telebookingid = telebookingid;
+      Patient       = patient;
+      Patientid     = patientid;
+      payername     = payername;
+      Gender        = gender;
+      Mob           = mob;
+    }
+  association _parent { with draft; }
+  determination patname on modify { field Patientid; }
+  determination telebookingid on save { create; }
+  side effects
+  {
+    field Patientid affects field Patient, field Mob;
+  }
+}

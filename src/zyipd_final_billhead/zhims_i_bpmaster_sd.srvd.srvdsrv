@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Def ZHIMS_I_BPMASTER'
+define service ZHIMS_I_BPMASTER_SD {
+  expose ZHIMS_I_BPMASTER;
+}

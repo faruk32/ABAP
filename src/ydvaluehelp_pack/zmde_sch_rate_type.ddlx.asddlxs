@@ -1,0 +1,23 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Scheme Rate Type', 
+    typeNamePlural: 'Scheme Rate Types' 
+      }
+}
+annotate entity ZC_SCH_RATE_TYPE
+
+    with 
+{
+  @UI.facet: [ {
+    id: 'ZC_SCH_RATE_TYPE', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Scheme Rate Type', 
+    position: 1 
+  } ]
+   @UI.identification: [ { position: 1 , label: 'Scheme Rate Type'}  ]
+ @UI.lineItem: [ { position: 1, label: 'Scheme Rate Type' } ]
+    Schemerttyp;
+    
+}

@@ -1,0 +1,245 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Radiology Request',
+        typeNamePlural: 'Requests',
+        title: {
+            type: #STANDARD, value: 'AdmId'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZRADIO_C_REQ with
+{
+  @UI.facet: [
+     {
+    id: 'PatientDetails',
+    purpose: #STANDARD,
+    position: 10,
+    targetQualifier: 'PatientDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Patient Details'
+    },
+    {
+    id: 'ScanDetails',
+    purpose: #STANDARD,
+    position: 20,
+    targetQualifier: 'ScanDetails',
+    type: #COLLECTION,
+    label: 'Scan Details'
+    },
+  // adding subfacets for scan
+    {
+      id : 'Mammography',
+      parentId: 'ScanDetails',
+      purpose: #STANDARD,
+      position: 10,
+      targetQualifier: 'Mammo',
+      type : #FIELDGROUP_REFERENCE
+    },
+        {
+      id : 'XRay',
+      parentId: 'ScanDetails',
+      purpose: #STANDARD,
+      position: 20,
+      targetQualifier: 'XRAY',
+      type : #FIELDGROUP_REFERENCE
+    },
+            {
+      id : 'USG',
+      parentId: 'ScanDetails',
+      purpose: #STANDARD,
+      position: 30,
+      targetQualifier: 'USG',
+      type : #FIELDGROUP_REFERENCE
+    },
+            {
+      id : 'CTScan',
+      parentId: 'ScanDetails',
+      purpose: #STANDARD,
+      position: 40,
+      targetQualifier: 'CTScan',
+      type : #FIELDGROUP_REFERENCE
+    },
+                {
+      id : 'MRI',
+      parentId: 'ScanDetails',
+      purpose: #STANDARD,
+      position: 50,
+      targetQualifier: 'MRI',
+      type : #FIELDGROUP_REFERENCE
+    },
+                {
+      id : 'OtherScan',
+      parentId: 'ScanDetails',
+      purpose: #STANDARD,
+      position: 60,
+      targetQualifier: 'OtherScan',
+      type : #FIELDGROUP_REFERENCE
+    },
+    {
+    id: 'DoseDetails',
+    purpose: #STANDARD,
+    position: 30,
+    targetQualifier: 'DoseDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Radiation Dose / Special Instructions'
+    },
+    {
+    id: 'Checklist',
+    purpose: #STANDARD,
+    position: 40,
+    targetQualifier: 'Checklist',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Checklist for Radiographer'
+    },
+    {
+    id: 'Indication',
+    purpose: #STANDARD,
+    position: 50,
+    targetQualifier: 'Indication',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Clinical Indication'
+    },
+    {
+    id: 'Others',
+    purpose: #STANDARD,
+    position: 60,
+    targetQualifier: 'Others',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Other Examtions Required'
+    },
+    {
+    id: 'Refer',
+    purpose: #STANDARD,
+    position: 70,
+    targetQualifier: 'Refer',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Referring Clinical Signature'
+    },
+    {
+    id: 'Authorise',
+    purpose: #STANDARD,
+    position: 80,
+    targetQualifier: 'Authorise',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Authorised Details'
+    },
+    {
+    id: 'Operator',
+    purpose: #STANDARD,
+    position: 90,
+    targetQualifier: 'Operator',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Operator Details'
+    }]
+  @UI.identification: [{ type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.lineItem: [{ position: 10, label: 'Patient Code' },
+   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PatientDetails', label: 'Admission Id' }]
+  AdmId;
+  @UI.lineItem: [{ position: 20, label: 'Patient Name' }]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PatientDetails', label: 'Patient Name' }]
+  PatientName;
+  @UI.lineItem: [{ position: 25, label: 'UHID' }]
+  @UI.fieldGroup: [{ position: 25, qualifier: 'PatientDetails', label: 'UHID' }]
+  Uhid;
+  @UI.lineItem: [{ position: 30, label: 'Age' }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'PatientDetails', label: 'Age' }]
+  Age;
+  @UI.lineItem: [{ position: 40, label: 'Sex' }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientDetails', label: 'Sex' }]
+  Sex;
+  @UI.lineItem: [{ position: 50, label: 'Name of Consultant' }]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'PatientDetails', label: 'Name of Consultant' }]
+  Consultant;
+  @UI.lineItem: [{ position: 60, label: 'Date of Admission' }]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'PatientDetails', label: 'Date of Admission' }]
+  Doa;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'PatientDetails', label: 'Appointment' }]
+  Appointment;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'PatientDetails', label: 'Date' }]
+  EntryDate;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'PatientDetails', label: 'Time' }]
+  EntryTime;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'PatientDetails', label: 'Referring Consultant/GP' }]
+  RefConsultant;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'PatientDetails', label: 'Report / Films to' }]
+  Report;
+  @UI.fieldGroup: [{ position: 120, qualifier: 'PatientDetails', label: 'Pregnant' }]
+  Pregnant;
+  @UI.fieldGroup: [{ position: 130, qualifier: 'PatientDetails', label: 'LMP' }]
+  Lmp;
+  @UI.fieldGroup: [{ position: 5, qualifier: 'Mammo', label: 'Mammography' }]
+  Mammography;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Mammo', label: 'Mammography Description' }]
+  @UI.multiLineText: true
+  MammoDescrip;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'XRAY', label: 'X-Ray' }]
+  Xray;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'XRAY', label: 'X-Ray Description' }]
+  @UI.multiLineText: true
+  XrayDescrip;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'USG', label: 'USG' }]
+  Usg;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'USG', label: 'USG Description' }]
+  @UI.multiLineText: true
+  UsgDescrip;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'CTScan', label: 'CT Scan' }]
+  Ctscan;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'CTScan', label: 'CT Scan Description' }]
+  @UI.multiLineText: true
+  CtscanDescrip;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'MRI', label: 'MRI' }]
+  Mri;
+  @UI.fieldGroup: [{ position: 90, qualifier: 'MRI', label: 'MRI Description' }]
+  @UI.multiLineText: true
+  MriDescrip;
+  @UI.fieldGroup: [{ position: 100, qualifier: 'OtherScan', label: 'Others Special Radiology Intervention' }]
+  Others;
+  @UI.fieldGroup: [{ position: 110, qualifier: 'OtherScan', label: 'Others Description' }]
+  @UI.multiLineText: true
+  OthersDescrip;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'DoseDetails', label: 'Radiation Dose ( Gy*cm)' }]
+  RadDose;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'DoseDetails', label: 'Sec.' }]
+  Sec;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'DoseDetails', label: 'Special Instructions' }]
+  SpecInstruc;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Checklist', label: 'Correct Patient' }]
+  CorrPat;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Checklist', label: 'Patient Description' }]
+  @UI.multiLineText: true
+  CorrPatDescrip;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Checklist', label: 'Correct Side' }]
+  CorrSide;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Checklist', label: 'Side Description' }]
+  @UI.multiLineText: true
+  CorrSideDescrip;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Checklist', label: 'Correct Procedure' }]
+  CorrProc;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Checklist', label: 'Procedure Description' }]
+  @UI.multiLineText: true
+  CorrProcDescrip;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Indication', label: 'Description' }]
+  @UI.multiLineText: true
+  ClinicIndic;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Others', label: 'Description' }]
+  @UI.multiLineText: true
+  OtherExam;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Refer', label: 'Signature' }]
+  ReferSign;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Refer', label: 'Date' }]
+  ReferDate;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Authorise', label: 'Authorised By' }]
+  Authorized;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Authorise', label: 'Date' }]
+  AuthDate;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Operator', label: 'Operator' }]
+  Operator;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Operator', label: 'Date' }]
+  OperDate;
+  @UI.lineItem: [{ position: 70, label: 'Attachment' }]
+  @UI.fieldGroup: [{ position: 70, qualifier: 'PatientDetails', label: 'Attachment' }]
+  Attachment;
+}

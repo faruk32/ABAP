@@ -1,0 +1,313 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+    <form1>
+      <opd_bill>
+        <tt:value ref=".ROOT.OPD_BILL"/>
+      </opd_bill>
+      <patname>
+        <tt:value ref=".ROOT.PATNAME"/>
+      </patname>
+      <doc_name>
+        <tt:value ref=".ROOT.DOC_NAME"/>
+      </doc_name>
+      <bill_date>
+        <tt:value ref=".ROOT.BILL_DATE"/>
+      </bill_date>
+      <pat_age>
+        <tt:value ref=".ROOT.PAT_AGE"/>
+      </pat_age>
+      <uhid>
+        <tt:value ref=".ROOT.UHID"/>
+      </uhid>
+      <gender>
+        <tt:value ref=".ROOT.GENDER"/>
+      </gender>
+      <Vist_date>
+        <tt:value ref=".ROOT.VIST_DATE"/>
+      </Vist_date>
+      <payername>
+        <tt:value ref=".ROOT.PAYERNAME"/>
+      </payername>
+      <Table3>
+        <!--<tt:loop ref=".ROOT.ROW1">-->
+        <Row1>
+          <chieftxt>
+            <tt:value ref=".ROOT.CHIEFTXT"/>
+          </chieftxt>
+        </Row1>
+        <Row2>
+          <chiefvalue>
+            <tt:value ref=".ROOT.CHIEFVALUE"/>
+          </chiefvalue>
+        </Row2>
+        <Row3>
+          <present_txt>
+            <tt:value ref=".ROOT.PRESENT_TXT"/>
+          </present_txt>
+        </Row3>
+        <Row4>
+          <present_val>
+            <tt:value ref=".ROOT.PRESENT_VAL"/>
+          </present_val>
+        </Row4>
+        <Row5>
+          <allergy_txt>
+            <tt:value ref=".ROOT.ALLERGY_TXT"/>
+          </allergy_txt>
+        </Row5>
+        <Row6>
+          <allergy_val>
+            <tt:value ref=".ROOT.ALLERGY_VAL"/>
+          </allergy_val>
+        </Row6>
+      </Table3>
+
+      <nopain>
+        <tt:value ref=".ROOT.NOPAIN"/>
+      </nopain>
+      <pain>
+        <tt:value ref=".ROOT.PAIN"/>
+      </pain>
+      <pain_score>
+        <tt:value ref=".ROOT.PAIN_SCORE"/>
+      </pain_score>
+      <pmd_no>
+        <tt:value ref=".ROOT.PMD_NO"/>
+      </pmd_no>
+      <pmd_yes>
+        <tt:value ref=".ROOT.PMD_YES"/>
+      </pmd_yes>
+      <past_medi>
+        <tt:value ref=".ROOT.PAST_MEDI"/>
+      </past_medi>
+      <family_hist>
+        <tt:value ref=".ROOT.FAMILY_HIST"/>
+      </family_hist>
+      <social_hist>
+        <tt:value ref=".ROOT.SOCIAL_HIST"/>
+      </social_hist>
+      <current_medi>
+        <tt:value ref=".ROOT.CURRENT_MEDI"/>
+      </current_medi>
+
+      <Table1>
+        <Row1F/>
+        <Row1_txt/>
+        <tt:loop ref=".ROOT.ROW1_VAL">
+          <Row1_val>
+            <priE1>
+              <tt:value ref="PRIE1"/>
+            </priE1>
+            <priD1>
+              <tt:value ref="PRID1"/>
+            </priD1>
+            <priC1>
+              <tt:value ref="PRIC1"/>
+            </priC1>
+            <priB1>
+              <tt:value ref="PRIB1"/>
+            </priB1>
+            <priA1>
+              <tt:value ref="PRIA1"/>
+            </priA1>
+            <priA2>
+              <tt:value ref="PRIA2"/>
+            </priA2>
+            <priB2>
+              <tt:value ref="PRIB2"/>
+            </priB2>
+            <priC2>
+              <tt:value ref="PRIC2"/>
+            </priC2>
+            <priD2>
+              <tt:value ref="PRID2"/>
+            </priD2>
+            <priE2>
+              <tt:value ref="PRIE2"/>
+            </priE2>
+          </Row1_val>
+        </tt:loop>
+      </Table1>
+
+      <Table2>
+        <Row2F/>
+        <Row2_txt/>
+        <tt:loop ref=".ROOT.ROW2_VAL">
+          <Row2_val>
+            <pre8a>
+              <tt:value ref="PRE8A"/>
+            </pre8a>
+            <pre7a>
+              <tt:value ref="PRE7A"/>
+            </pre7a>
+            <pre6a>
+              <tt:value ref="PRE6A"/>
+            </pre6a>
+            <pre5a>
+              <tt:value ref="PRE5A"/>
+            </pre5a>
+            <pre4a>
+              <tt:value ref="PRE4A"/>
+            </pre4a>
+            <pre3a>
+              <tt:value ref="PRE3A"/>
+            </pre3a>
+            <pre2a>
+              <tt:value ref="PRE2A"/>
+            </pre2a>
+            <pre1a>
+              <tt:value ref="PRE1A"/>
+            </pre1a>
+            <pre1b>
+              <tt:value ref="PRE1B"/>
+            </pre1b>
+            <pre2b>
+              <tt:value ref="PRE2B"/>
+            </pre2b>
+            <pre3b>
+              <tt:value ref="PRE3B"/>
+            </pre3b>
+            <pre4b>
+              <tt:value ref="PRE4B"/>
+            </pre4b>
+            <pre5b>
+              <tt:value ref="PRE5B"/>
+            </pre5b>
+            <pre6b>
+              <tt:value ref="PRE6B"/>
+            </pre6b>
+            <pre7b>
+              <tt:value ref="PRE7B"/>
+            </pre7b>
+            <pre8b>
+              <tt:value ref="PRE8B"/>
+            </pre8b>
+          </Row2_val>
+        </tt:loop>
+      </Table2>
+
+      <Table4>
+        <tt:loop ref=".ROOT.ROW3_VAL1">
+          <Row3_val1>
+            <in16>
+              <tt:value ref="IN16"/>
+            </in16>
+            <in11>
+              <tt:value ref="IN11"/>
+            </in11>
+            <in26>
+              <tt:value ref="IN26"/>
+            </in26>
+          </Row3_val1>
+        </tt:loop>
+
+        <tt:loop ref=".ROOT.ROW3_VAL2">
+          <Row3_val2>
+            <in46>
+              <tt:value ref="IN46"/>
+            </in46>
+            <in31>
+              <tt:value ref="IN31"/>
+            </in31>
+            <in36>
+              <tt:value ref="IN36"/>
+            </in36>
+          </Row3_val2>
+        </tt:loop>
+      </Table4>
+
+      <medicine>
+        <HeaderRow/>
+        <tt:loop ref=".ROOT.DISCHARGE_ITEM">
+          <discharge_item>
+            <medi>
+              <tt:value ref="MEDI"/>
+            </medi>
+            <route>
+              <tt:value ref="ROUTE"/>
+            </route>
+            <Dosage>
+              <tt:value ref="DOSAGE"/>
+            </Dosage>
+            <value>
+              <tt:value ref="VALUE"/>
+            </value>
+            <duration>
+              <tt:value ref="DURATION"/>
+            </duration>
+            <when>
+              <tt:value ref="WHEN"/>
+            </when>
+          </discharge_item>
+        </tt:loop>
+      </medicine>
+
+      <Table_other>
+        <tt:loop ref=".ROOT.ROW_OTHER">
+          <Row_other>
+            <medi_other>
+              <tt:value ref="MEDI_OTHER"/>
+            </medi_other>
+            <others>
+              <tt:value ref="OTHERS"/>
+            </others>
+          </Row_other>
+        </tt:loop>
+      </Table_other>
+
+      <oral>
+        <tt:value ref=".ROOT.ORAL"/>
+      </oral>
+      <others>
+        <tt:value ref=".ROOT.OTHERS"/>
+      </others>
+      <pdfd>
+        <tt:value ref=".ROOT.PDFD"/>
+      </pdfd>
+      <inv_plan>
+        <tt:value ref=".ROOT.INV_PLAN"/>
+      </inv_plan>
+      <medi_adv>
+        <tt:value ref=".ROOT.MEDI_ADV"/>
+      </medi_adv>
+      <hr_yes>
+        <tt:value ref=".ROOT.HR_YES"/>
+      </hr_yes>
+      <hr_no>
+        <tt:value ref=".ROOT.HR_NO"/>
+      </hr_no>
+      <elos>
+        <tt:value ref=".ROOT.ELOS"/>
+      </elos>
+      <remarks_val>
+        <tt:value ref=".ROOT.REMARKS_VAL"/>
+      </remarks_val>
+      <follow_dt>
+        <tt:value ref=".ROOT.FOLLOW_DT"/>
+      </follow_dt>
+      <curr_date>
+        <tt:value ref=".ROOT.CURR_DATE"/>
+      </curr_date>
+      <curr_time>
+        <tt:value ref=".ROOT.CURR_TIME"/>
+      </curr_time>
+      <doc_name2>
+        <tt:value ref=".ROOT.DOC_NAME2"/>
+      </doc_name2>
+      <doc_deg>
+        <tt:value ref=".ROOT.DOC_DEG"/>
+      </doc_deg>
+      <doc_reg_no>
+        <tt:value ref=".ROOT.DOC_REG_NO"/>
+      </doc_reg_no>
+      <signature>
+        <tt:value ref=".ROOT.SIGNATURE"/>
+      </signature>
+    </form1>
+  </tt:template>
+
+</tt:transform>

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Anaesthesia Consent",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Anaesthesia Consent"
+  },
+  "ui5AppDetails": {
+    "appId": "anaesthesiaconsent.anaesthesiaconsent"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_BD5F49665D0D2B34508943A1CBA4D0592F0ADC15_TM",
+    "semanticObject": "zanaes_consent",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_BD5F49665D0D2B34508943A1CBA4D0592F0ADC15_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Anaesthesia Consent"
+      }
+    }
+  ]
+}

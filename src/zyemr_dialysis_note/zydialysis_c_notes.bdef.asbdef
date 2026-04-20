@@ -1,0 +1,27 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZYDIALYSIS_C_NOTES alias notes
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Activate;
+  use action Discard;
+  use action Edit;
+  use action Resume;
+  use action Prepare;
+  use action print_form;
+
+  use association _Orders { create; with draft; }
+}
+
+define behavior for ZYDIALYSIS_C_ORDERS alias orders
+{
+  use update;
+  use delete;
+
+  use association _Notes { with draft; }
+}

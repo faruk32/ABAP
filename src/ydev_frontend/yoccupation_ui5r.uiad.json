@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Occupation",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Occupation"
+  },
+  "ui5AppDetails": {
+    "appId": "occupation"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_D7FB91ECCB4DE7E994EC6B0CA982EB48BDF5D5C1_TM",
+    "semanticObject": "yoccupation",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_D7FB91ECCB4DE7E994EC6B0CA982EB48BDF5D5C1_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Occupation"
+      }
+    }
+  ]
+}

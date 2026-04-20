@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Dental Surgery",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Dental Surgery"
+  },
+  "ui5AppDetails": {
+    "appId": "docpresdental.docpresdental"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_90FDDBB6842F639B6B23568B5B35178E2D9CA32F_TM",
+    "semanticObject": "ypres_dental",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_90FDDBB6842F639B6B23568B5B35178E2D9CA32F_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Dental Surgery"
+      }
+    }
+  ]
+}

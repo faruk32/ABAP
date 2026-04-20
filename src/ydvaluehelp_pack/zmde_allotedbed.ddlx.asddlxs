@@ -1,0 +1,41 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Allotted Bed Table',
+    typeNamePlural: 'Allotted Bed Tables'
+      }
+}
+annotate entity ZC_ALLOTEDBED with
+{
+  @UI.identification: [ {
+      position: 1
+    } ]
+  @UI.lineItem: [ {
+    position: 1
+  } ]
+  @UI.facet: [ {
+    id: 'ZC_ALLOTEDBED',
+    purpose: #STANDARD,
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Allotted Bed Table',
+    position: 1
+  } ]
+  Allocbed;
+  @UI.identification: [ {
+    position: 2,
+     label: 'Chargeable Bed Type'
+  } ]
+  @UI.lineItem: [ {
+    position: 2,
+         label: 'Chargeable Bed Type'
+  } ]
+//  @UI.facet: [ {
+//    id: 'ZC_ALLOTEDBED2',
+//    purpose: #STANDARD,
+//    type: #IDENTIFICATION_REFERENCE,
+//    label: 'Chargeable Bed Type',
+//    position: 1
+//  } ]
+  cbed_type;
+
+}

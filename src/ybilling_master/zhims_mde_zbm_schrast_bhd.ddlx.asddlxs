@@ -1,0 +1,83 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName: 'Bill Header Details',
+typeNamePlural: 'Bill Header Details',
+description:{
+type: #STANDARD
+}}
+annotate entity ZHIMS_C_ZBM_SCHRAST_BHD
+    with 
+{
+    @UI.facet: [
+     {
+                    id: 'BhInfo',
+                    purpose: #STANDARD,
+                    position: 10,
+                    targetQualifier: 'BH_INFO',
+                    type: #FIELDGROUP_REFERENCE,
+                    label: 'Scheme Rate Type Bill Head Details'
+                    }]
+  @UI.lineItem: [{position: 10, label: 'Sl No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Sl No'
+  @UI.fieldGroup: [{ position: 10, label: 'Sl No' , qualifier: 'BH_INFO'}]
+  @UI.identification: [{ position: 10 }]                              
+    Itemno; 
+  @UI.lineItem: [{position: 20, label: 'Bill Head', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Bill Head'
+  @UI.fieldGroup: [{ position: 20, label: 'Bill Head' , qualifier: 'BH_INFO'}]
+  @UI.identification: [{ position: 20 }]             
+    Billhead;
+  @UI.lineItem: [{position: 30, label: 'Department', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Department'
+  @UI.fieldGroup: [{ position: 30, label: 'Department' , qualifier: 'BH_INFO'}]
+  @UI.identification: [{ position: 30 }]            
+    Dept;
+  @UI.lineItem: [{position: 40, label: 'Increment(%)', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Increment(%)'
+  @UI.fieldGroup: [{ position: 40, label: 'Increment(%)' , qualifier: 'BH_INFO'}]
+  @UI.identification: [{ position: 40 }]             
+    Zincrement;
+  @UI.lineItem: [{position: 50, label: 'Rounded', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Rounded'
+  @UI.fieldGroup: [{ position: 50, label: 'Rounded' , qualifier: 'BH_INFO'}]
+  @UI.identification: [{ position: 50 }]          
+    Incrounded;  
+  @UI.lineItem: [{position: 60, label: 'Rounded Type', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Rounded Type'
+  @UI.fieldGroup: [{ position: 60, label: 'Rounded Type' , qualifier: 'BH_INFO'}]
+  @UI.identification: [{ position: 60 }]       
+    Incroundedtyp;
+  @UI.lineItem: [{position: 70, label: 'Discount(%)', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Discount(%)'
+  @UI.fieldGroup: [{ position: 70, label: 'Discount(%)' , qualifier: 'BH_INFO'}]
+  @UI.identification: [{ position: 70 }]       
+    Disc;
+  @UI.lineItem: [{position: 80, label: 'Rounded', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Rounded'
+  @UI.fieldGroup: [{ position: 80, label: 'Rounded' , qualifier: 'BH_INFO'}]
+  @UI.identification: [{ position: 80 }]                
+    Discrounded;
+  @UI.lineItem: [{position: 90, label: 'Rounded Type', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 90 }]
+  @EndUserText.label: 'Rounded Type'
+  @UI.fieldGroup: [{ position: 90, label: 'Rounded Type' , qualifier: 'BH_INFO'}]
+  @UI.identification: [{ position: 90 }]         
+    Discroundedtyp;
+  @UI.lineItem: [{position: 100, label: 'Sarvice Charge(%)', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Sarvice Charge(%)'
+  @UI.fieldGroup: [{ position: 100, label: 'Sarvice Charge(%)' , qualifier: 'BH_INFO'}]
+  @UI.identification: [{ position: 100 }]      
+    Sarvicechrg;        
+
+    
+}

@@ -1,0 +1,40 @@
+managed implementation in class zbp_hims_i_refund_hdr_mis unique;
+strict ( 2 );
+
+define behavior for ZHIMS_I_REFUND_HDR_MIS //alias <alias_name>
+persistent table zopd_bill
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+//  create;
+//  update;
+//  delete;
+  field ( readonly ) opd_bill, payer;
+  association _CLINICZ { create; }
+  association _SERVICE { create; }
+}
+
+define behavior for ZHIMS_I_REFUND_CLINICZ_MIS //alias <alias_name>
+persistent table zclinic_book
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+{
+//  update;
+//  delete;
+  field ( readonly ) opd_id, slno, payer;
+  association _parent;
+}
+
+define behavior for ZHIMS_I_REFUND_SERVICE_MIS //alias <alias_name>
+persistent table zservices
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+{
+//  update;
+//  delete;
+  field ( readonly ) opd_id, slno, payer;
+  association _parent;
+}

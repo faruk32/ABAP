@@ -1,0 +1,18 @@
+projection ;
+strict ( 2 );
+use draft;
+use side effects;
+define behavior for ZHIMS_C_CONFIG_LOGIN
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+}

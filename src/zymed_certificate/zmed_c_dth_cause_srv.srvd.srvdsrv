@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Med. Cert. Death Cause'
+define service ZMED_C_DTH_CAUSE_SRV {
+  expose ZMED_C_DTH_CAUSE as MedDeathCause;
+}

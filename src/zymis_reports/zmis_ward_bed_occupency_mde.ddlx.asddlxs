@@ -1,0 +1,107 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'Ward Bed Occupency',
+typeNamePlural: 'Ward Bed Occupency'
+
+}
+annotate entity ZMIS_WARD_BED_OCCUPENCY with
+{
+  @UI.facet: [{
+   id:'Collection',
+   purpose: #STANDARD,
+   type: #COLLECTION,
+   label: 'Ward Bed Occupency'
+   },
+         {
+   id:'HeaderInfo',
+   purpose: #STANDARD,
+   parentId: 'Collection',
+   position: 20,
+   type: #FIELDGROUP_REFERENCE,
+   label: 'Ward Bed Occupency',
+   targetQualifier: 'hdrGroup'
+
+   }]
+
+  //   @UI.lineItem: [{ position: 1, label: 'Bed No', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @EndUserText.label: 'Bed No'
+  currentbed1;
+  @UI.lineItem: [{ position: 1, label: 'Bed', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Bed', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Bed'
+  bed;
+  @UI.lineItem: [{ position: 10, label: 'Patient Name', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Patient Name'
+  full_name;
+  @UI.lineItem: [{ position: 15, label: 'Admission Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Admission Id', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Admission Id'
+  adm_id;
+  @UI.lineItem: [{ position: 20, label: 'Admission Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Admission Date', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Admission Date'
+  eff_date;
+  //  @UI.lineItem: [{ position: 25, label: 'Admission Under', importance: #HIGH }] //List Report
+  ////  @UI.selectionField: [{ position: 25 }]
+  //  @UI.fieldGroup: [{ position: 25, label: 'Admission Under', qualifier: 'hdrGroup' }]  //Object Page
+  //  @EndUserText.label: 'Admission Under'
+  //  adm_under;
+  @UI.lineItem: [{ position: 25, label: 'Admission Under', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 25 }]
+  @UI.fieldGroup: [{ position: 25, label: 'Admission Under', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Admission Under'
+  concatenated_doctor;
+  @UI.lineItem: [{ position: 26, label: 'Key Person 1', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 25 }]
+  @UI.fieldGroup: [{ position: 26, label: 'Key Person 1', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Key Person 1'
+  concatenated_kpname;
+  @UI.lineItem: [{ position: 30, label: 'Key Person 1 Mob No', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Key Person 1 Mob No', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Key Person 1 Mob No'
+  kp_phone;
+  @UI.lineItem: [{ position: 35, label: 'Gurdian Name', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 35 }]
+  @UI.fieldGroup: [{ position: 35, label: 'Gurdian Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Gurdian Name'
+  concatenated_Guardianname;
+  @UI.lineItem: [{ position: 40, label: 'Status', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Status', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Status'
+  payeruhid;
+  @UI.lineItem: [{ position: 45, label: ' ', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 45 }]
+  @UI.fieldGroup: [{ position: 45, label: ' ', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: ' '
+  special_field;
+  @UI.lineItem: [{ position: 45, label: ' ', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 45 }]
+  @UI.fieldGroup: [{ position: 45, label: ' ', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: ' '
+  special_field1;
+
+
+  @UI.lineItem: [{ position: 50, label: 'Probable Discharge Date', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 45 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Probable Discharge Date', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: ' '
+  Zmdate;
+
+  @UI.lineItem: [{ position: 60, label: 'Patient Info', importance: #HIGH }] //List Report
+  
+  @UI.fieldGroup: [{ position: 60, label: 'Patient Info', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: ' '
+  diswflag;
+
+
+
+}

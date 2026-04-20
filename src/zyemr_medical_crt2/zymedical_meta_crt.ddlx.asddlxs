@@ -1,0 +1,148 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Medical Certificate of Cause of Death',
+        typeNamePlural: 'Medical Certificate of Cause of Death',
+        title: {
+            type: #STANDARD, value: 'PatientCode'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZYMEDICAL_C_CRT with
+{
+  @UI.facet: [
+  {
+  id: 'Patientid',
+    purpose: #STANDARD,
+    position: 10,
+    type: #COLLECTION,
+    label: 'Patient Death Report'
+     },
+     {
+      id: 'Patientinfo',
+      purpose: #STANDARD,
+      parentId: 'Patientid',
+      position: 10,
+      targetQualifier: 'Patientinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Patient Death Report'
+    },
+      {
+      id: 'Deceasedid',
+    purpose: #STANDARD,
+    position: 20,
+    type: #COLLECTION,
+    label: 'Name of Deceased'
+     },
+     {
+      id: 'Deceasedinfo',
+      purpose: #STANDARD,
+      parentId: 'Deceasedid',
+      position: 10,
+      targetQualifier: 'Deceasedinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Name of Deceased'
+    },
+     {
+      id: 'Deathid',
+    purpose: #STANDARD,
+    position: 30,
+    type: #COLLECTION,
+    label: 'Cause of Death'
+     },
+     {
+      id: 'Deathinfo',
+      purpose: #STANDARD,
+      parentId: 'Deathid',
+      position: 10,
+      targetQualifier: 'Deathinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Cause of Death'
+    },
+    {
+      id: 'Signatureid',
+    purpose: #STANDARD,
+    position: 40,
+    type: #COLLECTION,
+    label: 'Signature of Doctor'
+     },
+     {
+      id: 'Signatureinfo',
+      purpose: #STANDARD,
+      parentId: 'Signatureid',
+      position: 10,
+      targetQualifier: 'Signatureinfo',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Signature of Doctor'
+    }]
+
+  @UI: {lineItem: [{ position : 10, label: 'Patientcode', importance: #HIGH  },
+  { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+  selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 10, qualifier: 'Patientinfo', label: 'Admission ID' }],
+  identification: [{ position: 10 },
+               { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH } ] }
+  PatientCode;
+  @UI: {lineItem: [{ position : 20, label: 'Patientname', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Patientinfo', label: 'Patient Name' }]}
+  PatientName;
+  @UI: {lineItem: [{ position : 30, label: 'S/W/D of', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'Patientinfo', label: 'S/W/D of' }]}
+  Resident;
+  @UI: {lineItem: [{ position : 40, label: 'Under resident of', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'Patientinfo', label: 'Under resident of' }]}
+  @UI.multiLineText: true
+  Under;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Patientinfo', label: 'Date from' }]
+  DateFrm;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Patientinfo', label: 'Date to' }]
+  DateTo;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Patientinfo', label: 'Died on' }]
+  Died;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'Patientinfo', label: 'Died at' }]
+  Time;
+  @UI: {lineItem: [{ position : 50, label: 'Attachment', importance: #HIGH  }],
+  fieldGroup: [{ position: 90, qualifier: 'Patientinfo', label: 'Attachment' }]}
+  Attachment;
+
+  @UI: {lineItem: [{ position : 60, label: 'Gender', importance: #HIGH  }],
+  fieldGroup: [{ position: 10, qualifier: 'Deceasedinfo', label: 'Gender' }]}
+  Sex;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Deceasedinfo', label: 'Age in completed years' }]
+  CmpYear;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Deceasedinfo', label: 'Age in Months' }]
+  AgeMnth;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Deceasedinfo', label: 'Age in Days' }]
+  AgeDay;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Deceasedinfo', label: 'Age in Hours' }]
+  AgeHr;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Deathinfo', label: '(a) as consequences of' }]
+  @UI.multiLineText: true
+  DueConsA;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Deathinfo', label: '(b) as consequences of' }]
+  @UI.multiLineText: true
+  DueConsB;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Deathinfo', label: '(c) as consequences of' }]
+  @UI.multiLineText: true
+  DueConsC;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Deathinfo', label: 'Interval between onset & death' }]
+  @UI.multiLineText: true
+  IntervalDth;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'Deathinfo', label: 'Use of statistical offive' }]
+  @UI.multiLineText: true
+  UseOffice;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'Deathinfo', label: 'was pregnancy the death associated with' }]
+  DeathYesNo;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'Deathinfo', label: 'Date of Verification' }]
+  VerifDate;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Signatureinfo', label: 'Signature of Doctor' }]
+  Doctor;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Signatureinfo', label: 'Date of Signature Doctor' }]
+  Date1;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Signatureinfo', label: 'Time of Signature Doctor' }]
+  Time1;
+
+}

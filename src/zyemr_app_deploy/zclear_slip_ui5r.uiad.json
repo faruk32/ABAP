@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Clearance Slip",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Clearance Slip"
+  },
+  "ui5AppDetails": {
+    "appId": "clearslip.clearslip"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_31283CC82C407612C8F0A56C43381DAEAB5E22E8_TM",
+    "semanticObject": "zclear_slip",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_31283CC82C407612C8F0A56C43381DAEAB5E22E8_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Clearance Slip"
+      }
+    }
+  ]
+}

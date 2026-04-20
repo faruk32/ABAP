@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Material Expiry List",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Material Expiry List"
+  },
+  "ui5AppDetails": {
+    "appId": "ymisexplist.ymisexplist"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_E985C0EA0EEC27623AF2A7A0FD89D4DCE0AB1F7D_TM",
+    "semanticObject": "ymis_exp_list",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_E985C0EA0EEC27623AF2A7A0FD89D4DCE0AB1F7D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Material Expiry List"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    description:{
+        label: '',
+        type: #STANDARD
+        }
+        }
+annotate entity ZPHAR_RFND_CONFIRM with
+{
+  @EndUserText.label: 'I acknowledge that the refunded medicine(s) have been received and the return has been successfully recorded in the Pharmacy system.'
+  zyes;
+
+
+}

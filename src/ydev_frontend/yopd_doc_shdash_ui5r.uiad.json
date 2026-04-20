@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "OPD Doctor Scheduling Dashboard",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "OPD Doctor Scheduling Dashboard"
+  },
+  "ui5AppDetails": {
+    "appId": "opddocdash"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_56E883073EC287412338E00854BAF7EE05FD0A9B_TM",
+    "semanticObject": "YOPD_DOC_SHDASH",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_56E883073EC287412338E00854BAF7EE05FD0A9B_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "OPD Doctor Scheduling Dashboard"
+      }
+    }
+  ]
+}

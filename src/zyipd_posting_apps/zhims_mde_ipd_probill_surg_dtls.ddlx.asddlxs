@@ -1,0 +1,248 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Surgery',
+    typeNamePlural: 'Surgeries'
+ }
+annotate entity ZHIMS_C_IPD_PROBILL_SURG_DTLS with
+{
+  @UI.facet: [{
+
+      id:'Surgery',
+      purpose: #STANDARD,
+      position: 20,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Surgery' ,
+      targetQualifier: 'hdrGroup'
+       },
+       {
+       id:'ProInfo',
+      purpose: #STANDARD,
+      position: 30,
+      type: #LINEITEM_REFERENCE,
+      label: 'Surgical Procedure',
+
+      targetElement: '_SURGPR'
+       },
+     {
+     id:'RoleInfo',
+    purpose: #STANDARD,
+    position: 40,
+    type: #LINEITEM_REFERENCE,
+    label: 'Role Play',
+
+    targetElement: '_SURGRO'
+     },
+     {
+      id: 'ROLE_INFO',          // Tab for Role Information
+      purpose: #STANDARD,
+      type:#COLLECTION,
+      position: 45,
+      label: 'Role Play Amount'
+      },
+      {
+      id: 'ROLEINFO',
+      purpose: #STANDARD,
+      parentId: 'ROLE_INFO',
+      position: 20,
+      targetQualifier: 'ROLEINFO',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Role Play Amount'
+      },
+      {
+      id: 'Dept_INFO',          // Tab for Dept Information
+      purpose: #STANDARD,
+      type:#COLLECTION,
+      position: 46,
+      label: 'Department & Presets'
+      },
+      {
+      id: 'DEPTINFO',
+      purpose: #STANDARD,
+      parentId: 'Dept_INFO',
+      position: 20,
+      targetQualifier: 'DEPTINFO',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Department & Presets'
+      },
+     {
+     id:'DrugInfo',
+    purpose: #STANDARD,
+    position: 50,
+    type: #LINEITEM_REFERENCE,
+    label: 'Drug Batch',
+
+    targetElement: '_SURGDR'
+     },
+     {
+     id:'MateInfo',
+    purpose: #STANDARD,
+    position: 60,
+    type: #LINEITEM_REFERENCE,
+    label: 'OT',
+
+    targetElement: '_SURGMA'
+     },
+     {
+      id: 'AMT_INFO',          // Tab for Amount Information
+      purpose: #STANDARD,
+      type:#COLLECTION,
+      position: 65,
+      label: 'Drug Amount'
+      },
+      {
+      id: 'AMTINFO',
+      purpose: #STANDARD,
+      parentId: 'AMT_INFO',
+      position: 20,
+      targetQualifier: 'AMTINFO',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Drug Amount'
+      },
+     {
+      id: 'LOG_INFO',          // Tab for Log Information
+      purpose: #STANDARD,
+      type:#COLLECTION,
+      position: 70,
+      label: 'LOG Information'
+      },
+      {
+      id: 'LOGINFO',
+      purpose: #STANDARD,
+      parentId: 'LOG_INFO',
+      position: 20,
+      targetQualifier: 'LOGINFO',
+      type: #FIELDGROUP_REFERENCE,
+      label: 'LOG Information'
+      }
+
+     ]
+
+
+  @UI.lineItem: [{ position: 10, label: 'Patient Id', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Id', qualifier: 'hdrGroup' }]  //Object Page
+  @UI.identification: [{ position: 10 },{ position: 10, type: #FOR_ACTION, dataAction: 'Post', label: 'Post'}]
+  patientid;
+
+  @UI.lineItem: [{ position: 15, label: 'Admission ID', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Admission ID', qualifier: 'hdrGroup' }]  //Object Page
+  admid;
+
+  //    @UI.lineItem: [{ position: 16, label: 'Patient Name', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 16 }]
+  //    @UI.fieldGroup: [{ position: 16, label: 'Patient Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Patient Name'
+  patname;
+
+  @UI.lineItem: [{ position: 20, label: 'Description', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Description', qualifier: 'hdrGroup' }]  //Object Page
+  des;
+  @UI.lineItem: [{ position: 20, label: 'Type Of', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Type Of', qualifier: 'hdrGroup' }]  //Object Page
+  typeof;
+
+  @UI.lineItem: [{ position: 30, label: 'Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Date', qualifier: 'hdrGroup' }]  //Object Page
+  sydate;
+
+  @UI.lineItem: [{ position: 40, label: 'Time', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Time', qualifier: 'hdrGroup' }]  //Object Page
+  sytime;
+
+  @UI.lineItem: [{ position: 50, label: 'Surgery Start Date', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Surgery Start Date', qualifier: 'hdrGroup' }]  //Object Page
+  sursdat;
+
+  @UI.lineItem: [{ position: 60, label: 'Surgery Start Time', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Surgery Start Time', qualifier: 'hdrGroup' }]  //Object Page
+  surstime;
+
+  @UI.lineItem: [{ position: 70, label: 'Surgery End Date', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Surgery End Date', qualifier: 'hdrGroup' }]  //Object Page
+  suredat;
+
+  @UI.lineItem: [{ position: 80, label: 'Surgery End Time', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Surgery End Time', qualifier: 'hdrGroup' }]  //Object Page
+  suretime;
+
+  @UI.lineItem: [{ position: 100, label: 'Surgeon', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Surgeon', qualifier: 'ROLEINFO' }]  //Object Page
+  //    CukyField;
+  surgeon;
+
+  @UI.lineItem: [{ position: 110, label: 'Anesthetist', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Anesthetist', qualifier: 'ROLEINFO' }]  //Object Page
+  anesthetist;
+
+  @UI.lineItem: [{ position: 120, label: 'Assistant', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 120 }]
+  @UI.fieldGroup: [{ position: 120, label: 'Assistant', qualifier: 'ROLEINFO' }]  //Object Page
+  assistant;
+
+  @UI.lineItem: [{ position: 130, label: 'Other Speciality', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 130 }]
+  @UI.fieldGroup: [{ position: 130, label: 'Other Speciality', qualifier: 'ROLEINFO' }]  //Object Page
+  othspc;
+
+  @UI.lineItem: [{ position: 140, label: 'Organizational Unit', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 140 }]
+  @UI.fieldGroup: [{ position: 140, label: 'Organizational Unit', qualifier: 'DEPTINFO' }]  //Object Page
+  orgunit;
+
+  @UI.lineItem: [{ position: 150, label: 'Drug Preset', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 150 }]
+  @UI.fieldGroup: [{ position: 150, label: 'Drug Preset', qualifier: 'DEPTINFO' }]  //Object Page
+  durgpre;
+
+  @UI.lineItem: [{ position: 160, label: 'Drug Amount', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 160 }]
+  @UI.fieldGroup: [{ position: 160, label: 'Drug Amount', qualifier: 'AMTINFO' }]  //Object Page
+  drugamt;
+
+  @UI.lineItem: [{ position: 170, label: 'Net Amount', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 170 }]
+  @UI.fieldGroup: [{ position: 170, label: 'Net Amount', qualifier: 'AMTINFO' }]  //Object Page
+  netamt;
+
+  @UI.lineItem: [{ position: 171, label: 'Cancel Amount', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 171 }]
+  @UI.fieldGroup: [{ position: 171, label: 'Cancel Amount', qualifier: 'AMTINFO' }]  //Object Page
+  cancelamt;
+
+  @UI.lineItem: [{ position: 180, label: 'Created By', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 180 }]
+  @UI.fieldGroup: [{ position: 180, label: 'Created By', qualifier: 'LOGINFO' }]  //Object Page
+  zcreatedby;
+
+  @UI.lineItem: [{ position: 190, label: 'Created At', importance: #LOW }] //List Report
+  //    @UI.selectionField: [{ position: 190 }]
+  @UI.fieldGroup: [{ position: 190, label: 'Created At', qualifier: 'LOGINFO' }]  //Object Page
+  zcreatedat;
+
+  @UI.lineItem: [{ position: 200, label: 'Changed By', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 200 }]
+  @UI.fieldGroup: [{ position: 200, label: 'Changed By', qualifier: 'LOGINFO' }]  //Object Page
+  zchngdby;
+
+  @UI.lineItem: [{ position: 210, label: 'Last Local Changed', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 210 }]
+  @UI.fieldGroup: [{ position: 210, label: 'Last Local Changed', qualifier: 'LOGINFO' }]  //Object Page
+  zlcllastchanged;
+
+  @UI.lineItem: [{ position: 230, label: 'Last Changed', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 230 }]
+  @UI.fieldGroup: [{ position: 230, label: 'Last Changed', qualifier: 'LOGINFO' }]  //Object Page
+  zlastchanged;
+
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service definition for Dialysis Notes'
+define service ZDIALYSIS_NOTEUI4 {
+  expose ZYDIALYSIS_C_NOTES  as notes;
+  expose ZYDIALYSIS_C_ORDERS as orders;
+}

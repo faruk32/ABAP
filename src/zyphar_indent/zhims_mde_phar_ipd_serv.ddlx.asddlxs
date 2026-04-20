@@ -1,0 +1,54 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+typeName: 'Molecule IPD Service',
+typeNamePlural: 'Molecule IPD Service'
+  }
+annotate entity ZHIMS_C_PHAR_IPD_SERV with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'Molecule IPD Service'
+  },
+        {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Molecule IPD Service',
+  targetQualifier: 'hdrGroup'
+
+  }]
+  @UI.lineItem: [{ position: 20, label: 'Molecule', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Molecule', qualifier: 'hdrGroup' }]  //Object Page
+  Molecule;
+  @UI.lineItem: [{ position: 10, label: 'Molecule Material', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Molecule Material', qualifier: 'hdrGroup' }]  //Object Page
+  Matnr;
+  @UI.lineItem: [{ position: 30, label: 'Brand Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Brand Name', qualifier: 'hdrGroup' }]  //Object Page
+  Maktx;
+  @UI.lineItem: [{ position: 50, label: 'Service Material Code', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Service Material Code', qualifier: 'hdrGroup' }]  //Object Page
+  Smatnr;
+  @UI.lineItem: [{ position: 40, label: 'Service Package Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Service Package Name', qualifier: 'hdrGroup' }]  //Object Page
+  Sarvpackage;
+  @UI.lineItem: [{ position: 60, label: 'Material Group', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Material Group', qualifier: 'hdrGroup' }]  //Object Page
+  Matgrp;
+  //  Zcreatedby;
+  //  Zcreatedat;
+  //  Zchngdby;
+  //  Zlcllastchanged;
+  //  Zlastchanged;
+
+}

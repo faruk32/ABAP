@@ -1,0 +1,94 @@
+managed implementation in class zbp_ypre_i_dialysis unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZYPRE_I_DIALYSIS alias DIALYSIS
+persistent table zypre_dialysis
+draft table zypre_dia_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( numbering : managed ) zuuid;
+  field ( mandatory : create ) AdmId;
+  field ( readonly : update ) AdmId;
+  field ( readonly ) zuuid, PatientId, PatientName, Age, sex, consultant;
+  association _Orders { create; with draft; }
+
+  mapping for zypre_dialysis
+    {
+      zuuid           = zuuid;
+      admid           = adm_id;
+      patientid       = patient_id;
+      patientname     = patient_name;
+      age             = age;
+      sex             = sex;
+      consultant      = consultant;
+      zdate           = zdate;
+      chiefcomp       = chief_comp;
+      revsystem       = rev_system;
+      painscr         = pain_scr;
+      reaadm          = rea_adm;
+      docnm           = doc_nm;
+      date1           = date1;
+      time1           = time1;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+ side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}
+
+define behavior for ZYPRE_I_ORDERS alias orders
+persistent table zypre_orders
+draft table zypre_orders_dt
+lock dependent by _dialysis
+authorization dependent by _dialysis
+etag master zlcllastchanged
+{
+  update;
+  delete;
+  field ( numbering : managed ) sid;
+  field ( readonly ) zuuid, admid, sid, PatientId;
+  association _dialysis { with draft; }
+
+  mapping for zypre_orders
+    {
+      zuuid           = zuuid;
+      admid           = adm_id;
+      sid             = sid;
+      patientid       = patient_id;
+      drugnm          = drug_nm;
+      drugind         = drug_ind;
+      dose            = dose;
+      route           = route;
+      site            = site;
+      freq            = freq;
+      sign            = sign;
+      date2           = date2;
+      time2           = time2;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+}

@@ -1,0 +1,124 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'OPD Receipt Details',
+    typeNamePlural: 'MIS: OPD Receipts',
+    description:{
+        label: 'OPD Receipt Details',
+        type: #STANDARD
+    }
+ }
+annotate entity ZMIS_C_OPD_PDF_RCPT_ITM with
+{
+
+  @UI.facet: [{
+    id:'OPDReceipt',
+    purpose: #STANDARD,
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'OPD Receipts',
+    targetQualifier: 'OPDReceiptGroup'
+     }]
+
+  @UI.lineItem: [{ position: 10, label: 'OPD Bill No.', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'OPD Bill No.', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  opd_bill;
+
+  @UI.lineItem: [{ position: 20, label: 'SL. No.', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'SL. No.', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  slno;
+
+  @UI.lineItem: [{ position: 30, label: 'Payer', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Payer', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  payer;
+
+  @UI.lineItem: [{ position: 40, label: 'Payer UHID', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Payer UHID', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  payeruhid;
+
+  @UI.lineItem: [{ position: 50, label: 'Payment Mode', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Payment Mode', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  paymentmode;
+
+  @UI.lineItem: [{ position: 60, label: 'OPD Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'OPD Amount', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  opdamount;
+
+  @UI.lineItem: [{ position: 70, label: 'Marchant Bank', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Marchant Bank', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  marchantbank;
+
+  @UI.lineItem: [{ position: 80, label: 'Trace No.', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Trace No.', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  traceno;
+
+  @UI.lineItem: [{ position: 90, label: 'Approval Code', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Approval Code', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  approvalcode;
+
+  @UI.lineItem: [{ position: 100, label: 'ECS No.', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'ECS No.', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  ecsno;
+
+  @UI.lineItem: [{ position: 110, label: 'Cheque No.', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 110 }]
+  @UI.fieldGroup: [{ position: 110, label: 'Cheque No.', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  chequeno;
+
+  @UI.lineItem: [{ position: 120, label: 'Document No.', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 120 }]
+  @UI.fieldGroup: [{ position: 120, label: 'Document No.', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  documentsno;
+
+  @UI.lineItem: [{ position: 130, label: 'OPD Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 130 }]
+  @UI.fieldGroup: [{ position: 130, label: 'OPD Date', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  opddate;
+
+  @UI.lineItem: [{ position: 140, label: 'Bank Name', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 140 }]
+  @UI.fieldGroup: [{ position: 140, label: 'Bank Name', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  bank;
+
+  @UI.lineItem: [{ position: 150, label: 'Currency', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 150 }]
+  @UI.fieldGroup: [{ position: 150, label: 'Currency', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  cuky;
+
+  @UI.lineItem: [{ position: 160, label: 'Created By', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 160 }]
+  @UI.fieldGroup: [{ position: 160, label: 'Created By', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  zcreatedby;
+
+  @UI.lineItem: [{ position: 170, label: 'Created At', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 170 }]
+  @UI.fieldGroup: [{ position: 170, label: 'Created At', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  zcreatedat;
+
+  @UI.lineItem: [{ position: 180, label: 'Created By', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 180 }]
+  @UI.fieldGroup: [{ position: 180, label: 'Created By', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  zchngdby;
+
+  @UI.lineItem: [{ position: 190, label: 'Last Changed', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 190 }]
+  @UI.fieldGroup: [{ position: 190, label: 'Last Changed', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  zllastchanged;
+
+  @UI.lineItem: [{ position: 200, label: 'Last Changed', importance: #LOW }] //List Report
+  @UI.selectionField: [{ position: 200 }]
+  @UI.fieldGroup: [{ position: 200, label: 'Last Changed', qualifier: 'OPDReceiptGroup' }]  //Object Page
+  zlastchanged;
+  /* Associations */
+  //  _parent;
+
+}

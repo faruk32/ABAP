@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Admission In",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Admission In"
+  },
+  "ui5AppDetails": {
+    "appId": "admissionin"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_5CC5E9DF8AEEA76C7D8270BF6B0A3EB20E1BA9D5_TM",
+    "semanticObject": "yadm_in",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_5CC5E9DF8AEEA76C7D8270BF6B0A3EB20E1BA9D5_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Admission In"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+@Metadata.layer: #CORE
+annotate entity ZC_MOLECULE_GROUP_ITEM with
+{
+  @UI.facet: [ {
+     id: 'ItemInfo',
+     purpose: #STANDARD,
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Molecule Group and short Key',
+     position: 1,
+     targetQualifier: 'Item'
+    } ]
+  //  @UI.lineItem: [{ position: 10, label: 'Material Code', importance: #HIGH }] //List Report
+  //  @UI.identification: [{ position: 10 }]
+  //  //  @UI.fieldGroup: [{ position: 10, label: 'Material Code', qualifier: 'basicgroup' }]
+  //  Matnr;
+  @UI.lineItem: [{ position: 10, label: 'Serial No', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Serial No', qualifier: 'Item' }]
+  Slno;
+  @UI.lineItem: [{ position: 20, label: 'Material Code', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Material Code', qualifier: 'Item' }]
+  Chmatnr;
+  @UI.lineItem: [{ position: 30, label: 'Molecule Name', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Molecule Name', qualifier: 'Item' }]
+  Moleculename;
+  @UI.lineItem: [{ position: 40, label: 'Qty', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Qty', qualifier: 'Item' }]
+  Qty;
+  @UI.lineItem: [{ position: 50, label: 'Formulation', importance: #HIGH }] //List Report
+  @UI.identification: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Formulation', qualifier: 'Item' }]
+  Productstatus;
+
+
+}

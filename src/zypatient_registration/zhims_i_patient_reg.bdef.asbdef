@@ -1,0 +1,111 @@
+managed implementation in class zbp_hims_i_patient_reg unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_PATIENT_REG //alias <alias_name>
+draft table zpatient_reg_dt
+persistent table zpatient_reg with additional save
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+early numbering
+etag master zlastchanged
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  //  field( features : instance ) zcstr_adr, zccity, zcemail, zclocality, zcphone_no, zcpin_code, zcps,
+  //              zostr_adr, zocity, zoemail, zolocality, zophone_no, zopin_code, zops;
+  // Mass Upload  field ( mandatory ) zfname, ztitle, zreligion, zmob, zlname, zloc_detl, zpattype, zreg_typ, zstr_adr, zcity, zpin_code, zps, zage, zage_unit;
+  field ( mandatory ) zfname, ztitle, zreligion, zmob, zlname, zloc_detl, zgender, zpattype, zreg_typ, zstr_adr, zcity, zpin_code, zps, zage, zage_unit;
+  field ( readonly ) zpatient_id, customerid, zvalid_from;
+
+  //  field ( mandatory: create, readonly : update) location;
+  //  field (  readonly : update) location;
+  //  field ( readonly :create ) zage_unit;
+  //mapping for zpatient_reg{
+  //
+
+  //}
+  field ( features : instance ) zaccu_dob, zpoststatus, zaadhar_no, zpassport, zcountry, zpoofice;
+  determination setage on modify { create; field zdob; }
+  association _log { create; with draft; }
+  //  field (features : instance) zpattype, zaadhar_no, zpassport;
+  determination SETAGEDOB on modify { create; }
+  determination customerCreate on save { create; }
+  determination customerDelete on modify { delete; }
+  determination setcountry on modify { field zpattype; }
+  determination setGrnder on modify { field ztitle; }
+  action ( features : instance ) ExtendCustomerbtn;
+  action ( features : instance ) patientprofile;
+  static action fileUpload parameter ZMU_PATIENT_REG_ABSTRACT;
+  static function downloadFile result [1] ZDOWNLOAD_PAT_REG_ABSTRATCT;
+  determination copyAdress on modify { field ziscontaddr, zisofcaddr; }
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance ) Edit;
+  draft action Discard;
+  //  draft determine action Prepare { validation MANDATORY_FIELD_CHECK; validation valid_fields; validation checkduplication; }
+  draft determine action Prepare { validation MANDATORY_FIELD_CHECK; validation valid_fields; }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+  validation valid_fields on save { create; update; }
+  //  validation checkduplication on save {create;}
+  validation UHID_CHECK on save { create; update; }
+  action print_striker;
+  action ( features : instance ) pat_lab_api;
+  //  determination updated_data_api on modify { update; }
+  determination updated_data_api on save { create; update; }
+  side effects
+  {
+    //    determine action copyAdress executed on field ziscontaddr affects field zcstr_adr ;
+    field ziscontaddr affects field zcstr_adr, field zccity, field zcemail, field zclocality, field zcphone_no, field zcpin_code, field zcps, field zcpoofice;
+    field zisofcaddr affects field zostr_adr, field zocity, field zoemail, field zolocality, field zophone_no, field zopin_code, field zops, field zopoofice;
+    field zcountry affects field zpoofice;
+    field zaccu_dob affects field zage, field zage_unit, $self;
+    field ZDOB affects field zage, field zage_unit;
+    field zage affects field zdob;
+    field zage_unit affects field zdob;
+    field zpattype affects field zaadhar_no, field zpassport, field zcountry, $self;
+    field ztitle affects field zgender;
+    action ExtendCustomerbtn affects $self;
+    action patientprofile affects $self;
+    action print_striker affects field filename, field mimetype, field attachment, $self;
+    action pat_lab_api affects field boolean, $self;
+
+  }
+
+
+}
+// Added for API Log Table
+define behavior for ZHIMS_I_PATIENT_REG_LOG //alias <alias_name>
+persistent table zpat_api_log with additional save
+draft table zpat_api_logdt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+//early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Patientid, Customerid, Zdate, Ztime, Url, Json, Flag, SystemDate, SystemTime;
+
+  mapping for zpat_api_log
+    {
+      Patientid       = patientid;
+      Customerid      = customerid;
+      Zdate           = zdate;
+      Ztime           = ztime;
+      Url             = url;
+      Json            = json;
+      Flag            = flag;
+      Statuscode      = statuscode;
+      Responsetext    = responsetext;
+      SystemDate      = system_date;
+      SystemTime      = system_time;
+      Zcreatedby      = zcreatedby;
+      Zchngdby        = zchngdby;
+      Zcreatedat      = zcreatedat;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  association _parent { with draft; }
+}

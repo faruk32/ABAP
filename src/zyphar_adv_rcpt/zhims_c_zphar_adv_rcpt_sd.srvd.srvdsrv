@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition: Pharmacy Adv Receipt'
+define service ZHIMS_C_ZPHAR_ADV_RCPT_SD {
+  expose ZHIMS_C_ZPHAR_ADV_RCPT;
+  expose ZHIMS_C_ZPHAR_ADV_RCPT_ITEM;
+}

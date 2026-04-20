@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Patient Registration",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Patient Registration"
+  },
+  "ui5AppDetails": {
+    "appId": "patientreg"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1750E1EEC7B2F76768A1B5E281C759F54E239DF4_TM",
+    "semanticObject": "Patient_reg",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1750E1EEC7B2F76768A1B5E281C759F54E239DF4_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Patient Registration"
+      }
+    }
+  ]
+}

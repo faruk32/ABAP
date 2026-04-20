@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Counsellor Type",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Counsellor Type"
+  },
+  "ui5AppDetails": {
+    "appId": "counsellorty.zcounsellor"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1C67B9F967D0949785D59406E55252C24CCBAA45_TM",
+    "semanticObject": "yvh_counsellor",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1C67B9F967D0949785D59406E55252C24CCBAA45_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Counsellor Type"
+      }
+    }
+  ]
+}

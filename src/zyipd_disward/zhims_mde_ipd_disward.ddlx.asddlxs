@@ -1,0 +1,92 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Patient',
+    typeNamePlural: 'IPD Discharge Ward',
+    description:{
+        label: 'IPD Discharge Ward',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_IPD_DISWARD with
+
+{
+  @UI.facet: [
+                  {
+                  id: 'Gen_INFO',          // Tab for General Information
+                  purpose: #STANDARD,
+                  type:#COLLECTION,
+                  label: 'Discharge Ward'
+                  },
+                  {
+                  id: 'GenInfo',
+                  purpose: #STANDARD,
+                  parentId: 'Gen_INFO',
+                  position: 10,
+                  targetQualifier: 'Gen_INFO',
+                  type: #FIELDGROUP_REFERENCE,
+                  label: 'Basic Data'
+                  },
+                                    {
+                  id: 'dateInfo',
+                  purpose: #STANDARD,
+                  parentId: 'Gen_INFO',
+                  position: 20,
+                  targetQualifier: 'dateInfo',
+                  type: #FIELDGROUP_REFERENCE,
+                  label: 'Date & Time'
+                  }
+                  ]
+  @UI.lineItem: [{position: 10, label: 'UHID', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'UHID'
+  @UI.fieldGroup: [{ position: 10, label: 'UHID' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 10 }]
+  @Consumption.filter.hidden: true
+  Patientid;
+  @UI.lineItem: [{position: 20, label: 'Admission Id', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Admission Id'
+  @UI.fieldGroup: [{ position: 20, label: 'Admission Id' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 20 }]
+  @Consumption.filter.hidden: true
+  Admissionid;
+  @UI.lineItem: [{position: 25, label: 'Discharge Ward Id', importance: #LOW  }]
+  @UI.selectionField: [{ position: 25 }]
+  @EndUserText.label: 'Discharge Ward Id'
+  @UI.fieldGroup: [{ position: 25, label: 'Discharge Ward Id' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 25 }]
+  Diswardid;
+  @UI.lineItem: [{position: 30, label: 'Discharge Id', importance: #LOW  }]
+//  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Discharge Id'
+  @UI.fieldGroup: [{ position: 30, label: 'Discharge Id' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 30 }]
+  @Consumption.filter.hidden: true
+  Dischargeid;
+  @UI.lineItem: [{position: 35, label: 'Discharge Process Completed', importance: #LOW  }]
+//  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Discharge Process Completed'
+  @UI.fieldGroup: [{ position: 35, label: 'Discharge Process Completed' , qualifier: 'Gen_INFO'}]
+  @UI.identification: [{ position: 35 }]
+  Actdisward;
+//    @UI.lineItem: [{position: 35, label: 'Patient Name', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 35 }]
+  @EndUserText.label: 'Patient Name'
+  @Consumption.filter.hidden: true
+//  @UI.fieldGroup: [{ position: 35, label: 'Patient Name' , qualifier: 'Gen_INFO'}]
+//  @UI.identification: [{ position: 35 }]
+  Patientname;
+  @UI.lineItem: [{position: 40, label: 'Date', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Date'
+  @UI.fieldGroup: [{ position: 40, label: 'Date' , qualifier: 'dateInfo'}]
+  @UI.identification: [{ position: 40 }]
+  Zdate;
+  @UI.lineItem: [{position: 50, label: 'Time', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Time'
+  @UI.fieldGroup: [{ position: 50, label: 'Time' , qualifier: 'dateInfo'}]
+  @UI.identification: [{ position: 50 }]
+  Ztime;
+
+}

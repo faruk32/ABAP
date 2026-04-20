@@ -1,0 +1,187 @@
+@Metadata.layer: #CORE
+//@UI.headerInfo:{
+//    typeName: 'IPD Admission Package',
+//    typeNamePlural: 'IPD Admission Package',
+//    description:{
+//        label: 'Manage IPD Admission Package',
+//        type: #STANDARD
+//    }
+// }
+annotate entity ZHIMS_C_IPD_POBILLADM_PKG_HDR with
+{
+  @UI.facet: [{
+
+
+      id:'package',
+      purpose: #STANDARD,
+      position: 10,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'General Information' ,
+      targetQualifier: 'GenGroup'
+       },
+
+             {
+             id: 'DTInfo',    // for Item Details
+             purpose: #STANDARD,
+             type: #LINEITEM_REFERENCE,
+             position: 20,
+             targetElement: '_dt',
+             label: 'Bill Head to be excluded in bill'
+             },
+             {
+             id: 'BillInfo',    // for Item Details
+             purpose: #STANDARD,
+             type: #LINEITEM_REFERENCE,
+             position: 30,
+             targetElement: '_subhdr',
+             label: 'Bill Subhead to be excluded in bill'
+             },
+             {
+             id: 'SRVInfo',    // for Item Details
+             purpose: #STANDARD,
+             type: #LINEITEM_REFERENCE,
+             position: 40,
+             targetElement: '_srv',
+             label: 'Services to be excluded in bill'
+             },
+                          {
+             id: 'roleinfo',    // for Item Details
+             purpose: #STANDARD,
+             type: #LINEITEM_REFERENCE,
+             position: 45,
+             targetElement: '_role',
+             label: 'Role Play'
+             },
+            {
+            id: 'Amt',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 50,
+            label: 'Other Details'
+            },
+            {
+            id: 'AmtData',
+            purpose: #STANDARD,
+            parentId: 'Amt',
+            position: 10,
+            targetQualifier: 'AmtGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Package Amount'
+            },
+  //              {
+  //              id: 'Valid',
+  //              purpose: #STANDARD,
+  //              type:#COLLECTION,
+  //              label: 'Validity period'
+  //              },
+            {
+            id: 'ValidData',
+            purpose: #STANDARD,
+            parentId: 'Amt',
+            position: 20,
+            targetQualifier: 'ValidGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Validity Period'
+            },
+            
+
+  //              {
+  //              id: 'Dis',
+  //              purpose: #STANDARD,
+  //              type:#COLLECTION,
+  //              label: 'Display in Bill'
+  //              },
+            {
+            id: 'DisData',
+            purpose: #STANDARD,
+            parentId: 'Amt',
+            position: 30,
+            targetQualifier: 'DisGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Display in Bill'
+            }
+  //              {
+  //              id: 'change',
+  //              purpose: #STANDARD,
+  //              type:#DATAPOINT_REFERENCE,
+  //              label: 'Change on'
+  //              },
+
+  //         {
+  //                id:'changeData',
+  //                purpose: #HEADER,
+  //  //                    parentId: 'HeaderInfo',
+  //                type: #DATAPOINT_REFERENCE,
+  //                position: 20,
+  //                targetQualifier: 'changeGroup'
+  //  //                    label: 'Log Information'
+  //                 }
+
+             ]
+  @UI: { lineItem: [{ position: 5, label: 'Admission Id' }],
+       identification: [{ position: 5 }],
+       selectionField: [{ position: 5 }],
+       fieldGroup: [{ position: 5, label: 'Admission Id', qualifier: 'GenGroup' }] }
+  adm_id;
+  @UI: { lineItem: [{ position: 10, label: 'UHID' }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'GenGroup' }] }
+  patient_id;
+  @UI: { lineItem: [{ position: 20, label: 'Admission Package' }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Admission Package', qualifier: 'GenGroup' }] }
+  admpack;
+  @UI: {
+        lineItem: [{ position: 25, label: 'Admission Package Description' }],
+        identification: [{ position: 25 }],
+        selectionField: [{ position: 25 }],
+        fieldGroup: [{ position: 25, label: 'Admission Package Description', qualifier: 'GenGroup' }] }
+  @UI.multiLineText: true
+
+  admpack_dtl;
+  @UI: { lineItem: [{ position: 30, label: 'No of Days Stay' }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'No of Days Stay', qualifier: 'GenGroup' }] }
+  noday_stay;
+  @UI: { lineItem: [{ position: 40, label: 'Package Amount' }],
+         identification: [{ position: 40 }],
+         fieldGroup: [{ position: 10, label: 'Package Amount', qualifier: 'AmtGroup' }] }
+  pack_amount;
+  @UI: { lineItem: [{ position: 50, label: 'Service Tax' }],
+         identification: [{ position: 50 }],
+         fieldGroup: [{ position: 20, label: 'Service Tax', qualifier: 'AmtGroup' }] }
+  sertax;
+  @UI: { lineItem: [{ position: 50, label: 'Surgery' }],
+         identification: [{ position: 50 }],
+         fieldGroup: [{ position: 20, label: 'Surgery', qualifier: 'AmtGroup' }] }
+  surgery;
+  @UI: { lineItem: [{ position: 60 }],
+         identification: [{ position: 60 }],
+         fieldGroup: [{ position: 60, label: 'From', qualifier: 'ValidGroup' }] }
+  validfrom;
+  @UI: { lineItem: [{ position: 70 }],
+         identification: [{ position: 70 }],
+         fieldGroup: [{ position: 70, label: 'To', qualifier: 'ValidGroup' }] }
+  validto;
+  @UI: { lineItem: [{ position: 80 }],
+         identification: [{ position: 80 }],
+         fieldGroup: [{ position: 80, label: 'From', qualifier: 'DisGroup' }] }
+  dbillfrom;
+  @UI: { lineItem: [{ position: 90 }],
+         identification: [{ position: 90 }],
+         fieldGroup: [{ position: 90, label: 'To', qualifier: 'DisGroup' }] }
+  dbillto;
+  @UI: { lineItem: [{ position: 100 }],
+         identification: [{ position: 100 }],
+         fieldGroup: [{ position: 100, label: 'Last Changed on', qualifier: 'changeGroup' }] }
+  zlcllastchanged;
+  @UI: { lineItem: [{ position: 110 }],
+         identification: [{ position: 110 }],
+         fieldGroup: [{ position: 110, label: 'Last Changes on', qualifier: 'changeGroup' }] }
+  zlastchanged;
+
+
+}

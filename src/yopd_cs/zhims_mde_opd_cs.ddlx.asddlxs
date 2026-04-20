@@ -1,0 +1,69 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Doctor',
+    typeNamePlural: 'Doctors'
+//    title:{ value: 'Zdoctorname'  },
+//    description:{
+//    label: 'OPD Clinical  Schedule',
+//    type: #STANDARD
+//    }
+}
+annotate entity ZHIMS_C_OPD_CS with
+{
+  @UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'OPD Clinic Schedule'
+   },
+         {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'OPD Clinic Schedule',
+  targetQualifier: 'hdrGroup'
+
+   },
+         {
+  id:'ItemInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #LINEITEM_REFERENCE,
+  //  label: 'Table',
+  //  hidden: true
+
+  targetElement: '_child'
+
+   }]
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_DOCTORS', element: 'DoctorId' }}]
+  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+  //  @UI.lineItem: [{ position: 10, label: 'Doctor Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Doctor Id', qualifier: 'hdrGroup'}] // Object Page
+  Zdoctorid;
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_DOCTORS', element: 'DoctorName' }}]
+  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+  @UI.lineItem: [{ position: 15, label: 'Doctor Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Doctor Name', qualifier: 'hdrGroup' }] // Object Page
+  Zdoctorname;
+  @UI.lineItem: [{ position: 20, label: 'Clinic Type', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Clinic Type', qualifier: 'hdrGroup' }] // Object Page
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZVH_CLINICTYPE', element: 'value_low' }}]
+  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+  Zclinictype;
+  @UI.lineItem: [{ position: 30, label: 'Valid From', importance: #HIGH }]        //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Valid From', qualifier: 'hdrGroup' }] // Object Page
+  Zvalidfrom;
+  @UI.lineItem: [{ position: 40, label: 'Valid To', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Valid To', qualifier: 'hdrGroup' }] // Object Page
+  Zvalidto;
+
+
+}

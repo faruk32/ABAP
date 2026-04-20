@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Pharmacy Indent and Bill",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Pharmacy Indent and Bill"
+  },
+  "ui5AppDetails": {
+    "appId": "misindentbill"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_9FF4775C9964F3E288B0512D7AEC842D882DB779_TM",
+    "semanticObject": "zmis_ph_indbill",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_9FF4775C9964F3E288B0512D7AEC842D882DB779_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Pharmacy Indent and Bill"
+      }
+    }
+  ]
+}

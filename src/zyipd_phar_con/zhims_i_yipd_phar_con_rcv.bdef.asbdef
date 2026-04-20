@@ -1,0 +1,82 @@
+managed implementation in class ZHIMS_BP_I_YIPD_PHAR_CON_RCV unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZHIMS_I_YIPD_PHAR_CON_RCV
+persistent table zyipd_phar_con
+extensible
+draft table zypd_phr_con_r_d
+etag master Zrcptlcllastchanged
+lock master total etag Zrcptlastchanged
+authorization master ( global )
+{
+  field ( mandatory : create )
+  Admid,
+  Patientid,
+  Billno,
+  Slno;
+
+  field ( readonly )
+
+  Zrcptchngdby,
+  Zrcptlcllastchanged,
+  Zrcptlastchanged,
+  Rate,
+  UnitField,
+  Billdate,
+  Consumqty,
+  Consumtype,
+
+  Recptby,
+  Recptdate,
+  Recpttime,
+  Patname,
+  Material,
+  Matdes,
+  CukyField;
+
+  field ( readonly : update )
+  Admid,
+  Patientid,
+  Billno,
+  Slno;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare { validation consumqty; }
+
+  mapping for zyipd_phar_con corresponding extensible
+    {
+      Admid               = admid;
+      Patientid           = patientid;
+      Billno              = billno;
+      Slno                = slno;
+      Patname             = patname;
+      Material            = material;
+      Matdes              = matdes;
+      CukyField           = cuky_field;
+      Rate                = rate;
+      UnitField           = unit_field;
+      Consumqty           = consumqty;
+      Consumtype          = Consumtype;
+      Recvconsumqty       = Recvconsumqty;
+      Recvconsumtype      = Recvconsumtype;
+      Recptby             = recptby;
+      Recptdate           = recptdate;
+      Recpttime           = recpttime;
+      Notes               = notes;
+      Zrcptchngdby        = zrcptchngdby;
+      Zrcptlcllastchanged = zrcptlcllastchanged;
+      Zrcptlastchanged    = zrcptlastchanged;
+    }
+  action received;
+  validation consumqty on save { update; create; }
+  side effects { action received affects field Recptby, field Recptdate, field Recpttime, $self; }
+}

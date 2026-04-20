@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS Patient Medicine Trail",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS Patient Medicine Trail"
+  },
+  "ui5AppDetails": {
+    "appId": "ymismedtrail.ymismedtrail"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_8E68507C98806DB89C9E2FE1BF09F23C7FE46EB0_TM",
+    "semanticObject": "ymis_med_trail",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_8E68507C98806DB89C9E2FE1BF09F23C7FE46EB0_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS Patient Medicine Trail"
+      }
+    }
+  ]
+}

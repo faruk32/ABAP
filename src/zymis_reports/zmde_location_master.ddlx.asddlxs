@@ -1,0 +1,48 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'Location Master',
+typeNamePlural: 'Location Master'
+
+}
+annotate entity ZMIS_LOCATION_MASTER with
+{
+  @UI.facet: [{
+     id:'HdrInfo',
+     purpose: #STANDARD,
+     position: 20,
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Doctor Master' ,
+     targetQualifier: 'GenGroup'
+      }]
+
+  @UI: { lineItem: [{ position: 10 }],
+    selectionField: [{ position: 10 }],
+    fieldGroup: [{ position: 10, label: 'SL No', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'SL No'
+  SlNo;
+  
+  @UI: { lineItem: [{ position: 10 }],
+    selectionField: [{ position: 10 }],
+    fieldGroup: [{ position: 10, label: 'City', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'City'
+  City;
+  
+  @UI: { lineItem: [{ position: 10 }],
+    selectionField: [{ position: 10 }],
+    fieldGroup: [{ position: 10, label: 'Police Station', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Police Station'
+  PoStation;
+  
+  @UI: { lineItem: [{ position: 10 }],
+    selectionField: [{ position: 10 }],
+    fieldGroup: [{ position: 10, label: 'State', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'State'
+  State;
+  
+  @UI: { lineItem: [{ position: 10 }],
+    selectionField: [{ position: 10 }],
+    fieldGroup: [{ position: 10, label: 'Country', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Country'
+  Contry;
+}

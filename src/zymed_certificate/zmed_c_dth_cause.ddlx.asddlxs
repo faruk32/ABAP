@@ -1,0 +1,219 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Medical Certificate Cause of Death',
+        typeNamePlural: 'Medical Certificates Cause of Death',
+        title: {
+            type: #STANDARD, value: 'AdmId'
+        }
+    }
+    }
+annotate entity ZMED_C_DTH_CAUSE with
+{
+  @UI.facet: [
+     {
+    id: 'PatientDetails',
+    purpose: #STANDARD,
+    position: 10,
+    targetQualifier: 'PatientDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Patient Details'
+    },
+    {
+    id: 'ImmediateCause',
+    purpose: #STANDARD,
+    position: 20,
+    targetQualifier: 'ImmediateCause',
+    type: #COLLECTION,
+    label: 'Immediate Cause'
+    },
+    {
+    id: 'ImmediateCauseDescrip',
+    parentId: 'ImmediateCause',
+    purpose: #STANDARD,
+    position: 10,
+    targetQualifier: 'ImmediateCauseDescrip',
+    type: #FIELDGROUP_REFERENCE
+    },
+    {
+    id: 'AntecedentCause',
+    purpose: #STANDARD,
+    position: 30,
+    targetQualifier: 'AntecedentCause',
+    type: #COLLECTION,
+    label: 'Antecedent Cause'
+    },
+    {
+    id: 'AntecedentCauseDescrip',
+    parentId: 'AntecedentCause',
+    purpose: #STANDARD,
+    position: 10,
+    targetQualifier: 'AntecedentCauseDescrip',
+    type: #FIELDGROUP_REFERENCE
+    },
+    {
+    id: 'OtherCause',
+    purpose: #STANDARD,
+    position: 40,
+    targetQualifier: 'OtherCause',
+    type: #COLLECTION,
+    label: 'Other Significant Cause'
+    },
+    {
+    id: 'OtherCauseDescrip',
+    parentId: 'OtherCause',
+    purpose: #STANDARD,
+    position: 10,
+    targetQualifier: 'OtherCauseDescrip',
+    type: #FIELDGROUP_REFERENCE
+    },
+    {
+    id: 'StatisticalOfficer',
+    purpose: #STANDARD,
+    position: 50,
+    targetQualifier: 'StatisticalOfficer',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Use of Statistical Officer'
+    },
+    {
+    id: 'OtherDeathDetails',
+    purpose: #STANDARD,
+    position: 60,
+    targetQualifier: 'OtherDeathDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Other Death Details'
+    },
+    {
+    id: 'MedicalOfficer',
+    purpose: #STANDARD,
+    position: 70,
+    targetQualifier: 'MedicalOfficer',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Medical Officer Details'
+    },
+    {
+    id: 'DeathCertificate',
+    purpose: #STANDARD,
+    position: 80,
+    targetQualifier: 'DeathCertificate',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Death Certificate Information'
+    }
+    ]
+  @UI.identification: [{ type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @EndUserText.label: 'Patient IP No.'
+  @UI.lineItem: [{ position: 10 },
+  { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PatientDetails' }]
+  AdmId;
+  @EndUserText.label: 'Bed No.'
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PatientDetails' }]
+  BedNum;
+  @EndUserText.label: 'Admission Date'
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'PatientDetails' }]
+  AdmDate;
+  @EndUserText.label: 'Admission Time'
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'PatientDetails' }]
+  AdmTime;
+  @EndUserText.label: 'Age'
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'PatientDetails' }]
+  Age;
+  @EndUserText.label: 'Sex'
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientDetails' }]
+  Sex;
+  @EndUserText.label: 'Deceased Name'
+  @UI.lineItem: [{ position: 25 }]
+  @UI.fieldGroup: [{ position: 25, qualifier: 'PatientDetails' }]
+  DeceasedName;
+  @EndUserText.label: 'Age of Death'
+  @UI.fieldGroup: [{ position: 90, qualifier: 'PatientDetails' }]
+  AgeDeath;
+  @EndUserText.label: 'Cause of Death'
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ImmediateCauseDescrip' }]
+  @UI.multiLineText: true
+  ImmediateCause;
+  @EndUserText.label: 'ICD Code'
+  @UI.fieldGroup: [{ position: 20, qualifier: 'ImmediateCauseDescrip' }]
+  ImmediateCauseIcd;
+  @EndUserText.label: 'Cause of Death'
+  @UI.fieldGroup: [{ position: 10, qualifier: 'AntecedentCauseDescrip' }]
+  @UI.multiLineText: true
+  AntecedentCause;
+  @EndUserText.label: 'ICD Code'
+  @UI.fieldGroup: [{ position: 20, qualifier: 'AntecedentCauseDescrip' }]
+  AntecedentCauseIcd;
+  @EndUserText.label: 'Cause of Death'
+  @UI.fieldGroup: [{ position: 10, qualifier: 'OtherCauseDescrip' }]
+  @UI.multiLineText: true
+  SignificantCondition;
+  @EndUserText.label: 'ICD Code'
+  @UI.fieldGroup: [{ position: 20, qualifier: 'OtherCauseDescrip' }]
+  SignificantConditionIcd;
+  @EndUserText.label: 'Description'
+  @UI.fieldGroup: [{ position: 10, qualifier: 'StatisticalOfficer' }]
+  @UI.multiLineText: true
+  StatisticalOfficerUse;
+  @EndUserText.label: 'Manner of Death'
+  @UI.fieldGroup: [{ position: 10, qualifier: 'OtherDeathDetails' }]
+  MannerOfDeath;
+  @EndUserText.label: 'Did Injury Occur?'
+  @UI.fieldGroup: [{ position: 20, qualifier: 'OtherDeathDetails' }]
+  InjuryOccur;
+  @EndUserText.label: 'If deceased a female, was she pregnant?'
+  @UI.fieldGroup: [{ position: 30, qualifier: 'OtherDeathDetails' }]
+  FemalePregnanat;
+  @EndUserText.label: 'Date of Verificaiton'
+  @UI.fieldGroup: [{ position: 40, qualifier: 'OtherDeathDetails' }]
+  DateOfVerification;
+  @EndUserText.label: 'Signature'
+  @UI.fieldGroup: [{ position: 10, qualifier: 'MedicalOfficer' }]
+  SignatureMo;
+  @EndUserText.label: 'Full Name'
+  @UI.fieldGroup: [{ position: 20, qualifier: 'MedicalOfficer' }]
+  NameBlockLetter;
+  @EndUserText.label: 'Registration Number'
+  @UI.fieldGroup: [{ position: 30, qualifier: 'MedicalOfficer' }]
+  RegistrationNum;
+  @EndUserText.label: 'Shri/Smt/Kum'
+  @UI.fieldGroup: [{ position: 10, qualifier: 'DeathCertificate' }]
+  PatientName;
+  @EndUserText.label: 'S/W/D of Sr/Smt'
+  @UI.fieldGroup: [{ position: 20, qualifier: 'DeathCertificate' }]
+  PatientRelName;
+  @EndUserText.label: 'Religion'
+  @UI.fieldGroup: [{ position: 30, qualifier: 'DeathCertificate' }]
+  Religion;
+  @EndUserText.label: 'Address'
+  @UI.fieldGroup: [{ position: 40, qualifier: 'DeathCertificate' }]
+  Address;
+  @EndUserText.label: 'Expiry Date'
+  @UI.fieldGroup: [{ position: 50, qualifier: 'DeathCertificate' }]
+  ExpiryDate;
+  @EndUserText.label: 'Expiry Time'
+  @UI.fieldGroup: [{ position: 60, qualifier: 'DeathCertificate' }]
+  ExpiryTims;
+  @EndUserText.label: 'Cause of Death'
+  @UI.fieldGroup: [{ position: 70, qualifier: 'DeathCertificate' }]
+  @UI.multiLineText: true
+  DeathCause;
+  @EndUserText.label: 'Entry Date'
+  @UI.fieldGroup: [{ position: 80, qualifier: 'DeathCertificate' }]
+  EntryDate2;
+  @EndUserText.label: 'Signature of Medical Officer'
+  @UI.fieldGroup: [{ position: 90, qualifier: 'DeathCertificate' }]
+  SignatureMo2;
+  @EndUserText.label: 'Name in Block Letters'
+  @UI.fieldGroup: [{ position: 100, qualifier: 'DeathCertificate' }]
+  NameBlockLetter2;
+  @EndUserText.label: 'Registration Number'
+  @UI.fieldGroup: [{ position: 110, qualifier: 'DeathCertificate' }]
+  RegistrationNum2;
+  @EndUserText.label: 'Attachment'
+  @UI.fieldGroup: [{ position: 150,  qualifier: 'PatientDetails' }]
+  Attachment;
+}

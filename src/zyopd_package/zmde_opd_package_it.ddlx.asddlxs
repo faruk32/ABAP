@@ -1,0 +1,74 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'OPD PACKAGE item',
+    typeNamePlural: 'OPD PACKAGE item'
+      }
+ }
+annotate entity ZC_OPD_PACKAGE_IT with
+{
+  @UI.facet: [{
+    id:'ItemInfo',
+    purpose: #STANDARD,
+    position: 30,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Payer Wise Bed Rate' ,
+    targetQualifier: 'item'
+     }]
+//  @UI.selectionField: [{ position: 10}]
+//  @UI.identification: [ { position: 10 ,importance: #HIGH} ]
+//  @UI.lineItem: [{ position: 10, label: 'Material code',importance: #HIGH}]
+//  @UI.fieldGroup: [{ position: 10, label: 'Material code', qualifier: 'item'}]
+//  Material;
+//  @UI.selectionField: [{ position: 20}]
+//  @UI.identification: [ { position: 20,importance: #HIGH } ]
+//  @UI.lineItem: [{ position: 20, label: 'Item no',importance: #HIGH}]
+//  @UI.fieldGroup: [{ position: 20, label: 'Item no', qualifier: 'item'}]
+//  Itmno;
+  @UI.selectionField: [{ position: 30}]
+  @UI.identification: [ { position: 30,importance: #HIGH } ]
+  @EndUserText.label: 'Component'
+  @UI.lineItem: [{ position: 30, label: 'component',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 30, label: 'component', qualifier: 'item'}]
+  Component;
+  @UI.selectionField: [{ position: 40}]
+  @UI.identification: [ { position: 40,importance: #HIGH } ]
+  @UI.lineItem: [{ position: 40, label: 'component description',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 40, label: 'component description', qualifier: 'item'}]
+  Componentdes;
+//  @UI.selectionField: [{ position: 50}]
+//  @UI.identification: [ { position: 50 } ]
+//  @UI.lineItem: [{ position: 50, label: 'Payer'}]
+//  @UI.fieldGroup: [{ position: 50, label: 'Payer', qualifier: 'item'}]
+//  UnitField;
+  @UI.selectionField: [{ position: 60}]
+  @UI.identification: [ { position: 60,importance: #HIGH } ]
+  @UI.lineItem: [{ position: 60, label: 'Qty',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 60, label: 'Qty', qualifier: 'item'}]
+  Qty;
+  @UI.selectionField: [{ position: 70}]
+  @UI.identification: [ { position: 70 ,importance: #HIGH} ]
+  @UI.lineItem: [{ position: 70, label: 'nature',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 70, label: 'nature', qualifier: 'item'}]
+  Nature;
+  @UI.selectionField: [{ position: 80}]
+  @UI.identification: [ { position: 80,importance: #HIGH } ]
+  @UI.lineItem: [{ position: 80, label: 'valid from',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 80, label: 'valid from', qualifier: 'item'}]
+  Validfrom;
+  @UI.selectionField: [{ position: 90}]
+  @UI.identification: [ { position: 90 ,importance: #HIGH} ]
+  @UI.lineItem: [{ position: 90, label: 'valid to',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 90, label: 'valid to', qualifier: 'item'}]
+  Validto;
+  @UI.selectionField: [{ position: 100}]
+  @UI.identification: [ { position: 100,importance: #HIGH } ]
+  @UI.lineItem: [{ position: 100, label: 'remarks',importance: #HIGH}]
+  @UI.fieldGroup: [{ position: 100, label: 'remarks', qualifier: 'item'}]
+  Remarks;
+  //    zlcllastchanged;
+  //    zlastchanged;
+  /* Associations */
+
+
+}

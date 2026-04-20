@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition: SPR Service Type Maintain'
+define service ZUI_SERVICE_CONFIG_SD {
+  expose ZC_SERVICE_CONFIG as ServiceConfig;
+}

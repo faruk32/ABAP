@@ -1,0 +1,55 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Manage by ICU',
+    typeNamePlural: 'Manage by ICU',
+    description:{
+        label: 'Manage Manage by ICU',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_IPD_MNG_ICU
+    with 
+{
+  @UI.facet: [{
+  id:'ICUData',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Manage by ICU',
+  targetQualifier: 'ICUGroup'
+   }]
+//    patient_id;
+//    adm_id;
+//    discharge_id;
+    @UI: { lineItem: [{ position: 5, label: 'Doctor ID' }],
+         identification: [{ position: 5 }],
+//         selectionField: [{ position: 5 }],
+         fieldGroup: [{ position: 5, label: 'Doctor ID', qualifier: 'ICUGroup' }]} 
+    doc_icu_id;
+  @UI: { lineItem: [{ position: 10, label: 'Doctor Name' }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'Doctor Name', qualifier: 'ICUGroup' }]}
+    doc_name;
+  @UI: { lineItem: [{ position: 20, label: 'Discipline' }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Discipline', qualifier: 'ICUGroup' }]}
+    dspln;
+  @UI: { lineItem: [{ position: 30, label: 'Role Play' }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Role Play', qualifier: 'ICUGroup' }]}
+    role_play;
+//  @UI: { lineItem: [{ position: 40, label: 'Local Last Changes' }],
+//         identification: [{ position: 40 }],
+//         selectionField: [{ position: 40 }],
+//         fieldGroup: [{ position: 40, label: 'Local Last Changes', qualifier: 'ICUGroup' }]}
+//    zlcllastchanged;
+//  @UI: { lineItem: [{ position: 50 , label: 'Last Changes on'}],
+//         identification: [{ position: 50 }],
+//         selectionField: [{ position: 50 }],
+//         fieldGroup: [{ position: 50, label: 'Last Changes on', qualifier: 'ICUGroup' }]}
+//    zlastchanged;
+//    
+}

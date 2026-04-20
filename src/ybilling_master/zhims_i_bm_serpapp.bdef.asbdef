@@ -1,0 +1,22 @@
+managed implementation in class zbp_hims_i_bm_serpapp unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_BM_SERPAPP //alias <alias_name>
+persistent table zser_pack_app
+draft table zser_pack_app_dt
+lock master
+total etag zlcllastchanged
+authorization master ( instance )
+etag master zlastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly:update ) Serpack;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+}

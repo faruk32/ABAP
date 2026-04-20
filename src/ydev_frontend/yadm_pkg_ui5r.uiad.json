@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Admission Package",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Admission Package"
+  },
+  "ui5AppDetails": {
+    "appId": "admpkg"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_D382C1E95CA5C71A403FA984C73494BB5FE56CE7_TM",
+    "semanticObject": "yadm_pack",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_D382C1E95CA5C71A403FA984C73494BB5FE56CE7_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Admission Package"
+      }
+    }
+  ]
+}

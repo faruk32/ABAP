@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service for SSI Prevention Bundle'
+define service ZYPREVENTION_UI4 {
+  expose ZYSSI_C_BUNDLE as bundle;
+}

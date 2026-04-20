@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Doctor Description",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Doctor Description"
+  },
+  "ui5AppDetails": {
+    "appId": "yvhdocspeci.yvhdocspeci"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_D7614B62364E12D8A691F1BB05CEB57760988CBC_TM",
+    "semanticObject": "yvh_doc_speci",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_D7614B62364E12D8A691F1BB05CEB57760988CBC_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Doctor Description"
+      }
+    }
+  ]
+}

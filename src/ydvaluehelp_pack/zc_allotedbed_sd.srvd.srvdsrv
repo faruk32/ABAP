@@ -1,0 +1,4 @@
+@EndUserText.label: 'Sarvice Defination For ALLOTED BED Table'
+define service ZC_ALLOTEDBED_SD {
+  expose ZC_ALLOTEDBED;
+}

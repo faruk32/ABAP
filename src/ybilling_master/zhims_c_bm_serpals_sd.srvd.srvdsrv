@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service defination for ZBM_SERPALS'
+define service ZHIMS_C_BM_SERPALS_SD {
+  expose ZHIMS_C_BM_SERPALS;
+  expose ZHIMS_C_BM_SERPALS_ITEM;
+}

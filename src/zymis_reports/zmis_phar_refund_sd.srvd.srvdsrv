@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_PHAR_REFUND'
+define service ZMIS_PHAR_REFUND_SD {
+  expose ZMIS_PHAR_REFUND;
+}

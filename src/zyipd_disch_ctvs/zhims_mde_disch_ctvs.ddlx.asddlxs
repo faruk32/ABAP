@@ -1,0 +1,130 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Discharge CTVS',
+    typeNamePlural: 'Discharge CTVS',
+    description:{
+        label: 'Manage Discharge CTVS',
+        type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_DISCH_CTVS with
+{
+  @UI.facet: [{
+            id: 'patient_Id',          // Tab for General Information
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 10,
+            label: 'General Information'
+            },
+            {
+            id: 'GenGroup',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 10,
+            targetQualifier: 'GenGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'General Information'
+            },
+            {
+            id: 'Summ',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 20,
+            label: 'Discharge Summary'
+            },
+            {
+            id: 'SummGroup',
+            purpose: #STANDARD,
+            parentId: 'Summ',
+            position: 20,
+            targetQualifier: 'SummGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Discharge Summary'
+            },
+            {
+            id: 'Chang',
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 30,
+            label: 'Change On'
+            },
+            {
+            id: 'ChangGroup',
+            purpose: #STANDARD,
+            parentId: 'Chang',
+            position: 30,
+            targetQualifier: 'ChangGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'Change On'
+            } ,
+            {
+            id:'ItemInfo',
+            purpose: #STANDARD,
+            position: 15,
+            label:'Other Referral',
+            type: #LINEITEM_REFERENCE,
+
+            targetElement: '_child'
+
+             }]
+
+  @UI: { lineItem: [{ position: 10, label: 'UHID' }],
+         identification: [{ position: 10 },{ type: #FOR_ACTION, dataAction: 'disch_print', label: 'Generate Print', importance: #HIGH , emphasized: true }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'GenGroup' },{ type: #FOR_ACTION, dataAction: 'disch_print', label: 'Generate Print', emphasized: true  }]}
+  paitentid;
+  @UI: { lineItem: [{ position: 20, label: 'Admission Id' }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Admission Id', qualifier: 'GenGroup' }]}
+  adm_id;
+  @UI: { lineItem: [{ position: 30, label: 'Discharge Id' }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Discharge Id', qualifier: 'GenGroup' }]}
+  discharge_id;
+  @UI: { 
+//         lineItem: [{ position: 20, label: 'Admission Id' }],
+//         identification: [{ position: 20 }],
+         selectionField: [{ position: 35 }]
+//         fieldGroup: [{ position: 20, label: 'Admission Id', qualifier: 'GenGroup' }]
+         }
+  zpatientname;
+  @UI: { lineItem: [{ position: 40, label: 'Date' }],
+         identification: [{ position: 40 }],
+         selectionField: [{ position: 40 }],
+         fieldGroup: [{ position: 40, label: 'Date', qualifier: 'GenGroup' }]}
+         
+  ddate;
+  @UI: { lineItem: [{ position: 50, label: 'Time' }],
+         identification: [{ position: 50 }],
+         selectionField: [{ position: 50 }],
+         fieldGroup: [{ position: 50, label: 'Time', qualifier: 'GenGroup' }]}
+  dtime;
+  @UI: { lineItem: [{ position: 60, label: 'Discharge Summary type' }],
+         identification: [{ position: 60 }],
+         selectionField: [{ position: 60 }],
+         fieldGroup: [{ position: 60, label: 'Discharge Summary type', qualifier: 'GenGroup' }]}
+  dsumm_ty;
+
+  @UI: { lineItem: [{ position: 65}],
+       identification: [{ position: 65 }],
+//       selectionField: [{ position: 65 }],
+       fieldGroup: [{ position: 65, label: 'Print', qualifier: 'GenGroup' }]}
+  attachment;
+  
+  @UI: { lineItem: [{ position: 70, label: 'Discharge Summary' }],
+         identification: [{ position: 70 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 70, label: 'Discharge Summary', qualifier: 'SummGroup' }]}
+  dsummary;
+  @UI: { lineItem: [{ position: 80, label: 'Local Last Change' }],
+         identification: [{ position: 80 }],
+         fieldGroup: [{ position: 80, label: 'Local Last Change', qualifier: 'ChangGroup' }]}
+  zlcllastchanged;
+  @UI: { lineItem: [{ position: 90, label: 'Last Change on' }],
+         identification: [{ position: 90 }],
+         fieldGroup: [{ position: 90, label: 'Last Change on', qualifier: 'ChangGroup' }]}
+  zlastchanged;
+
+}

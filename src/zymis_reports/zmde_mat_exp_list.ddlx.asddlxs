@@ -1,0 +1,74 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'Material Expiry List',
+typeNamePlural: 'Material Expiry List'
+
+}
+annotate entity zmat_exp_list with
+{
+  @UI.facet: [{
+  id:'HdrInfo',
+  purpose: #STANDARD,
+  position: 10,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Material Expiry List' ,
+  targetQualifier: 'hdrGroup'
+   }]
+  @UI.lineItem: [{ position: 1, label: 'Location', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.identification: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Location', qualifier: 'hdrGroup' }]  //Object Page
+  Location;
+  @UI.lineItem: [{ position: 10, label: 'Material Document', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Material Document', qualifier: 'hdrGroup' }]  //Object Page
+  MaterialDocument;
+  @UI.lineItem: [{ position: 20, label: 'Material', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Material', qualifier: 'hdrGroup' }]  //Object Page
+  Material;
+  @UI.lineItem: [{ position: 30, label: 'Material Description', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Material Description', qualifier: 'hdrGroup' }]  //Object Page
+  Description;
+  @UI.lineItem: [{ position: 40, label: 'Plant', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Plant', qualifier: 'hdrGroup' }]  //Object Page
+  Plant;
+  @UI.lineItem: [{ position: 50, label: 'Storage Location', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Storage Location', qualifier: 'hdrGroup' }]  //Object Page
+  StorageLocation;
+  @UI.lineItem: [{ position: 60, label: 'Batch', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.identification: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Batch', qualifier: 'hdrGroup' }]  //Object Page
+  Batch;
+  @UI.lineItem: [{ position: 70, label: 'Stock', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 70 }]
+  @UI.identification: [{ position: 70 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Stock', qualifier: 'hdrGroup' }]  //Object Page
+  InStock;
+  @UI.lineItem: [{ position: 80, label: 'Amount', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 80 }]
+  @UI.identification: [{ position: 80 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Amount', qualifier: 'hdrGroup' }]  //Object Page
+  TotalGoodsMvtAmtInCCCrcy;
+  @UI.lineItem: [{ position: 90, label: 'Expiry Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 90 }]
+  @UI.identification: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Expiry Date', qualifier: 'hdrGroup' }]  //Object Page
+  ShelfLifeExpirationDate;
+  @UI.lineItem: [{ position: 100, label: 'Supplier Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 100 }]
+  @UI.identification: [{ position: 100 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Supplier Name', qualifier: 'hdrGroup' }]  //Object Page
+  VendorName;
+
+}

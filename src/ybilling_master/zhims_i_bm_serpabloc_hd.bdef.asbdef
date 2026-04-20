@@ -1,0 +1,36 @@
+managed implementation in class zbp_hims_i_bm_serpabloc_hd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_BM_SERPABLOC_HD //alias <alias_name>
+persistent table zbm_serpabloc_hd
+draft table zbm_serpablhd_dt
+lock master
+total etag zlcllastchanged
+authorization master ( instance )
+etag master zlastchanged
+{
+  create;
+  update;
+  delete;
+  field ( readonly:update ) Serpack;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  association _child { create; with draft;}
+}
+
+define behavior for ZHIMS_I_BM_SERPABLOC_Itm //alias <alias_name>
+persistent table zbm_serpabloc_i
+draft table zbm_serpabli_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Serpack, Itemno;
+  association _parent{with draft;}
+}

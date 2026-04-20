@@ -1,0 +1,36 @@
+managed implementation in class zbp_hims_i_ipd_discharge unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_IPD_DISCHARGE //alias <alias_name>
+persistent table zipd_discharge with additional save
+draft table zipd_dischargedt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+//etag master <field_name>
+early numbering
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field (mandatory:create, readonly:update ) Zpatientid, Zadmissionid;
+  field (readonly ) Zdischargeid, Admdt;
+  field (mandatory) Zdischargedesc;
+//  field (readonly ) zdate, ztime;
+//  field (mandatory:create ) Zdischargeid;
+//  field( mandatory )zdischargedesc, zdate, ztime, zeffectdt, zeffecttime;
+  determination setDateTime on modify { create; }
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance )Edit;
+  draft action Discard;
+  draft determine action Prepare { validation checkdischarge; }
+  // Commented By Rajib on 17-03-2025
+//  determination updateipdbeditem on save {create;}
+  determination fetchAdmdt on modify{ create;}
+  validation checkdischarge on save { create; field Zadmissionid;}
+  validation mandatory_field on save { create; update; }
+  determination path_lab_api on save { create; }
+
+}

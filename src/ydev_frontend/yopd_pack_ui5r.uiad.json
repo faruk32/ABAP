@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "OPD Package",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "OPD Package"
+  },
+  "ui5AppDetails": {
+    "appId": "opdpack.opdpack"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_BE183533BB8D4E8751666FEABD947A4B7DF4C9DF_TM",
+    "semanticObject": "yopd_pack",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_BE183533BB8D4E8751666FEABD947A4B7DF4C9DF_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "OPD Package"
+      }
+    }
+  ]
+}

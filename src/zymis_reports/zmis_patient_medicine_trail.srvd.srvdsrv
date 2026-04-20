@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition: MIS Patient Medicine Trail'
+define service ZMIS_PATIENT_MEDICINE_TRAIL {
+  expose ZMIS_PATIENT_MEDICINE_TRAIL;
+}

@@ -1,0 +1,77 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+    typeName: 'Bed Transfer',
+    typeNamePlural: 'Bed Transfer',
+//    title:{ value: 'concatenated_name'  },
+    description:{
+    label: 'IPD Bed Transfer',
+    type: #STANDARD
+    }
+ }
+annotate entity ZHIMS_C_IPD_POSTBILL_BED_ITEM with
+{
+  @UI.facet: [{
+     id:'ItemInfo',
+     purpose: #STANDARD,
+     position: 20,
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Table',
+     targetQualifier: 'itemGroup'
+      }]
+  //  @UI.lineItem: [{ position: 1, label: 'Sl No', importance: #HIGH }] //List Report
+  //  @UI.selectionField: [{ position: 1 }]
+  //  @UI.fieldGroup: [{ position: 1, label: 'Sl No', qualifier: 'itemGroup' }] // Object Page
+  //    SlNo;
+  @UI.lineItem: [{ position: 9, label: 'Present Bed ID', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 9 }]
+  @UI.fieldGroup: [{ position: 9, label: 'Present Bed ID', qualifier: 'itemGroup' }] // Object Page
+  Presentbedid;
+  @UI.lineItem: [{ position: 10, label: 'Present Bed Type', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Present Bed Type', qualifier: 'itemGroup' }] // Object Page
+  Presentbed;
+  @UI.lineItem: [{ position: 11, label: 'Present Rate Type', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 11 }]
+  @UI.fieldGroup: [{ position: 11, label: 'Present Rate Type', qualifier: 'itemGroup' }] // Object Page
+  Preratetyp;
+  @UI.lineItem: [{ position: 19, label: 'Change Bed ID', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 19 }]
+  @UI.fieldGroup: [{ position: 19, label: 'Change Bed ID', qualifier: 'itemGroup' }] // Object Page
+  Changablebedid;
+  @UI.lineItem: [{ position: 20, label: 'Change Bed Type', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Change Bed Type', qualifier: 'itemGroup' }] // Object Page
+  Changablebed;
+  @UI.lineItem: [{ position: 21, label: 'Charable Rate Type', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 21 }]
+  @UI.fieldGroup: [{ position: 21, label: 'Charable Rate Type', qualifier: 'itemGroup' }] // Object Page
+  Chgblratetyp;
+  @UI.lineItem: [{ position: 25, label: 'Present Bed Start Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 25 }]
+  @UI.fieldGroup: [{ position: 25, label: 'Present Bed Start Date', qualifier: 'itemGroup' }] // Object Page
+  Fromdt;
+  @UI.lineItem: [{ position: 30, label: 'New Bed Start Date', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'New Bed Start Date', qualifier: 'itemGroup' }] // Object Page
+  Todt;
+  @UI.lineItem: [{ position: 32, label: 'Effective Time', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 32 }]
+  @UI.fieldGroup: [{ position: 32, label: 'Effective Time', qualifier: 'itemGroup' }] // Object Page
+  Efftime;
+  @UI.lineItem: [{ position: 35, label: 'No of Days', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 35 }]
+  @UI.fieldGroup: [{ position: 35, label: 'No of Days', qualifier: 'itemGroup' }] // Object Page
+  Noofdays;
+  @UI.lineItem: [{ position: 39, label: 'Charge', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 39 }]
+  @UI.fieldGroup: [{ position: 39, label: 'Charge', qualifier: 'itemGroup' }] // Object Page
+  Charge;
+  @UI.lineItem: [{ position: 40, label: 'Rate', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Rate', qualifier: 'itemGroup' }] // Object Page
+  Rate;
+
+
+
+}

@@ -1,0 +1,122 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'VAP Prevention Bundle Checklist',
+        typeNamePlural: 'VAP Prevention Bundle Checklist',
+        title: {
+            type: #STANDARD, value: 'Patientcode'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZYVAP_C_BUNDLE with
+{
+  @UI.facet: [
+    {
+     id: 'Patientid',
+     purpose: #STANDARD,
+     position: 10,
+     type: #COLLECTION,
+     label: 'Patient Information'
+    },
+    {
+     id: 'Patientinfo',
+     purpose: #STANDARD,
+     parentId: 'Patientid',
+     position: 10,
+     targetQualifier: 'Patientinfo',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Patient Information'
+    },
+    {
+     id: 'Preventid',
+     purpose: #STANDARD,
+     position: 20,
+     type: #COLLECTION,
+     label: 'Date of Prevention'
+    },
+    {
+     id: 'Preventinfo',
+     purpose: #STANDARD,
+     parentId: 'Preventid',
+     position: 10,
+     targetQualifier: 'Preventinfo',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Date of Prevention'
+    },
+    {
+     id: 'Insertid',
+     purpose: #STANDARD,
+     position: 30,
+     type: #COLLECTION,
+     label: 'Insertrn Bundle'
+    },
+    {
+     id: 'Insertinfo',
+     purpose: #STANDARD,
+     parentId: 'Insertid',
+     position: 10,
+     targetQualifier: 'Insertinfo',
+     type: #FIELDGROUP_REFERENCE,
+     label: 'Insertrn Bundle'
+    },
+    {
+       id:'ItemInfo',
+       purpose: #STANDARD,
+       position: 40,
+       type: #LINEITEM_REFERENCE,
+       targetElement: '_Orders',
+       label: 'Maintenance Bundle'
+     }]
+
+  @UI: { lineItem: [{ position : 10, label: 'Admission ID', importance: #HIGH  },
+    { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+  selectionField: [{ position: 10 }],
+  identification: [{ position: 10 },
+                   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH } ],
+                     fieldGroup: [{ position: 10, qualifier: 'Patientinfo', label: 'Admission ID' }]}
+  PatientCode;
+  @UI: {lineItem: [{ position : 20, label: 'UHID No', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'Patientinfo', label: 'UHID No' }]}
+  PatientId;
+  @UI: {lineItem: [{ position : 30, label: 'Patient Name', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'Patientinfo', label: 'Patient Name' }]}
+  PatientName;
+  @UI: {lineItem: [{ position : 40, label: 'Age', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'Patientinfo', label: 'Age' }]}
+  Age;
+  @UI: {lineItem: [{ position : 50, label: 'Sex', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, qualifier: 'Patientinfo', label: 'Sex' }]}
+  Sex;
+  @UI: {lineItem: [{ position : 60, label: 'Consultant', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, qualifier: 'Patientinfo', label: 'Consultant' }]}
+  Consultant;
+  @UI: {lineItem: [{ position : 70, label: 'Date', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'Patientinfo', label: 'Date' }]}
+  Zdate;
+  @UI: {lineItem: [{ position : 80, label: 'Time', importance: #HIGH  }],
+  fieldGroup: [{ position: 80, qualifier: 'Patientinfo', label: 'Time' }]}
+  Ztime;
+  @UI: {lineItem: [{ position : 90, label: 'Attachment', importance: #HIGH  }],
+  fieldGroup: [{ position: 90, qualifier: 'Patientinfo', label: 'Attachment' }]}
+  Attachment;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Preventinfo', label: 'Date of Intubation' }]
+  IntDate;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Preventinfo', label: 'Date of Extubation' }]
+  ExtDate;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Preventinfo', label: 'Date of Ventilator' }]
+  VenDate;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Preventinfo', label: 'Date of Discontinued' }]
+  DisDate;
+
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Insertinfo', label: 'Hand Hygene ' }]
+  Hand;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'Insertinfo', label: 'Asphi Procedure followed' }]
+  Asphi;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'Insertinfo', label: 'Cuff Presure' }]
+  Cuff;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'Insertinfo', label: 'Name of Doctor Insertly' }]
+  DocNm;
+
+}

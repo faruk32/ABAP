@@ -1,0 +1,89 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Scheduling Table',
+    typeNamePlural: 'Scheduling Table'
+ }
+annotate entity ZHIMS_C_OPD_DOC_SCH_ITEM_DASH
+    with 
+{
+    @UI.facet: [{
+  id:'ItemInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Scheduling Table' ,
+  targetQualifier: 'itemGroup'
+   }]
+   
+
+    @UI.lineItem: [{ position: 10, label: 'Department', importance: #HIGH }] //List Report
+    @UI.identification: [ { position: 10 } ]
+    @UI.selectionField: [{ position: 10 }]
+    @UI.fieldGroup: [{ position: 10, label: 'Department', qualifier: 'itemGroup' }]  //Object Page
+    Dept;
+    
+
+    
+    @UI.lineItem: [{ position: 20, label: 'Doctor Name', importance: #HIGH }] //List Report
+//    @UI.identification: [{ position: 20 }]
+    @UI.selectionField: [{ position: 20 }]
+//    @UI.fieldGroup: [{ position: 20, label: 'Doctor Name', qualifier: 'itemGroup' }]  //Object Page
+    Docname;
+    
+    @UI.lineItem: [{ position: 5, label: 'SL No', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 5 }]
+    @UI.fieldGroup: [{ position: 5, label: 'Sl No', qualifier: 'itemGroup' }]  //Object Page
+    Slno;
+    
+    @UI.lineItem: [{ position: 30, label: 'Room No', importance: #HIGH }] //List Report
+    @UI.identification:[{ position: 30 }]
+    @UI.fieldGroup: [{ position: 30, label: 'Room No', qualifier: 'itemGroup' }]  //Object Page
+    Room;
+    
+    @UI.lineItem: [{ position: 40, label: 'Chamber', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 40 }]
+    @UI.fieldGroup: [{ position: 40, label: 'Chamber', qualifier: 'itemGroup' }]  //Object Page
+    Chamber;
+    
+    @UI.lineItem: [{ position: 50, label: 'Select Day', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 50 }]
+    @UI.selectionField: [{ position: 50 }]
+    @UI.fieldGroup: [{ position: 50, label: 'Select Day', qualifier: 'itemGroup' }]  //Object Page
+    Selectday;
+    
+    @UI.lineItem: [{ position: 60, label: 'Shift', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 60 }]
+    @UI.fieldGroup: [{ position: 60, label: 'Shift', qualifier: 'itemGroup' }]  //Object Page
+    Shift;
+    
+    @UI.lineItem: [{ position: 70, label: 'From Time', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 70 }]
+    @UI.fieldGroup: [{ position: 70, label: 'From Time', qualifier: 'itemGroup' }]  //Object Page
+    Ftime;
+    
+    @UI.lineItem: [{ position: 80, label: 'To Time', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 80 }]
+    @UI.fieldGroup: [{ position: 80, label: 'To Time', qualifier: 'itemGroup' }]  //Object Page
+    Totime;
+    
+    @UI.lineItem: [{ position: 90, label: 'Intervals', importance: #HIGH }] //List Report
+    @UI.identification:[{ position: 90 }]
+    @UI.fieldGroup: [{ position: 90, label: 'Intervals', qualifier: 'itemGroup' }]  //Object Page
+    Intervals;
+    
+    @UI.lineItem: [{ position: 100, label: 'No Of Patient', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 100 }]
+    @UI.fieldGroup: [{ position: 100, label: 'No Of Patient', qualifier: 'itemGroup' }]  //Object Page
+    Nopat;
+    
+    @UI.lineItem: [{ position: 110, label: 'Availability: Any day', importance: #HIGH }] //List Report
+    @UI.identification: [{ position: 110 }]
+    @UI.fieldGroup: [{ position: 110, label: 'Availability: Any day', qualifier: 'itemGroup' }]  //Object Page
+    Availability;
+//   Zcreatedby;
+//   Zcreatedat;
+//   Zchngdby;
+//   Zlcllastchanged;
+//   Zlastchanged;
+    
+}

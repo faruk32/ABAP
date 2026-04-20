@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "MIS IPD Receipt",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "MIS IPD Receipt"
+  },
+  "ui5AppDetails": {
+    "appId": "ymisipdrcpt.ymisipdrcpt"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_35231193553EE944F7109C223B7CAD022E299B4A_TM",
+    "semanticObject": "ymis_ipd_rcpt",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_35231193553EE944F7109C223B7CAD022E299B4A_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "MIS IPD Receipt"
+      }
+    }
+  ]
+}

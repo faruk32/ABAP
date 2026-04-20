@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for BED_OCCUPANCY'
+define service ZYIPD_CON_BED_OCCU_O4 {
+  expose ZYIPD_CON_BED_OCCUPANCY;
+}

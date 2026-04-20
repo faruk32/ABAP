@@ -1,0 +1,120 @@
+@Metadata.layer:#CORE
+@UI.headerInfo:{
+    typeName: 'Pharmacy Refunds',
+    typeNamePlural: 'Pharmacy Refund',
+    description:{
+        label: 'Pharmacy Refunds',
+        type: #STANDARD
+    }
+ }
+annotate entity ZMIS_PHAR_REFUND with
+{
+  @UI.facet: [{
+             id: 'patient_Id',
+             purpose: #STANDARD,
+             type:#COLLECTION,
+             label: 'General Information'
+             },
+             {
+             id: 'BasicData',
+             purpose: #STANDARD,
+             parentId: 'patient_Id',
+             position: 10,
+             targetQualifier: 'BasicGroup',
+             type: #FIELDGROUP_REFERENCE,
+             label: 'Refund Details'
+             }]
+  @UI: { lineItem: [{ position: 1 , label: 'Refund No'}],
+  identification: [{ position: 1 }],
+  selectionField: [{ position: 1 }],
+  fieldGroup: [{ position: 1, label: 'Refund No', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Refund No'
+  zrefund;
+  @UI: { lineItem: [{ position: 2 , label: 'Refund Date'}],
+   identification: [{ position: 2 }],
+   selectionField: [{ position: 2 }],
+   fieldGroup: [{ position: 2, label: 'Refund Date', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Refund Date'
+  ZtranDate;
+  @UI: { lineItem: [{ position: 3 , label: 'Bill No'}],
+   identification: [{ position: 3 }],
+   selectionField: [{ position: 3 }],
+   fieldGroup: [{ position: 3, label: 'Bill No', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Bill No'
+  zrfndBillNo;
+  @UI: { lineItem: [{ position: 30 , label: 'Patient Code'}],
+  identification: [{ position: 30 }],
+  selectionField: [{ position: 30 }],
+  fieldGroup: [{ position: 30, label: 'Patient Code', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Patient Code'
+  UHID;
+  @UI: { lineItem: [{ position: 35 , label: 'Patient Name'}],
+  identification: [{ position: 35 }],
+  selectionField: [{ position: 35 }],
+  fieldGroup: [{ position: 35, label: 'Patient Name', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Patient Name'
+  ZpatientName;
+
+  @UI: { lineItem: [{ position: 36 , label: 'Payer Name'}],
+  identification: [{ position: 36 }],
+  selectionField: [{ position: 36 }],
+  fieldGroup: [{ position: 36, label: 'Payer Name', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Payer Name'
+  Payername;
+  @UI: { lineItem: [{ position: 40 , label: 'Bill Date'}],
+   identification: [{ position: 40 }],
+   selectionField: [{ position: 40 }],
+   fieldGroup: [{ position: 40, label: 'Bill Date', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Bill Date'
+  Zdate;
+  @UI: { lineItem: [{ position: 41 , label: 'Item Description'}],
+  identification: [{ position: 41 }],
+  selectionField: [{ position: 41 }],
+  fieldGroup: [{ position: 41, label: 'Item Description', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Item Description'
+  DRUGDES;
+  @UI: { lineItem: [{ position: 42 , label: 'Refund Qty'}],
+  identification: [{ position: 42 }],
+  selectionField: [{ position: 42 }],
+  fieldGroup: [{ position: 42, label: 'Refund Qty', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Refund Qty'
+  Refundqty;
+  @UI: { lineItem: [{ position: 43 , label: 'MRP'}],
+  identification: [{ position: 43 }],
+  selectionField: [{ position: 43 }],
+  fieldGroup: [{ position: 43, label: 'MRP', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'MRP'
+  Zrate;
+  @UI: { lineItem: [{ position: 44 , label: 'Disc(%)'}],
+  identification: [{ position: 44 }],
+  selectionField: [{ position: 44 }],
+  fieldGroup: [{ position: 44, label: 'Disc(%)', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Disc(%)'
+  disc;
+  @UI: { lineItem: [{ position: 45 , label: 'Refund Amount'}],
+  identification: [{ position: 45 }],
+  selectionField: [{ position: 45 }],
+  fieldGroup: [{ position: 45, label: 'Refund Amount', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Refund Amount'
+  refundamount;
+  @UI: { lineItem: [{ position: 50 , label: 'Retail/OPD/IPD Doc No'}],
+   identification: [{ position: 50 }],
+   selectionField: [{ position: 50 }],
+   fieldGroup: [{ position: 50, label: 'Retail/OPD/IPD Doc No', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Retail/OPD/IPD Doc No'
+  ZpatientId;
+
+//  @UI: { lineItem: [{ position: 51 , label: 'Refund by'}],
+//  identification: [{ position: 51 }],
+//  selectionField: [{ position: 51 }],
+//  fieldGroup: [{ position: 51, label: 'Refund by', qualifier: 'BasicGroup' }] }
+//  @EndUserText.label: 'Refund by'
+//  createdby;
+  @UI: { lineItem: [{ position: 51 , label: 'Refund by'}],
+  identification: [{ position: 51 }],
+  selectionField: [{ position: 51 }],
+  fieldGroup: [{ position: 51, label: 'Refund by', qualifier: 'BasicGroup' }] }
+  @EndUserText.label: 'Refund by'
+  changedby;
+
+}

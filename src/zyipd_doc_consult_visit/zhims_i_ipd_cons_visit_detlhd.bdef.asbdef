@@ -1,0 +1,98 @@
+managed implementation in class zbp_hims_i_ipd_cons_visit_detl unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_IPD_CONS_VISIT_DETLHD //alias <alias_name>
+persistent table zipd_adm
+draft table zipd_adm_conhddt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+{
+  mapping for zipd_adm
+    {
+      patient_id      = patient_id;
+      adm_id          = adm_id;
+      zdob            = zdob;
+      zage            = zage;
+      zage_unit       = zage_unit;
+      zblood_grp      = zblood_grp;
+      zgender         = zgender;
+      full_name       = full_name;
+      adm_date        = adm_date;
+      adm_time        = adm_time;
+      adm_under       = adm_under;
+      adm_underid     = adm_underid;
+      docdept         = docdept;
+      adm_under2      = adm_under2;
+      adm_under2id    = adm_under2id;
+      adm_under3      = adm_under3;
+      adm_under3id    = adm_under3id;
+      adm_under4      = adm_under4;
+      adm_under4id    = adm_under4id;
+      adm_under5      = adm_under5;
+      adm_under5id    = adm_under5id;
+      alloc_bed       = alloc_bed;
+      food            = food;
+      payeruhid       = payeruhid;
+      con_attachment  = con_attachment;
+      con_mimetype    = con_mimetype;
+      con_filename    = con_filename;
+      zlastchanged    = zlastchanged;
+      zlcllastchanged = zlcllastchanged;
+    }
+  create;
+  update;
+  delete;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+
+  field ( readonly ) patient_id, adm_id, zdob, zage, zage_unit, zblood_grp,
+  zgender, full_name, adm_date, adm_time, adm_under, adm_underid, docdept,
+  adm_under2, adm_under2id, adm_under3, adm_under3id, adm_under4, adm_under4id,
+  adm_under5, adm_under5id, alloc_bed, food, payeruhid, zlastchanged,
+  zlcllastchanged;
+  association _condtl { create; with draft; }
+  static action AddPatient parameter ZPOP_UP_ADDPATIENT;
+  action ( features : instance , precheck ) DoctorVisitDtel parameter ZPOP_UP_REMARKS result [1] $self;
+  action PrintDetailVisit;
+  side effects
+  {
+    action DoctorVisitDtel affects entity _condtl, $self;
+    action PrintDetailVisit affects field con_attachment, field con_filename, field con_mimetype, $self;
+  }
+}
+
+define behavior for ZHIMS_I_IPD_CONS_VISIT_DETLITM //alias <alias_name>
+persistent table zipd_doc_consult
+draft table zipd_doc_consdt
+lock dependent by _adm
+authorization dependent by _adm
+//etag master <field_name>
+{
+  mapping for zipd_doc_consult
+    {
+      patient_id      = patient_id;
+      adm_id          = adm_id;
+      slno            = slno;
+      docreg          = docreg;
+      docname         = docname;
+      doctype         = doctype;
+      vdate           = vdate;
+      vtime           = vtime;
+      remarks         = remarks;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  update;
+  delete;
+  field ( readonly ) patient_id, adm_id, slno, vdate, vtime, docname;
+  field (features : instance) remarks;
+  association _adm { with draft; }
+}

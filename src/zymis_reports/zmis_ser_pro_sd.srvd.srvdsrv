@@ -1,0 +1,4 @@
+@EndUserText.label: 'Mis Service Provided'
+define service ZMIS_SER_PRO_SD {
+  expose ZMIS_SER_PRO;
+}

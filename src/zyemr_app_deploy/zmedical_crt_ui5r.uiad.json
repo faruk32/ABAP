@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Medical Certificate 4A",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Medical Certificate 4A"
+  },
+  "ui5AppDetails": {
+    "appId": "medicalcrt.medicalcrt"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_65D81C3EB447E6BE92F96F3E9216CAAEBB50FBC4_TM",
+    "semanticObject": "zmedical_crt",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_65D81C3EB447E6BE92F96F3E9216CAAEBB50FBC4_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Medical Certificate 4A"
+      }
+    }
+  ]
+}

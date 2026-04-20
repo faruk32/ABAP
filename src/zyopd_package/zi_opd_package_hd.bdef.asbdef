@@ -1,0 +1,70 @@
+managed implementation in class zbp_i_opd_package_hd unique;
+strict ( 2 );
+with draft;
+define behavior for ZI_OPD_PACKAGE_HD //alias <alias_name>
+persistent table zopd_pack_hd
+draft table zopd_pack_hddt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+//etag master <field_name>
+{
+  mapping for zopd_pack_hd
+    {
+      material        = material;
+      location        = location;
+      materialdes     = materialdes;
+      department      = department;
+      docfee_appl     = docfee_appl;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlastchanged    = zlastchanged;
+      zlcllastchanged = zlcllastchanged;
+    }
+  create ( authorization : global );
+  update;
+  delete;
+  validation plant_location on save { create; update; }
+  field ( readonly : update ) Material, Materialdes, location;
+  association _item { create; with draft; }
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare { validation plant_location; }
+  static action UploadExcel parameter ZMU_PATIENT_REG_ABSTRACT;
+}
+
+define behavior for ZI_OPD_PACKAGE_IT //alias <alias_name>
+persistent table zopd_pack_it
+draft table zopd_pack_itdt
+lock dependent by _header
+authorization dependent by _header
+//etag master <field_name>
+early numbering
+{
+  mapping for zopd_pack_it
+    {
+      Material        = material;
+      Location        = location;
+      Itmno           = itmno;
+      Component       = component;
+      Componentdes    = componentdes;
+      UnitField       = unit_field;
+      Qty             = qty;
+      Nature          = nature;
+      Remarks         = remarks;
+      Validfrom       = validfrom;
+      Validto         = validto;
+      zlastchanged    = zlastchanged;
+      zlcllastchanged = zlcllastchanged;
+    }
+  update;
+  delete;
+  //  field ( readonly ) ;
+  field ( readonly : update ) Material, Itmno, location, Component;
+  //  field (readonly : update) Itmno;
+  association _header { with draft; }
+}

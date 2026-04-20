@@ -1,0 +1,160 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Pharmacy Receipt',
+    typeNamePlural: 'Pharmacy Receipts'
+ }
+annotate entity ZHIMS_C_ZPHAR_RCPT with
+{
+  @UI.facet: [
+                   {
+                   id: 'HEADER_INFO',          // Tab for Head Information
+                   purpose: #STANDARD,
+                   type:#COLLECTION,
+                   label: 'Receipt Information'
+                   },
+                   {
+                   id: 'HeadInfo',
+                   purpose: #STANDARD,
+                   parentId: 'HEADER_INFO',
+                   position: 10,
+                   targetQualifier: 'HEADERGRP',
+                   type: #FIELDGROUP_REFERENCE,
+                   label: 'Receipt Information'
+                   },
+                      {id: 'ITEMINFO',
+                      purpose: #STANDARD,
+                      position: 30,
+                      targetElement: '_rcpt_itm',
+                      type: #LINEITEM_REFERENCE,
+                      label: 'Pharmacy Receipt Item'
+                      }
+                      ]
+                   
+//          {
+//         id: 'ItemINFO',    // for Item Details
+//         purpose: #STANDARD,
+//         type: #LINEITEM_REFERENCE,
+//         position: 20,
+//         label: 'Pharmacy Receipt Items',
+//         targetElement: '_rcpt_itm'
+//         }
+//                   ]
+
+@UI.lineItem: [{position: 1, label: 'Receipt No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 1 }]
+  @EndUserText.label: 'Receipt No'
+  @UI.fieldGroup: [{ position: 1, label: 'Receipt No' , qualifier: 'HEADERGRP'}]
+  @UI.identification: [{ position: 1 },{ position: 10, type: #FOR_ACTION, dataAction: 'printrcpt', label: 'Print Receipt' }]
+   Rcptno;
+  @UI.lineItem: [{position: 10, label: 'Pharmacy Bill No', importance: #HIGH  }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Pharmacy Bill No'
+  @UI.fieldGroup: [{ position: 10, label: 'Pharmacy Bill No' , qualifier: 'HEADERGRP'}]
+  @UI.identification: [{ position: 10 }]
+//  @Consumption.valueHelpDefinition: [{entity: { name: 'ZHIMS_I_PHAR_BILL', element: 'ZpharBillNo' },
+//  additionalBinding: [{ localElement: 'ZpatientId', element: 'ZpatientId', usage: #RESULT }]        }]
+//  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+  BillNo;
+
+  @UI.lineItem: [{position: 20, label: 'Patient ID'  }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Patient ID'
+  @UI.fieldGroup: [{ position: 20, label: 'Patient ID' , qualifier: 'HEADERGRP'}]
+  @UI.identification: [{ position: 20 }]
+//  @Consumption.valueHelpDefinition: [{entity: { name: 'ZHIMS_I_PATIENT_REG', element: 'customerid' },
+//  additionalBinding: [{ localElement: 'Zfname', element: 'zfname', usage: #RESULT  },
+//                      { localElement: 'Zmname', element: 'zmname', usage: #RESULT  },
+//                      { localElement: 'Zlname', element: 'zlname', usage: #RESULT  }]}]
+//  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+  ZpatientId;
+
+  @UI.lineItem: [{position: 30, label: ' Name'  }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Name'
+  @UI.fieldGroup: [{ position: 30, label: ' Name' , qualifier: 'HEADERGRP'}]
+  @UI.identification: [{ position: 30 }]
+  PAT_NAME;
+  
+//  @UI.lineItem: [{position: 31, label: 'Middle Name'  }]
+//  @UI.selectionField: [{ position: 31 }]
+//  @EndUserText.label: 'Middle Name'
+//  @UI.fieldGroup: [{ position: 31, label: 'Middle Name' , qualifier: 'HEADERGRP'}]
+//  @UI.identification: [{ position: 31 }]
+//  Zmname;
+//  
+//  @UI.lineItem: [{position: 32, label: 'Last Name'  }]
+//  @UI.selectionField: [{ position: 32 }]
+//  @EndUserText.label: 'Last Name'
+//  @UI.fieldGroup: [{ position: 32, label: 'Last Name' , qualifier: 'HEADERGRP'}]
+//  @UI.identification: [{ position: 32 }]
+//  Zlname;
+
+  @UI.lineItem: [{position: 40, label: 'Pharmacy No.'  }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Pharmacy No.'
+  @UI.fieldGroup: [{ position: 40, label: 'Pharmacy No.' , qualifier: 'HEADERGRP'}]
+  @UI.identification: [{ position: 40 }]
+  ZpharNo;
+
+  @UI.lineItem: [{position: 50, label: 'Date'  }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Date'
+  @UI.fieldGroup: [{ position: 50, label: 'Date' , qualifier: 'HEADERGRP'}]
+  @UI.identification: [{ position: 50 }]
+  Zdate;
+
+  @UI.lineItem: [{position: 60, label: 'Time'  }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Time'
+  @UI.fieldGroup: [{ position: 60, label: 'Time' , qualifier: 'HEADERGRP'}]
+  @UI.identification: [{ position: 60 }]
+  Ztime;
+
+  @UI.lineItem: [{position: 70, label: 'Total Due'  }]
+  @UI.selectionField: [{ position: 70 }]
+  @EndUserText.label: 'Total Due'
+  @UI.fieldGroup: [{ position: 70, label: 'Total Due' , qualifier: 'HEADERGRP'}]
+  @UI.identification: [{ position: 70 }]
+  //@Semantics.amount.currencyCode: 'cuky'
+  TotalDueAmt;
+
+  @UI.lineItem: [{position: 80, label: 'Receipt Amount'  }]
+  @UI.selectionField: [{ position: 80 }]
+  @EndUserText.label: 'Receipt Amount'
+  @UI.fieldGroup: [{ position: 80, label: 'Receipt Amount' , qualifier: 'HEADERGRP'}]
+  @UI.identification: [{ position: 80 }]
+  // @Semantics.amount.currencyCode: 'cuky'
+  RecptAmt;
+  @UI.lineItem: [{position: 85, label: 'Receipt', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 85 }]
+  @EndUserText.label: 'Receipt'
+  @UI.fieldGroup: [{ position: 85, label: 'Receipt' , qualifier: 'HEADERGRP'}]
+  @UI.identification: [{ position: 85 }]
+  rcpt_attachment;
+//  @UI.lineItem: [{position: 90, label: 'Reversal Reason'  }]
+//  @UI.selectionField: [{ position: 90 }]
+//  @EndUserText.label: 'Resersal Reason'
+//  @UI.fieldGroup: [{ position: 90, label: 'Reversal Reason' , qualifier: 'HEADERGRP'}]
+//  @UI.identification: [{ position: 90 }]
+//  ZrevslResn;
+  @UI.lineItem: [{position: 95, label: 'Customer Status'  }]
+  @UI.selectionField: [{ position: 95 }]
+  @EndUserText.label: 'Customer Status'
+  @UI.fieldGroup: [{ position: 95, label: 'Customer Status' , qualifier: 'HEADERGRP'}]
+  @UI.identification: [{ position: 95 }]
+  Customerstatus;
+
+  @UI.lineItem: [{position: 100, label: 'Last Local Change by'  }]
+  @UI.selectionField: [{ position: 100 }]
+  @EndUserText.label: 'Last Local Change by'
+  @UI.fieldGroup: [{ position: 100, label: 'Last Local Change by' , qualifier: 'HEADERGRP'}]
+  @UI.identification: [{ position: 100 }]
+  Zlcllastchanged;
+
+  @UI.lineItem: [{position: 110, label: 'Last Changed by'  }]
+  @UI.selectionField: [{ position: 110 }]
+  @EndUserText.label: 'Last Changed by'
+  @UI.fieldGroup: [{ position: 110, label: 'Last Changed by' , qualifier: 'HEADERGRP'}]
+  @UI.identification: [{ position: 110 }]
+  Zlastchanged;
+}

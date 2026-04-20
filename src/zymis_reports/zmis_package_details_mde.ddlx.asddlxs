@@ -1,0 +1,51 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'Package Master',
+typeNamePlural: 'Package Master'
+
+}
+annotate entity ZMIS_PACKAGE_DETAILS with
+{
+  @UI.facet: [{
+    id:'Collection',
+    purpose: #STANDARD,
+    type: #COLLECTION,
+    label: 'Package Master'
+    },
+          {
+    id:'HeaderInfo',
+    purpose: #STANDARD,
+    parentId: 'Collection',
+    position: 20,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Package Master',
+    targetQualifier: 'hdrGroup'
+
+    }]
+  @UI.lineItem: [{ position: 1, label: 'Package Name', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Package Name', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Package Name'
+  pack_name;
+  @UI.selectionField: [{ position: 1 }]
+  @EndUserText.label: 'Package Type'
+  pack_type;
+  @UI.lineItem: [{ position: 10, label: 'Package Department', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Package Department', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Package Department'
+  pack_dept;
+  @UI.lineItem: [{ position: 15, label: 'Package Value', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Package Value', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Package Value'
+  pack_val;
+  @UI.lineItem: [{ position: 20, label: 'Package Duration', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'Package Duration', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Package Value'
+  pack_dur;
+
+
+}

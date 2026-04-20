@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_MIS_IPD_PHAR_CON_TRACKER'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_MIS_IPD_PHAR_CON_TRACKER'
+  }
+}
+define service ZUI_MIS_IPD_PHAR_CON_TRCKER_O4 provider contracts odata_v4_ui {
+  expose ZC_MIS_IPD_PHAR_CON_TRACKER;
+}

@@ -1,0 +1,156 @@
+managed implementation in class zbp_hims_i_ipd_postbill_adm unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_IPD_POSTBILL_ADMISSION //alias <alias_name>
+persistent table zipd_adm with additional save
+draft table zipd_adm_pdt
+lock master
+total etag zlastchanged
+authorization master ( global, instance )
+early numbering
+etag master zlcllastchanged
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  mapping for zipd_adm
+    {
+      patient_id         = patient_id;
+      adm_id             = adm_id;
+      zdob               = zdob;
+      zage               = zage;
+      zage_unit          = zage_unit;
+      zblood_grp         = zblood_grp;
+      zgender            = zgender;
+      full_name          = full_name;
+      adm_date           = adm_date;
+      adm_time           = adm_time;
+      eff_date           = eff_date;
+      eff_time           = eff_time;
+      fr_name            = fr_name;
+      kp_fname           = kp_fname;
+      kp_mname           = kp_mname;
+      kp_lname           = kp_lname;
+      kp_age             = kp_age;
+      kp_phone           = kp_phone;
+      kp2_fname          = kp2_fname;
+      kp2_mname          = kp2_mname;
+      kp2_lname          = kp2_lname;
+      kp2_age            = kp2_age;
+      kp2_phone          = kp2_phone;
+      lcl_strt           = lcl_strt;
+      lcl_loc            = lcl_loc;
+      lcl_pin            = lcl_pin;
+      lcl_phone          = lcl_phone;
+      lcl_mobile         = lcl_mobile;
+      rel                = rel;
+      rel_fname          = rel_fname;
+      rel_mname          = rel_mname;
+      rel_lname          = rel_lname;
+      rel_strt           = rel_strt;
+      rel_loc            = rel_loc;
+      rel_city           = rel_city;
+      rel_pin            = rel_pin;
+      rel_phone          = rel_phone;
+      rel_mobile         = rel_mobile;
+      ext_ref_doc        = ext_ref_doc;
+      int_ref_doc        = int_ref_doc;
+      adm_under          = adm_under;
+      adm_underid        = adm_underid;
+      docdept            = docdept;
+      adm_under2         = adm_under2;
+      adm_under2id       = adm_under2id;
+      adm_under3         = adm_under3;
+      adm_under3id       = adm_under3id;
+      adm_under4         = adm_under4;
+      adm_under4id       = adm_under4id;
+      adm_under5         = adm_under5;
+      adm_under5id       = adm_under5id;
+      alloc_bed          = alloc_bed;
+      chgbl_bed_typ      = chgbl_bed_typ;
+      chgbl_rate_typ     = chgbl_rate_typ;
+      occup              = occup;
+      card_no            = card_no;
+      name_on_card       = name_on_card;
+      retired            = retired;
+      ent                = ent;
+      office             = office;
+      food               = food;
+      mwater             = mwater;
+      news_paper         = news_paper;
+      payer              = payer;
+      payeruhid          = payeruhid;
+      payerid            = payerid;
+      division           = division;
+      tpa                = tpa;
+      ward_occ           = ward_occ;
+      ins_com            = ins_com;
+      pat_src            = pat_src;
+      adm_status         = adm_status;
+      bill_ipd           = bill_ipd;
+      bill_phar          = bill_phar;
+      card_type          = card_type;
+      dcard_no           = dcard_no;
+      zcnslr             = zcnslr;
+      pat_type           = pat_type;
+      pat_impr           = pat_impr;
+      ofc_code           = ofc_code;
+      uhid               = uhid;
+      inq                = inq;
+      payer_cat          = payer_cat;
+      attachment         = attachment;
+      mimetype           = mimetype;
+      filename           = filename;
+      striker_attachment = striker_attachment;
+      striker_mimetype   = striker_mimetype;
+      striker_filename   = striker_filename;
+      zcreatedby         = zcreatedby;
+      zcreatedat         = zcreatedat;
+      zchngdby           = zchngdby;
+      zlcllastchanged    = zlcllastchanged;
+      zlastchanged       = zlastchanged;
+    }
+
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { validation mandatory_field; validation createuhid; validation createbed; validation val_effectdate; }
+
+  field ( readonly ) adm_id, zdob, zage, zage_unit, zblood_grp, zgender, zlastchanged, zlcllastchanged;
+  field ( mandatory : create, readonly : update ) patient_id;
+  field ( readonly : update ) full_name;
+  field ( features : instance ) eff_date, eff_time, adm_date, adm_time;
+  field ( mandatory ) eff_date, kp_fname, kp_lname, rel_fname, rel, payer, payeruhid, chgbl_rate_typ, chgbl_bed_typ,
+  rel_lname, food, pat_src, adm_status, adm_under,
+  bill_ipd, bill_phar, pat_impr, ofc_code, payer_cat, alloc_bed;
+  //  field ( readonly ) chgbl_bed_typ;
+  field ( features : instance ) ext_ref_doc, int_ref_doc;
+  determination createPBill on save { create; }
+  determination sysdate on modify { create; }
+  determination createipdbed on save { create; }
+  determination fetch_pat_data on modify { create; }
+  determination update_bed_status on save { create; }
+  validation createuhid on save { field patient_id; create; }
+  validation mandatory_field on save { create; update; }
+  validation createbed on save { create; update; }
+  validation val_effectdate on save { field eff_date; }
+  determination CHARGABLE_BED_TYPE on modify { field alloc_bed, payerid; }
+  determination checkduplication on modify { field patient_id; create; }
+
+  side effects
+  {
+    field int_ref_doc affects field ext_ref_doc, $self;
+    field ext_ref_doc affects field int_ref_doc, $self;
+    action print_striker affects field striker_attachment, $self;
+    action adm_print affects field attachment, $self;
+    field alloc_bed affects field chgbl_bed_typ, field chgbl_rate_typ, $self;
+    field payerid affects field chgbl_bed_typ, field chgbl_rate_typ, $self;
+
+  }
+  determination Adm_output on save { create; }
+  //  determination striker_print on save { create; }
+  determination path_lab_api on save { create; update; }
+  action ( features : instance ) print_striker;
+  action ( features : instance ) adm_print;
+}

@@ -1,0 +1,14 @@
+managed implementation in class zbp_i_occupation unique;
+strict ( 2 );
+
+define behavior for ZI_OCCUPATION //alias <alias_name>
+persistent table zoccupation_ty
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+//  field ( readonly ) Occup;
+}

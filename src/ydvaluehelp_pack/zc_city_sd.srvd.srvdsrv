@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination for City'
+define service ZC_CITY_SD {
+  expose ZC_CITY;
+}

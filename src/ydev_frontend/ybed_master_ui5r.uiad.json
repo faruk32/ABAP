@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "BED MASTER",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "BED MASTER"
+  },
+  "ui5AppDetails": {
+    "appId": "bedmasterdtld"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_2EC5A1960F4CA516C028EF841589A16B66C43283_TM",
+    "semanticObject": "YBED_MASTER",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_2EC5A1960F4CA516C028EF841589A16B66C43283_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "BED MASTER"
+      }
+    }
+  ]
+}

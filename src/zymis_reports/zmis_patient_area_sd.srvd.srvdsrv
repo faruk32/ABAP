@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for ZMIS_PATIENT_AREA'
+define service ZMIS_PATIENT_AREA_SD {
+  expose ZMIS_PATIENT_AREA;
+}

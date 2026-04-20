@@ -1,0 +1,123 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Patient Medicine Trail',
+    typeNamePlural: 'Patient Medicine Trail',
+    description:{
+        label: 'Patient Medicine Trail',
+        type: #STANDARD
+    }
+ }
+annotate entity ZMIS_PATIENT_MEDICINE_TRAIL with
+{
+
+  @UI.facet: [{
+                id: 'patient_Id',          // Tab for General Information
+                purpose: #STANDARD,
+                type:#COLLECTION,
+                position: 10,
+                label: 'General Information'
+                },
+                {
+                id: 'GenData',
+                purpose: #STANDARD,
+                parentId: 'patient_Id',
+                position: 10,
+                targetQualifier: 'GenGroup',
+                type: #FIELDGROUP_REFERENCE,
+                label: 'General Information'
+                }
+
+         ]
+  @UI: { lineItem: [{ position: 1 }],
+  selectionField: [{ position: 1 }],
+  fieldGroup: [{ position: 1, label: 'Location' }] }
+  @EndUserText.label: 'Location'
+  Location;
+  @UI: { lineItem: [{ position: 10 }],
+  selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 10, label: 'Patient ID' }] }
+  @EndUserText.label: 'Patient ID'
+  ZpatientId;
+
+  @UI: { lineItem: [{ position: 20 }],
+  selectionField: [{ position: 20 }],
+  fieldGroup: [{ position: 20, label: 'Patient Name' }] }
+  @EndUserText.label: 'Patient Name'
+  PatName;
+
+  @UI: { lineItem: [{ position: 30 }],
+  selectionField: [{ position: 30 }],
+  fieldGroup: [{ position: 30, label: 'IPD Admission No' }] }
+  @EndUserText.label: 'IPD Admission No'
+  INPNO;
+
+  @UI: { lineItem: [{ position: 40 }],
+  selectionField: [{ position: 40 }],
+  fieldGroup: [{ position: 40, label: 'Pharmacy Doc No' }] }
+  @EndUserText.label: 'Pharmacy Doc No'
+  ZpharBillNo;
+  @UI: { lineItem: [{ position: 60 }],
+  //  selectionField: [{ position: 60 }],
+  fieldGroup: [{ position: 60, label: 'Bill Settlement Type' }] }
+  @EndUserText.label: 'Bill Settlement Type'
+  ZbillSetlmnt;
+  @UI: { lineItem: [{ position: 65 }],
+  //  selectionField: [{ position: 65 }],
+  fieldGroup: [{ position: 65, label: 'Effective Date' }] }
+  @EndUserText.label: 'Effective Date'
+  EffDate;
+  @UI: { lineItem: [{ position: 69 }],
+  //    selectionField: [{ position: 70 }],
+     fieldGroup: [{ position: 69, label: 'Material Code' }] }
+  @EndUserText.label: 'Material Code'
+  DrugBatch;
+  @UI: { lineItem: [{ position: 70 }],
+  //    selectionField: [{ position: 70 }],
+    fieldGroup: [{ position: 70, label: 'Drug' }] }
+  @EndUserText.label: 'Drug'
+  Drugdes;
+
+  @UI: { lineItem: [{ position: 80 }],
+  //  selectionField: [{ position: 80 }],
+  fieldGroup: [{ position: 80, label: 'Batch' }] }
+  @EndUserText.label: 'Batch'
+  Batch;
+
+  @UI: { lineItem: [{ position: 90 }],
+  //  selectionField: [{ position: 90 }],
+  fieldGroup: [{ position: 90, label: 'Expiry Date' }] }
+  @EndUserText.label: 'Expiry Date'
+  ExpDt;
+
+  @UI: { lineItem: [{ position: 100 }],
+  //  selectionField: [{ position: 100 }],
+  fieldGroup: [{ position: 100, label: 'MRP' }] }
+  @EndUserText.label: 'MRP'
+  MRP;
+
+  @UI: { lineItem: [{ position: 110 }],
+  //  selectionField: [{ position: 110 }],
+  fieldGroup: [{ position: 110, label: 'Qty' }] }
+  @EndUserText.label: 'Qty'
+  Zqty;
+
+  @UI: { lineItem: [{ position: 120 }],
+  //  selectionField: [{ position: 120 }],
+  fieldGroup: [{ position: 120, label: 'Amount' }] }
+  @EndUserText.label: 'Amount'
+  amount;
+
+  @UI: { lineItem: [{ position: 125 }],
+  //  selectionField: [{ position: 130 }],
+  fieldGroup: [{ position: 125, label: 'Refund Quantity' }] }
+  @EndUserText.label: 'Refund Quantity'
+  RfndQty;
+
+  @UI: { lineItem: [{ position: 130 }],
+  //  selectionField: [{ position: 130 }],
+  fieldGroup: [{ position: 130, label: 'Refund Amount' }] }
+  @EndUserText.label: 'Refund Amount'
+  rfndamt;
+
+
+}

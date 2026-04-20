@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for Doctor Visitor'
+define service ZHIMS_C_IPD_DOC_VISIT_SD {
+  expose ZHIMS_C_IPD_DOC_VISIT;
+  expose ZHIMS_C_IPD_DOC_VISIT_ITM;
+}

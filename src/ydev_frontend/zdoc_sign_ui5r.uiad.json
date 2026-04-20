@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Doctor Signature",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Doctor Signature"
+  },
+  "ui5AppDetails": {
+    "appId": "docsign"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_68DB6B104C6A9036A7DACB9C0D3EA06AB476A160_TM",
+    "semanticObject": "ZDOC_SIGN",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_68DB6B104C6A9036A7DACB9C0D3EA06AB476A160_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Doctor Signature"
+      }
+    }
+  ]
+}

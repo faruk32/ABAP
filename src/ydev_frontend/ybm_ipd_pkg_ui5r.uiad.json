@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IPD Package",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IPD Package"
+  },
+  "ui5AppDetails": {
+    "appId": "bmipdpkg"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_3C7CA5975E42314DAFD0430C2EA3CF957E0D4D0C_TM",
+    "semanticObject": "ybm_ipd_pkg",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_3C7CA5975E42314DAFD0430C2EA3CF957E0D4D0C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IPD Package"
+      }
+    }
+  ]
+}

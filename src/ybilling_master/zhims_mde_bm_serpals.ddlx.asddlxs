@@ -1,0 +1,64 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{ 
+typeName: 'Service Package Alias',
+typeNamePlural: 'Service Package Alias'
+}
+annotate entity ZHIMS_C_BM_SERPALS
+    with 
+{
+@UI.facet: [{
+  id:'Collection',
+  purpose: #STANDARD,
+  type: #COLLECTION,
+  label: 'Service Package Alias'
+   },
+         {
+  id:'HeaderInfo',
+  purpose: #STANDARD,
+  parentId: 'Collection',
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Service Package Alias',
+  targetQualifier: 'hdrGroup'
+   },
+   {
+  id:'ItemInfo',
+  purpose: #STANDARD,
+  position: 20,
+  label: 'Service Package Alias' ,
+  type: #LINEITEM_REFERENCE,
+  
+  targetElement: '_child'
+
+   }]
+//  @UI.lineItem: [{ position: 10, label: 'Service Package', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 10 }]
+//  @UI.fieldGroup: [{ position: 10, label: 'Service Package', qualifier: 'hdrGroup' }]  //Object Page
+//    Serpack;
+//    
+//  @UI.lineItem: [{ position: 20, label: 'Rate', importance: #HIGH }] //List Report
+//  @UI.selectionField: [{ position: 20 }]
+//  @UI.fieldGroup: [{ position: 20, label: 'Rate', qualifier: 'hdrGroup' }]  //Object Page
+//   item;
+    
+  @UI.lineItem: [{ position: 30, label: 'Payer', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Payer', qualifier: 'hdrGroup' }]  //Object Page
+    Payer;
+    
+      @UI.lineItem: [{ position: 40, label: 'Alias', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Alias', qualifier: 'hdrGroup' }]  //Object Page
+    Spalias;
+    
+      @UI.lineItem: [{ position: 50, label: 'Local Last Changed', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Local Last Changed', qualifier: 'hdrGroup' }]  //Object Page
+    Zlcllastchanged;
+    
+      @UI.lineItem: [{ position: 60, label: 'Last Changed', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Last Changed', qualifier: 'hdrGroup' }]  //Object Page
+    Zlastchanged;
+    
+}

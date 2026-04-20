@@ -1,0 +1,272 @@
+managed implementation in class zbp_hims_i_ipd_pobill_hd_surge unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_IPD_POBILL_HD_SURGERY //alias <alias_name>
+persistent table zyipd_postbil_hd
+draft table zyipd_postbil_dt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Resume;
+  draft action Activate optimized;
+  draft action (features : instance) Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  field ( readonly : update ) patient_id, adm_id;
+  field ( readonly ) patname, zdate, ztime, ipd_bill;
+  mapping for zyipd_postbil_hd corresponding;
+  association _surgery { create (precheck, features : instance);  with draft; }
+  association _SURGDR { with draft; }
+  association _SURGMA { with draft; }
+  association _SURGRO { with draft; }
+  association _SURGPR { with draft; }
+  determination FETCH_PATIENTDATA on modify { create; }
+
+}
+
+define behavior for ZHIMS_I_IPD_PROBILL_SURG_DTLS
+persistent table zipd_surg_hdr
+draft table zipd_surg_pdt
+lock dependent by _ROOT
+authorization dependent by _ROOT
+//etag master <field_name>
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( mandatory : create, readonly : update ) Sydate;
+  field ( readonly ) Surgeon, Admid, Patientid, Anesthetist,
+  Assistant, Othspc, Drugamt, Netamt, Sytime, Zlastchanged, Zlcllastchanged, Zchngdby, Zcreatedat, Zcreatedby;
+  field ( mandatory ) Orgunit;
+  association _ROOT { with draft; }
+  association _SURGDR { create; with draft; }
+  association _SURGMA { create; with draft; }
+  association _SURGRO { create; with draft; }
+  association _SURGPR { create; with draft; }
+  mapping for zipd_surg_hdr
+    {
+      Patientid       = patientid;
+      Admid           = admid;
+      Sydate          = sydate;
+      typeof          = typeof;
+      Patname         = patname;
+      Des             = des;
+      Medmovdoc       = medmovdoc;
+      Sytime          = sytime;
+      Sursdat         = sursdat;
+      Surstime        = surstime;
+      Suredat         = suredat;
+      Suretime        = suretime;
+      Cuky_Field      = cuky_field;
+      Surgeon         = surgeon;
+      Anesthetist     = anesthetist;
+      Assistant       = assistant;
+      Othspc          = othspc;
+      Orgunit         = orgunit;
+      Durgpre         = durgpre;
+      Drugamt         = drugamt;
+      Netamt          = netamt;
+      Cancelamt       = cancelamt;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+
+  determination set_valid_date on modify { create; }
+  internal action calculate_amount;
+
+  validation mandatory_field on save { create; update; }
+  side effects
+  {
+    field Netamt affects field Surgeon, field Anesthetist, field Assistant,
+        field Othspc, field Drugamt, field Cuky_Field, $self;
+    field Surgeon affects $self;
+    field Othspc affects $self;
+    field Anesthetist affects $self;
+    field Assistant affects $self;
+
+  }
+}
+
+define behavior for ZHIMS_I_IPD_POSTBILL_SURG_DRUG
+persistent table zipd_surg_drug_i
+draft table zipd_sug_drugpdt
+lock dependent by _ROOT
+authorization dependent by _ROOT
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Admid, Patientid, Itemno, Sydate, Cancel, Cancel_rsn, Remarks, Candt, Cancelby;
+  field ( mandatory ) Rate, Quan;
+  mapping for zipd_surg_drug_i
+    {
+      Admid           = admid;
+      Patientid       = patientid;
+      Itemno          = itemno;
+      Sydate          = sydate;
+      Material        = material;
+      Drug            = drug;
+      Batch           = batch;
+      stlocation      = stlocation;
+      Expdate         = expdate;
+      Cuky_Field      = cuky_field;
+      Rate            = rate;
+      Unit_Field      = unit_field;
+      Quan            = quan;
+      Uom             = uom;
+      Cancel_rsn      = cancel_rsn;
+      Remarks         = remarks;
+      Cancel          = cancel;
+      Candt           = candt;
+      Cancelby        = cancelby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _HDR { with draft; }
+  association _root { with draft; }
+  action ( features : instance ) canceldrug parameter ZCANCEL_POPUP_ABSTRACT;
+  determination cal_Amt on modify { create; delete; field Rate, Quan; }
+  side effects
+  {
+    action canceldrug affects entity _HDR, field _HDR.Drugamt, field _HDR.Netamt, field Cancel, field Cancel_rsn, field Remarks, $self;
+    field Rate affects field _HDR.Drugamt, field _HDR.Netamt;
+    field Quan affects field _HDR.Drugamt, field _HDR.Netamt;
+  }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+}
+
+define behavior for ZHIMS_I_IPD_POSTBILL_SURG_MATE
+persistent table zipd_surg_mate_i
+draft table zipd_sug_matepdt
+lock dependent by _ROOT
+authorization dependent by _ROOT
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Admid, Patientid, Itemno, Sydate, Cancel, Cancel_rsn, Remarks, Candt, Cancelby;
+  field ( features : instance ) Material, Rate, Otroom, Sursdat, Surstime, Suredat, Suretime, Conremarks;
+  mapping for zipd_surg_mate_i
+    {
+      Admid           = admid;
+      Patientid       = patientid;
+      Itemno          = itemno;
+      Sydate          = sydate;
+      Sursdat         = sursdat;
+      Surstime        = surstime;
+      Suredat         = suredat;
+      Suretime        = suretime;
+      Matnr           = matnr;
+      Matgrp          = matgrp;
+      Material        = material;
+      Otroom          = otroom;
+      Cuky            = cuky;
+      Rate            = rate;
+      Conremarks      = conremarks;
+      Cancel_rsn      = cancel_rsn;
+      Remarks         = remarks;
+      Cancel          = cancel;
+      Candt           = candt;
+      Cancelby        = cancelby;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _HDR { with draft; }
+  association _root { with draft; }
+  action ( features : instance ) cancelot parameter ZCANCEL_POPUP_ABSTRACT;
+  determination cal_Amt on modify { create; delete; field rate; }
+  side effects
+  {
+    action cancelot affects entity _HDR, field _HDR.Netamt, field Cancel, field Cancel_rsn, field Remarks, $self;
+    field Material affects field Otroom, field Sursdat, field Suretime, field Suredat, field Surstime, $self;
+    field Otroom affects field Material, field Sursdat, field Suretime, field Suredat, field Surstime, $self;
+    field Rate affects field _HDR.Netamt;
+  }
+}
+
+define behavior for ZHIMS_I_IPD_POSTBILL_SURG_ROLE
+persistent table zipd_surg_role_i
+draft table zipd_sug_rolepdt
+lock dependent by _ROOT
+authorization dependent by _ROOT
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) admid, patientid, itemno, sydate, cancel, cancelby, cancel_rsn;
+  mapping for zipd_surg_role_i
+    {
+      Admid           = admid;
+      Patientid       = patientid;
+      Itemno          = itemno;
+      Sydate          = sydate;
+      Hosdoc          = hosdoc;
+      Rolepl          = rolepl;
+      Cuky_Field      = cuky_field;
+      Fees            = fees;
+      Cancel_rsn      = cancel_rsn;
+      Remarks         = remarks;
+      Cancel          = cancel;
+      Candt           = candt;
+      Cancelby        = cancelby;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _HDR { with draft; }
+  association _root { with draft; }
+  action ( features : instance ) canceldoctor parameter ZCANCEL_POPUP_ABSTRACT;
+  determination cal_Amt on modify { create; delete; field Fees, Cuky_Field; }
+  side effects
+  {
+    action canceldoctor affects entity _HDR, field _HDR.Surgeon, field _HDR.Anesthetist, field _HDR.Assistant,
+        field _HDR.Othspc, field _HDR.Netamt, field Cancel, field Cancel_rsn, field Remarks, $self;
+    field Fees affects field _HDR.Surgeon, field _HDR.Anesthetist, field _HDR.Assistant,
+        field _HDR.Othspc, field _HDR.Netamt;
+  }
+}
+define behavior for ZHIMS_I_IPD_POSTBILL_SURG_PRO
+persistent table zipd_surg_pro_i
+draft table zipd_sug_propdt
+lock dependent by _ROOT
+authorization dependent by _ROOT
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) admid, patientid, itemno, sydate;
+  mapping for zipd_surg_pro_i
+    {
+      admid           = admid;
+      patientid       = patientid;
+      itemno          = itemno;
+      sydate          = sydate;
+      surgery         = surgery;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchngdby        = zchngdby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  association _HDR { with draft; }
+  association _root { with draft; }
+}

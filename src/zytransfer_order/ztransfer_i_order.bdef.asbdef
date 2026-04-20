@@ -1,0 +1,76 @@
+managed implementation in class zbp_transfer_i_order unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZTRANSFER_I_ORDER alias TransferOrder
+persistent table ztransfer_order
+draft table ztransf_order_dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+{
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Zuuid, PatientName, Age, Sex, FromDr, FromBed, FromTimestamp;
+  field ( readonly : update ) PatientCode;
+  field ( numbering : managed ) zuuid;
+  field ( mandatory : create ) Patientcode;
+  field ( mandatory ) ToDr, ProvDiagnosis, CurrentStatus, ShiftingReason, FurtherPan,
+  Medication, FromRegistration, FromSignature;
+
+  mapping for ztransfer_order
+    {
+      Zuuid            = Zuuid;
+      PatientCode      = Patient_Code;
+      PatientName      = Patient_Name;
+      Age              = age;
+      Sex              = sex;
+      FromDr           = from_dr;
+      FromBed          = from_bed;
+      ToDr             = to_dr;
+      ToBed            = to_bed;
+      ProvDiagnosis    = prov_diagnosis;
+      CurrentStatus    = current_status;
+      ShiftingReason   = shifting_reason;
+      FurtherPan       = further_pan;
+      Medication       = medication;
+      FromSignature    = from_signature;
+      FromTimestamp    = from_timestamp;
+      FromRegistration = from_registration;
+      tosignature      = to_signature;
+      toregistration   = to_registration;
+      zdate            = zdate;
+      ztime            = ztime;
+      Attachment       = attachment;
+      Mimetype         = mimetype;
+      Filename         = filename;
+      Zcreatedby       = zcreatedby;
+      Zcreatedat       = zcreatedat;
+      Zchangedby       = zchangedby;
+      Zlcllastchanged  = zlcllastchanged;
+      Zlastchanged     = zlastchanged;
+    }
+  determination setpredefined_data on modify { create; }
+  validation validateMandatory on save
+  {
+    field ToDr,
+    ProvDiagnosis,
+    CurrentStatus,
+    ShiftingReason,
+    FurtherPan,
+    Medication,
+    FromSignature,
+    FromRegistration;
+  }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}

@@ -1,0 +1,136 @@
+@Metadata.layer: #CORE
+
+annotate entity ZHIMS_C_ZEMR_INTL_TREAT_READ
+    with 
+{
+    @UI.facet: [
+                     {
+                    id: 'IntlTreat',
+                    purpose: #STANDARD,
+    //                  parentId: 'Item_Info',
+                    position: 10,
+                    targetQualifier: 'INTL_TRAT',
+                    type: #FIELDGROUP_REFERENCE,
+                    label: 'Initial Treatment'
+                    }
+             
+                      ]
+//  @UI.lineItem: [{position: 10, label: 'UHID', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 10 }]
+//  @EndUserText.label: 'UHID'
+//  @UI.fieldGroup: [{ position: 10, label: 'UHID' , qualifier: 'GenInfo'}]
+//  @UI.identification: [{ position: 10 }]
+//
+//  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+//  Patientid;
+//  @UI.lineItem: [{position: 20, label: 'Episode ID', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 20 }]
+//  @EndUserText.label: 'Episode ID'
+//  @UI.fieldGroup: [{ position: 20, label: 'Episode ID' , qualifier: 'GenInfo'}]
+//  @UI.identification: [{ position: 20 }]
+//  Episodeid;
+////  @UI.lineItem: [{position: 30, label: 'First Name', importance: #HIGH  }]
+////  @UI.selectionField: [{ position: 30 }]
+////  @EndUserText.label: 'First Name'
+//  @UI.fieldGroup: [{ position:30, label: 'First Name' , qualifier: 'GenInfo'}]
+//  @UI.identification: [{ position: 30 }]
+//  Zfname;
+////  @UI.lineItem: [{position: 40, label: 'Middle Name', importance: #HIGH  }]
+////  @UI.selectionField: [{ position: 40 }]
+////  @EndUserText.label: 'Middle Name'
+//  @UI.fieldGroup: [{ position: 40, label: 'Middle Name' , qualifier: 'GenInfo'}]
+//  @UI.identification: [{ position: 40 }]
+//  Zmname;
+////  @UI.lineItem: [{position: 50, label: 'Last Name', importance: #HIGH  }]
+////  @UI.selectionField: [{ position: 50 }]
+////  @EndUserText.label: 'Last Name'
+//  @UI.fieldGroup: [{ position: 50, label: 'Last Name' , qualifier: 'GenInfo'}]
+//  @UI.identification: [{ position: 50 }]
+//  Zlname;
+////  @UI.lineItem: [{position: 60, label: 'Age', importance: #HIGH  }]
+////  @UI.selectionField: [{ position: 60 }]
+////  @EndUserText.label: 'Age'
+//  @UI.fieldGroup: [{ position: 60, label: 'Age' , qualifier: 'GenInfo'}]
+//  @UI.identification: [{ position: 60 }]
+//  Age;
+////  @UI.lineItem: [{position: 70, label: 'Gender', importance: #HIGH  }]
+////  @UI.selectionField: [{ position: 70 }]
+////  @EndUserText.label: 'Gender'
+//  @UI.fieldGroup: [{ position: 70, label: 'Gender' , qualifier: 'GenInfo'}]
+//  @UI.identification: [{ position: 70 }]
+//  Gender;
+//  @UI.lineItem: [{position: 80, label: 'Bed Number', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 80 }]
+//  @EndUserText.label: 'Bed Number'
+//  @UI.fieldGroup: [{ position: 80, label: 'Bed Number' , qualifier: 'GenInfo'}]
+//  @UI.identification: [{ position: 80 }]
+//  Bedno;
+////  @UI.lineItem: [{position: 90, label: 'Admitting Doctor', importance: #HIGH  }]
+////  @UI.selectionField: [{ position: 90 }]
+////  @EndUserText.label: 'Admitting Doctor'
+//  @UI.fieldGroup: [{ position: 90, label: 'Consulting Doctor' , qualifier: 'GenInfo'}]
+//  @UI.identification: [{ position: 90 }]
+//  Condoc;
+//  @UI.lineItem: [{position: 100, label: 'Date', importance: #HIGH  }]
+//  @UI.selectionField: [{ position: 100 }]
+//  @EndUserText.label: 'Admission Date'
+//  @UI.fieldGroup: [{ position: 100, label: ' Date' , qualifier: 'GenInfo'}]
+//  @UI.identification: [{ position: 100 }]
+//  Zdate;
+////  @UI.lineItem: [{position: 110, label: 'Admission Time', importance: #HIGH  }]
+////  @UI.selectionField: [{ position: 110 }]
+////  @EndUserText.label: 'Admission Time'
+//  @UI.fieldGroup: [{ position: 110, label: 'Time' , qualifier: 'GenInfo'}]
+//  @UI.identification: [{ position: 110 }]
+//  Ztime;
+  @UI.fieldGroup: [{ position: 120, label: 'Bed Sore Prevention' , qualifier: 'INTL_TRAT'}]
+  @UI.identification: [{ position: 120 }]
+      BedSorePrev;
+      @UI.fieldGroup: [{ position: 130, label: 'Ulcear Prophylaxis' , qualifier: 'INTL_TRAT'}]
+  @UI.identification: [{ position: 130 }]
+  
+    UlcerProphy;
+    @UI.fieldGroup: [{ position: 140, label: 'DVT Prophylaxis' , qualifier: 'INTL_TRAT'}]
+  @UI.identification: [{ position: 140 }]
+ 
+    DvtProphy;
+    @UI.fieldGroup: [{ position: 150, label: 'Injection Control' , qualifier: 'INTL_TRAT'}]
+  @UI.identification: [{ position: 150 }]
+ 
+    InfecCont;
+    @UI.fieldGroup: [{ position: 160, label: 'Care of Bowel & Bladder' , qualifier: 'INTL_TRAT'}]
+  @UI.identification: [{ position: 160 }]
+ 
+    BowelBladder;
+    @UI.fieldGroup: [{ position: 170, label: 'Provisional Diagnosis' , qualifier: 'INTL_TRAT'}]
+  @UI.identification: [{ position: 170 }]
+    ProvDiagnosis;
+    @UI.fieldGroup: [{ position: 180, label: 'Initial Investigation' , qualifier: 'INTL_TRAT'}]
+  @UI.identification: [{ position: 180 }]
+    IntlInves;
+    @UI.fieldGroup: [{ position: 190, label: 'Nutritonal Plan' , qualifier: 'INTL_TRAT'}]
+  @UI.identification: [{ position: 190 }]
+    NutritonPlan;
+    @UI.fieldGroup: [{ position: 200, label: 'Plan of Care' , qualifier: 'INTL_TRAT'}]
+  @UI.identification: [{ position: 200 }]
+    PlanCare;
+    @UI.fieldGroup: [{ position: 210, label: 'Recent OPD Investigation' , qualifier: 'INTL_TRAT'}]
+  @UI.identification: [{ position: 210 }]
+    RcntOpdInv;
+//     @UI.fieldGroup: [{ position: 970, label: 'Created By' , qualifier: 'LOG_INFO'}]
+//  @UI.identification: [{ position: 970 }] 
+//    Zcreatedby;
+//    @UI.fieldGroup: [{ position: 980, label: 'Created At' , qualifier: 'LOG_INFO'}]
+//  @UI.identification: [{ position: 980 }]
+//    Zcreatedat;
+//    @UI.fieldGroup: [{ position: 990, label: 'Changed By' , qualifier: 'LOG_INFO'}]
+//  @UI.identification: [{ position: 990 }]
+//    Zchngdby;
+//    @UI.fieldGroup: [{ position: 1000, label: 'Local Last Changed' , qualifier: 'LOG_INFO'}]
+//  @UI.identification: [{ position: 1000 }]
+//    Zlcllastchanged;
+//    @UI.fieldGroup: [{ position: 1010, label: 'Last Changed' , qualifier: 'LOG_INFO'}]
+//  @UI.identification: [{ position: 1010 }]
+//    Zlastchanged; 
+//                      
+}

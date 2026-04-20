@@ -1,0 +1,76 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+<tt:root name="ROOT"/>
+
+<tt:template>
+
+<form1>
+<blank/>
+<Patientinfo>
+
+<PName>    <tt:value ref="ROOT.PNAME"/>      </PName>
+
+<patientcode>  <tt:value ref="ROOT.PATIENTCODE"/>    </patientcode>
+
+<Age>   <tt:value ref="ROOT.AGE"/>        </Age>
+
+<Sex>    <tt:value ref="ROOT.SEX"/>       </Sex>
+<Bedno>   <tt:value ref="ROOT.BEDNO"/>     </Bedno>
+<Consultant> <tt:value ref="ROOT.CONSULTANT"/>   </Consultant>
+</Patientinfo>
+<Clinicaldiag>    <tt:value ref="ROOT.CLINICALDLG"/>      </Clinicaldiag>
+<usg_label/>
+<usg_whole_abdo>
+<whole_abdo_image_cb>   <tt:value ref="ROOT.WHOLE_ABD_IMG_CB"/>    </whole_abdo_image_cb>
+<whole_abdo_port_cb>    <tt:value ref="ROOT.WHOLE_ABD_PORT_CB"/>    </whole_abdo_port_cb>
+</usg_whole_abdo>
+<usg_upper_abdo>
+<upper_abdo_image_cb>  <tt:value ref="ROOT.UPPER_ABD_IMG_CB"/>     </upper_abdo_image_cb>
+<upper_abdo_port_cb>   <tt:value ref="ROOT.UPPER_ABD_PORT_CB"/>      </upper_abdo_port_cb>
+</usg_upper_abdo>
+<usg_lower_abdo>
+<lower_abdo_image_cb>  <tt:value ref="ROOT.LOWER_ABD_IMG_CB"/>        </lower_abdo_image_cb>
+<lower_abdo_port_cb>   <tt:value ref="ROOT.LOWER_ABD_PORT_CB"/>         </lower_abdo_port_cb>
+</usg_lower_abdo>
+<usg_kub>
+<usg_kub_image_cb>    <tt:value ref="ROOT.KUB_IMG_CB"/>         </usg_kub_image_cb>
+<usg_kub_port_cb>      <tt:value ref="ROOT.KUB_PORT_CB"/>        </usg_kub_port_cb>
+</usg_kub>
+<usg_pelvis>
+<usg_pelvis_image_cb>  <tt:value ref="ROOT.PELVIS_IMG_CB"/>      </usg_pelvis_image_cb>
+<usg_pelvis_port_cb>    <tt:value ref="ROOT.PELVIS_PORT_CB"/>        </usg_pelvis_port_cb>
+</usg_pelvis>
+<usg_pregnancy>
+<pregnancy_image_cb>    <tt:value ref="ROOT.PREG_IMG_CB"/>     </pregnancy_image_cb>
+<pregnancy_port_cb>     <tt:value ref="ROOT.PREG_PORT_CB"/>      </pregnancy_port_cb>
+</usg_pregnancy>
+<usg_any_other>
+<usg_any>       <tt:value ref="ROOT.USG_ANY"/>      </usg_any>
+<usg_any_image_cb>   <tt:value ref="ROOT.USG_IMG_CB"/>      </usg_any_image_cb>
+<usg_any_port_cb>     <tt:value ref="ROOT.USG_PORT_CB"/>      </usg_any_port_cb>
+</usg_any_other>
+<imaging_label/>
+<imaging>
+<imaging>  <tt:value ref="ROOT.IMAGING"/>       </imaging>
+<imaging_image_cb>  <tt:value ref="ROOT.IMAGING_IMG_CB"/>     </imaging_image_cb>
+<imaging_port_cb>   <tt:value ref="ROOT.IMAGING_PORT_CB"/>      </imaging_port_cb>
+</imaging>
+<doppler_label/>
+<doppler>
+<doppler>       <tt:value ref="ROOT.DOPPLER"/>         </doppler>
+<dopppler_image_cb>   <tt:value ref="ROOT.DOPPLER_IMG_CB"/>      </dopppler_image_cb>
+<doppler_port_cb>  <tt:value ref="ROOT.DOPPLER_PORT_CB"/>        </doppler_port_cb>
+</doppler>
+<blank/>
+<date_sign>
+<doc_sign>    <tt:value ref="ROOT.DOC_SIGN"/>          </doc_sign>
+<Date>      <tt:value ref="ROOT.DATE"/>             </Date>
+</date_sign>
+<radio_remarks>  <tt:value ref="ROOT.RADIO_REMARKS"/>      </radio_remarks>
+</form1>
+
+
+</tt:template>
+
+</tt:transform>

@@ -1,0 +1,52 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'MIS Office Master',
+typeNamePlural: 'MIS Office Master'
+
+}
+annotate entity ZMIS_OFFICE_MASTER with
+{
+  @UI.facet: [{
+     id:'Collection',
+     purpose: #STANDARD,
+     type: #COLLECTION,
+     label: 'MIS Office Master'
+     },
+           {
+     id:'HeaderInfo',
+     purpose: #STANDARD,
+     parentId: 'Collection',
+     position: 20,
+     type: #FIELDGROUP_REFERENCE,
+     label: 'MIS Office Master',
+     targetQualifier: 'hdrGroup'
+
+     }]
+  @UI.lineItem: [{ position: 1, label: 'Office Code', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 1 }]
+  @UI.fieldGroup: [{ position: 1, label: 'Office Code', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Office Code'
+  offcode;
+  @UI.lineItem: [{ position: 10, label: 'Office Description', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Office Description', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Office Description'
+  plant;
+  @UI.lineItem: [{ position: 15, label: 'Office Area', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 15 }]
+  @UI.fieldGroup: [{ position: 15, label: 'Office Area', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Office Area'
+  area;
+    @UI.lineItem: [{ position: 20, label: 'DDO Designation', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ position: 20, label: 'DDO Designation', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'DDO Designation'
+  desig;
+   @UI.lineItem: [{ position: 25, label: 'Office Address', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 25 }]
+  @UI.fieldGroup: [{ position: 25, label: 'Office Address', qualifier: 'hdrGroup' }]  //Object Page
+  @EndUserText.label: 'Office Address'
+  yadd;
+
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'SD FOR ZOPD_DOC_PRESC'
+define service ZHIMS_SD_ZOPD_DOC_PRESC {
+  expose ZHIMS_C_ZOPD_DOC_PRESC;
+  expose ZHIMS_C_ZOPD_DOC_MEDC;
+  expose ZHIMS_C_ZOPD_DOC_SER;
+}

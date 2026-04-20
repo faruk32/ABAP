@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Daily Clinical",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Daily Clinical"
+  },
+  "ui5AppDetails": {
+    "appId": "dailyclinical.dailyclinical"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_C2324F08D52953055F4613F56FF5E5690D5D702E_TM",
+    "semanticObject": "zdaily_clinical",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_C2324F08D52953055F4613F56FF5E5690D5D702E_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Daily Clinical"
+      }
+    }
+  ]
+}

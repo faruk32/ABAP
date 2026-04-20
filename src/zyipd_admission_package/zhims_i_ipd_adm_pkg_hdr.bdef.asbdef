@@ -1,0 +1,112 @@
+managed implementation in class zbp_hims_i_ipd_adm_pkg_hdr unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_IPD_ADM_PKG_HDR //alias <alias_name>
+persistent table zipd_adm_pack_hd with additional save
+draft table zipd_adm_packdt
+lock master
+total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlastchanged
+//early numbering
+//etag master <field_name>
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Zlastchanged;
+  field ( numbering : managed ) Zuuid;
+  field ( readonly ) zuuid;
+  field ( readonly : update ) admpack, adm_id, patient_id, pack_amount, noday_stay, admpack_dtl;
+  field ( mandatory ) validfrom, typeof;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  determination sysfields_header on modify { create; field validfrom, noday_stay; }
+  association _dt { create; with draft; }
+  association _subhdr { create; with draft; }
+  association _srv { create; with draft; }
+  association _role { create; with draft; }
+  determination CreateBillpackage on save { create; }
+  determination DeleteBillhead on save { create; }
+  determination create_mandatory_roles on modify { create; }
+  validation mandatory_field on save { create; update; }
+  //  determination changedate on modify {field noday_stay;}
+  side effects
+  {
+    field validfrom affects field validto, field dbillfrom, field dbillto;
+    field noday_stay affects field validto, field dbillfrom, field dbillto;
+
+  }
+}
+
+define behavior for ZHIMS_I_IPD_ADM_PKG_DT //alias <alias_name>
+persistent table zipd_adm_pack_dt with additional save
+draft table zipd_adm_dtdraft
+lock dependent by _hdr
+authorization dependent by _hdr
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) zuuid, patient_id, item_no, admpack, adm_id;
+  //  field ( mandatory ) limit;
+  association _hdr { with draft; }
+}
+
+define behavior for ZHIMS_I_IPD_BILL_SUB //alias <alias_name>
+persistent table zipd_adm_bill_sh with additional save
+draft table zipd_adm_billdt
+lock dependent by _hdr
+authorization dependent by _hdr
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) zuuid, patient_id, item_no, admpack, adm_id;
+
+  //  field ( mandatory ) limit;
+  association _hdr { with draft; }
+}
+
+define behavior for ZHIMS_I_IPD_PKG_SRV //alias <alias_name>
+persistent table zipd_adm_pck_srv with additional save
+draft table zipd_srvpck_dt
+lock dependent by _hdr
+authorization dependent by _hdr
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) zuuid, patient_id, item_no, admpack, adm_id, matnr;
+  //  field ( mandatory ) quanty;
+  association _hdr { with draft; }
+  determination det_material on modify { create; field service; }
+  validation package_date on save { create; update; field pkgdate; }
+  side effects
+  {
+    field service affects field matnr, field matgrp, field quanty;
+  }
+
+}
+define behavior for ZHIMS_I_IPD_ADM_PKG_ROLE //alias <alias_name>
+persistent table zipd_adm_role with additional save
+draft table zipd_adm_role_dt
+lock dependent by _hdr
+authorization dependent by _hdr
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) zuuid, patient_id, itemno, admpack, adm_id;
+  field ( mandatory ) hosdoc;
+
+  //  field ( mandatory ) limit;
+  association _hdr { with draft; }
+  validation protect_mandatory_roles on save { delete; }
+  validation check_mandatory_roles on save { create; update; delete; }
+}

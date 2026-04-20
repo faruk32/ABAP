@@ -1,0 +1,250 @@
+managed implementation in class zbp_hims_i_ipd_surg_hdr unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZHIMS_I_IPD_SURG_HDR //alias <alias_name>
+persistent table zipd_surg_hdr with additional save
+draft table zipd_surg_hdr_dt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+//etag master <field_name>
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( mandatory : create, readonly : update ) Admid, Patientid, Sydate;
+  field ( readonly ) Surgeon, Anesthetist, Assistant, Othspc, Drugamt, Netamt, Sytime, Zlastchanged, Zlcllastchanged, Zchngdby, Zcreatedat, Zcreatedby;
+  field ( mandatory ) Orgunit, typeof;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance ) Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+  association _drug { create; with draft; }
+  association _mate { create; with draft; }
+  association _proc { create; with draft; }
+  association _role { create; with draft; }
+  mapping for zipd_surg_hdr
+    {
+      Patientid       = patientid;
+      Admid           = admid;
+      Sydate          = sydate;
+      typeof          = typeof;
+      Patname         = patname;
+      Des             = des;
+      Medmovdoc       = medmovdoc;
+      Sytime          = sytime;
+      Sursdat         = sursdat;
+      Surstime        = surstime;
+      Suredat         = suredat;
+      Suretime        = suretime;
+      CukyField       = cuky_field;
+      Surgeon         = surgeon;
+      Anesthetist     = anesthetist;
+      Assistant       = assistant;
+      Othspc          = othspc;
+      Orgunit         = orgunit;
+      Durgpre         = durgpre;
+      Drugamt         = drugamt;
+      Netamt          = netamt;
+      Cancelamt       = cancelamt;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  action ( features : instance ) submitinvoice;
+  determination set_valid_date on modify { create; }
+  //  determination netamount on modify{ create;}
+  determination createbill on save { create; field Surgeon, Anesthetist, Assistant, Othspc; }
+  internal action calculate_amount;
+  determination cal_Amt on modify { create; }
+  validation mandatory_field on save { create; update; }
+  determination create_mandatory_roles on modify { create; }
+  validation stockdeduct on save { field Medmovdoc; create; update; }
+  side effects
+  {
+    field Netamt affects field Surgeon, field Anesthetist, field Assistant,
+        field Othspc, field Drugamt, field CukyField, $self;
+    field Surgeon affects $self;
+    field Othspc affects $self;
+    field Anesthetist affects $self;
+    field Assistant affects $self;
+    field Drugamt affects permissions ( action submitinvoice ), $self;
+    action submitinvoice affects field Medmovdoc, $self;
+  }
+
+}
+
+define behavior for ZHIMS_I_IPD_SURG_DRUG_I //alias <alias_name>
+persistent table zipd_surg_drug_i with additional save
+draft table zipd_sur_drug_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Admid, Patientid, Itemno, Sydate, Cancel, Cancelrsn, Remarks, Candt, Cancelby;
+  field ( mandatory ) Rate, Quan;
+  association _parent { with draft; }
+  mapping for zipd_surg_drug_i
+    {
+      Admid           = admid;
+      Patientid       = patientid;
+      Itemno          = itemno;
+      Sydate          = sydate;
+      Material        = material;
+      Drug            = drug;
+      Batch           = batch;
+      stlocation      = stlocation;
+      Expdate         = expdate;
+      CukyField       = cuky_field;
+      Rate            = rate;
+      UnitField       = unit_field;
+      Quan            = quan;
+      Uom             = uom;
+      Cancelrsn       = cancel_rsn;
+      Remarks         = remarks;
+      Cancel          = cancel;
+      Candt           = candt;
+      Cancelby        = cancelby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  action ( features : instance ) canceldrug parameter ZCANCEL_POPUP_ABSTRACT;
+  determination cal_Amt on modify { create; delete; field Rate, Quan; }
+  side effects
+  {
+    action canceldrug affects entity _parent, field _parent.Drugamt, field _parent.Netamt, field Cancel, field Cancelrsn, field Remarks, $self;
+    field Rate affects field _parent.Drugamt, field _parent.Netamt;
+    field Quan affects field _parent.Drugamt, field _parent.Netamt;
+  }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+}
+
+define behavior for ZHIMS_I_IPD_SURG_MATE_I //alias <alias_name>
+persistent table zipd_surg_mate_i with additional save
+draft table zipd_sur_mate_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Admid, Patientid, Itemno, Sydate, Cancel, Cancelrsn, Remarks, Candt, Cancelby;
+  field ( features : instance ) Material, Rate, Otroom, Sursdat, Surstime, Suredat, Suretime, Conremarks;
+  association _parent { with draft; }
+  mapping for zipd_surg_mate_i
+    {
+      Admid           = admid;
+      Patientid       = patientid;
+      Itemno          = itemno;
+      Sydate          = sydate;
+      Sursdat         = sursdat;
+      Surstime        = surstime;
+      Suredat         = suredat;
+      Suretime        = suretime;
+      Matnr           = matnr;
+      Matgrp          = matgrp;
+      Material        = material;
+      Otroom          = otroom;
+      Cuky            = cuky;
+      Rate            = rate;
+      Conremarks      = conremarks;
+      Cancelrsn       = cancel_rsn;
+      Remarks         = remarks;
+      Cancel          = cancel;
+      Candt           = candt;
+      Cancelby        = cancelby;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  //  validation bookOTroom on save { create; update; field Otroom; } // Commented By rajib on 06-02-2025
+  action ( features : instance ) cancelot parameter ZCANCEL_POPUP_ABSTRACT;
+  validation bookOTroom on save { create; field Otroom; }
+  determination cal_Amt on modify { create; delete; field rate; }
+
+  side effects
+  {
+    action cancelot affects entity _parent, field _parent.Netamt, field Cancel, field Cancelrsn, field Remarks, $self;
+    field Material affects field Otroom, field Sursdat, field Suretime, field Suredat, field Surstime, $self;
+    field Otroom affects field Material, field Sursdat, field Suretime, field Suredat, field Surstime, $self;
+    field Rate affects field _parent.Netamt;
+  }
+}
+
+define behavior for ZHIMS_I_IPD_SURG_PRO_I //alias <alias_name>
+persistent table zipd_surg_pro_i with additional save
+draft table zipd_surg_pro_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) Admid, Patientid, Itemno, Sydate;
+  association _parent { with draft; }
+  mapping for zipd_surg_pro_i corresponding;
+}
+
+define behavior for ZHIMS_I_IPD_SURG_ROLE_I //alias <alias_name>
+persistent table zipd_surg_role_i with additional save
+draft table zipd_sur_role_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Itemno, Admid, Patientid, Sydate, Cancel, Cancelrsn, Remarks, Candt, Cancelby;
+//  field ( readonly : update ) Itemno;
+  field ( mandatory ) Hosdoc;
+  //  field ( mandatory ) Hosdoc;
+  association _parent { with draft; }
+  mapping for zipd_surg_role_i
+    {
+      Admid           = admid;
+      Patientid       = patientid;
+      Itemno          = itemno;
+      Sydate          = sydate;
+      Hosdoc          = hosdoc;
+      Rolepl          = rolepl;
+      CukyField       = cuky_field;
+      Fees            = fees;
+      Cancelrsn       = cancel_rsn;
+      Remarks         = remarks;
+      Cancel          = cancel;
+      Candt           = candt;
+      Cancelby        = cancelby;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  action ( features : instance ) canceldoctor parameter ZCANCEL_POPUP_ABSTRACT;
+  determination cal_Amt on modify { create; delete; field Fees, CukyField; }
+  validation protect_mandatory_roles on save { delete; }
+  validation check_mandatory_roles on save { create; update; delete; }
+
+  side effects
+  {
+    action canceldoctor affects entity _parent, field _parent.Surgeon, field _parent.Anesthetist, field _parent.Assistant,
+        field _parent.Othspc, field _parent.Netamt, field Cancel, field Cancelrsn, field Remarks, $self;
+    field Fees affects field _parent.Surgeon, field _parent.Anesthetist, field _parent.Assistant,
+        field _parent.Othspc, field _parent.Netamt;
+  }
+}

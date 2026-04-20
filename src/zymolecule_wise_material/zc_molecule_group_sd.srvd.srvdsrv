@@ -1,0 +1,5 @@
+@EndUserText.label: 'Molecule group and shot key'
+define service ZC_MOLECULE_GROUP_SD {
+  expose ZC_MOLECULE_GROUP;
+  expose ZC_MOLECULE_GROUP_ITEM;
+}

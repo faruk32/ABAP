@@ -1,0 +1,142 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Referrals',
+        typeNamePlural: 'Consultant Referral',
+        title: {
+            type: #STANDARD, value: 'InpNum'
+        },
+        description.targetElement: 'PatientName'
+    }
+    }
+annotate entity ZCONSULTANT_C_REFER with
+{
+  @UI.facet: [
+     {
+    id: 'PatientDetails',
+    purpose: #STANDARD,
+    position: 10,
+    targetQualifier: 'PatientDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Details'
+    },
+    {
+    id: 'Diagnosis',
+    purpose: #STANDARD,
+    position: 20,
+    targetQualifier: 'Diagnosis',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Diagnosis (500 Chars)'
+    },
+    {
+    id: 'ReferralDetails',
+    purpose: #STANDARD,
+    position: 35,
+    targetQualifier: 'ReferralDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Referral Details'
+    },
+    {
+    id: 'Reason',
+    purpose: #STANDARD,
+    position: 30,
+    targetQualifier: 'Reason',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Reason for Referral (1000 Chars)'
+    },
+    {
+    id: 'Findings',
+    purpose: #STANDARD,
+    position: 50,
+    targetQualifier: 'Findings',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Findings by Referred Doctor (2000 Chars)'
+    },
+    {
+    id: 'OtherFindings',
+    purpose: #STANDARD,
+    position: 60,
+    targetQualifier: 'OtherFindings',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Other Relevant Findings (1000 Chars)'
+    },
+    {
+    id: 'Remarks',
+    purpose: #STANDARD,
+    position: 65,
+    targetQualifier: 'Remarks',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Remarks (1000 Chars)'
+    } ,
+    {
+    id: 'OtherDetails',
+    purpose: #STANDARD,
+    position: 70,
+    targetQualifier: 'OtherDetails',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Other Details'
+    } ]
+   // Zuuid;
+  @UI.identification: [{ type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.lineItem: [{ position: 10, label: 'UHID No.' },
+   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'PatientDetails', label: 'INP No.' }]
+  Uhid;
+  @UI.fieldGroup: [{ position: 5, qualifier: 'PatientDetails', label: 'UHID No.' }]
+  InpNum;
+  @UI.lineItem: [{ position: 20, label: 'Patient Name' }]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'PatientDetails', label: 'Patient Name' }]
+  PatientName;
+  @UI.lineItem: [{ position: 30, label: 'Age' }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'PatientDetails', label: 'Age' }]
+  Age;
+  @UI.lineItem: [{ position: 40, label: 'Sex' }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientDetails', label: 'Sex' }]
+  Sex;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'PatientDetails', label: 'Attachment' }]
+  Attachment;
+  @UI.lineItem: [{ position: 45, label: 'Name of Consultant' }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'PatientDetails', label: 'Name of Consultant' }]
+  ConsultantName;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Diagnosis', label: 'Description' }]
+  @UI.multiLineText: true
+  Diagnosis;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'ReferralDetails', label: 'Referred to Dr.' }]
+  ReferDr;
+  //  @UI.fieldGroup: [{ position: 20, qualifier: 'ReferralDetails', label: 'Department' }]
+  //  Department;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'ReferralDetails', label: 'Department' }]
+  Purpose;
+  @UI.fieldGroup: [{ position: 40, qualifier: 'ReferralDetails', label: 'Intensity of Referral' }]
+  ReferralIntensity;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Reason', label: 'Reason for Referral' }]
+  @UI.multiLineText: true
+  Reason;
+  @UI.fieldGroup: [{ position: 60, qualifier: 'ReferralDetails', label: 'Signature of Primary Consultant/RMO' }]
+  Signature;
+  @UI.fieldGroup: [{ position: 70, qualifier: 'ReferralDetails', label: 'Date' }]
+  ReasonDate;
+  @UI.fieldGroup: [{ position: 80, qualifier: 'ReferralDetails', label: 'Time' }]
+  ReasonTime;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Findings', label: 'Findings by Referred Doctor' }]
+  @UI.multiLineText: true
+  Findings;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'OtherFindings', label: 'Other Relevant Findings' }]
+  @UI.multiLineText: true
+  OtherFinding;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'Remarks', label: 'Remarks' }]
+  @UI.multiLineText: true
+  remarks;
+  @UI.fieldGroup: [{ position: 10, qualifier: 'OtherDetails', label: 'Name of Consultant Dr.' }]
+  ConsName;
+  @UI.lineItem: [{ position: 50, label: 'Date' }]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'OtherDetails', label: 'Date' }]
+  ConsDate;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'OtherDetails', label: 'Time' }]
+  ConsTime;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'OtherDetails', label: 'Signature' }]
+  ConsSign;
+  @UI.fieldGroup: [{ position: 30, qualifier: 'OtherDetails', label: 'Consultant/RMO' }]
+  Type;
+
+}

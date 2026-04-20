@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "OPD Bill Clinic Booking",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "OPD Bill Clinic Booking"
+  },
+  "ui5AppDetails": {
+    "appId": "misopdbillclinicbooking"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_45ADD0944E93352B26AD3D46A410AC6391F01C02_TM",
+    "semanticObject": "MIS_OPD_CB",
+    "action": "CREATE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_45ADD0944E93352B26AD3D46A410AC6391F01C02_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "OPD Bill Clinic Booking"
+      }
+    }
+  ]
+}

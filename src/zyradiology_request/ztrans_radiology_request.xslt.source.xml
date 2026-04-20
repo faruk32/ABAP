@@ -1,0 +1,183 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+
+    <form1>
+      <Patientinfo>
+        <Pname>
+          <tt:value ref="ROOT.PNAME"/>
+        </Pname>
+        <age>
+          <tt:value ref="ROOT.AGE"/>
+        </age>
+        <sex>
+          <tt:value ref="ROOT.SEX"/>
+        </sex>
+        <uhid>
+          <tt:value ref="ROOT.UHID"/>
+        </uhid>
+        <inpno>
+          <tt:value ref="ROOT.INPNO"/>
+        </inpno>
+        <consultant>
+          <tt:value ref="ROOT.CONSULTANT"/>
+        </consultant>
+        <doa>
+          <tt:value ref="ROOT.DOA"/>
+        </doa>
+      </Patientinfo>
+      <blank/>
+      <wrap1>
+        <mdate>
+          <tt:value ref="ROOT.MDATE"/>
+        </mdate>
+        <mtime>
+          <tt:value ref="ROOT.MTIME"/>
+        </mtime>
+        <ref_consultant>
+          <tt:value ref="ROOT.REF_CONSULTANT"/>
+        </ref_consultant>
+        <film_to>
+          <tt:value ref="ROOT.FILM_TO"/>
+        </film_to>
+        <appointment>
+          <tt:value ref="ROOT.APPOINTMENT"/>
+        </appointment>
+      </wrap1>
+      <wrap2>
+        <wrap2a>
+          <preg_yes_cb>
+            <tt:value ref="ROOT.PREG_YES_CB"/>
+          </preg_yes_cb>
+          <preg_no_cb>
+            <tt:value ref="ROOT.PREG_NO_CB"/>
+          </preg_no_cb>
+          <lmp>
+            <tt:value ref="ROOT.LMP"/>
+          </lmp>
+        </wrap2a>
+        <wrap2b/>
+      </wrap2>
+      <blank/>
+      <checkboxes>
+        <mammography_cb>
+          <tt:value ref="ROOT.MAMMOGRAPHY_CB"/>
+        </mammography_cb>
+        <mammography>
+          <tt:value ref="ROOT.MAMMOGRAPHY"/>
+        </mammography>
+        <blank/>
+        <xray_cb>
+          <tt:value ref="ROOT.XRAY_CB"/>
+        </xray_cb>
+        <xray>
+          <tt:value ref="ROOT.XRAY"/>
+        </xray>
+        <blank/>
+        <usg_cb>
+          <tt:value ref="ROOT.USG_CB"/>
+        </usg_cb>
+        <usg>
+          <tt:value ref="ROOT.USG"/>
+        </usg>
+        <blank/>
+        <ctscan_cb>
+          <tt:value ref="ROOT.CTSCAN_CB"/>
+        </ctscan_cb>
+        <ctscan>
+          <tt:value ref="ROOT.CTSCAN"/>
+        </ctscan>
+        <blank/>
+        <mri_cb>
+          <tt:value ref="ROOT.MRI_CB"/>
+        </mri_cb>
+        <mri>
+          <tt:value ref="ROOT.MRI"/>
+        </mri>
+        <blank/>
+        <otherscan_cb>
+          <tt:value ref="ROOT.OTHERSCAN_CB"/>
+        </otherscan_cb>
+        <otherscan>
+          <tt:value ref="ROOT.OTHERSCAN"/>
+        </otherscan>
+      </checkboxes>
+      <wrap3>
+        <radiation_wrap>
+          <radiation_dose>
+            <tt:value ref="ROOT.RADIATION_DOSE"/>
+          </radiation_dose>
+          <sec>
+            <tt:value ref="ROOT.SEC"/>
+          </sec>
+        </radiation_wrap>
+        <blank/>
+        <instr_checklist_wrap>
+          <allergies_cb>
+            <tt:value ref="ROOT.ALLERGIES_CB"/>
+          </allergies_cb>
+          <infection_cb>
+            <tt:value ref="ROOT.INFECTION_CB"/>
+          </infection_cb>
+          <correct_patient_wrap>
+            <correct_patient_cb>
+              <tt:value ref="ROOT.CORRECT_PATIENT_CB"/>
+            </correct_patient_cb>
+            <correct_patient_desc>
+              <tt:value ref="ROOT.CORRECT_PATIENT_DESC"/>
+            </correct_patient_desc>
+          </correct_patient_wrap>
+          <correct_side_wrap>
+            <correct_side_cb>
+              <tt:value ref="ROOT.CORRECT_SIDE_CB"/>
+            </correct_side_cb>
+            <correct_side_desc>
+              <tt:value ref="ROOT.CORRECT_SIDE_DESC"/>
+            </correct_side_desc>
+          </correct_side_wrap>
+          <correct_procedure_wrap>
+            <correct_procedure_cb>
+              <tt:value ref="ROOT.CORRECT_PROCEDURE_CB"/>
+            </correct_procedure_cb>
+            <correct_procedure_desc>
+              <tt:value ref="ROOT.CORRECT_PROCEDURE_DESC"/>
+            </correct_procedure_desc>
+          </correct_procedure_wrap>
+        </instr_checklist_wrap>
+      </wrap3>
+      <blank/>
+      <clinical_question>
+        <tt:value ref="ROOT.CLINICAL_QUESTION"/>
+      </clinical_question>
+      <blank/>
+      <other_exam>
+        <tt:value ref="ROOT.OTHER_EXAM"/>
+      </other_exam>
+      <blank/>
+      <clinical_sign>
+        <tt:value ref="ROOT.CLINICAL_SIGN"/>
+      </clinical_sign>
+      <sign_date>
+        <tt:value ref="ROOT.SIGN_DATE"/>
+      </sign_date>
+      <blank/>
+      <authorised_by>
+        <tt:value ref="ROOT.AUTHORISED_BY"/>
+      </authorised_by>
+      <authorise_date>
+        <tt:value ref="ROOT.AUTHORISE_DATE"/>
+      </authorise_date>
+      <operator>
+        <tt:value ref="ROOT.OPERATOR"/>
+      </operator>
+      <operator_date>
+        <tt:value ref="ROOT.OPERATOR_DATE"/>
+      </operator_date>
+    </form1>
+
+  </tt:template>
+
+</tt:transform>

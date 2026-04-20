@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination'
+define service ZAPI_PHARCONF {
+  expose ZAPI_C_PHARCONF;
+}

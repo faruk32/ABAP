@@ -1,0 +1,63 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'IPD Estimate',
+    typeNamePlural: 'IPD Estimate',
+    description:{
+        label: 'Manage IPD Estimate',
+        type: #STANDARD
+    }
+ }
+annotate view ZHIMS_C_IPD_ESTM
+    with 
+{   
+
+  @UI.facet: [{
+              id: 'patient_Id',
+              purpose: #STANDARD,
+              type:#COLLECTION,
+              label: 'General Information'
+              },
+              {
+              id: 'GenData',
+              purpose: #STANDARD,
+              parentId: 'patient_Id',
+              position: 10,
+              targetQualifier: 'GenGroup',
+              type: #FIELDGROUP_REFERENCE,
+              label: 'General Information'
+              }
+              ]
+  @UI: { lineItem: [{ position: 10 }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'GenGroup' }] }
+         
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZHIMS_I_PATIENT_REG', element: 'customerid' }}] 
+  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+  patient_id;
+  @UI: { lineItem: [{ position: 20 }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'Patient IPD Id', qualifier: 'GenGroup' }] }
+         @Consumption.valueHelpDefinition: [{entity: { name: 'ZHIMS_I_IPD_ADM', element: 'adm_id' }}]
+         @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+    IpdId;
+  @UI: { lineItem: [{ position: 30 }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 30, label: 'Estimate', qualifier: 'GenGroup' }] }
+    Estm;
+  @UI: { lineItem: [{ position: 40 }],
+         identification: [{ position: 40 }],
+         selectionField: [{ position: 40 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 40, label: 'Package Details', qualifier: 'GenGroup' }] }
+    package_details;
+  @UI: { lineItem: [{ position: 50 }],
+         identification: [{ position: 50 }],
+         selectionField: [{ position: 50 }],
+         fieldGroup: [{ position: 50, label: 'Package Amount', qualifier: 'GenGroup' }] }
+    package_amount;
+    
+}

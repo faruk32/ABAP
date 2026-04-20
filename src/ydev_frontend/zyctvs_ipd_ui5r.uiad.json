@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Discharge CTVS",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Discharge CTVS"
+  },
+  "ui5AppDetails": {
+    "appId": "zyctvsipd.zyctvsipd"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0D5D85B055A32B57F58B14B5E1FB10C517B5B548_TM",
+    "semanticObject": "zyctvs_ipd",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0D5D85B055A32B57F58B14B5E1FB10C517B5B548_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Discharge CTVS"
+      }
+    }
+  ]
+}

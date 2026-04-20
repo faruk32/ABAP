@@ -1,0 +1,130 @@
+managed implementation in class zbp_ycauti_i_bundle unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZYCAUTI_I_BUNDLE alias bundle
+persistent table zycauti_bundle
+draft table zycauti__dt
+lock master total etag Zlcllastchanged
+authorization master ( global, instance )
+etag master Zlcllastchanged
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  field ( numbering : managed ) zuuid;
+  field ( mandatory : create ) Patientcode;
+  field ( readonly : update ) Patientcode;
+  field ( readonly ) Zuuid,
+  PatientId,
+  PatientName,
+  Age,
+  sex,
+  consultant,
+  zdate,
+  ztime;
+  association _Orders { create; with draft; }
+
+  mapping for zycauti_bundle
+    {
+      zuuid           = zuuid;
+      patientcode     = patient_code;
+      patientid       = patient_id;
+      patientname     = patient_name;
+      age             = age;
+      sex             = sex;
+      consultant      = consultant;
+      zdate           = zdate;
+      ztime           = ztime;
+      datecath        = date_cath;
+      timecath        = time_cath;
+      cathtype        = cath_type;
+      dateinsert      = date_insert;
+      shiftinsert     = shift_insert;
+      nodays          = no_days;
+      cathindicat     = cath_indicat;
+      hand            = hand;
+      article         = article;
+      urethral        = urethral;
+      catheter        = catheter;
+      allowurine      = allow_urine;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+  determination setpredefined_data on modify { create; }
+  action ( features : instance ) print_form result [1] $self;
+  side effects
+  {
+    action print_form affects field attachment, field mimetype, field filename, $self, permissions ( action print_form );
+  }
+}
+
+define behavior for ZYCAUTI_I_ORDER alias orders
+persistent table zycaut_or_bundle
+draft table zyorders_dt
+lock dependent by _bundle
+authorization dependent by _bundle
+etag master zlcllastchanged
+{
+  update;
+  delete;
+  field ( numbering : managed ) sid;
+  field ( readonly ) Zuuid, PatientCode, Sid;
+  association _bundle { with draft; }
+
+  mapping for zycaut_or_bundle
+    {
+      zuuid           = zuuid;
+      patientcode     = patient_code;
+      sid             = sid;
+      zdate           = zdate;
+      mainshift       = mainshift;
+      mday            = m_day;
+      mclose          = m_close;
+      mkeep           = m_keep;
+      munob           = m_unob;
+      mmeatal         = m_meatal;
+      msecure         = m_secure;
+      mreview         = m_review;
+      mappro          = m_appro;
+      mproperly       = m_properly;
+      msig            = m_sig;
+      eday            = e_day;
+      eclose          = e_close;
+      ekeep           = e_keep;
+      eunob           = e_unob;
+      emeatal         = e_meatal;
+      esecure         = e_secure;
+      ereview         = e_review;
+      eappro          = e_appro;
+      eproperly       = e_properly;
+      esig            = e_sig;
+      nday            = n_day;
+      nclose          = n_close;
+      nkeep           = n_keep;
+      nunob           = n_unob;
+      nmeatal         = n_meatal;
+      nsecure         = n_secure;
+      nreview         = n_review;
+      nappro          = n_appro;
+      nproperly       = n_properly;
+      nsig            = n_sig;
+      zcreatedby      = zcreatedby;
+      zcreatedat      = zcreatedat;
+      zchangedby      = zchangedby;
+      zlcllastchanged = zlcllastchanged;
+      zlastchanged    = zlastchanged;
+    }
+
+}

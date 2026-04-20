@@ -1,0 +1,274 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+
+typeName:'MIS Report Admission Master',
+typeNamePlural: 'MIS Report Admission Master'
+
+}
+annotate entity ZMIS_IPD_ADMISSION with
+{
+  @UI.facet: [{
+            id: 'patient_Id',          // Tab for General Information
+            purpose: #STANDARD,
+            type:#COLLECTION,
+            position: 10,
+            label: 'General Information'
+            },
+            {
+            id: 'GenData',
+            purpose: #STANDARD,
+            parentId: 'patient_Id',
+            position: 10,
+            targetQualifier: 'GenGroup',
+            type: #FIELDGROUP_REFERENCE,
+            label: 'General Information'
+            }
+
+     ]
+  @UI: { lineItem: [{ position: 10 }],
+      selectionField: [{ position: 10 }],
+      fieldGroup: [{ position: 10, label: 'Patient ID', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Patient ID'
+  patient_id;
+  @UI: { lineItem: [{ position: 11 }],
+         selectionField: [{ position: 11 }],
+         fieldGroup: [{ position: 11, label: 'Episode Id', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Episode Id'
+  adm_id;
+  @UI: { lineItem: [{ position: 15 }],
+       identification: [{ position: 15 }],
+       selectionField: [{ position: 15 }],
+       fieldGroup: [{ position: 15, label: 'Patient Name', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Patient Name'
+  full_name;
+
+  @UI: { lineItem: [{ position: 16 }],
+       identification: [{ position: 16 }],
+  //       selectionField: [{ position: 16 }],
+       fieldGroup: [{ position: 16, label: 'District', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'District'
+  zcity;
+
+  @UI: { lineItem: [{ position: 20 }],
+       identification: [{ position: 20 }],
+  //       selectionField: [{ position: 20 }],
+       fieldGroup: [{ position: 20, label: 'Age', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Age'
+  zage_unit;
+
+  @UI: { lineItem: [{ position: 25 }],
+       identification: [{ position: 25 }],
+  //       selectionField: [{ position: 25 }],
+       fieldGroup: [{ position: 25, label: 'Admission Bed NO', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Admission Bed no'
+  alloc_bed;
+  @UI: { lineItem: [{ position: 25 }],
+       identification: [{ position: 25 }],
+  //       selectionField: [{ position: 25 }],
+       fieldGroup: [{ position: 25, label: 'Admission Bed Type', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Admission Bed Type'
+  chgbl_bed_typ;
+  @UI: { lineItem: [{ position: 30 }],
+     identification: [{ position: 30 }],
+  //     selectionField: [{ position: 30 }],
+     fieldGroup: [{ position: 30, label: 'Current Bed', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Current Bed'
+  CurrBed;
+  @UI: { lineItem: [{ position: 30 }],
+     identification: [{ position: 30 }],
+  //     selectionField: [{ position: 30 }],
+     fieldGroup: [{ position: 30, label: 'Current Bed Type', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Current Bed Type'
+  currentBed_ty;
+  @UI: { lineItem: [{ position: 34 }],
+     identification: [{ position: 34 }],
+     selectionField: [{ position: 34 }],
+     fieldGroup: [{ position: 34, label: 'Patient Status', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Patient Status'
+  fbillstatus;
+  @UI: { lineItem: [{ position: 35 }],
+     identification: [{ position: 35 }],
+     selectionField: [{ position: 35 }],
+     fieldGroup: [{ position: 35, label: 'Admission Date', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Admission Date'
+  adm_date;
+  //  @UI: { lineItem: [{ position: 35 }],
+  //       identification: [{ position: 35 }],
+  //       selectionField: [{ position: 35 }],
+  //       fieldGroup: [{ position: 35, label: 'Effective Date', qualifier: 'GenGroup' }] }
+  //  @EndUserText.label: 'Effective Date'
+  //  eff_date;
+  @UI: { lineItem: [{ position: 40 }],
+     identification: [{ position: 40 }],
+  //     selectionField: [{ position: 40 }],
+     fieldGroup: [{ position: 40, label: 'Admission Time', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Admission Time'
+  adm_time;
+  //  @UI: { lineItem: [{ position: 40 }],
+  //       identification: [{ position: 40 }],
+  //  //     selectionField: [{ position: 40 }],
+  //       fieldGroup: [{ position: 40, label: 'Effective Time', qualifier: 'GenGroup' }] }
+  //  @EndUserText.label: 'Effective Time'
+  //  eff_time;
+  //  @UI: { lineItem: [{ position: 180 }],
+  //   identification: [{ position: 180 }],
+  //   fieldGroup: [{ position: 30, label: 'External Doctor', qualifier: 'RefGroup' }] }
+  //  ext_ref_doc;
+  @UI: { lineItem: [{ position: 50 }],
+   identification: [{ position: 50 }],
+   fieldGroup: [{ position: 50, label: 'Reffering Doctor', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Reffering Doctor'
+  ref_doc;
+  @UI: { lineItem: [{ position: 55 }],
+   identification: [{ position: 55 }],
+   fieldGroup: [{ position: 55, label: 'Under Doctor', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Under Doctor'
+  adm_under;
+  @UI: { lineItem: [{ position: 56 }],
+   identification: [{ position: 56 }],
+   fieldGroup: [{ position: 56, label: 'Department', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Department'
+  dept;
+  @UI: { lineItem: [{ position: 60 }],
+   identification: [{ position: 60 }],
+   fieldGroup: [{ position: 60, label: 'Admission Doctor', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Admission Doctor'
+  concatenated_doctor;
+  @UI: { lineItem: [{ position: 70 }],
+   identification: [{ position: 70 }],
+   fieldGroup: [{ position: 70, label: 'Food Habit', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Food Habit'
+  food;
+  @UI: { lineItem: [{ position: 75 }],
+   identification: [{ position: 75 }],
+   fieldGroup: [{ position: 75, label: 'Patient Source', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Patient Source'
+  pat_src;
+  @UI: { lineItem: [{ position: 80 }],
+   identification: [{ position: 80 }],
+   fieldGroup: [{ position: 80, label: 'Admission Status', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Admission Status'
+  adm_status;
+  @UI: { lineItem: [{ position: 85 }],
+   identification: [{ position: 85 }],
+   fieldGroup: [{ position: 85, label: 'Day-Care', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Day-Care'
+  daycare;
+  @UI: { lineItem: [{ position: 90 }],
+   identification: [{ position: 90 }],
+   fieldGroup: [{ position: 90, label: 'IPD Bill Settlement Type', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'IPD Bill Settlement Type'
+  bill_ipd;
+  @UI: { lineItem: [{ position: 100 }],
+   identification: [{ position: 100 }],
+   fieldGroup: [{ position: 100, label: 'Pharmacy Bill Settlement Type', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Pharmacy Bill Settlement Type'
+  bill_phar;
+  @UI: { lineItem: [{ position: 110 }],
+   identification: [{ position: 110 }],
+   fieldGroup: [{ position: 110, label: 'Payer', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Payer'
+  payeruhid;
+  @UI: { lineItem: [{ position: 120 }],
+   identification: [{ position: 120 }],
+   selectionField: [{ position: 120 }],
+   fieldGroup: [{ position: 120, label: 'Payer Category', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Payer Category'
+  payer;
+  @UI: { lineItem: [{ position: 130 }],
+   identification: [{ position: 130 }],
+   fieldGroup: [{ position: 130, label: 'Word Room Occupancy', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Word Room Occupancy'
+  ward_occ;
+  @UI: { lineItem: [{ position: 135 }],
+  identification: [{ position: 135 }],
+  fieldGroup: [{ position: 135, label: 'TPA Corporate', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'TPA Corporate'
+  tpa;
+  @UI: { lineItem: [{ position: 136 }],
+  identification: [{ position: 136 }],
+  fieldGroup: [{ position: 136, label: 'Office/Dispensary', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Office/Dispensary'
+  office;
+  @UI: { lineItem: [{ position: 140 }],
+   identification: [{ position: 140 }],
+   fieldGroup: [{ position: 140, label: 'Pin Code', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Pin Code'
+  zpin_code;
+  @UI: { lineItem: [{ position: 150 }],
+   identification: [{ position: 150 }],
+   fieldGroup: [{ position: 150, label: 'Police Station', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Police Station'
+  zps;
+  @UI: { lineItem: [{ position: 160 }],
+   identification: [{ position: 160 }],
+   fieldGroup: [{ position: 160, label: 'Admission Package', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Admission Package'
+  admpack;
+  @UI: { lineItem: [{ position: 164 }],
+  identification: [{ position: 164 }],
+  fieldGroup: [{ position: 164, label: 'Provisional Diagnosis', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Provisional Diagnosis'
+  pro_diag;
+  @UI: { lineItem: [{ position: 165 }],
+  identification: [{ position: 165 }],
+  fieldGroup: [{ position: 165, label: 'Final Diagnosis', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Final Diagnosis'
+  diag;
+  @UI: { lineItem: [{ position: 170 }],
+   identification: [{ position: 170 }],
+   fieldGroup: [{ position: 170, label: 'Patient Impression', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Patient Impression'
+  pat_impr;
+  @UI: { lineItem: [{ position: 180 }],
+   identification: [{ position: 180 }],
+   fieldGroup: [{ position: 180, label: 'Office Code', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Office Code'
+  ofc_code;
+  @UI: { lineItem: [{ position: 190 }],
+   identification: [{ position: 190 }],
+   fieldGroup: [{ position: 190, label: 'Office Area', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Office Area'
+  area;
+  @UI: { lineItem: [{ position: 200 }],
+   identification: [{ position: 200 }],
+   fieldGroup: [{ position: 200, label: 'DDO Designation', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'DDO Designation'
+  desig;
+  @UI: { lineItem: [{ position: 210 }],
+   identification: [{ position: 210 }],
+   fieldGroup: [{ position: 210, label: 'Office Address', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Office Address'
+  yadd;
+  @UI: { lineItem: [{ position: 220 }],
+   identification: [{ position: 220 }],
+   fieldGroup: [{ position: 220, label: 'Key Person 1 Name', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Key Person 1 Name'
+  concatenated_kpname;
+  @UI: { lineItem: [{ position: 230 }],
+   identification: [{ position: 230 }],
+   fieldGroup: [{ position: 230, label: 'Key Person 1 No', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Key Person 1 No'
+  kp_phone;
+  @UI: { lineItem: [{ position: 240 }],
+   identification: [{ position: 240 }],
+   fieldGroup: [{ position: 240, label: 'Key Person 2 Name', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Key Person 2 Name'
+  concatenated_kp2name;
+  @UI: { lineItem: [{ position: 250 }],
+   identification: [{ position: 250 }],
+   fieldGroup: [{ position: 250, label: 'Key Person 2 No', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Key Person 2 No'
+  kp2_phone;
+  @UI: { lineItem: [{ position: 260 }],
+   identification: [{ position: 260 }],
+   fieldGroup: [{ position: 260, label: 'Guardian Name', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Guardian Name'
+  concatenated_Guardianname;
+  @UI: { lineItem: [{ position: 260 }],
+   identification: [{ position: 260 }],
+   fieldGroup: [{ position: 260, label: 'Guardian Phone No', qualifier: 'GenGroup' }] }
+  @EndUserText.label: 'Guardian Phone No'
+  rel_phone;
+
+}

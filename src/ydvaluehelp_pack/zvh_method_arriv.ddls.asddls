@@ -1,0 +1,23 @@
+@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Method Of Arrival'
+@Metadata.ignorePropagatedAnnotations: true
+@ObjectModel.usageType:{
+    serviceQuality: #X,
+    sizeCategory: #S,
+    dataClass: #MIXED
+}
+@ObjectModel.resultSet.sizeCategory: #XS
+define view entity zvh_method_arriv as select from DDCDS_CUSTOMER_DOMAIN_VALUE_T(
+p_domain_name:'ZMETHOD_ARRIV')
+{
+    @UI.hidden: true
+    key domain_name,
+    @UI.hidden: true
+    key value_position,
+    @UI.hidden: true
+    key language,
+    value_low,
+    @UI.hidden: true
+    text
+}

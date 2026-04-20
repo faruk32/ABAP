@@ -1,0 +1,83 @@
+managed implementation in class zbp_hims_i_zopd_oncology unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZOPD_ONCOLOGY // alias ZhimsIPrescOncology
+persistent table zopd_oncology
+draft table zopd_oncology_dt
+lock master
+total etag Zlastchanged
+authorization master ( global, instance )
+etag master zlcllastchanged
+
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( numbering : managed ) Zuuid;
+  field ( readonly ) Zuuid;
+  field ( mandatory : create ) OpdBill;
+  field ( readonly : update ) Opdbill;
+  field ( mandatory : create ) Fetchm;
+  field ( readonly ) phybp, phytemp, phyres, phypulse, phyreh, patientname,
+  gender, patientid, opddate, doctorname, doctorid, age, ageunit, payername, attachment, mimetype, filename,
+  zcreatedby, zcreatedat, zchangedby, zlcllastchanged, zlastchanged;
+
+  field ( features : instance ) Painscore, Painmanage, Neckab, Skinab, Respab, Cardab, Hosest;
+//  field ( mandatory ) Chiefcomp, Histprill, allergy, Provdia, Invstpl, followdate;
+  mapping for zopd_oncology corresponding;
+  association _med { create; with draft; }
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+
+  determination fetchopd_data on modify { create; }
+  determination sys_datetime on save { create; }
+//  validation MANDATORY_FIELD_CHECK on save { create; update; }
+  determination fetchPreviousData on modify { field Fetchm; create; }
+  action ( features : instance ) oncology_print;
+  side effects
+  {
+    field Painscrn affects field Painscore, field Painmanage, $self;
+    field Hosreq affects field Hosest, $self;
+    action oncology_print affects field attachment, $self;
+  }
+}
+
+define behavior for ZHIMS_I_ZOPD_ONCOLOGY_MEDC //alias <alias_name>
+persistent table zoncology_medc
+draft table zonco_medc_dt
+lock dependent by _presc
+authorization dependent by _presc
+early numbering
+//etag master <field_name>
+{
+
+  update;
+  delete;
+  field ( readonly ) Opdbill, Slno, ZUID;
+//  field (mandatory) Medcinname;
+  mapping for zoncology_medc
+    {
+      Zuid            = zuid;
+      OpdBill         = opd_bill;
+      Slno            = slno;
+      Medcinname      = medcinname;
+      productstatus   = productstatus;
+      Route           = route;
+      Dosage          = dosage;
+      Value           = value;
+      Duration        = duration;
+      Zwhen           = zwhen;
+      Note            = note;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+    }
+  association _presc { with draft; }
+//  validation MANDATORY_FIELD_CHECK on save { create; update; }
+
+}

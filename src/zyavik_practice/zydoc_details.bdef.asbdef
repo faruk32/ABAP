@@ -1,0 +1,21 @@
+managed implementation in class zbp_ydoc_details unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZYDOC_DETAILS //alias <alias_name>
+persistent table zydoc_detail
+draft table zydoc_dt
+lock master total etag zlastchanged
+authorization master ( instance , global )
+etag master zlastchanged
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) Id;
+   draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+}

@@ -1,0 +1,71 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'IPD Insurance',
+    typeNamePlural: 'IPD Insurance',
+    description:{
+        label: 'Manage IPD Insurance',
+        type: #STANDARD
+    }
+ }
+annotate view ZHIMS_C_IPD_INS
+    with 
+{
+  @UI.facet: [{
+              id: 'patient_Id',
+              purpose: #STANDARD,
+              type:#COLLECTION,
+              label: 'General Information'
+              },
+              {
+              id: 'GenData',
+              purpose: #STANDARD,
+              parentId: 'patient_Id',
+              position: 10,
+              targetQualifier: 'GenGroup',
+              type: #FIELDGROUP_REFERENCE,
+              label: 'General Information'
+              }
+              ]
+  @UI: { lineItem: [{ position: 10 }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }],
+         fieldGroup: [{ position: 10, label: 'UHID', qualifier: 'GenGroup' }] }
+        
+  @Consumption.valueHelpDefinition: [{entity: { name: 'ZHIMS_I_PATIENT_REG', element: 'customerid' } }]
+  @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+    patient_id;
+  @UI: { lineItem: [{ position: 20 }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }],
+         fieldGroup: [{ position: 20, label: 'IPD Id', qualifier: 'GenGroup' }] }
+          @Consumption.valueHelpDefinition: [{entity: { name: 'ZHIMS_I_IPD_ADM', element: 'adm_id' }}]
+          @Consumption.filter: {  multipleSelections: false, selectionType: #SINGLE}
+    ipd_id;
+  @UI: { lineItem: [{ position: 30 }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }],
+         fieldGroup: [{ position: 30, label: 'Insurance Limit(Rs.)', qualifier: 'GenGroup' }] }
+    ins_limit;
+  @UI: { lineItem: [{ position: 40 }],
+         identification: [{ position: 40 }],
+         selectionField: [{ position: 40 }],
+         fieldGroup: [{ position: 40, label: 'Limit Exceeded', qualifier: 'GenGroup' }] }
+    limit_exe;
+  @UI: { lineItem: [{ position: 50 }],
+         identification: [{ position: 50 }],
+         selectionField: [{ position: 50 }],
+         fieldGroup: [{ position: 50, label: 'Sanctioned', qualifier: 'GenGroup' }] }
+    sanc;
+  @UI: { lineItem: [{ position: 60 }],
+         identification: [{ position: 60 }],
+         selectionField: [{ position: 60 }],
+         fieldGroup: [{ position: 60, label: 'TPA Reference No', qualifier: 'GenGroup' }] }
+    tpa_ref;
+  @UI: { lineItem: [{ position: 70 }],
+         identification: [{ position: 70 }],
+         selectionField: [{ position: 70 }],
+         multiLineText: true,
+         fieldGroup: [{ position: 70, label: 'Remarks', qualifier: 'GenGroup' }] }
+    remark;
+    
+}

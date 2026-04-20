@@ -1,0 +1,66 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Patient',
+    typeNamePlural: 'Patients',
+    description :{
+        label: 'Patient',
+        type: #STANDARD
+    }
+ }
+
+annotate entity zfluid_c_patient with
+{
+  @UI.facet: [{
+      purpose: #STANDARD,
+      position: 10,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Patient Information'
+       },
+     { id: 'FluidEntry',
+     purpose: #STANDARD,
+     type: #LINEITEM_REFERENCE,
+     position: 20,
+     label: 'Daily Intake Output Chart',
+     targetElement: '_fluidentry'
+   } ]
+
+  @UI: { lineItem: [{ position : 10, label: 'Patient ID', importance: #HIGH  }, 
+       { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+    selectionField: [{ position: 10 }],
+    identification: [{ position: 10 }, 
+                      { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH } ] }
+  PatientID;
+  @UI: { lineItem: [{ position : 20, label: 'Patient Name', importance: #HIGH  }],
+   selectionField: [{ position: 20 }],
+   identification: [{ position: 20 }] }
+  Name;
+  @UI: { lineItem: [{ position : 30, label: 'Age', importance: #HIGH  }],
+  identification: [{ position: 30 }] }
+  Age;
+  @UI: { lineItem: [{ position : 40, label: 'Sex', importance: #HIGH  }],
+  identification: [{ position: 40 }] }
+  Sex;
+  @UI: { lineItem: [{ position : 50, label: 'Under Dr.', importance: #HIGH  }],
+  identification: [{ position: 50 , label: 'Under Dr.'  }] }
+  UnderDr;
+  @UI: { lineItem: [{ position : 70, label: 'Date', importance: #HIGH  }],
+  selectionField: [{ position: 30 }],
+  identification: [{ position: 70 , label: 'Date' }] }
+  EntryDate;
+  @UI: { lineItem: [{ position: 80, label: 'Attachment', importance: #HIGH }],
+   identification: [{ position: 80 }] }
+  attachment;
+  @UI: { identification: [{ position: 90 ,label: 'Special Note', importance: #HIGH  }] }
+  @UI.multiLineText: true
+  SpecialNote;
+  @UI: { identification: [{ position: 100 ,label: 'Nurse Signature(Morning)', importance: #HIGH  }] }
+  NurseSignM ;
+  @UI: { identification: [{ position: 110 ,label: 'Nurse Signature(Evening)', importance: #HIGH  }] }
+  NurseSignE ;
+  @UI: { identification: [{ position: 120 ,label: 'Nurse Signature(Night)', importance: #HIGH  }] }
+  NurseSignN ;
+  
+  
+
+
+}

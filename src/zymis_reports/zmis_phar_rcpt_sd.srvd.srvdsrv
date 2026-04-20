@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for MIS report PHAR RCPT'
+define service ZMIS_PHAR_RCPT_SD {
+  expose ZMIS_PHAR_RCPT_C;
+}

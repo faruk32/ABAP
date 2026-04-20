@@ -1,0 +1,368 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Shift Change Handoff SBAR',
+    typeNamePlural: 'Shift Change Handoff SBAR',
+    description :{
+        label: 'Shift Change Handoff SBAR',
+        type: #STANDARD
+    }
+ }
+
+annotate entity ZSHIFT_C_CHANGE with
+{
+  @UI.facet: [{
+    id: 'Patientid',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Patient Information',
+    position : 10
+    },
+    {
+    id: 'UserInfo',
+    purpose: #STANDARD,
+    parentId: 'Patientid',
+    position: 10,
+    targetQualifier: 'UserInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Patient Information'
+    },
+    {
+    id: 'Shift',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'Shift',
+    position : 20
+    },
+    {
+    id: 'ShiftInfo',
+    purpose: #STANDARD,
+    parentId: 'Shift',
+    position: 10,
+    targetQualifier: 'ShiftInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Shift'
+    },
+    {
+    id: 'Situation',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'S. Situation',
+    position : 30
+    },
+    {
+    id: 'SInfo',
+    purpose: #STANDARD,
+    parentId: 'Situation',
+    position: 10,
+    targetQualifier: 'SInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'S. Situation'
+    },
+    {
+    id: 'Background',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'B. Background',
+    position : 40
+    },
+    {
+    id: 'BInfo',
+    purpose: #STANDARD,
+    parentId: 'Background',
+    position: 10,
+    targetQualifier: 'BInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'B. Background'
+    },
+    {
+    id: 'Assessment',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'A. Assessment',
+    position : 50
+    },
+    {
+    id: 'AInfo',
+    purpose: #STANDARD,
+    parentId: 'Assessment',
+    position: 10,
+    targetQualifier: 'AInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'A. Assessment'
+    },
+    {
+    id: 'Recommendations',
+    purpose: #STANDARD,
+    type:#COLLECTION,
+    label: 'R. Recommendations',
+    position : 50
+    },
+    {
+    id: 'RInfo',
+    purpose: #STANDARD,
+    parentId: 'Recommendations',
+    position: 10,
+    targetQualifier: 'RInfo',
+    type: #FIELDGROUP_REFERENCE,
+    label: 'R. Recommendations'
+    }
+  ]
+
+  @UI: { lineItem: [{ position : 10, label: 'Patientid', importance: #HIGH  },
+   { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 30, importance: #HIGH }],
+    selectionField: [{ position: 10 }],
+  fieldGroup: [{ position: 10, label: 'Patient ID', qualifier: 'UserInfo' }],
+  identification: [{ position: 10 },
+                      { type: #FOR_ACTION, dataAction: 'print_form', label: 'Print', emphasized: true , position: 10, importance: #HIGH } ] }
+  Patientid;
+
+  @UI: {lineItem: [{ position : 20, label: 'Patientname', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, label: 'Patient Name', qualifier: 'UserInfo' }] }
+  Patientname;
+
+  @UI: {lineItem: [{ position : 30, label: 'Age', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, label: 'Age', qualifier: 'UserInfo' }] }
+  Age;
+
+  @UI: {lineItem: [{ position : 40, label: 'Weight', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, label: 'Weight', qualifier: 'UserInfo' }] }
+  Weight;
+
+  @UI: {lineItem: [{ position : 50, label: 'Gender', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, label: 'Gender', qualifier: 'UserInfo' }] }
+  Gender;
+
+  @UI: {lineItem: [{ position : 60, label: 'Consultant', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, label: 'Name of Consultant', qualifier: 'UserInfo' }] }
+  Consultant;
+
+  @UI: { lineItem: [{ position : 70, label: 'Attachment', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, label: 'Atttachment', qualifier: 'UserInfo' }],
+  identification: [{ position: 70 }] }
+  Attachment;
+
+  @UI: {lineItem: [{ position : 90, label: 'Shift', importance: #HIGH  }],
+  fieldGroup: [{ position: 90, label: 'Shift', qualifier: 'ShiftInfo' }] }
+  Shift;
+
+  @UI: {lineItem: [{ position : 100, label: 'Diagnosis', importance: #HIGH  }],
+  fieldGroup: [{ position: 100, label: 'Diagnosis', qualifier: 'SInfo' }] }
+  @UI.multiLineText: true
+  Diagnosis;
+
+  @UI: {lineItem: [{ position : 110, label: 'Present Complaints', importance: #HIGH  }],
+  fieldGroup: [{ position: 110, label: 'Present Complaints', qualifier: 'SInfo' }] }
+  @UI.multiLineText: true
+  PComplaints;
+
+  @UI: {lineItem: [{ position : 120, label: 'Chief Complaints', importance: #HIGH  }],
+  fieldGroup: [{ position: 120, label: 'Chief Complaints', qualifier: 'BInfo' }] }
+  @UI.multiLineText: true
+  CComplaints;
+
+  @UI: {lineItem: [{ position : 130, label: 'Medical History', importance: #HIGH  }],
+  fieldGroup: [{ position: 130, label: 'Medical History', qualifier: 'BInfo' }] }
+  @UI.multiLineText: true
+  Medical;
+
+  @UI: {lineItem: [{ position : 140, label: 'Fall Assessment Score', importance: #HIGH  }],
+  fieldGroup: [{ position: 140, label: 'Fall Assessment Score', qualifier: 'BInfo' }] }
+  FallScore;
+
+  @UI: {lineItem: [{ position : 150, label: 'Dvt Score', importance: #HIGH  }],
+  fieldGroup: [{ position: 150, label: 'Dvt Score', qualifier: 'BInfo' }] }
+  DvtScore;
+
+  @UI: {lineItem: [{ position : 160, label: 'Braden Score', importance: #HIGH  }],
+  fieldGroup: [{ position: 160, label: 'Braden Score', qualifier: 'BInfo' }] }
+  BradenScore;
+
+  @UI: {lineItem: [{ position : 170, label: 'Precautions', importance: #HIGH  }],
+  fieldGroup: [{ position: 170, label: 'Precautions', qualifier: 'BInfo' }] }
+  @UI.multiLineText: true
+  Precaution;
+
+  @UI: {lineItem: [{ position : 180, label: 'Infections Disease', importance: #HIGH  }],
+  fieldGroup: [{ position: 180, label: 'Infections Disease', qualifier: 'BInfo' }] }
+  Infection;
+
+  @UI: {lineItem: [{ position : 190, label: 'Specify', importance: #HIGH  }],
+  fieldGroup: [{ position: 190, label: 'Specify', qualifier: 'BInfo' }] }
+  RSpecify;
+
+  @UI: {lineItem: [{ position : 200, label: 'Restraint Precautions', importance: #HIGH  }],
+  fieldGroup: [{ position: 200, label: 'Restraint Precautions', qualifier: 'BInfo' }] }
+  Restraint;
+
+  @UI: {lineItem: [{ position : 210, label: 'Specify', importance: #HIGH  }],
+  fieldGroup: [{ position: 210, label: 'Specify', qualifier: 'BInfo' }] }
+  ISpecify;
+
+  @UI: {lineItem: [{ position : 220, label: 'Vital Sign', importance: #HIGH  }],
+  fieldGroup: [{ position: 220, label: 'Vital Sign', qualifier: 'AInfo' }] }
+  VitalSign;
+
+  @UI: {lineItem: [{ position : 230, label: 'Pain Score', importance: #HIGH  }],
+  fieldGroup: [{ position: 230, label: 'Pain Score', qualifier: 'AInfo' }] }
+  PainScore;
+
+  @UI: {lineItem: [{ position : 240, label: 'Reassessment', importance: #HIGH  }],
+  fieldGroup: [{ position: 240, label: 'Reassessment', qualifier: 'AInfo' }] }
+  Reassessment;
+
+  @UI: {lineItem: [{ position : 250, label: 'GCS', importance: #HIGH  }],
+  fieldGroup: [{ position: 250, label: 'GCS', qualifier: 'AInfo' }] }
+  Gcs;
+
+  @UI: {lineItem: [{ position : 260, label: 'Allergy', importance: #HIGH  }],
+  fieldGroup: [{ position: 260, label: 'Allergy', qualifier: 'AInfo' }] }
+  Allergy;
+
+  @UI: {lineItem: [{ position : 270, label: 'Specify', importance: #HIGH  }],
+  fieldGroup: [{ position: 270, label: 'Specify', qualifier: 'AInfo' }] }
+  ASpecify;
+
+  @UI: {lineItem: [{ position : 280, label: 'Diet', importance: #HIGH  }],
+  fieldGroup: [{ position: 280, label: 'Diet', qualifier: 'AInfo' }] }
+  Diet;
+
+  @UI: {lineItem: [{ position : 290, label: 'Change in Diet', importance: #HIGH  }],
+  fieldGroup: [{ position: 290, label: 'Change in Diet', qualifier: 'AInfo' }] }
+  CDiet;
+
+  @UI: {lineItem: [{ position : 300, label: 'Abnormal Systemic Findings', importance: #HIGH  }],
+  fieldGroup: [{ position: 300, label: 'Abnormal Systemic Findings', qualifier: 'AInfo' }] }
+  Abnormal;
+
+  @UI: {lineItem: [{ position : 310, label: 'Actions Taken', importance: #HIGH  }],
+  fieldGroup: [{ position: 310, label: 'Actions Taken', qualifier: 'AInfo' }] }
+  AbnormnalAction;
+
+  @UI: {lineItem: [{ position : 320, label: 'New Signs', importance: #HIGH  }],
+  fieldGroup: [{ position: 320, label: 'New Signs', qualifier: 'AInfo' }] }
+  NewSigns;
+
+  @UI: {lineItem: [{ position : 330, label: 'Actions Taken', importance: #HIGH  }],
+  fieldGroup: [{ position: 330, label: 'Actions Taken', qualifier: 'AInfo' }] }
+  SignAction;
+
+  @UI: {lineItem: [{ position : 340, label: 'Blood Sugars', importance: #HIGH  }],
+  fieldGroup: [{ position: 340, label: 'Blood Sugars', qualifier: 'AInfo' }] }
+  Blood;
+
+  @UI: {lineItem: [{ position : 350, label: 'IV Line Patency', importance: #LOW  }],
+  fieldGroup: [{ position: 350, label: 'IV Line Patency', qualifier: 'AInfo' }] }
+  IvLine;
+
+  @UI: {lineItem: [{ position : 360, label: 'Lab Investigation', importance: #LOW  }],
+  fieldGroup: [{ position: 360, label: ' Lab Investigation', qualifier: 'AInfo' }] }
+  LabInvest;
+
+  @UI: {lineItem: [{ position : 370, label: 'Pending', importance: #LOW  }],
+  fieldGroup: [{ position: 370, label: 'Pending', qualifier: 'AInfo' }] }
+  LabPending;
+
+  @UI: {lineItem: [{ position : 380, label: 'Radiology Investigation', importance: #LOW  }],
+  fieldGroup: [{ position: 380, label: 'Radiology Investigation', qualifier: 'AInfo' }] }
+  Radiology;
+
+  @UI: {lineItem: [{ position : 390, label: 'Pending', importance: #LOW  }],
+  fieldGroup: [{ position: 390, label: 'Pending', qualifier: 'AInfo' }] }
+  RadioPending;
+
+  @UI: {lineItem: [{ position : 400, label: 'Intake Breakfast', importance: #LOW  }],
+  fieldGroup: [{ position: 400, label: 'Intake Breakfast', qualifier: 'AInfo' }] }
+  Intake;
+
+  @UI: {lineItem: [{ position : 410, label: 'Lunch', importance: #LOW  }],
+  fieldGroup: [{ position: 410, label: 'Lunch', qualifier: 'AInfo' }] }
+  Lunch;
+
+  @UI: {lineItem: [{ position : 420, label: 'Dinner', importance: #LOW  }],
+  fieldGroup: [{ position: 420, label: 'Dinner', qualifier: 'AInfo' }] }
+  Dinner;
+
+  @UI: {lineItem: [{ position : 430, label: 'IV Drips', importance: #LOW  }],
+  fieldGroup: [{ position: 430, label: 'IV Drips', qualifier: 'AInfo' }] }
+  IvDrips;
+
+  @UI: {lineItem: [{ position : 440, label: 'IV Drops/min', importance: #LOW  }],
+  fieldGroup: [{ position: 440, label: 'IV Drops/min', qualifier: 'AInfo' }] }
+  IvDrops;
+
+  @UI: {lineItem: [{ position : 450, label: 'Infusions', importance: #LOW  }],
+  fieldGroup: [{ position: 450, label: 'Infusions', qualifier: 'AInfo' }] }
+  Infusion;
+
+  @UI: {lineItem: [{ position : 460, label: 'Output: Urine', importance: #LOW  }],
+  fieldGroup: [{ position: 460, label: 'Output: Urine', qualifier: 'AInfo' }] }
+  Urine;
+
+  @UI: {lineItem: [{ position : 470, label: 'Output: Stools', importance: #LOW  }],
+  fieldGroup: [{ position: 470, label: 'Output: Stools', qualifier: 'AInfo' }] }
+  Stools;
+
+  @UI: {lineItem: [{ position : 480, label: 'Output: Emesis', importance: #LOW  }],
+  fieldGroup: [{ position: 480, label: 'Output: Emesis', qualifier: 'AInfo' }] }
+  Emesis;
+
+  @UI: {lineItem: [{ position : 490, label: 'Output: Drains', importance: #LOW  }],
+  fieldGroup: [{ position: 490, label: 'Output: Drains', qualifier: 'AInfo' }] }
+  Drains;
+
+  @UI: {lineItem: [{ position : 500, label: 'Output: Ostomy Bag', importance: #LOW  }],
+  fieldGroup: [{ position: 500, label: 'Output: Ostomy Bag', qualifier: 'AInfo' }] }
+  Ostomy;
+  //
+  @UI: {lineItem: [{ position : 510, label: 'Goals', importance: #LOW  }],
+  fieldGroup: [{ position: 510, label: 'Goals', qualifier: 'RInfo' }] }
+  Goals;
+
+  @UI: {lineItem: [{ position : 520, label: 'Referrals', importance: #LOW  }],
+  fieldGroup: [{ position: 520, label: 'Referrals', qualifier: 'RInfo' }] }
+  Referral;
+
+  @UI: {lineItem: [{ position : 530, label: 'Procedures/OT', importance: #LOW  }],
+  fieldGroup: [{ position: 530, label: 'Procedures/OT', qualifier: 'RInfo' }] }
+  Procedures;
+
+  @UI: {lineItem: [{ position : 540, label: 'Lab Investigation', importance: #LOW  }],
+  fieldGroup: [{ position: 540, label: 'Lab Investigation', qualifier: 'RInfo' }] }
+  Investigation;
+
+  @UI: {lineItem: [{ position : 550, label: 'Radiology Investigations', importance: #LOW  }],
+  fieldGroup: [{ position: 550, label: 'Radiology Investigations', qualifier: 'RInfo' }] }
+  RadioInvest;
+
+  @UI: {lineItem: [{ position : 560, label: 'Discharge needs', importance: #LOW  }],
+  fieldGroup: [{ position: 560, label: 'Discharge needs', qualifier: 'RInfo' }] }
+  Discharge;
+
+  @UI: {lineItem: [{ position : 570, label: 'Discharge date planned', importance: #LOW  }],
+  fieldGroup: [{ position: 570, label: 'Discharge date planned', qualifier: 'RInfo' }] }
+  DischargePlanned;
+
+  @UI: {lineItem: [{ position : 580, label: 'Others', importance: #LOW  }],
+  fieldGroup: [{ position: 580, label: 'Others', qualifier: 'RInfo' }] }
+  Other;
+
+  //  @UI: {lineItem: [{ position : 590, label: 'createdby', importance: #LOW  }],
+  //  fieldGroup: [{ position: 590, label: 'createdby', qualifier: 'UserInfo' }] }
+  //  Zcreatedby;
+  //
+  //  @UI: {lineItem: [{ position : 600, label: 'createdat', importance: #LOW  }],
+  //  fieldGroup: [{ position: 600, label: 'createdat', qualifier: 'UserInfo' }] }
+  //  Zcreatedat;
+  //
+  //  @UI: {lineItem: [{ position : 610, label: 'changedby', importance: #LOW  }],
+  //  fieldGroup: [{ position:610, label: 'changedby', qualifier: 'UserInfo' }] }
+  //  Zchangedby;
+  //
+  //  @UI: {lineItem: [{ position : 620, label: 'lcllastchanged', importance: #LOW  }],
+  //  fieldGroup: [{ position:620, label: 'lcllastchanged', qualifier: 'UserInfo' }] }
+  //  Zlcllastchanged;
+  //
+  //  @UI: {lineItem: [{ position : 630, label: 'lastchanged', importance: #LOW  }],
+  //  fieldGroup: [{ position:630, label: 'lastchanged', qualifier: 'UserInfo' }] }
+  //  Zlastchanged;
+}

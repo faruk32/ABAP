@@ -1,0 +1,18 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZDEATH_C_SUMMARY alias DeathSummary
+{
+  use create;
+  use update;
+  use delete;
+
+  use action print_form;
+
+  use action Activate;
+  use action Discard;
+  use action Edit;
+  use action Resume;
+  use action Prepare;
+}

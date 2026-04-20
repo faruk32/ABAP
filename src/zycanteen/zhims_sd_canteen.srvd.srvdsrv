@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZHIMS_C_CANTEEN'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZHIMS_C_CANTEEN'
+  }
+}
+define service ZHIMS_SD_CANTEEN provider contracts odata_v4_ui {
+  expose ZHIMS_C_CANTEEN;
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for IPD Marketing'
+define service ZHIMS_C_IPD_MKTG_SD {
+  expose ZHIMS_C_IPD_MKTG;
+}

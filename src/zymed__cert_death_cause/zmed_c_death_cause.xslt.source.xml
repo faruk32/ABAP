@@ -1,0 +1,164 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+ <tt:template>
+ <form1>
+ <AdmId>
+<tt:value ref="ROOT.AdmId"/>
+</AdmId>
+<InfoText>
+<BedNum>
+<tt:value ref="ROOT.BedNum"/>
+</BedNum>
+<ExpiryTime>
+<tt:value ref="ROOT.ExpiryTime"/>
+</ExpiryTime>
+<ExpiryDate>
+<tt:value ref="ROOT.ExpiryDate"/>
+</ExpiryDate>
+</InfoText>
+<Grid>
+<FirstRow>
+<DeceasedName>
+<tt:value ref="ROOT.DeceasedName"/>
+</DeceasedName>
+<SexMale>
+<tt:value ref="ROOT.SexMale"/>
+</SexMale>
+<SexFemale>
+<tt:value ref="ROOT.SexFemale"/>
+</SexFemale>
+<SexOthers>
+<tt:value ref="ROOT.SexOthers"/>
+</SexOthers>
+<AgeYear>
+<tt:value ref="ROOT.AgeYear"/>
+</AgeYear>
+<AgeMonth>
+<tt:value ref="ROOT.AgeMonth"/>
+</AgeMonth>
+<AgeDay>
+<tt:value ref="ROOT.AgeDay"/>
+</AgeDay>
+<AgeHour>
+<tt:value ref="ROOT.AgeHour"/>
+</AgeHour>
+</FirstRow>
+<SecondRow>
+<ImmediateCause>
+<tt:value ref="ROOT.ImmediateCause"/>
+</ImmediateCause>
+<ImmediateCauseICD>
+<tt:value ref="ROOT.ImmediateCauseICD"/>
+</ImmediateCauseICD>
+<AntecedentCause>
+<tt:value ref="ROOT.AntecedentCause"/>
+</AntecedentCause>
+<AntecedentCauseICD>
+<tt:value ref="ROOT.AntecedentCauseICD"/>
+</AntecedentCauseICD>
+<SignificantCondition>
+<tt:value ref="ROOT.SignificantCondition"/>
+</SignificantCondition>
+<SignificantConditionICD>
+<tt:value ref="ROOT.SignificantConditionICD"/>
+</SignificantConditionICD>
+<StatisticalOfficerUse>
+<tt:value ref="ROOT.StatisticalOfficerUse"/>
+</StatisticalOfficerUse>
+<Natural>
+<tt:value ref="ROOT.Natural"/>
+</Natural>
+<Accident>
+<tt:value ref="ROOT.Accident"/>
+</Accident>
+<Suicide>
+<tt:value ref="ROOT.Suicide"/>
+</Suicide>
+<Homicide>
+<tt:value ref="ROOT.Homicide"/>
+</Homicide>
+<PendingInvestigation>
+<tt:value ref="ROOT.PendingInvestigation"/>
+</PendingInvestigation>
+<InjuryOccur>
+<tt:value ref="ROOT.InjuryOccur"/>
+</InjuryOccur>
+</SecondRow>
+<Page2FirstRow>
+<FemalePregnant>
+<tt:value ref="ROOT.FemalePregnant"/>
+</FemalePregnant>
+<DateOfVerification>
+<tt:value ref="ROOT.DateOfVerification"/>
+</DateOfVerification>
+<DateOfVerification2>
+<tt:value ref="ROOT.DateOfVerification2"/>
+</DateOfVerification2>
+<SignMedicalOfficer1>
+<tt:value ref="ROOT.SignMedicalOfficer1"/>
+</SignMedicalOfficer1>
+<Name1>
+<tt:value ref="ROOT.Name1"/>
+</Name1>
+<RegNum1>
+<tt:value ref="ROOT.RegNum1"/>
+</RegNum1>
+</Page2FirstRow>
+<Page2SecondRow>
+<AdmId2>
+<tt:value ref="ROOT.AdmId2"/>
+</AdmId2>
+<PatientName>
+<tt:value ref="ROOT.PatientName"/>
+</PatientName>
+<PatientRelName>
+<tt:value ref="ROOT.PatientRelName"/>
+</PatientRelName>
+<Age>
+<tt:value ref="ROOT.Age"/>
+</Age>
+<Sex>
+<tt:value ref="ROOT.Sex"/>
+</Sex>
+<Religion>
+<tt:value ref="ROOT.Religion"/>
+</Religion>
+<BedNum2>
+<tt:value ref="ROOT.BedNum2"/>
+</BedNum2>
+<EntryDate>
+<tt:value ref="ROOT.EntryDate"/>
+</EntryDate>
+<EntryTime>
+<tt:value ref="ROOT.EntryTime"/>
+</EntryTime>
+<ExpiryDate2>
+<tt:value ref="ROOT.ExpiryDate2"/>
+</ExpiryDate2>
+<ExpiryTime2>
+<tt:value ref="ROOT.ExpiryTime2"/>
+</ExpiryTime2>
+<DeathCause>
+<tt:value ref="ROOT.DeathCause"/>
+</DeathCause>
+<EntryDate2>
+<tt:value ref="ROOT.EntryDate2"/>
+</EntryDate2>
+<RegNum2>
+<tt:value ref="ROOT.RegNum2"/>
+</RegNum2>
+<SignMedicalOfficer2>
+<tt:value ref="ROOT.SignMedicalOfficer2"/>
+</SignMedicalOfficer2>
+<Name2>
+<tt:value ref="ROOT.Name2"/>
+</Name2>
+</Page2SecondRow>
+</Grid>
+</form1>
+  </tt:template>
+
+</tt:transform>

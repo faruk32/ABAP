@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service defination for IPD Bed'
+define service ZHIMS_C_IPD_BED_SD {
+  expose ZHIMS_C_IPD_BED;
+  expose ZHIMS_C_IPD_BED_ITEM;
+}

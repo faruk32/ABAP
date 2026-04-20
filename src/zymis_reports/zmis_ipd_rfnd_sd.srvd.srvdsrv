@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for MIS report IPD Refund'
+define service ZMIS_IPD_RFND_SD {
+  expose ZMIS_IPD_RFND;
+}

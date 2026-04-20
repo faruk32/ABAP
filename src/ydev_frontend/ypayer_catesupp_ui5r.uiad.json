@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Payer Category Suppression",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Payer Category Suppression"
+  },
+  "ui5AppDetails": {
+    "appId": "payercatesupp"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0788BAEAA86F9C70629B86EF1ADFABABB2FF3697_TM",
+    "semanticObject": "ypayer_catsupp",
+    "action": "Create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0788BAEAA86F9C70629B86EF1ADFABABB2FF3697_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Payer Category Suppression"
+      }
+    }
+  ]
+}

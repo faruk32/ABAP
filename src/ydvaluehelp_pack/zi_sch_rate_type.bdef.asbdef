@@ -1,0 +1,14 @@
+managed implementation in class zbp_i_sch_rate_type unique;
+strict ( 2 );
+
+define behavior for ZI_SCH_RATE_TYPE //alias <alias_name>
+persistent table zsch_rate_type
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update) Schemerttyp;
+}

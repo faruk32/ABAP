@@ -1,0 +1,55 @@
+@Metadata.layer: #CORE
+//@UI.headerInfo:{
+//    typeName: 'MAINTENANCE BUNDLE',
+//    description :{
+//        label: 'MAINTENANCE BUNDLE',
+//        type: #STANDARD
+//    }
+// }
+annotate view ZHIMS_C_EMR_CLABSI_MAIN_BUND with
+{
+  
+   
+   @UI.facet: [{
+  id:'RcptInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'MAINTENANCE BUNDLE',
+  targetQualifier: 'itemGrp'
+  }]
+  
+  @UI: {lineItem: [{ position : 10, label: 'Date', importance: #HIGH  }],
+  fieldGroup: [{ position: 10, qualifier: 'itemGrp', label: 'Date' }]}
+  maindate;
+  @UI: {lineItem: [{ position : 20, label: 'Shift', importance: #HIGH  }],
+  fieldGroup: [{ position: 20, qualifier: 'itemGrp', label: 'Shift' }]}
+  mainshift;
+  @UI: {lineItem: [{ position : 30, label: 'No of Days', importance: #HIGH  }],
+  fieldGroup: [{ position: 30, qualifier: 'itemGrp', label: 'No of Days' }]}
+  mainno_days;
+  @UI: {lineItem: [{ position : 40, label: 'Line secure and dressing clean &intact', importance: #HIGH  }],
+  fieldGroup: [{ position: 40, qualifier: 'itemGrp', label: 'Line secure and dressing clean &intact' }]}
+  line_dressing;
+  @UI: {lineItem: [{ position : 50, label: 'Hand hygiene before touch catheterline', importance: #HIGH  }],
+  fieldGroup: [{ position: 50, qualifier: 'itemGrp', label: 'Hand hygiene before touch catheterline' }]}
+  hand_hygine;
+  @UI: {lineItem: [{ position : 60, label: 'Scrab the hub before & after use (70% alcohol)', importance: #HIGH  }],
+  fieldGroup: [{ position: 60, qualifier: 'itemGrp', label: 'Scrab the hub before & after use (70% alcohol)' }]}
+  scrab_thehub;
+  @UI: {lineItem: [{ position : 70, label: 'Proper Sitr', importance: #HIGH  }],
+  fieldGroup: [{ position: 70, qualifier: 'itemGrp', label: 'Proper Sitr' }]}
+  pro_site;
+  @UI: {lineItem: [{ position : 80, label: 'Transparent Dressing checked', importance: #HIGH  }],
+  fieldGroup: [{ position: 80, qualifier: 'itemGrp', label: 'Transparent Dressing checked' }]}
+  trans_dress;
+  @UI: {lineItem: [{ position : 90, label: 'Replace Dressing if soiled', importance: #HIGH  }],
+  fieldGroup: [{ position: 90, qualifier: 'itemGrp', label: 'Replace Dressing if soiled' }]}
+  repla_dress;
+  @UI: {lineItem: [{ position : 100, label: 'Review Catheter for Necessity', importance: #HIGH  }],
+  fieldGroup: [{ position: 100, qualifier: 'itemGrp', label: 'Review Catheter for Necessity' }]}
+  review_cath;
+  @UI: {lineItem: [{ position : 110, label: 'Signature', importance: #HIGH  }],
+  fieldGroup: [{ position: 110, qualifier: 'itemGrp', label: 'Signature' }]}
+  sign_user;
+}

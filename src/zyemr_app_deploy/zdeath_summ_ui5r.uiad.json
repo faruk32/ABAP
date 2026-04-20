@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Death Summary",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Death Summary"
+  },
+  "ui5AppDetails": {
+    "appId": "deathsummary.deathsummary"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_6B00F076AA8C46587BCC011396023B8CE5560285_TM",
+    "semanticObject": "zdeath_summary",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_6B00F076AA8C46587BCC011396023B8CE5560285_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Death Summary"
+      }
+    }
+  ]
+}

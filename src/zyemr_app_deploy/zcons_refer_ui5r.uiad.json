@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Consultant Refer",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Consultant Refer"
+  },
+  "ui5AppDetails": {
+    "appId": "consultantrefer.consultantrefer"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_C3EED3F66B89F521399519BAAF49DC08A1C726EB_TM",
+    "semanticObject": "Zcons_refer",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_C3EED3F66B89F521399519BAAF49DC08A1C726EB_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Consultant Refer"
+      }
+    }
+  ]
+}

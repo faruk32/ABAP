@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Surgical Checklist",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Surgical Checklist"
+  },
+  "ui5AppDetails": {
+    "appId": "surgicalcheck.surgicalcheck"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_720CB7D360D8A634BA5B03E5F0033511DCCA469D_TM",
+    "semanticObject": "zsurg_checklist",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_720CB7D360D8A634BA5B03E5F0033511DCCA469D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Surgical Checklist"
+      }
+    }
+  ]
+}

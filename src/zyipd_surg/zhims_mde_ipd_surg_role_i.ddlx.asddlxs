@@ -1,0 +1,74 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Role Play',
+    typeNamePlural: 'Role Play(s)'
+ }
+annotate entity ZHIMS_C_IPD_SURG_ROLE_I with
+{
+  @UI.facet: [{
+  id:'RoleInfo',
+  purpose: #STANDARD,
+  position: 20,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Role Play' ,
+  targetQualifier: 'itemGroup'
+   }]
+
+  @UI.lineItem: [{ position: 10, label: 'Patient Id', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ position: 10, label: 'Patient Id', qualifier: 'itemGroup' }]  //Object Page
+  Patientid;
+
+  //    @UI.lineItem: [{ position: 20, label: 'Item NO', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 20 }]
+  //    @UI.fieldGroup: [{ position: 20, label: 'Item NO', qualifier: 'itemGroup' }]  //Object Page
+  //    Itemno;
+
+  @UI.lineItem: [{ position: 30, label: 'Hospital Doctor', importance: #HIGH },{ type: #FOR_ACTION, dataAction: 'canceldoctor', label: 'Cancel Doctor' }]
+  @UI.identification: [{ position: 30 },{ type: #FOR_ACTION, dataAction: 'canceldoctor', label: 'Cancel', emphasized: true }]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ position: 30, label: 'Hospital Doctor', qualifier: 'itemGroup' }]  //Object Page
+  Hosdoc;
+
+  @UI.lineItem: [{ position: 40, label: 'Role Play', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup: [{ position: 40, label: 'Role Play', qualifier: 'itemGroup' }]  //Object Page
+  Rolepl;
+  //    CukyField;
+
+  @UI.lineItem: [{ position: 50, label: 'Fees', importance: #HIGH }] //List Report
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 50, label: 'Fees', qualifier: 'itemGroup' }]  //Object Page
+  Fees;
+
+  @UI.lineItem: [{ position: 60, label: 'Status', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 60, label: 'Status', qualifier: 'itemGroup' }]  //Object Page
+  Cancel;
+
+  //    @UI.lineItem: [{ position: 50, label: 'Fees', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 70, label: 'Cancel Reason', qualifier: 'itemGroup' }] //Object Page
+  Cancelrsn;
+
+  //    @UI.lineItem: [{ position: 50, label: 'Fees', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ position: 80, label: 'Remarks', qualifier: 'itemGroup' }] //Object Page
+  Remarks;
+  @UI.lineItem: [{ position: 90, label: 'Cancel Date', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 90 }]
+  @UI.fieldGroup: [{ position: 90, label: 'Cancel Date', qualifier: 'itemGroup' }]  //Object Page
+  Candt;
+  @UI.lineItem: [{ position: 100, label: 'Cancel By', importance: #HIGH }] //List Report
+  //    @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ position: 100, label: 'Cancel By', qualifier: 'itemGroup' }]  //Object Page
+  Cancelby;
+  //    Zcreatedby;
+  //    Zcreatedat;
+  //    Zchngdby;
+  //    Zlcllastchanged;
+  //    Zlastchanged;
+  //    /* Associations */
+  //    _parent;
+
+}

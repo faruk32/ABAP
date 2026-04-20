@@ -1,0 +1,84 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+
+  <tt:root name="ROOT"/>
+
+  <tt:template>
+  <page1>
+    <form1>
+      <doctor_clinic>
+        <HeaderRow/>
+        <tt:loop ref="ROOT.CLINIC_ITEM">
+          <clinic_item>
+            <doctor>
+              <tt:value ref="DOCTOR"/>
+            </doctor>
+            <clinic_type>
+              <tt:value ref="CLINIC_TYPE"/>
+            </clinic_type>
+            <amt>
+              <tt:value ref="AMT"/>
+            </amt>
+          </clinic_item>
+        </tt:loop>
+      </doctor_clinic>
+      <Gro_amt>
+        <tt:value ref="ROOT.GRO_AMT"/>
+      </Gro_amt>
+      <pat_code>
+        <tt:value ref="ROOT.PAT_CODE"/>
+      </pat_code>
+      <sex>
+        <tt:value ref="ROOT.SEX"/>
+      </sex>
+      <age>
+        <tt:value ref="ROOT.AGE"/>
+      </age>
+      <visit_date>
+        <tt:value ref="ROOT.VISIT_DATE"/>
+      </visit_date>
+      <scheme>
+        <tt:value ref="ROOT.SCHEME"/>
+      </scheme>
+      <val_date>
+        <tt:value ref="ROOT.VAL_DATE"/>
+      </val_date>
+      <bill_no>
+        <tt:value ref="ROOT.BILLNO"/>
+      </bill_no>
+      <pat_name>
+        <tt:value ref="ROOT.PAT_NAME"/>
+      </pat_name>
+      <doctor>
+        <tt:value ref="ROOT.DOCTOR"/>
+      </doctor>
+      <bill_date>
+        <tt:value ref="ROOT.BILL_DATE"/>
+      </bill_date>
+      <Ref_no>
+        <tt:value ref="ROOT.REF_NO"/>
+      </Ref_no>
+      <payer_name>
+        <tt:value ref="ROOT.PAYER"/>
+      </payer_name>
+      <Net_amt>
+        <tt:value ref="ROOT.NET_AMT"/>
+      </Net_amt>
+      <Paid>
+        <tt:value ref="ROOT.PAID"/>
+      </Paid>
+      <Due_amt>
+        <tt:value ref="ROOT.DUE_AMT"/>
+      </Due_amt>
+      <Pre_by>
+        <tt:value ref="ROOT.PRE_BY"/>
+      </Pre_by>
+      <Time>
+        <tt:value ref="ROOT.TIME"/>
+      </Time>
+
+    </form1>
+    </page1>
+  </tt:template>
+
+</tt:transform>

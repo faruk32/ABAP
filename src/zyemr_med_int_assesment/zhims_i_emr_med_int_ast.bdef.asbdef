@@ -1,0 +1,138 @@
+managed implementation in class zbp_hims_i_emr_med_int_ast unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_EMR_MED_INT_AST //alias <alias_name>
+persistent table zemr_med_int_ast
+draft table zemr_med_intdt
+lock master
+total etag zlcllastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+early numbering
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) zlcllastchanged, zlastchanged;
+  field ( mandatory : create, readonly : update ) patientid;
+  field ( readonly : update ) patname, age, ageunit, gender, rel_phone, zadd;
+  field ( readonly ) emrno;
+  field ( readonly ) zdate, ztime;
+  determination data_determination on modify { create; }
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance ) Edit;
+  draft action Discard;
+  draft determine action Prepare { }
+
+  mapping for zemr_med_int_ast
+    {
+      patientid       = patientid;
+      emrno           = emrno;
+      patname         = patname;
+      age             = age;
+      ageunit         = ageunit;
+      gender          = gender;
+      rel             = rel;
+      rel_phone       = rel_phone;
+      zadd            = zadd;
+      zrel_add        = zrel_add;
+      zdate           = zdate;
+      ztime           = ztime;
+      attend_doc      = attend_doc;
+      brought         = brought;
+      adm_und1        = adm_und1;
+      adm_und2        = adm_und2;
+      adm_und3        = adm_und3;
+      adm_und4        = adm_und4;
+      chief_comp      = chief_comp;
+      present_history = present_history;
+      past_history    = past_history;
+      family_history  = family_history;
+      allergy_to      = allergy_to;
+      gynec_history   = gynec_history;
+      pulse_rate      = pulse_rate;
+      ztemp           = ztemp;
+      rr              = rr;
+      bp              = bp;
+      spo2            = spo2;
+      cbg             = cbg;
+      lmp             = lmp;
+      pain_scr        = pain_scr;
+      cvs             = cvs;
+      rs              = rs;
+      airway          = airway;
+      abdomen         = abdomen;
+      cns             = cns;
+      gcs             = gcs;
+      pupils          = pupils;
+      prov_diagnosis  = prov_diagnosis;
+      food_taken      = food_taken;
+      ecg             = ecg;
+      electrolyte     = electrolyte;
+      cbg_i           = cbg_i;
+      blood_gases     = blood_gases;
+      hcg             = hcg;
+      chest           = chest;
+      trop_i          = trop_i;
+      cbc             = cbc;
+      other           = other;
+      disposition     = disposition;
+      hother          = hother;
+      attachment      = attachment;
+      mimetype        = mimetype;
+      filename        = filename;
+      Zcreatedby      = zcreatedby;
+      Zcreatedat      = zcreatedat;
+      Zchngdby        = zchngdby;
+      Zlcllastchanged = zlcllastchanged;
+      Zlastchanged    = zlastchanged;
+      /* Associations */
+    }
+  action ( features : instance ) Print result [1] $self;
+  //  action ( features : instance ) Print;
+  association _postmed { create; with draft; }
+  association _premed { create; with draft; }
+}
+
+define behavior for ZHIMS_I_EMR_MED_POST_MED //alias <alias_name>
+persistent table zemr_med_po_medc
+draft table zemr_med_medcdt
+lock dependent by _postmed
+authorization dependent by _postmed
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) molecule;
+  field ( readonly ) patient_id, emrno, itemno, zlcllastchanged, zlastchanged;
+  association _postmed { with draft; }
+  determination MoleculeNamepost on modify { create; field drug; }
+  side effects
+  {
+    field drug affects field molecule;
+  }
+
+}
+
+define behavior for ZHIMS_I_EMR_MED_PRE_MED //alias <alias_name>
+persistent table zemr_med_pre_med
+draft table zemr_med_medpdt
+lock dependent by _premed
+authorization dependent by _premed
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) molecule;
+  field ( readonly ) patient_id, emrno, itemno, zlcllastchanged, zlastchanged;
+  association _premed { with draft; }
+  determination MoleculeName on modify { create; field drug; }
+  //  determination discharge_summ_output on save { create; update; }
+  side effects
+  {
+    field drug affects field molecule;
+  }
+}

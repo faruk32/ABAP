@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Cardiology",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Cardiology"
+  },
+  "ui5AppDetails": {
+    "appId": "docprescardiology.docprescardiology"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_D43C02745953FE4C7FAD8C664FBA2F94421CEFBE_TM",
+    "semanticObject": "ypres_cardio",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_D43C02745953FE4C7FAD8C664FBA2F94421CEFBE_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Cardiology"
+      }
+    }
+  ]
+}

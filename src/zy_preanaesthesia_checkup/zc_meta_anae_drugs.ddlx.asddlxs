@@ -1,0 +1,25 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Current Medications on',
+    description :{
+        label: 'Current Medications on',
+        type: #STANDARD
+    }
+ }
+
+annotate entity ZC_PRE_ANAE_DRUGS with
+{
+  @UI.facet: [{
+  id: 'Drugs',
+  purpose: #STANDARD,
+    position: 10,
+    type: #IDENTIFICATION_REFERENCE
+     } ]
+  
+  @UI.lineItem: [{ position: 10, label: 'Medication' }]
+  @UI.identification: [{ position: 10 }]
+  Medication;
+  @UI.lineItem: [{ position: 20, label: 'Dosage' }]
+  @UI.identification: [{ position: 20 }]
+  Dosage;
+}

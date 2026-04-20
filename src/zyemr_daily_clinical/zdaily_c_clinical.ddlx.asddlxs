@@ -1,0 +1,42 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'Daily Clinical Chart',
+    description :{
+        label: 'Daily Clinical Chart',
+        type: #STANDARD
+    }
+ }
+annotate entity ZDAILY_C_CLINICAL with
+{
+  @UI.facet: [{
+   purpose: #STANDARD,
+   position: 10,
+   type: #IDENTIFICATION_REFERENCE,
+   label: 'Clinical Information'
+    }]
+ /** @UI.lineItem: [{ position: 10, label: 'Entry Date' }]
+  @UI.identification: [{ position: 10 }]
+  EntryDate; **/
+  @UI.lineItem: [{ position: 20, label: 'Time' }]
+  @UI.identification: [{ position: 20 }]
+  //@Consumption.defaultValue: '01:01:01'
+  Time;
+  @UI.lineItem: [{ position: 30, label: 'Pulse/Min' }]
+  @UI.identification: [{ position: 30 }]
+  PulseMin;
+  @UI.lineItem: [{ position: 40, label: 'B.P.' }]
+  @UI.identification: [{ position: 40 }]
+  Bp;
+  @UI.lineItem: [{ position: 50, label: 'Resp/Min' }]
+  @UI.identification: [{ position: 50 }]
+  RespMin;
+  @UI.lineItem: [{ position: 60, label: 'SPO2' }]
+  @UI.identification: [{ position: 60 }]
+  SPO2;
+  @UI.lineItem: [{ position: 70, label: 'Flow/Lt' }]
+  @UI.identification: [{ position: 70 }]
+  FlowLt;
+  @UI.lineItem: [{ position: 80, label: 'Temp(°F)'}]
+  @UI.identification: [{ position: 80 }]
+  TempInFahrenheit;
+}

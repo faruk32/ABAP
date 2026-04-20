@@ -1,0 +1,202 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'AdmID'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'AdmID'
+annotate view ZIPD_C_SPR_API_LOG with
+{
+  @UI.facet: [ {
+    label: 'General Information',
+    id: 'GeneralInfo',
+    purpose: #STANDARD,
+    position: 10 ,
+    type: #IDENTIFICATION_REFERENCE
+  } ]
+  @UI.identification: [ {
+    position: 10
+  } ]
+  @UI.lineItem: [ {
+    position: 10
+  } ]
+  @UI.selectionField: [ {
+    position: 10
+  } ]
+  AdmID;
+
+  @UI.identification: [ {
+    position: 20
+  } ]
+  @UI.lineItem: [ {
+    position: 20
+  } ]
+  @UI.selectionField: [ {
+    position: 20
+  } ]
+  Patientid;
+
+  @UI.identification: [ {
+    position: 30
+  } ]
+  @UI.lineItem: [ {
+    position: 30
+  } ]
+  @UI.selectionField: [ {
+    position: 30
+  } ]
+  Sprno;
+
+  @UI.identification: [ {
+    position: 40
+  } ]
+  @UI.lineItem: [ {
+    position: 40
+  } ]
+  @UI.selectionField: [ {
+    position: 40
+  } ]
+  Zdate;
+
+  @UI.identification: [ {
+    position: 50
+  } ]
+  @UI.lineItem: [ {
+    position: 50
+  } ]
+  @UI.selectionField: [ {
+    position: 50
+  } ]
+  Ztime;
+
+  @EndUserText.label: 'Url'
+  @UI.identification: [ {
+    position: 60 ,
+    label: 'Url'
+  } ]
+  @UI.lineItem: [ {
+    position: 60 ,
+    label: 'Url'
+  } ]
+  @UI.selectionField: [ {
+    position: 60
+  } ]
+  Url;
+
+  @EndUserText.label: 'Json'
+  @UI.identification: [ {
+    position: 70 ,
+    label: 'Json'
+  } ]
+  @UI.lineItem: [ {
+    position: 70 ,
+    label: 'Json'
+  } ]
+  @UI.selectionField: [ {
+    position: 70
+  } ]
+  Json;
+
+  @EndUserText.label: 'Flag'
+  @UI.identification: [ {
+    position: 80 ,
+    label: 'Flag'
+  } ]
+  @UI.lineItem: [ {
+    position: 80 ,
+    label: 'Flag'
+  } ]
+  @UI.selectionField: [ {
+    position: 80
+  } ]
+  Flag;
+
+  @UI.identification: [ {
+    position: 90
+  } ]
+  @UI.lineItem: [ {
+    position: 90
+  } ]
+  @UI.selectionField: [ {
+    position: 90
+  } ]
+  SystemDate;
+
+  @UI.identification: [ {
+    position: 100
+  } ]
+  @UI.lineItem: [ {
+    position: 100
+  } ]
+  @UI.selectionField: [ {
+    position: 100
+  } ]
+  SystemTime;
+
+  @UI.identification: [ {
+    position: 110
+  } ]
+  @UI.lineItem: [ {
+    position: 110
+  } ]
+  @UI.selectionField: [ {
+    position: 110
+  } ]
+  Zcreatedby;
+
+  @UI.identification: [ {
+    position: 120
+  } ]
+  @UI.lineItem: [ {
+    position: 120
+  } ]
+  @UI.selectionField: [ {
+    position: 120
+  } ]
+  Zcreatedat;
+
+  @UI.identification: [ {
+    position: 130
+  } ]
+  @UI.lineItem: [ {
+    position: 130
+  } ]
+  @UI.selectionField: [ {
+    position: 130
+  } ]
+  Zchngdby;
+
+  @UI.identification: [ {
+    position: 140
+  } ]
+  @UI.lineItem: [ {
+    position: 140
+  } ]
+  @UI.selectionField: [ {
+    position: 140
+  } ]
+  Zlcllastchanged;
+
+  @UI.identification: [ {
+    position: 150
+  } ]
+  @UI.lineItem: [ {
+    position: 150
+  } ]
+  @UI.selectionField: [ {
+    position: 150
+  } ]
+  Zlastchanged;
+
+  @EndUserText.label: '_BaseEntity'
+  @UI.identification: [ {
+    position: 160 ,
+    label: '_BaseEntity'
+  } ]
+  @UI.lineItem: [ {
+    position: 160 ,
+    label: '_BaseEntity'
+  } ]
+  @UI.selectionField: [ {
+    position: 160
+  } ]
+  _BaseEntity;
+}

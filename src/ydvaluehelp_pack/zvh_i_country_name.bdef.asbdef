@@ -1,0 +1,24 @@
+managed implementation in class zbp_vh_i_country_name unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZVH_I_COUNTRY_NAME //alias <alias_name>
+persistent table zcountry_name
+draft table zcountry_namedt
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly:update ) Slno;
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  static action UploadExcel parameter ZMU_PATIENT_REG_ABSTRACT;
+}

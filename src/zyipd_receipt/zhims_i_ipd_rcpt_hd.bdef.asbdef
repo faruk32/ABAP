@@ -1,0 +1,125 @@
+managed implementation in class zbp_hims_i_ipd_rcpt_hd unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_IPD_RCPT_HD //alias <alias_name>
+persistent table zipd_rcpt_hd with additional save
+draft table zipd_rcpt_hd_dt
+lock master
+total etag llastchanged
+authorization master ( global, instance )
+etag master zlastchanged
+//etag master <field_name>
+early numbering
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) Receiptid, Admissionno, Rectype, Patname, Billamount, Llastchanged, Zlastchanged, Receiptamount, Zchngdby, Zcreatedat, Zcreatedby, Paydate, Paytime;
+  field ( mandatory : create, readonly : update ) Paymenttype;
+  field ( features : instance ) Patientid, Finalpid, Advpatid, Billtype;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action ( features : instance ) Edit;
+  draft action Discard;
+  draft determine action Prepare { validation statecheckfinalbill; validation MANDATORY_FIELD; validation checkfbillAmt; }
+
+  mapping for zipd_rcpt_hd
+    {
+      Paymenttype   = paymenttype;
+      Receiptid     = receiptid;
+      Patientid     = patientid;
+      Finalpid      = finalpid;
+      Advpatid      = advpatid;
+      Admissionno   = admissionno;
+      Patname       = patname;
+      Bedno         = bedno;
+      Paydate       = paydate;
+      Paytime       = paytime;
+      Receiptamount = receiptamount;
+      Billamount    = billamount;
+      Rectype       = rectype;
+      Billtype      = billtype;
+      Cuky          = cuky;
+      Remarks       = remarks;
+      attachment    = attachment;
+      mimetype      = mimetype;
+      filename      = filename;
+      Zcreatedby    = zcreatedby;
+      Zcreatedat    = zcreatedat;
+      Zchngdby      = zchngdby;
+      Llastchanged  = llastchanged;
+      Zlastchanged  = zlastchanged;
+    }
+  association _child { create  ( features : instance ); with draft; }
+  determination sys_fields on modify { create; }
+  determination fetchName on modify { field Patientid, Finalpid, Advpatid; }
+  determination classifyRecType on modify { create; }
+  determination classifyBillType on modify { create; update; field Admissionno; }
+  determination classsifyBillAmt on modify { field Billtype, Advpatid, Admissionno; }
+  internal action recalcNetAmt;
+  action ( features : instance ) print_rcpt ;
+  determination print on save { create; }
+  validation checkfbillAmt on save { field Receiptamount; create; }
+  validation MANDATORY_FIELD on save { create; update; }
+  validation statecheckfinalbill on save { create; update; }
+  side effects
+  {
+    field Paymenttype affects field Patientid, field Finalpid, field Advpatid, field Admissionno, $self;
+    field Billtype affects field Billamount, $self;
+    field Admissionno affects field Billtype, field Billamount, $self;
+    field Patientid affects field Patname, $self;
+    field Finalpid affects field Patname, field Admissionno, field Billamount, $self;
+    field Advpatid affects field Patname, field Admissionno, field Billamount, $self;
+    action print_rcpt affects field attachment, $self;
+  }
+}
+
+define behavior for ZHIMS_I_IPD_RCPT_ITEM //alias <alias_name>
+persistent table zipd_rcpt_item with additional save
+draft table zipd_rcpt_itm_dt
+lock dependent by _parent
+authorization dependent by _parent
+//etag master <field_name>
+early numbering
+{
+  update( features : instance );
+  delete( features : instance );
+  field ( readonly ) Paymenttype, Receiptid, Slno, Admissionno;
+  field ( features : instance ) paymentmode, ipdamount, marchantbank, TraceNo, approvalcode, EcsNo,
+  chequeno, documentsno, ipddate, bank;
+  mapping for zipd_rcpt_item
+    {
+      Paymenttype  = paymenttype;
+      Receiptid    = receiptid;
+      Slno         = slno;
+      Patientid    = patientid;
+      Finalpid     = finalpid;
+      Advpatid     = advpatid;
+      Admissionno  = admissionno;
+      Bedno        = bedno;
+      Paymentmode  = paymentmode;
+      Ipdamount    = ipdamount;
+      Marchantbank = marchantbank;
+      Traceno      = traceno;
+      Approvalcode = approvalcode;
+      Ecsno        = ecsno;
+      Chequeno     = chequeno;
+      Documentsno  = documentsno;
+      Ipddate      = ipddate;
+      Bank         = bank;
+      Cuky         = cuky;
+      Llastchanged = llastchanged;
+      Zlastchanged = zlastchanged;
+    }
+  validation MANDATORY_FIELD_CHECK on save { create; update; }
+  validation check_adm_id on save {create; update;}
+  determination fetchPatId on modify { create; field Paymentmode;}
+  determination calculateNetAmt on modify { create; delete; field Ipdamount, Cuky; }
+  side effects
+  {
+    field paymentmode affects field ipdamount, field marchantbank, field TraceNo, field approvalcode,
+        field EcsNo, field chequeno, field documentsno, field ipddate, field bank, field Patientid, field Admissionno, $self;
+    field Ipdamount affects field _parent.Receiptamount, $self;
+  }
+  association _parent { with draft; }
+}

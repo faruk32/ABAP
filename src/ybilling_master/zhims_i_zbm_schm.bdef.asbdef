@@ -1,0 +1,67 @@
+managed implementation in class zbp_hims_i_zbm_schm unique;
+strict ( 2 );
+with draft;
+define behavior for ZHIMS_I_ZBM_SCHM //alias <alias_name>
+persistent table zbm_schm
+draft table zbm_schm_dt
+lock master
+total etag Zlcllastchanged
+authorization master ( instance )
+etag master Zlastchanged
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) Scheme;
+  mapping for zbm_schm {
+
+  Scheme          = scheme;
+  Applicabile     = applicabile;
+  Card            = card;
+  Fromdt          =   fromdt;
+  Todt            =   todt;
+  Zcreatedby      =   zcreatedby;
+  Zcreatedat      =   zcreatedat;
+  Zchngdby        =   zchngdby;
+  Zlcllastchanged =   zlcllastchanged;
+  Zlastchanged    =   zlastchanged;
+
+
+  }
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare { }
+  determination setValidDate on save { create; }
+  association _child { create; with draft;}
+
+
+}
+
+define behavior for ZHIMS_I_ZBM_SCHM_ITEM //alias <alias_name>
+persistent table zbm_schm_item
+draft table zbm_schm_item_dt
+lock dependent by _parent
+authorization dependent by _parent
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Scheme, Itemno;
+  mapping for zbm_schm_item {
+  Scheme          = scheme;
+  Itemno          = itemno;
+  Ratetyp         = ratetyp;
+  Zcreatedby      =   zcreatedby;
+  Zcreatedat      =   zcreatedat;
+  Zchngdby        =   zchngdby;
+  Zlcllastchanged =   zlcllastchanged;
+  Zlastchanged    =   zlastchanged;
+
+
+  }
+  association _parent{with draft;}
+}

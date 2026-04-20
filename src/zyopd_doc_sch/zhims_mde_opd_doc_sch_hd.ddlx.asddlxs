@@ -1,0 +1,109 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'OPD Doctor Scheduling',
+    typeNamePlural: 'OPD Doctor Scheduling'
+ }
+annotate entity ZHIMS_C_OPD_DOC_SCH_HD
+    with 
+{
+@UI.facet: [{
+                      id:'Collection',
+                      purpose: #STANDARD,
+                      type: #COLLECTION,
+                      label: 'OPD Doctor Scheduling'
+                       },
+                             {
+                      id:'HeaderInfo',
+                      purpose: #STANDARD,
+                      parentId: 'Collection',
+                      position: 10,
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'OPD Doctor Scheduling',
+                      targetQualifier: 'hdrGroup'
+                    
+                       },
+         {
+                      id:'ItemInfo',
+                      purpose: #STANDARD,
+                      position: 20,
+                      label:'Scheduling Table',
+                      type: #LINEITEM_REFERENCE,
+                      
+                      targetElement: '_child'
+                    
+                       },
+                        {
+                      id:'LeaveInfo',
+                      purpose: #STANDARD,
+                      position: 30,
+                      label:'Leave Scheduling Table',
+                      type: #LINEITEM_REFERENCE,
+                      
+                      targetElement: '_leave'
+                    
+                       },
+   {
+                      id: 'LOG_INFO',          // Tab for Log Information
+                      purpose: #STANDARD,
+                      type:#COLLECTION,
+                      position: 40,
+                      label: 'LOG Information'
+                      },
+                      {  
+                      id: 'LOGINFO',
+                      purpose: #STANDARD,
+                      parentId: 'LOG_INFO',
+                      position: 40,
+                      targetQualifier: 'LOGINFO',
+                      type: #FIELDGROUP_REFERENCE,
+                      label: 'LOG Information'
+                      }]
+   
+    @UI.lineItem: [{ position: 10, label: 'Department', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 10 }]
+    @UI.fieldGroup: [{ position: 10, label: 'Department', qualifier: 'hdrGroup' }]  //Object Page
+    Dept;
+    
+    @UI.lineItem: [{ position: 20, label: 'Doctor Name', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 20 }]
+    @UI.fieldGroup: [{ position: 20, label: 'Doctor Name', qualifier: 'hdrGroup' }]  //Object Page
+    Docname;
+    
+    @UI.lineItem: [{ position: 30, label: 'Doctor ID', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 30 }]
+    @UI.fieldGroup: [{ position: 30, label: 'Doctor ID', qualifier: 'hdrGroup' }]  //Object Page
+    Docid;
+    
+    @UI.lineItem: [{ position: 35, label: 'Location', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 35 }]
+    @UI.fieldGroup: [{ position: 35, label: 'Location', qualifier: 'hdrGroup' }]  //Object Page
+    Location;
+    
+    @UI.lineItem: [{ position: 40, label: 'Created By', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 40 }]
+    @UI.fieldGroup: [{ position: 40, label: 'Created By', qualifier: 'LOGINFO' }]  //Object Page
+    Zcreatedby;
+    
+    @UI.lineItem: [{ position: 50, label: 'Created Date', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 50 }]
+    @UI.fieldGroup: [{ position: 50, label: 'Created Date', qualifier: 'LOGINFO' }]  //Object Page
+    Zcreatedat;
+    
+    @UI.lineItem: [{ position: 60, label: 'Changed By', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 60 }]
+    @UI.fieldGroup: [{ position: 60, label: 'Changed By', qualifier: 'LOGINFO' }]  //Object Page
+    Zchngdby;
+    
+    @UI.lineItem: [{ position: 70, label: 'Last Local Changed', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 70 }]
+    @UI.fieldGroup: [{ position: 70, label: 'Last Local Changed', qualifier: 'LOGINFO' }]  //Object Page
+    Zlcllastchanged;
+    
+    @UI.lineItem: [{ position: 80, label: 'Last Changed', importance: #HIGH }] //List Report
+    @UI.selectionField: [{ position: 80 }]
+    @UI.fieldGroup: [{ position: 80, label: 'Last Changed', qualifier: 'LOGINFO' }]  //Object Page
+    Zlastchanged;
+    /* Associations */
+//    _child;
+    
+}
